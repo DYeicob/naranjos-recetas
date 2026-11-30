@@ -186,7 +186,7 @@ else
   sudo pacman --root "$RZ" --config "$T/pacman.conf" --cachedir /var/cache/pacman/pkg --gpgdir /etc/pacman.d/gnupg \
     -Sy --noconfirm --needed naranjos-initramfs naranjos-arranque naranjos-shim16 naranjos-fotos naranjos-instalador naranjos-adornos naranjos-idiomas > "$T/pacman-rapida.log" 2>&1 \
     || { tail -20 "$T/pacman-rapida.log"; die "pacman falló"; }
-  ok "$(pacman --root "$RZ" -Q naranjos-initramfs naranjos-arranque naranjos-fotos naranjos-instalador 2>/dev/null | tr '\n' ' ')"
+  ok "$(pacman --root "$RZ" -Q naranjos-initramfs naranjos-arranque naranjos-fotos naranjos-instalador naranjos-adornos naranjos-idiomas 2>/dev/null | tr '\n' ' ')"
   pon_instalador
 fi
 
@@ -217,7 +217,8 @@ MAL=$(sudo find "$RZ" -xdev \( -name 'MOK.priv' -o -name '*.priv' -o -name '*.ke
         -o -path "$RZ/var/lib/iwd/*.psk" -o -path "$RZ/var/lib/iwd/*.8021x" -o -path "$RZ/etc/NetworkManager/system-connections/*" \
         -o -path "$RZ/etc/wireguard/*.conf" -o -path "$RZ/var/lib/tailscale/*" \) -print 2>/dev/null | head -20)
 OTROS=$(sudo find "$RZ/home" -mindepth 1 -maxdepth 1 ! -name naranjos -print 2>/dev/null)
-TUYO=$(sudo grep -rIl --exclude-dir=pacman.d -e "$(id -un)@" -e "/home/$(id -un)" "$RZ/etc" 2>/dev/null | head -10)
+# (las líneas de comentario no cuentan: p. ej. el ejemplo del indicador en /etc/zsh/zshrc)
+TUYO=$(sudo grep -rIlE --exclude-dir=pacman.d "^[^#]*($(id -un)@|/home/$(id -un)([/ \"']|$))" "$RZ/etc" 2>/dev/null | head -10 || true)
 if [ -n "$MAL$OTROS$TUYO" ]; then
   printf '%s\n' $MAL $OTROS $TUYO | sed 's/^/    /'
   die "La ISO llevaría cosas privadas (arriba). No se ha hecho la ISO: quítalas de herramientas/iso/no-copiar.txt o del sistema."
