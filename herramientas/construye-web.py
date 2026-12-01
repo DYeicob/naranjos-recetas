@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # NaranjOS · construye la web de documentación en docs/ (GitHub Pages: rama main, carpeta /docs)
 #   python3 herramientas/construye-web.py        (desde la raíz del repositorio)
-# Páginas: instalar, estado, manual (es/en), licencias. La portada (docs/index.html) se retoca, no se rehace.
+# Páginas: instalar, estado, manual (es/en), licencias. La portada, estilo.css, idioma.js, img/ y fuentes/ son ficheros fijos de docs/.
 # Se puede repetir: da siempre el mismo resultado.
-import pathlib, re, sys
+import pathlib, sys
 import markdown
 
 R = pathlib.Path(".")
@@ -14,90 +14,44 @@ FPR = "24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD"
 VER = "0.1"
 ISO = "naranjos-%s-x86_64.iso" % VER
 
-CSS = """
-:root { --fondo:#121212; --sup:#1c1c1c; --texto:#e6e6e6; --apagado:#8a8a8a; --acento:#ff8700; --acento2:#ffaf5f; }
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--fondo); color: var(--texto); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--acento); }
-nav { position: sticky; top: 0; z-index: 5; background: #121212ee; backdrop-filter: blur(6px); border-bottom: 1px solid #222;
-      display: flex; gap: 1.1rem; align-items: center; padding: .7rem 1.2rem; flex-wrap: wrap; }
-nav a { text-decoration: none; color: var(--texto); }
-nav a.activa { color: var(--acento); font-weight: 600; }
-nav .marca { font-weight: 700; margin-right: auto; }
-nav .marca span { color: var(--acento); }
-nav button { background: var(--sup); border: 1px solid #333; color: var(--texto); border-radius: 10px; padding: .25rem .7rem; cursor: pointer; }
-main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.3rem 5rem; }
-h1 { font-size: 2.2rem; letter-spacing: -.02em; margin: 1rem 0 .6rem; }
-h1 span { color: var(--acento); }
-h2 { font-size: 1.5rem; margin: 2.4rem 0 .8rem; color: var(--acento2); }
-h3 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; }
-p, ul, ol, pre, table, .aviso { margin: .8rem 0; }
-ul, ol { padding-left: 1.4rem; }
-li { margin: .25rem 0; }
-code { background: #1e1e1e; color: var(--acento2); padding: .1rem .4rem; border-radius: 6px; font-size: .93em; }
-pre { background: #181818; border: 1px solid #2a2a2a; border-radius: 12px; padding: .9rem 1.1rem; overflow-x: auto; }
-pre code { background: none; padding: 0; color: var(--texto); }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-th, td { border: 1px solid #2a2a2a; padding: .45rem .7rem; text-align: left; vertical-align: top; }
-th { background: var(--sup); }
-.aviso { background: #2a1600; border: 1px solid #ff870066; border-radius: 12px; padding: .8rem 1.1rem; }
-.aviso.ok { background: #0f2214; border-color: #3fae5a88; }
-.paso { counter-increment: paso; }
-.paso h2::before { content: counter(paso) ". "; color: var(--acento); }
-main.pasos { counter-reset: paso; }
-footer { color: var(--apagado); text-align: center; padding: 2rem; border-top: 1px solid #222; font-size: .9rem; }
-[data-en] { display: none; } body.en [data-es] { display: none; } body.en [data-en] { display: revert; }
-body.en span[data-en], body.en a[data-en], body.en b[data-en] { display: inline; }
-"""
-
-JS = """
-(function () {
-  var l = null;
-  try { l = localStorage.getItem('naranjos-idioma'); } catch (e) {}
-  if (!l) l = ((navigator.language || 'es').slice(0, 2) === 'en') ? 'en' : 'es';
-  function pon(x) { document.body.classList.toggle('en', x === 'en'); document.documentElement.lang = x; }
-  window.cambiaIdioma = function () {
-    var x = document.body.classList.contains('en') ? 'es' : 'en';
-    pon(x); try { localStorage.setItem('naranjos-idioma', x); } catch (e) {}
-  };
-  document.addEventListener('DOMContentLoaded', function () { pon(l); });
-})();
-"""
-
 PAGINAS = [("index.html", "Inicio", "Home"), ("instalar.html", "Instalar", "Install"), ("manual.html", "Manual", "Manual"),
            ("estado.html", "Estado", "Status"), ("licencias.html", "Licencias", "Licences")]
 
 
 def nav(activa):
-    h = '<nav><a class="marca" href="index.html">Naranj<span>OS</span></a>'
+    h = '<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a>'
+    h += '<nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a>'
     for f, es, en in PAGINAS:
         c = ' class="activa"' if f == activa else ""
         h += '<a%s href="%s"><span data-es>%s</span><span data-en>%s</span></a>' % (c, f, es, en)
-    h += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % GH
-    h += '<button onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>'
+    h += '<a href="%s" rel="noopener">GitHub</a>' % GH
+    h += '<button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>'
     return h
 
 
 def pagina(nombre, titulo_es, titulo_en, cuerpo, activa=None, clase="", lang="es"):
+    # el manual en inglés fija su idioma
+    cuerpo_attr = ' class="en" data-idioma-fijo' if lang == "en" else ''
     html = """<!DOCTYPE html>
 <html lang="%s">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s — NaranjOS</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo-64.png" type="image/png">
+<meta name="theme-color" content="#17130f">
 <link rel="stylesheet" href="estilo.css">
 <script src="idioma.js"></script>
 </head>
-<body>
+<body%s>
 %s
-<main%s>
+<main id="contenido" class="texto%s">
 %s
 </main>
 <footer>NaranjOS · <span data-es>software libre; arte CC BY-SA 4.0</span><span data-en>free software; artwork CC BY-SA 4.0</span> · <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></footer>
 </body>
 </html>
-""" % (lang, titulo_es, nav(activa or nombre), (' class="%s"' % clase) if clase else "", cuerpo)
+""" % (lang, titulo_es, cuerpo_attr, nav(activa or nombre), (" " + clase) if clase else "", cuerpo)
     (D / nombre).write_text(html)
 
 
@@ -344,17 +298,15 @@ def pagina_manual():
         html = cuerpo
         # el manual tiene su idioma: la página fija el idioma de la interfaz de ese manual
         pagina(salida, titulo, titulo, html, activa="manual.html", lang=lang)
-    # la versión inglesa muestra la interfaz en inglés
-    f = D / "manual-en.html"
-    k = f.read_text().replace("<body>", '<body class="en">', 1)
-    f.write_text(k)
 
 
 # ---------------------------------------------------------------- licencias
 def pagina_licencias():
     aviso = (R / "AVISO-LEGAL.md").read_text()
     lic = (R / "LICENCIAS.md").read_text()
-    nota = """> *English:* NaranjOS is free software made of other projects' free software, each under its own licence. The recipes and NaranjOS tools are GPL-3.0-or-later; the artwork is CC BY-SA 4.0. Source code of every package is in the [`naranjos-fuentes` release](%s/releases/tag/naranjos-fuentes). NaranjOS is built with the help of AI and comes with no warranty of any kind. The legal text below is in Spanish.
+    nota = """> *Web:* letra Bricolage Grotesque y JetBrains Mono, ambas con licencia SIL Open Font License 1.1.
+>
+> *English:* NaranjOS is free software made of other projects' free software, each under its own licence. The recipes and NaranjOS tools are GPL-3.0-or-later; the artwork is CC BY-SA 4.0. Source code of every package is in the [`naranjos-fuentes` release](%s/releases/tag/naranjos-fuentes). NaranjOS is built with the help of AI and comes with no warranty of any kind. The legal text below is in Spanish.
 
 """ % GH
     cuerpo = md(nota + aviso) + "<hr>\n" + md(lic)
@@ -362,46 +314,8 @@ def pagina_licencias():
     pagina("licencias.html", "Licencias y aviso legal", "Licences and legal notice", cuerpo)
 
 
-# ---------------------------------------------------------------- portada
-def retoca_portada():
-    p = D / "index.html"
-    k = p.read_text()
-    if "idioma.js" not in k:
-        k = k.replace("</head>", '<script src="idioma.js"></script>\n</head>', 1)
-        k = k.replace("onclick=\"document.body.classList.toggle('en')\"", 'onclick="cambiaIdioma()"')
-        k = k.replace('<button class="idioma"', '<div class="portada-nav">'
-                      '<a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a>'
-                      '<a href="manual.html">Manual</a>'
-                      '<a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a>'
-                      '<a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a></div>\n<button class="idioma"', 1)
-        k = k.replace("</style>", """  .portada-nav { position: fixed; top: 1rem; left: 1rem; display: flex; gap: 1rem; z-index: 5; }
-  .portada-nav a { text-decoration: none; color: var(--texto); }
-  .portada-nav a:hover { color: var(--acento); }
-</style>""", 1)
-    # botones de descarga: a la guía de instalación
-    k = re.sub(r'<a class="boton lleno" href="[^"]*" data-es>[^<]*</a>',
-               '<a class="boton lleno" href="instalar.html" data-es>Instalar NaranjOS</a>', k, count=1)
-    k = re.sub(r'<a class="boton lleno" href="[^"]*" data-en>[^<]*</a>',
-               '<a class="boton lleno" href="instalar.html" data-en>Install NaranjOS</a>', k, count=1)
-    # tarjeta del mar
-    if "naranjos-mar" not in k:
-        carta = """    <div class="carta"><b data-es>Para quien navega</b><b data-en>For sailors</b>
-<span data-es>Viento, rachas, olas, periodo y mareas de tus lugares en la terminal, la barra y una página con gráficas (<code>naranjos-mar</code>). Datos de Open-Meteo, orientativos.</span>
-<span data-en>Wind, gusts, waves, period and tides for your spots in the terminal, the bar and a page with charts (<code>naranjos-mar</code>). Open-Meteo data, indicative only.</span></div>
-"""
-        marca = '    <div class="carta"><b data-es>Hecho desde cero</b>'
-        if marca in k:
-            k = k.replace(marca, carta + marca, 1)
-        else:
-            k = re.sub(r'(<div class="carta">\s*<b data-es>Hecho desde cero</b>)', carta + r'\1', k, count=1)
-    p.write_text(k)
-
-
-(D / "estilo.css").write_text(CSS.strip() + "\n")
-(D / "idioma.js").write_text(JS.strip() + "\n")
 pagina_instalar()
 pagina_estado()
 pagina_manual()
 pagina_licencias()
-retoca_portada()
 print("web: docs/ al día")
