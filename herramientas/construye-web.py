@@ -48,7 +48,7 @@ def pagina(nombre, titulo_es, titulo_en, cuerpo, activa=None, clase="", lang="es
 <main id="contenido" class="texto%s">
 %s
 </main>
-<footer>NaranjOS · <span data-es>software libre; arte CC BY-SA 4.0</span><span data-en>free software; artwork CC BY-SA 4.0</span> · <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></footer>
+<footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
 </body>
 </html>
 """ % (lang, titulo_es, cuerpo_attr, nav(activa or nombre), (" " + clase) if clase else "", cuerpo)
@@ -251,7 +251,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 
 ## Importante
 
-- NaranjOS está hecho **con ayuda de inteligencia artificial** y se ofrece **sin garantía de ningún tipo**.
+- Es una versión de prueba y se ofrece **sin garantía**. Haz una copia de lo importante antes de instalarla.
 - Los datos del tiempo y del mar vienen de [Open-Meteo](https://open-meteo.com) (CC BY 4.0) y son **orientativos**: las mareas y las corrientes tienen una resolución de unos 8 km y no sustituyen al parte oficial ni al almanaque náutico.
 - Cualquier cosa que pida una cuenta o dinero queda fuera, por decisión del proyecto.""" % VER
     en = """# NaranjOS %s "Semilla" status
@@ -279,7 +279,7 @@ What works, what has not been tested and what is missing, plainly.
 
 ## Important
 
-- NaranjOS is built **with the help of artificial intelligence** and is offered **without warranty of any kind**.
+- This is a test release and is offered **without warranty**. Back up anything important before installing it.
 - Weather and sea data come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0) and are **indicative only**: tides and currents have a resolution of about 8 km and do not replace the official forecast or the nautical almanac.
 - Anything that needs an account or money is out, by project decision.""" % VER
     pagina("estado.html", "Estado", "Status", es_en(es, en))
@@ -306,7 +306,7 @@ def pagina_licencias():
     lic = (R / "LICENCIAS.md").read_text()
     nota = """> *Web:* letra Bricolage Grotesque y JetBrains Mono, ambas con licencia SIL Open Font License 1.1.
 >
-> *English:* NaranjOS is free software made of other projects' free software, each under its own licence. The recipes and NaranjOS tools are GPL-3.0-or-later; the artwork is CC BY-SA 4.0. Source code of every package is in the [`naranjos-fuentes` release](%s/releases/tag/naranjos-fuentes). NaranjOS is built with the help of AI and comes with no warranty of any kind. The legal text below is in Spanish.
+> *English:* NaranjOS is free software made of other projects' free software, each under its own licence. The recipes and NaranjOS tools are GPL-3.0-or-later; the artwork is CC BY-SA 4.0. Source code of every package is in the [`naranjos-fuentes` release](%s/releases/tag/naranjos-fuentes). The logo and wallpapers are AI-generated and offered under the same licence; the cursor is Bibata Modern recoloured (GPL-3.0-or-later). NaranjOS comes with no warranty of any kind. The legal text below is in Spanish.
 
 """ % GH
     cuerpo = md(nota + aviso) + "<hr>\n" + md(lic)
