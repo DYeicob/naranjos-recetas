@@ -1,0 +1,7 @@
+naranjos-idiomas
+fcitx5-table-extra
+naranjos-adornos
+naranjos-initramfs
+naranjos-fotos
+naranjos-gajos
+naranjos-escritorio

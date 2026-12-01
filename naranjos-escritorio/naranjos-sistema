@@ -1,14 +1,19 @@
 #!/bin/bash
-# naranjos-sistema — menú de bloquear / cerrar sesión / suspender / reiniciar / apagar (Super + Escape)
+# naranjos-sistema — menú de bloquear / cerrar sesión / suspender / hibernar / reiniciar / apagar (Super + Escape)
+# «Hibernar» solo sale si está preparada (sudo naranjos-hibernacion activa).
 . /usr/lib/naranjos/naranjos-i18n.sh
-i=$(printf '%s\n' \
-  "  $(_ 'Bloquear')" "  $(_ 'Cerrar sesión')" "  $(_ 'Suspender')" "  $(_ 'Reiniciar')" "  $(_ 'Apagar')" |
-  fuzzel --dmenu --index --prompt "NaranjOS ❯ " --lines 5 --width 24) || exit 0
+claves=(bloquear salir suspender); etq=("  $(_ 'Bloquear')" "  $(_ 'Cerrar sesión')" "  $(_ 'Suspender')")
+if command -v naranjos-hibernacion >/dev/null 2>&1 && naranjos-hibernacion lista 2>/dev/null; then
+  claves+=(hibernar); etq+=("󰤄  $(_ 'Hibernar')")
+fi
+claves+=(reiniciar apagar); etq+=("  $(_ 'Reiniciar')" "  $(_ 'Apagar')")
+i=$(printf '%s\n' "${etq[@]}" | fuzzel --dmenu --index --prompt "NaranjOS ❯ " --lines "${#etq[@]}" --width 24) || exit 0
 energia(){ systemctl "$1" 2>/dev/null || sudo -n /usr/bin/systemctl "$1"; }
-case "$i" in
-  0) pidof hyprlock || hyprlock ;;
-  1) hyprctl dispatch 'hl.dsp.exit()' ;;
-  2) energia suspend ;;
-  3) energia reboot ;;
-  4) energia poweroff ;;
+case "${claves[$i]}" in
+  bloquear)  pidof hyprlock || hyprlock ;;
+  salir)     hyprctl dispatch 'hl.dsp.exit()' ;;
+  suspender) energia suspend ;;
+  hibernar)  energia hibernate ;;
+  reiniciar) energia reboot ;;
+  apagar)    energia poweroff ;;
 esac

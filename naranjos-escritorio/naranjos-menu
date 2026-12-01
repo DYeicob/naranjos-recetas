@@ -77,6 +77,9 @@ seccion_ajustes(){
   mete "󰈷  $(_ 'Huella dactilar')"                 "terminal \"$(_ 'Huella')\" 'naranjos-huella; echo; naranjos-huella guarda && sudo naranjos-huella activa'"
   mete "󰗊  $(_ 'Idioma')"                          "naranjos-idioma menu"
   mete "󰖐  $(_ 'El tiempo: elegir ciudad')"       "naranjos-tiempo menu"
+  mete "󰞍  $(_ 'Mar: viento, olas y mareas')"       "terminal \"$(_ 'Mar')\" 'naranjos-mar; read -rsn1'"
+  mete "󰞍  $(_ 'Mar: elegir lugar')"               "naranjos-mar lugar"
+  mete "󰞍  $(_ 'Mar: gráficas en una página')"     "naranjos-mar web"
   mete "󰌆  $(_ 'Llave de seguridad (FIDO2)')"     "terminal \"$(_ 'Llave')\" 'naranjos-llave; echo; naranjos-llave registra && sudo naranjos-llave activa'"
   mete "  $(_ 'Mi configuración de Hyprland (avanzado)')" "setsid -f foot --app-id=naranjos-tui -T Hyprland vim \"\$HOME/.config/hypr/hyprland.lua\""
 }

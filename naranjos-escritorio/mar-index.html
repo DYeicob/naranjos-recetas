@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaranjOS · mar</title>
+<style>
+:root{--bg:#14110f;--card:#1e1a17;--tx:#eee6df;--mut:#9a8f86;--or:#ff8700;--az:#4ea3ff;--ve:#5fd38d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:18px;max-width:1100px;margin-inline:auto}
+h1{font-size:20px;margin:0 0 4px;color:var(--or)}h2{font-size:14px;margin:0 0 6px;color:var(--mut);font-weight:600}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0}
+svg{width:100%;height:auto;display:block}.tx{fill:var(--mut);font-size:10px}
+.now{display:flex;gap:18px;flex-wrap:wrap}.now div b{display:block;font-size:22px;color:var(--or)}
+small,.pie{color:var(--mut);font-size:12px}#err{color:#ff7a7a}
+</style></head><body>
+<h1 id="t">NaranjOS · mar</h1><div id="sub" class="pie"></div>
+<div id="err"></div>
+<div class="card"><div class="now" id="now"></div></div>
+<div class="card"><h2 id="h1"></h2><svg id="gv" viewBox="0 0 800 200"></svg></div>
+<div class="card"><h2 id="h2"></h2><svg id="go" viewBox="0 0 800 200"></svg></div>
+<div class="card"><h2 id="h3"></h2><svg id="gm" viewBox="0 0 800 200"></svg></div>
+<p class="pie" id="pie"></p>
+<script>
+"use strict";
+const UN={kn:[1,"kn"],kmh:[1.852,"km/h"],ms:[0.514444,"m/s"],mph:[1.15078,"mph"]};
+const TXT={es:{v:"Viento y rachas",o:"Oleaje (altura en m)",m:"Marea (m sobre el nivel medio)",vi:"Viento",ra:"rachas",ol:"Ola",pe:"Periodo",ag:"Agua",
+ pie:"Datos de Open-Meteo.com (CC BY 4.0). Orientativo: las mareas y corrientes son de unos 8 km y no sustituyen al almanaque náutico ni al parte oficial.",err:"No he podido conectar con Open-Meteo. ¿Hay internet?"},
+ en:{v:"Wind and gusts",o:"Waves (height in m)",m:"Tide (m above mean sea level)",vi:"Wind",ra:"gusts",ol:"Waves",pe:"Period",ag:"Water",
+ pie:"Data from Open-Meteo.com (CC BY 4.0). Indicative only: tides and currents are about 8 km and do not replace the nautical almanac or the official forecast.",err:"Could not reach Open-Meteo. Is there internet?"}};
+const C=["N","NE","E","SE","S","SW","W","NW"];const card=g=>C[Math.floor(((g%360)+22.5)/45)%8];
+const $=i=>document.getElementById(i);
+function svgLinea(el,t,series,unidad,min0){
+  const W=800,H=200,L=34,R=8,T=8,B=22;let xs=t.length;
+  let vals=series.flatMap(s=>s.d.filter(x=>x!=null));if(!vals.length){el.innerHTML="";return;}
+  let mn=Math.min(...vals),mx=Math.max(...vals);if(min0)mn=Math.min(0,mn);if(mx===mn)mx=mn+1;
+  const X=i=>L+(W-L-R)*i/Math.max(xs-1,1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  let h="";
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);h+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text class="tx" x="${L-4}" y="${y+3}" text-anchor="end">${v.toFixed(mx-mn<5?1:0)}</text>`;}
+  for(let i=0;i<xs;i++){if(t[i].slice(11,13)==="00"){h+=`<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}" stroke="#ffffff22"/><text class="tx" x="${X(i)+3}" y="${H-8}">${t[i].slice(5,10)}</text>`;}}
+  if(mn<0&&mx>0){h+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff55"/>`;}
+  for(const s of series){let p="";s.d.forEach((v,i)=>{if(v!=null)p+=(p?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);});
+    h+=`<path d="${p}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}"${s.dash?' stroke-dasharray="4 3"':''}/>`;}
+  el.innerHTML=h;
+}
+async function pide(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();}
+(async()=>{
+  const cfg=await (await fetch("config.json")).json();const T=TXT[cfg.lang]||TXT.es;const u=UN[cfg.uni]||UN.kn;
+  $("t").textContent="NaranjOS · "+cfg.nombre;$("sub").textContent=u[1];document.documentElement.lang=cfg.lang;
+  $("h1").textContent=T.v+" ("+u[1]+")";$("h2").textContent=T.o;$("h3").textContent=T.m;$("pie").textContent=T.pie;
+  const q=`latitude=${cfg.lat}&longitude=${cfg.lon}&timezone=auto&forecast_days=5`;
+  let v,m=null;
+  try{v=await pide("https://api.open-meteo.com/v1/forecast?"+q+"&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m");}
+  catch(e){$("err").textContent=T.err;return;}
+  try{m=await pide("https://marine-api.open-meteo.com/v1/marine?"+q+"&cell_selection=sea&hourly=wave_height,wave_period,wave_direction,sea_level_height_msl,sea_surface_temperature");}catch(e){}
+  const t=v.hourly.time,k=u[0];const f=a=>a.map(x=>x==null?null:x*k);
+  svgLinea($("gv"),t,[{d:f(v.hourly.wind_gusts_10m),c:"#ff8700",dash:1,w:1.5},{d:f(v.hourly.wind_speed_10m),c:"#ffd24d",w:2.5}],u[1],true);
+  const ahora=new Date(Date.now()+v.utc_offset_seconds*1000).toISOString().slice(0,13)+":00";
+  let i0=t.findIndex(x=>x>=ahora);if(i0<0)i0=0;
+  let n=`<div><small>${T.vi}</small><b>${(v.hourly.wind_speed_10m[i0]*k).toFixed(0)} ${u[1]} ${card(v.hourly.wind_direction_10m[i0])}</b></div><div><small>${T.ra}</small><b>${(v.hourly.wind_gusts_10m[i0]*k).toFixed(0)} ${u[1]}</b></div>`;
+  if(m){const tm=m.hourly.time,j=tm.indexOf(t[i0]);
+    svgLinea($("go"),tm,[{d:m.hourly.wave_height,c:"#4ea3ff",w:2.5}],"m",true);
+    svgLinea($("gm"),tm,[{d:m.hourly.sea_level_height_msl,c:"#5fd38d",w:2.5}],"m",false);
+    if(j>=0&&m.hourly.wave_height[j]!=null){n+=`<div><small>${T.ol}</small><b>${m.hourly.wave_height[j].toFixed(1)} m</b></div><div><small>${T.pe}</small><b>${Math.round(m.hourly.wave_period[j])} s</b></div>`;
+      if(m.hourly.sea_surface_temperature[j]!=null)n+=`<div><small>${T.ag}</small><b>${Math.round(m.hourly.sea_surface_temperature[j])} °C</b></div>`;}
+  }else{$("go").parentNode.remove();$("gm").parentNode.remove();}
+  $("now").innerHTML=n;
+})();
+</script></body></html>

@@ -193,10 +193,27 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }
 hl.bind(mainMod .. " + mouse:272",     hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273",     hl.dsp.window.resize(), { mouse = true })
 -- Escritorios 1-10 (la tecla 0 es el 10)
+-- (7g) Con «naranjos-escritorios separados», cada monitor tiene los suyos: el monitor 1 usa el 1-10, el 2 el 11-20…
+local por_monitor = false
+do
+    local f = (os and os.getenv and os.getenv("HOME") or "") .. "/.config/naranjos/escritorios.lua"
+    local ok, t = pcall(dofile, f)
+    if ok and type(t) == "table" and t.por_monitor then por_monitor = true end
+end
+local function ws_de(i)
+    local ok, m = pcall(hl.get_active_monitor)
+    if ok and m and type(m.id) == "number" and m.id > 0 then return m.id * 10 + i end
+    return i
+end
 for i = 1, 10 do
     local key = i % 10
-    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i, on_current_monitor = true }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    if por_monitor then
+        hl.bind(mainMod .. " + " .. key,         function() pcall(hl.dispatch, hl.dsp.focus({ workspace = ws_de(i) })) end)
+        hl.bind(mainMod .. " + SHIFT + " .. key, function() pcall(hl.dispatch, hl.dsp.window.move({ workspace = ws_de(i) })) end)
+    else
+        hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i, on_current_monitor = true }))
+        hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    end
 end
 hl.bind(mainMod .. " + mouse_down",    hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",      hl.dsp.focus({ workspace = "e-1" }))

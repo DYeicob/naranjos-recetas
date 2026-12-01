@@ -36,6 +36,8 @@ ORDENES=(
   "recordatorio|$(_ 'recordatorios')|naranjos-recuerda"
   "reloj|$(_ 'reloj mundial')|naranjos-reloj"
   "tiempo|$(_ 'el tiempo')|naranjos-tiempo"
+  "mar|$(_ 'viento, oleaje y mareas de tus lugares de navegación')|naranjos-mar"
+  "escritorios|$(_ 'escritorios separados o compartidos entre monitores')|naranjos-escritorios"
   "apps|$(_ 'aplicaciones recomendadas y juegos')|naranjos-apps"
   "webapp|$(_ 'webs como aplicaciones')|naranjos-webapp"
   "ia|$(_ 'asistente de IA local (opcional, sin cuentas)')|naranjos-ia"

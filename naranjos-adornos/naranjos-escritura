@@ -1,13 +1,30 @@
 #!/bin/bash
 # naranjos-escritura — escribir en chino, japonés y coreano (fcitx5), con los colores de tu tema
 #   naranjos-escritura activa | apaga     (se aplica al volver a entrar en la sesión; activa ya la arranca)
-#   naranjos-escritura [menu]             elegir: teclado normal · chino (pinyin) · japonés (anthy) · coreano (hangul)
+#   naranjos-escritura [menu]             elegir: teclado normal · chino (pinyin, y cangjie si está) · japonés (anthy) · coreano (hangul)
 #   Ctrl + Espacio cambia entre tu teclado y el último método usado
 set -uo pipefail
 . /usr/lib/naranjos/naranjos-i18n.sh
 G=$'\e[1;32m'; Z=$'\e[0m'; [ -t 1 ] || { G=; Z=; }
 C="${XDG_CONFIG_HOME:-$HOME/.config}"; MARCA="$C/naranjos/escritura-activa"; FX="$C/fcitx5"
 TEMA_D="${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/themes/naranjos"
+IMD="${FCITX_IM_DIR:-/usr/share/fcitx5/inputmethod}"
+# (7g) métodos extra, solo si están instalados: Cangjie (fcitx5-table-extra) y Zhuyin (fcitx5-chewing)
+im_cangjie(){ local n; for n in cangjie5 cangjie3; do [ -e "$IMD/$n.conf" ] && { echo "$n"; return; }; done
+  ls "$IMD" 2>/dev/null | sed -n 's/^\(cangjie[^.]*\)\.conf$/\1/p' | head -1; }
+im_zhuyin(){ [ -e "$IMD/chewing.conf" ] && echo chewing; true; }
+mas(){ # añade al perfil los métodos que falten (solo si ya hay un perfil)
+  [ -s "$FX/profile" ] || return 0
+  local im n cambio=0
+  for im in "$(im_cangjie)" "$(im_zhuyin)"; do
+    [ -n "$im" ] || continue
+    grep -q "^Name=$im\$" "$FX/profile" && continue
+    n=$(grep -c '^\[Groups/0/Items/' "$FX/profile")
+    sed -i "/^\[GroupOrder\]/i [Groups/0/Items/$n]\nName=$im\nLayout=\n" "$FX/profile"; cambio=1
+  done
+  [ "$cambio" = 1 ] && pgrep -x fcitx5 >/dev/null && fcitx5-remote -r >/dev/null 2>&1
+  return 0
+}
 
 teclado(){ # la distribución de teclado que usa Hyprland (es por defecto)
   local k; k=$(hyprctl devices -j 2>/dev/null | python3 -c 'import json,sys
@@ -58,19 +75,24 @@ tema(){ # el tema de las ventanitas de fcitx5, con los colores del tema de Naran
 menu(){
   pgrep -x fcitx5 >/dev/null || { naranjos-notifica "$(_ 'Escritura')" "$(_ 'Actívala primero: naranjos-escritura activa')"; exit 0; }
   local s k; k=$(teclado)
-  s=$(printf '%s\t%s\n' "󰌌  $(_ 'Mi teclado')" "keyboard-$k" "中  $(_ 'Chino (pinyin)')" pinyin "あ  $(_ 'Japonés (anthy)')" anthy "한  $(_ 'Coreano (hangul)')" hangul \
+  local op=("󰌌  $(_ 'Mi teclado')" "keyboard-$k" "中  $(_ 'Chino (pinyin)')" pinyin "あ  $(_ 'Japonés (anthy)')" anthy "한  $(_ 'Coreano (hangul)')" hangul) c z
+  c=$(im_cangjie); z=$(im_zhuyin)
+  [ -n "$c" ] && op+=("倉  $(_ 'Chino (cangjie)')" "$c")
+  [ -n "$z" ] && op+=("ㄓ  $(_ 'Chino (zhuyin)')" "$z")
+  mas
+  s=$(printf '%s\t%s\n' "${op[@]}" \
       | fuzzel --dmenu --with-nth=1 --accept-nth=2 -p "$(_ 'Escritura') ❯ ") || exit 0
   [ -n "$s" ] && fcitx5-remote -s "$s"
 }
 case "${1:-menu}" in
   activa)
-    mkdir -p "$C/naranjos"; touch "$MARCA"; perfil; tema
+    mkdir -p "$C/naranjos"; touch "$MARCA"; perfil; mas; tema
     pgrep -x fcitx5 >/dev/null || setsid -f fcitx5 -d --replace >/dev/null 2>&1
     hyprctl reload >/dev/null 2>&1
     printf '%s✔%s %s\n' "$G" "$Z" "$(_ 'Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión.')" ;;
   apaga)  rm -f "$MARCA"; pkill -x fcitx5 2>/dev/null; hyprctl reload >/dev/null 2>&1; printf '%s✔%s %s\n' "$G" "$Z" "$(_ 'Escritura CJK desactivada')" ;;
   alterna) if [ -e "$MARCA" ]; then "$0" apaga; else "$0" activa; fi ;;
-  arranca) [ -e "$MARCA" ] && { tema; pgrep -x fcitx5 >/dev/null || setsid -f fcitx5 -d --replace >/dev/null 2>&1; }; true ;;
+  arranca) [ -e "$MARCA" ] && { mas; tema; pgrep -x fcitx5 >/dev/null || setsid -f fcitx5 -d --replace >/dev/null 2>&1; }; true ;;
   tema) [ -e "$MARCA" ] && tema; true ;;
   menu) menu ;;
   *) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;

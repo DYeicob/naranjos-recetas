@@ -236,6 +236,8 @@ cambian de idioma. ¿Quieres traducir NaranjOS al tuyo? Mira `/usr/share/doc/nar
 - **Grabar la pantalla** (Alt + Impr una zona, Alt + Mayús + Impr todo): se guarda en `Vídeos/Grabaciones`; el punto rojo de la barra la para.
 - **Recordatorios** (Super + Ctrl + R): `naranjos-recuerda "llamar a Ana" a las 18:30`, `… en 20m`, `… mañana 9:00`.
 - **El tiempo**: `naranjos-tiempo ciudad Ourense` y sale en la barra (Open-Meteo, gratis y sin cuenta).
+- **El mar** (viento, rachas, olas, periodo, mareas): `naranjos-mar` saca la tabla en la terminal; `naranjos-mar lugar` elige entre lugares de ejemplo de Galicia, `naranjos-mar añade` guarda el tuyo y `naranjos-mar web` abre una página con gráficas. Con un lugar elegido sale en la barra. Datos de Open-Meteo.com (CC BY 4.0). **Orientativo:** las mareas y corrientes son de unos 8 km y no sustituyen al parte oficial ni al almanaque náutico.
+- **Escritorios por monitor**: con varios monitores, `naranjos-escritorios separados` da a cada uno sus propios escritorios (Super + 1…0 va a los de ese monitor; el segundo usa el 11-20). `naranjos-escritorios compartidos` lo deja como siempre.
 - **Pantalla** (Super + Ctrl + P): tamaño del texto, escala de cada monitor y posición o transparencia de la barra.
 - **Modo claro / oscuro** (Super + Ctrl + Mayús + T): cada cítrico tiene su versión clara.
 - **Web apps**: `naranjos-webapp crea "WhatsApp" https://web.whatsapp.com` (ventana propia, en el menú).

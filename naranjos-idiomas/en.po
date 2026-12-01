@@ -5125,3 +5125,199 @@ msgstr "I couldn't reach Flathub: is there internet?"
 #: 7f
 msgid "No pude instalarlo. Detalle en %s"
 msgstr "I couldn't install it. Details in %s"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "I couldn't mount the restored system"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "Kernel, initramfs and boot loader in /boot are up to date with the snapshot"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "I couldn't rebuild /boot from the snapshot. Details in:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "Boot, log in and run:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "Hibernate"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "Hibernation is set up"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "Hibernation removed"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "initramfs rebuilt"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "boot menu rebuilt"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "I couldn't rebuild the initramfs: sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "I couldn't rebuild the boot menu: sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "The kernel can hibernate"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "The kernel doesn't offer hibernation on this computer"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "Secure boot blocks hibernation (lockdown) on this computer"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s is Btrfs"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s is not Btrfs: it can't be set up here"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s is not Btrfs: it is only set up on Btrfs installations"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "Hibernation file: %s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "The file is smaller than the memory: it may fail when a lot of memory is in use"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "There is no active hibernation file: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "Boot knows how to resume"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "resume= is missing from the boot options"
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "It is not ready: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "The size must be a number of GB"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "Not enough space: %s GB for the file plus 2 GB free as margin; there is %s"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "Creating the %s GB hibernation file (a few seconds)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "I couldn't create the hibernation file"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "I couldn't enable the hibernation file"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "I couldn't work out where the file is on the disk"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "I couldn't read the UUID or the position of the file"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "Done. To try it: naranjos-hibernacion ahora  (when you turn it on, you are back where you were)."
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "Chinese (Cangjie)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "Chinese (Zhuyin)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "Workspaces:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "workspaces separate or shared between monitors"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "wind, waves and tides for your sailing spots"
+
+#: 7g
+msgid "Mar"
+msgstr "Sea"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "Sea: wind, waves and tides"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "Sea: choose a spot"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "Sea: charts on a page"
+
+#: 7g
+msgid "Lugar"
+msgstr "Spot"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "Spot name:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "Latitude (e.g. 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "Longitude (e.g. -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "Invalid data: nothing was saved."
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "Saved: %s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "Units: %s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "Use: naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "Unknown command. Try: naranjos-mar ayuda"

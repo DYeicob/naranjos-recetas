@@ -1,0 +1,70 @@
+#!/bin/bash
+# naranjos-mar — viento, oleaje y mareas de tus lugares de navegación (datos: Open-Meteo.com, CC BY 4.0).
+#   naranjos-mar                 tabla en la terminal del lugar actual
+#   naranjos-mar lugar           elegir lugar (menú)
+#   naranjos-mar añade           guardar un lugar nuevo (nombre y coordenadas)
+#   naranjos-mar unidades kn|kmh|ms|mph
+#   naranjos-mar web             página con gráficas
+#   naranjos-mar barra           (para la barra de arriba)
+# Orientativo: no sustituye al parte oficial ni al almanaque náutico.
+set -u
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+_f(){ local f=$1; shift; printf "$f" "$@"; }
+D="$HOME/.config/naranjos"; CONF="$D/mar.conf"; MIS="$D/mar-spots.tsv"
+SH=${NARANJOS_MAR_SH:-/usr/share/naranjos/mar}
+mkdir -p "$D"
+LANGCORTO=es; case "${LC_ALL:-${LC_MESSAGES:-${LANG:-es}}}" in en*) LANGCORTO=en;; esac
+lee(){ grep -m1 "^$1=" "$CONF" 2>/dev/null | cut -d= -f2-; }
+LUGAR=$(lee lugar); UNI=$(lee unidades); UNI=${UNI:-kn}
+lugares(){ { cat "$SH/spots.tsv" 2>/dev/null; cat "$MIS" 2>/dev/null; } | grep -v '^#' | grep -v '^$'; }
+guarda(){ { grep -v "^$1=" "$CONF" 2>/dev/null; echo "$1=$2"; } > "$CONF.n"; mv -f "$CONF.n" "$CONF"; }
+busca(){ lugares | awk -F'\t' -v n="$1" '$1==n{print $2"\t"$3; exit}'; }
+actual(){
+  [ -z "$LUGAR" ] && LUGAR=$(lugares | head -1 | cut -f1)
+  C=$(busca "$LUGAR"); [ -z "$C" ] && { LUGAR=$(lugares | head -1 | cut -f1); C=$(busca "$LUGAR"); }
+  LAT=${C%%$'\t'*}; LON=${C##*$'\t'}
+}
+avisa_barra(){ pkill -RTMIN+19 -x waybar 2>/dev/null || true; }
+menu(){ if command -v fuzzel >/dev/null 2>&1 && [ -n "${WAYLAND_DISPLAY:-}" ]; then fuzzel --dmenu -p "$1 " 2>/dev/null; else cat >/dev/null; return 1; fi; }
+elige_lugar(){
+  n=$(lugares | cut -f1 | menu "$(_ 'Lugar')") || return 0
+  [ -n "$n" ] && { guarda lugar "$n"; avisa_barra; }
+}
+cmd=${1:-tabla}
+case "$cmd" in
+  lugar) elige_lugar ;;
+  añade|anade)
+    printf '%s ' "$(_ 'Nombre del lugar:')"; read -r nom
+    printf '%s ' "$(_ 'Latitud (ej. 42.22):')"; read -r la
+    printf '%s ' "$(_ 'Longitud (ej. -8.90):')"; read -r lo
+    if [ -z "$nom" ] || ! [[ "$la" =~ ^-?[0-9]+([.][0-9]+)?$ ]] || ! [[ "$lo" =~ ^-?[0-9]+([.][0-9]+)?$ ]]; then
+      echo "$(_ 'Datos no válidos: no he guardado nada.')" >&2; exit 1
+    fi
+    nom=${nom//$'\t'/ }
+    printf '%s\t%s\t%s\n' "$nom" "$la" "$lo" >> "$MIS"; guarda lugar "$nom"; avisa_barra
+    _f "$(_ 'Guardado: %s')" "$nom"; echo ;;
+  unidades)
+    case "${2:-}" in kn|kmh|ms|mph) guarda unidades "$2"; avisa_barra; _f "$(_ 'Unidades: %s')" "$2"; echo;;
+      *) echo "$(_ 'Usa: naranjos-mar unidades kn|kmh|ms|mph')" >&2; exit 1;; esac ;;
+  barra)
+    [ -n "$LUGAR" ] || { echo '{"text":""}'; exit 0; }   # solo sale en la barra cuando tú eliges un lugar
+    actual
+    python3 -I "$SH/mar.py" barra "$LAT" "$LON" "$LUGAR" "$UNI" "$LANGCORTO" 2>/dev/null || echo '{"text":""}' ;;
+  tabla)
+    actual
+    python3 -I "$SH/mar.py" tabla "$LAT" "$LON" "$LUGAR" "$UNI" "$LANGCORTO" 3 || exit $? ;;
+  web)
+    actual
+    P=$(shuf -i 20000-60000 -n 1)
+    W=$(mktemp -d); cp "$SH/index.html" "$W/"
+    python3 -I - "$LAT" "$LON" "$LUGAR" "$UNI" "$LANGCORTO" > "$W/config.json" << 'PY'
+import json,sys
+print(json.dumps({"lat":float(sys.argv[1]),"lon":float(sys.argv[2]),"nombre":sys.argv[3],"uni":sys.argv[4],"lang":sys.argv[5]}))
+PY
+    ( cd "$W" && timeout 900 python3 -m http.server "$P" --bind 127.0.0.1 >/dev/null 2>&1; rm -rf "$W" ) &
+    sleep 1
+    if command -v naranjos-navegador >/dev/null 2>&1; then naranjos-navegador "http://127.0.0.1:$P/index.html" >/dev/null 2>&1 &
+    else xdg-open "http://127.0.0.1:$P/index.html" >/dev/null 2>&1 & fi ;;
+  -h|--help|ayuda) sed -n 2,11p "$0" | cut -c3- ;;
+  *) echo "$(_ 'Orden desconocida. Prueba: naranjos-mar ayuda')" >&2; exit 1 ;;
+esac

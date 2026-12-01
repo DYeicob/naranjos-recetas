@@ -5025,3 +5025,199 @@ msgstr ""
 #: 7f
 msgid "No pude instalarlo. Detalle en %s"
 msgstr ""
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr ""
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr ""
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr ""
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr ""
+
+#: 7g
+msgid "Hibernar"
+msgstr ""
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr ""
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr ""
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr ""
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr ""
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr ""
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr ""
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr ""
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr ""
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr ""
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr ""
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr ""
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr ""
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr ""
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr ""
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr ""
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr ""
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr ""
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr ""
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr ""
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr ""
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr ""
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr ""
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr ""
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr ""
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr ""
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr ""
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr ""
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr ""
+
+#: 7g
+msgid "Escritorios:"
+msgstr ""
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr ""
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr ""
+
+#: 7g
+msgid "Mar"
+msgstr ""
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr ""
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr ""
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr ""
+
+#: 7g
+msgid "Lugar"
+msgstr ""
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr ""
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr ""
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr ""
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr ""
+
+#: 7g
+msgid "Guardado: %s"
+msgstr ""
+
+#: 7g
+msgid "Unidades: %s"
+msgstr ""
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr ""
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr ""

@@ -1,0 +1,18 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7g.sh
+pkgname=fcitx5-table-extra
+pkgver=5.1.12
+pkgrel=1
+pkgdesc='Tablas extra de fcitx5 (Cangjie, Quick, Wubi…): chino tradicional y simplificado'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-or-later')
+depends=('fcitx5' 'libime')
+makedepends=('extra-cmake-modules' 'boost' 'cmake' 'ninja')
+source=('https://github.com/fcitx/fcitx5-table-extra/archive/5.1.12/fcitx5-table-extra-5.1.12.tar.gz')
+sha256sums=('03b37371d23e00ee7700b9428ce34046e0d07c8e600a6a298dd258f32474ebb3')
+build() {
+  cd fcitx5-table-extra-$pkgver
+  cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -Wno-dev
+  ninja -C build
+}
+package() { cd fcitx5-table-extra-$pkgver; DESTDIR="$pkgdir" ninja -C build install; }

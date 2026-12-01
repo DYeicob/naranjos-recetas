@@ -1,0 +1,78 @@
+#!/bin/bash
+# naranjos-hibernacion — hibernar (guardar todo en el disco y apagar del todo); al encender, vuelves a donde estabas.
+#   sudo naranjos-hibernacion activa [--tam GB]   crea el archivo de hibernación en /swap y lo prepara todo
+#   sudo naranjos-hibernacion desactiva           lo quita
+#   naranjos-hibernacion estado                   dice si está listo y, si no, qué falta
+#   naranjos-hibernacion ahora                    hiberna ahora
+# Solo con Btrfs (como instala NaranjOS) y con espacio libre: hace falta un archivo del tamaño de la memoria.
+# AVISO: con el equipo hibernado NO montes su disco desde otro sistema (Ubuntu, un USB…): se estropearía.
+set -uo pipefail
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+_f(){ local f=$1; shift; printf "$f" "$@"; }
+O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; A=; Z=; }
+CMD=${NARANJOS_CMDLINE:-/etc/naranjos/cmdline}; FSTAB=${NARANJOS_FSTAB:-/etc/fstab}
+SWAP=${NARANJOS_SWAPDIR:-/swap}; FICH=$SWAP/swapfile
+ok(){ printf '%s✔%s %s\n' "$G" "$Z" "$1"; }
+mal(){ printf '%s✘%s %s\n' "$R" "$Z" "$1" >&2; }
+die(){ mal "$1"; exit 1; }
+raiz_btrfs(){ [ "$(findmnt -no FSTYPE "$SWAP" 2>/dev/null)" = btrfs ]; }
+tiene_resume(){ grep -qE '(^|[[:space:]])resume=' "$CMD" 2>/dev/null; }
+sin_resume(){ sed -i -E 's/(^|[[:space:]])(resume|resume_offset)=[^[:space:]]*//g; s/[[:space:]]+/ /g; s/^ //; s/ $//' "$CMD"; }
+rehaz_arranque(){
+  command -v naranjos-initramfs >/dev/null && { naranjos-initramfs --todos >/dev/null 2>&1 && ok "$(_ 'initramfs rehecho')" || mal "$(_ 'No pude rehacer el initramfs: sudo naranjos-initramfs --todos')"; }
+  command -v naranjos-arranque >/dev/null && { naranjos-arranque instala --si >/dev/null 2>&1 && ok "$(_ 'menú de arranque rehecho')" || mal "$(_ 'No pude rehacer el arranque: sudo naranjos-arranque instala --si')"; }
+}
+kb_ram(){ awk '/MemTotal/ {print $2}' /proc/meminfo; }
+estado(){
+  local fallo=0
+  grep -qw disk /sys/power/state 2>/dev/null && ok "$(_ 'El kernel sabe hibernar')" || { mal "$(_ 'El kernel no ofrece hibernar en este equipo')"; fallo=1; }
+  if [ -r /sys/kernel/security/lockdown ] && ! grep -q '\[none\]' /sys/kernel/security/lockdown; then
+    mal "$(_ 'El arranque seguro bloquea la hibernación (lockdown) en este equipo')"; fallo=1; fi
+  raiz_btrfs && ok "$(_f "$(_ '%s es Btrfs')" "$SWAP")" || { mal "$(_f "$(_ '%s no es Btrfs: aquí no se puede preparar')" "$SWAP")"; fallo=1; }
+  if [ -f "$FICH" ] && grep -qs "^$FICH " /proc/swaps; then
+    local tam; tam=$(stat -c %s "$FICH"); ok "$(_f "$(_ 'Archivo de hibernación: %s')" "$(numfmt --to=iec "$tam")")"
+    [ "$tam" -ge $(( $(kb_ram) * 1024 * 9 / 10 )) ] || { mal "$(_ 'El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso')"; }
+  else mal "$(_ 'No hay archivo de hibernación activo: sudo naranjos-hibernacion activa')"; fallo=1; fi
+  tiene_resume && ok "$(_ 'El arranque sabe reanudar')" || { mal "$(_ 'Falta resume= en el arranque')"; fallo=1; }
+  return $fallo
+}
+raiz_o_sudo(){ [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"; }
+case "${1:-estado}" in
+  estado) estado; exit $? ;;
+  lista) estado >/dev/null 2>&1; exit $? ;;
+  ahora) estado || die "$(_ 'No está listo: sudo naranjos-hibernacion activa')"
+         systemctl hibernate 2>/dev/null || sudo -n /usr/bin/systemctl hibernate ;;
+  activa)
+    raiz_o_sudo "$@"; shift
+    raiz_btrfs || die "$(_f "$(_ '%s no es Btrfs: solo se prepara en instalaciones Btrfs')" "$SWAP")"
+    gb=""; [ "${1:-}" = --tam ] && gb=${2:-}
+    if [ -z "$gb" ]; then gb=$(( ($(kb_ram) + 1048575) / 1048576 + 1 )); fi   # la memoria, redondeada hacia arriba, y 1 GB más
+    [[ "$gb" =~ ^[0-9]+$ ]] && [ "$gb" -ge 1 ] || die "$(_ 'El tamaño debe ser un número de GB')"
+    libre=$(df -B1 --output=avail "$SWAP" | tail -1)
+    if [ ! -f "$FICH" ] && [ "$libre" -lt $(( (gb + 2) * 1073741824 )) ]; then
+      die "$(_f "$(_ 'Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s')" "$gb" "$(numfmt --to=iec "$libre")")"; fi
+    if [ ! -f "$FICH" ]; then
+      printf '%s\n' "$(_f "$(_ 'Creando el archivo de hibernación de %s GB (unos segundos)…')" "$gb")"
+      btrfs filesystem mkswapfile --size "${gb}G" "$FICH" >/dev/null || die "$(_ 'No pude crear el archivo de hibernación')"
+    fi
+    chmod 600 "$FICH"
+    grep -qs "^$FICH " /proc/swaps || swapon -p 1 "$FICH" || die "$(_ 'No pude activar el archivo de hibernación')"
+    grep -qs "^$FICH[[:space:]]" "$FSTAB" || printf '%s none swap defaults,pri=1 0 0\n' "$FICH" >> "$FSTAB"
+    off=$(btrfs inspect-internal map-swapfile -r "$FICH") || die "$(_ 'No pude calcular dónde está el archivo en el disco')"
+    uuid=$(findmnt -no UUID -T "$FICH")
+    [ -n "$off" ] && [ -n "$uuid" ] || die "$(_ 'No pude leer el UUID o la posición del archivo')"
+    touch "$CMD"; sin_resume
+    printf '%s resume=UUID=%s resume_offset=%s\n' "$(cat "$CMD")" "$uuid" "$off" | sed 's/^ //' > "$CMD.n" && mv -f "$CMD.n" "$CMD"
+    ok "$(_ 'Hibernación preparada')"
+    rehaz_arranque
+    printf '%s\n' "$(_ 'Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas).')" ;;
+  desactiva)
+    raiz_o_sudo "$@"
+    swapoff "$FICH" 2>/dev/null
+    sed -i "\\#^$FICH[[:space:]]#d" "$FSTAB" 2>/dev/null
+    [ -f "$CMD" ] && sin_resume
+    rm -f "$FICH"
+    ok "$(_ 'Hibernación quitada')"
+    rehaz_arranque ;;
+  *) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

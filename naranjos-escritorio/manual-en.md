@@ -240,6 +240,8 @@ language too. Want to translate NaranjOS into yours? See `/usr/share/doc/naranjo
 - **Screen recording** (Alt + Print an area, Alt + Shift + Print everything): saved in `Videos/Grabaciones`; the red dot in the bar stops it.
 - **Reminders** (Super + Ctrl + R): `naranjos-recuerda "call Ana" at 18:30`, `… in 20m`, `… tomorrow 9:00`.
 - **Weather**: `naranjos-tiempo ciudad London` and it shows in the bar (Open-Meteo, free, no account).
+- **The sea** (wind, gusts, waves, period, tides): `naranjos-mar` prints the table in the terminal; `naranjos-mar lugar` picks among example places in Galicia, `naranjos-mar añade` saves your own and `naranjos-mar web` opens a page with charts. With a place chosen it shows in the bar. Data from Open-Meteo.com (CC BY 4.0). **Indicative only:** tides and currents are about 8 km and do not replace the official forecast or the nautical almanac.
+- **Per-monitor workspaces**: with several monitors, `naranjos-escritorios separados` gives each one its own workspaces (Super + 1…0 goes to that monitor's; the second uses 11-20). `naranjos-escritorios compartidos` puts it back as before.
 - **Screen** (Super + Ctrl + P): text size, each monitor's scale and the bar's position or transparency.
 - **Light / dark mode** (Super + Ctrl + Shift + T): every citrus has a light version.
 - **Web apps**: `naranjos-webapp crea "WhatsApp" https://web.whatsapp.com` (own window, in the menu).

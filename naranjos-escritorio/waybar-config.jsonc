@@ -15,7 +15,7 @@
 
   "modules-left":   ["image#naranjos", "custom/naranjos", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock", "custom/reloj"],
-  "modules-right":  ["mpris", "custom/actualizaciones", "custom/remoto", "custom/portal", "custom/grabando", "custom/dictado", "custom/despierto", "custom/tailscale", "custom/tiempo", "custom/peel", "custom/noche", "bluetooth", "wireplumber", "wireplumber#micro", "hyprland/language", "network", "backlight", "battery", "cpu", "memory", "tray", "custom/notificaciones", "custom/sistema"],
+  "modules-right":  ["mpris", "custom/actualizaciones", "custom/remoto", "custom/portal", "custom/grabando", "custom/dictado", "custom/despierto", "custom/tailscale", "custom/tiempo", "custom/mar", "custom/peel", "custom/noche", "bluetooth", "wireplumber", "wireplumber#micro", "hyprland/language", "network", "backlight", "battery", "cpu", "memory", "tray", "custom/notificaciones", "custom/sistema"],
 
   "wireplumber#micro": {
     "node-type": "Audio/Source",
@@ -79,6 +79,15 @@
     "interval": "once",
     "signal": 11,
     "on-click": "naranjos-dictado"
+  },
+  "custom/mar": {
+    "exec": "naranjos-mar barra",
+    "return-type": "json",
+    "interval": 1800,
+    "signal": 19,
+    "on-click": "foot --app-id=naranjos-tui -e bash -c 'naranjos-mar; read -rsn1'",
+    "on-click-right": "naranjos-mar lugar",
+    "on-click-middle": "naranjos-mar web"
   },
   "custom/tiempo": {
     "exec": "naranjos-tiempo barra",

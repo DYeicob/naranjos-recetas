@@ -1,0 +1,29 @@
+#!/bin/bash
+# naranjos-escritorios — cómo se reparten los escritorios entre varios monitores.
+#   naranjos-escritorios separados    cada monitor tiene los suyos: Super + 1…0 va al escritorio 1…10 DE ESE monitor
+#                                     (el monitor 1 usa el 1-10, el 2 el 11-20…)
+#   naranjos-escritorios compartidos  como siempre (un único conjunto de escritorios)
+#   naranjos-escritorios              dice cuál está puesto
+# Solo cambia con varios monitores; con uno solo da igual.
+set -u
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+D="${XDG_CONFIG_HOME:-$HOME/.config}/naranjos"; F="$D/escritorios.lua"
+W="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config.jsonc"
+cuales(){ [ -f "$F" ] && grep -q 'por_monitor *= *true' "$F" && echo separados || echo compartidos; }
+barra(){   # en modo separado, la barra no fuerza los escritorios 1-5 en cada monitor
+  [ -f "$W" ] || return 0
+  if [ "$1" = separados ]; then sed -i 's/"persistent-workspaces": { "\*": 5 }/"persistent-workspaces": {}/' "$W"
+  else sed -i 's/"persistent-workspaces": {}/"persistent-workspaces": { "*": 5 }/' "$W"; fi
+  pkill -SIGUSR2 -x waybar 2>/dev/null || true
+}
+case "${1:-}" in
+  separados|compartidos)
+    mkdir -p "$D"
+    if [ "$1" = separados ]; then printf -- '-- NaranjOS: cada monitor con sus escritorios (naranjos-escritorios)\nreturn { por_monitor = true }\n' > "$F"
+    else rm -f "$F"; fi
+    barra "$1"
+    command -v hyprctl >/dev/null 2>&1 && hyprctl reload >/dev/null 2>&1
+    printf '%s %s\n' "$(_ 'Escritorios:')" "$1" ;;
+  "") printf '%s %s\n' "$(_ 'Escritorios:')" "$(cuales)" ;;
+  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
