@@ -5,6 +5,7 @@
 #   naranjos-extra juegos   juegos retro y emuladores (RetroArch)
 set -uo pipefail
 . /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+type _f >/dev/null 2>&1 || _f(){ local f=$1; shift; printf "$f" "$@"; }
 case "${1:-}" in
   pdf)    id=com.github.xournalpp.xournalpp; n="Xournal++" ;;
   disco)  id=org.gnome.baobab; n="Baobab" ;;
@@ -13,8 +14,12 @@ case "${1:-}" in
 esac
 shift
 if ! flatpak info "$id" >/dev/null 2>&1; then
+  LOG="${XDG_CACHE_HOME:-$HOME/.cache}/naranjos-extra.log"; mkdir -p "$(dirname "$LOG")"
   naranjos-notifica "$n" "$(_ 'Instalando desde Flathub (gratis y sin cuenta)…')"
-  flatpak install -y --user flathub "$id" >/dev/null 2>&1 || flatpak install -y flathub "$id" >/dev/null 2>&1 \
-    || { naranjos-notifica "$n" "$(_ 'No pude instalarlo: mira naranjos-apps')"; exit 1; }
+  if ! naranjos-flathub >"$LOG" 2>&1; then
+    naranjos-notifica "$n" "$(_ 'No pude conectar con Flathub: ¿hay internet?')"; exit 1
+  fi
+  flatpak install -y flathub "$id" >>"$LOG" 2>&1 \
+    || { naranjos-notifica "$n" "$(_f "$(_ 'No pude instalarlo. Detalle en %s')" "$LOG")"; exit 1; }
 fi
 exec flatpak run "$id" "$@"

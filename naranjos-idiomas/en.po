@@ -5117,3 +5117,11 @@ msgstr "Without animations"
 #: 7e
 msgid "Estilo"
 msgstr "Style"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "I couldn't reach Flathub: is there internet?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "I couldn't install it. Details in %s"

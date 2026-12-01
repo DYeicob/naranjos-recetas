@@ -1,0 +1,6 @@
+#!/bin/bash
+# naranjos-flathub — se asegura de que Flathub esté disponible (gratis y sin cuenta). Sale con 0 si ya hay Flathub.
+set -uo pipefail
+command -v flatpak >/dev/null 2>&1 || exit 1
+flatpak remotes --columns=name 2>/dev/null | grep -qx flathub && exit 0
+timeout 60 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >&2

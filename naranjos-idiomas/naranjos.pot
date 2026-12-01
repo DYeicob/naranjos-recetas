@@ -5017,3 +5017,11 @@ msgstr ""
 #: 7e
 msgid "Estilo"
 msgstr ""
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr ""
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr ""
