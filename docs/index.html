@@ -32,10 +32,15 @@
   .idioma { position: fixed; top: 1rem; right: 1rem; background: var(--sup); border: 1px solid #333; color: var(--texto);
             border-radius: 10px; padding: .3rem .7rem; cursor: pointer; }
   [data-en] { display: none; } body.en [data-es] { display: none; } body.en [data-en] { display: revert; }
+  .portada-nav { position: fixed; top: 1rem; left: 1rem; display: flex; gap: 1rem; z-index: 5; }
+  .portada-nav a { text-decoration: none; color: var(--texto); }
+  .portada-nav a:hover { color: var(--acento); }
 </style>
+<script src="idioma.js"></script>
 </head>
 <body>
-<button class="idioma" onclick="document.body.classList.toggle('en')">ES / EN</button>
+<div class="portada-nav"><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html">Manual</a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a></div>
+<button class="idioma" onclick="cambiaIdioma()">ES / EN</button>
 <header>
   <div>
     <img src="logo.svg" alt="Logo de NaranjOS">
@@ -43,8 +48,8 @@
     <p class="lema" data-es>Linux hecho desde cero, pieza a pieza. Bonito, rápido, seguro y con zumo.</p>
     <p class="lema" data-en>Linux built from scratch, piece by piece. Beautiful, fast, secure — and juicy.</p>
     <div class="botones">
-      <a class="boton lleno" href="https://github.com/DYeicob/naranjos-recetas/releases" data-es>Descargar (pronto: ISO)</a>
-      <a class="boton lleno" href="https://github.com/DYeicob/naranjos-recetas/releases" data-en>Download (ISO soon)</a>
+      <a class="boton lleno" href="instalar.html" data-es>Instalar NaranjOS</a>
+      <a class="boton lleno" href="instalar.html" data-en>Install NaranjOS</a>
       <a class="boton" href="https://github.com/DYeicob/naranjos-recetas" data-es>Código en GitHub</a>
       <a class="boton" href="https://github.com/DYeicob/naranjos-recetas" data-en>Code on GitHub</a>
     </div>
@@ -61,6 +66,9 @@
     <div class="carta"><b>zumo</b><span data-es>Su propio gestor de paquetes, con repositorio firmado y el código fuente de todo publicado.</span><span data-en>Its own package manager, with a signed repository and every source published.</span></div>
     <div class="carta"><b data-es>Para el día a día</b><b data-en>Everyday tools</b><span data-es>Portapapeles, emojis, grabar la pantalla, copiar texto de la pantalla, dictado por voz sin internet, recordatorios y el tiempo.</span><span data-en>Clipboard history, emojis, screen recording, text from the screen, offline dictation, reminders and weather.</span></div>
     <div class="carta"><b data-es>Para programar</b><b data-en>For developers</b><span data-es>Neovim, lazygit, lazydocker con Podman, btop, mise y las mejores herramientas de terminal.</span><span data-en>Neovim, lazygit, lazydocker with Podman, btop, mise and the best terminal tools.</span></div>
+    <div class="carta"><b data-es>Para quien navega</b><b data-en>For sailors</b>
+<span data-es>Viento, rachas, olas, periodo y mareas de tus lugares en la terminal, la barra y una página con gráficas (<code>naranjos-mar</code>). Datos de Open-Meteo, orientativos.</span>
+<span data-en>Wind, gusts, waves, period and tides for your spots in the terminal, the bar and a page with charts (<code>naranjos-mar</code>). Open-Meteo data, indicative only.</span></div>
     <div class="carta"><b data-es>Hecho desde cero</b><b data-en>Built from scratch</b><span data-es>Basado en Linux From Scratch: cada paquete compilado a mano, sin heredar de otra distribución.</span><span data-en>Based on Linux From Scratch: every package compiled by hand, not derived from another distro.</span></div>
   </div>
   <h2 data-es>Una muestra</h2><h2 data-en>A taste</h2>

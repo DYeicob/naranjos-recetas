@@ -1,0 +1,33 @@
+:root { --fondo:#121212; --sup:#1c1c1c; --texto:#e6e6e6; --apagado:#8a8a8a; --acento:#ff8700; --acento2:#ffaf5f; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--fondo); color: var(--texto); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--acento); }
+nav { position: sticky; top: 0; z-index: 5; background: #121212ee; backdrop-filter: blur(6px); border-bottom: 1px solid #222;
+      display: flex; gap: 1.1rem; align-items: center; padding: .7rem 1.2rem; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--texto); }
+nav a.activa { color: var(--acento); font-weight: 600; }
+nav .marca { font-weight: 700; margin-right: auto; }
+nav .marca span { color: var(--acento); }
+nav button { background: var(--sup); border: 1px solid #333; color: var(--texto); border-radius: 10px; padding: .25rem .7rem; cursor: pointer; }
+main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.3rem 5rem; }
+h1 { font-size: 2.2rem; letter-spacing: -.02em; margin: 1rem 0 .6rem; }
+h1 span { color: var(--acento); }
+h2 { font-size: 1.5rem; margin: 2.4rem 0 .8rem; color: var(--acento2); }
+h3 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; }
+p, ul, ol, pre, table, .aviso { margin: .8rem 0; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: .25rem 0; }
+code { background: #1e1e1e; color: var(--acento2); padding: .1rem .4rem; border-radius: 6px; font-size: .93em; }
+pre { background: #181818; border: 1px solid #2a2a2a; border-radius: 12px; padding: .9rem 1.1rem; overflow-x: auto; }
+pre code { background: none; padding: 0; color: var(--texto); }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #2a2a2a; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--sup); }
+.aviso { background: #2a1600; border: 1px solid #ff870066; border-radius: 12px; padding: .8rem 1.1rem; }
+.aviso.ok { background: #0f2214; border-color: #3fae5a88; }
+.paso { counter-increment: paso; }
+.paso h2::before { content: counter(paso) ". "; color: var(--acento); }
+main.pasos { counter-reset: paso; }
+footer { color: var(--apagado); text-align: center; padding: 2rem; border-top: 1px solid #222; font-size: .9rem; }
+[data-en] { display: none; } body.en [data-es] { display: none; } body.en [data-en] { display: revert; }
+body.en span[data-en], body.en a[data-en], body.en b[data-en] { display: inline; }

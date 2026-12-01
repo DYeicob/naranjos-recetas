@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar — NaranjOS</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="idioma.js"></script>
+</head>
+<body>
+<nav><a class="marca" href="index.html">Naranj<span>OS</span></a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a class="activa" href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" target="_blank" rel="noopener">GitHub</a><button onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<main class="pasos">
+<h1><span data-es>Instalar</span><span data-en>Install</span> Naranj<span>OS</span></h1>
+<div data-es>
+<p>Esta guía va de la descarga al primer arranque. NaranjOS 0.1 «Semilla» es una <strong>versión de prueba</strong>: léela entera antes de tocar tu disco.</p>
+<div class="aviso">Instalar NaranjOS puede <b>borrar datos</b>. El instalador te lo avisa antes y te pide escribir <code>SI</code>, pero haz una copia de lo importante antes de empezar.</div>
+</div>
+<div data-en>
+<p>This guide goes from the download to the first boot. NaranjOS 0.1 "Semilla" is a <strong>test release</strong>: read it all before touching your disk.</p>
+<div class="aviso">Installing NaranjOS can <b>erase data</b>. The installer warns you first and asks you to type <code>SI</code> (yes), but back up anything important before you start.</div>
+</div>
+<div class="paso"><div data-es>
+<h2 id="lo-que-necesitas">Lo que necesitas</h2>
+<ul>
+<li>Un PC <strong>x86_64 con UEFI</strong> (los equipos con BIOS antigua no valen).</li>
+<li>Un <strong>USB de 4 GB o más</strong>. Se borra entero.</li>
+<li><strong>25 GB libres como mínimo</strong> en el disco donde vayas a instalar.</li>
+<li>Internet, para actualizar y para instalar aplicaciones desde Flathub.</li>
+<li>Secure Boot puede estar activado: NaranjOS arranca con él.</li>
+</ul>
+</div>
+<div data-en>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>An <strong>x86_64 PC with UEFI</strong> (old BIOS-only machines will not work).</li>
+<li>A <strong>USB stick of 4 GB or more</strong>. It is erased completely.</li>
+<li><strong>At least 25 GB free</strong> on the disk where you will install.</li>
+<li>Internet, to update and to install apps from Flathub.</li>
+<li>Secure Boot can stay on: NaranjOS boots with it.</li>
+</ul>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="descargar">Descargar</h2>
+<p>Ve a la página de <a href="https://github.com/DYeicob/naranjos-recetas/releases">versiones (Releases)</a> y baja de la versión de NaranjOS estos ficheros:</p>
+<ul>
+<li><code>naranjos-0.1-x86_64.iso</code> — la imagen del sistema (unos 1,8 GB).</li>
+<li><code>naranjos-0.1-x86_64.iso.sha256</code> — su suma de comprobación.</li>
+<li><code>naranjos-0.1-x86_64.iso.sha256.asc</code> — la firma de esa suma.</li>
+<li><code>naranjos-0.1-x86_64.paquetes.tsv</code> — lista de paquetes con su licencia (opcional).</li>
+</ul>
+<p>Mientras no haya versión oficial, la página marca la descarga como <strong>prueba (pre-release)</strong>.</p>
+</div>
+<div data-en>
+<h2 id="download">Download</h2>
+<p>Go to the <a href="https://github.com/DYeicob/naranjos-recetas/releases">Releases</a> page and download these files from the NaranjOS release:</p>
+<ul>
+<li><code>naranjos-0.1-x86_64.iso</code> — the system image (about 1.8 GB).</li>
+<li><code>naranjos-0.1-x86_64.iso.sha256</code> — its checksum.</li>
+<li><code>naranjos-0.1-x86_64.iso.sha256.asc</code> — the signature of that checksum.</li>
+<li><code>naranjos-0.1-x86_64.paquetes.tsv</code> — list of packages with their licences (optional).</li>
+</ul>
+<p>Until there is an official release, the page marks the download as a <strong>pre-release</strong>.</p>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="comprobar-que-la-descarga-es-buena">Comprobar que la descarga es buena</h2>
+<p>En la carpeta donde guardaste los ficheros:</p>
+<pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
+</code></pre>
+<p>Debe decir <code>OK</code>. Después, comprueba que la suma está firmada por NaranjOS:</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
+gpg --import naranjos-packager.asc
+gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
+</code></pre>
+<p>La huella de la clave de NaranjOS es:</p>
+<pre><code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD
+</code></pre>
+<p>Si la huella es otra o la comprobación falla, <strong>no uses esa imagen</strong>.</p>
+</div>
+<div data-en>
+<h2 id="check-that-the-download-is-good">Check that the download is good</h2>
+<p>In the folder where you saved the files:</p>
+<pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
+</code></pre>
+<p>It must say <code>OK</code>. Then check that the checksum is signed by NaranjOS:</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
+gpg --import naranjos-packager.asc
+gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
+</code></pre>
+<p>The NaranjOS key fingerprint is:</p>
+<pre><code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD
+</code></pre>
+<p>If the fingerprint differs or the check fails, <strong>do not use that image</strong>.</p>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="grabar-el-usb">Grabar el USB</h2>
+<p><strong>Cuidado:</strong> elige bien el dispositivo, porque se borra por completo.</p>
+<ul>
+<li><strong>Linux:</strong> identifica el USB con <code>lsblk</code> y graba la imagen (cambia <code>sdX</code> por tu USB, sin número):</li>
+</ul>
+<p><code>sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></p>
+<ul>
+<li><strong>Windows:</strong> <a href="https://rufus.ie">Rufus</a> en <strong>modo DD</strong>.</li>
+</ul>
+</div>
+<div data-en>
+<h2 id="write-the-usb-stick">Write the USB stick</h2>
+<p><strong>Careful:</strong> pick the right device, because it is erased completely.</p>
+<ul>
+<li><strong>Linux:</strong> find the stick with <code>lsblk</code> and write the image (replace <code>sdX</code> with your stick, no number):</li>
+</ul>
+<p><code>sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></p>
+<ul>
+<li><strong>Windows:</strong> <a href="https://rufus.ie">Rufus</a> in <strong>DD mode</strong>.</li>
+</ul>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="arrancar-y-probar">Arrancar y probar</h2>
+<p>Arranca el PC desde el USB (suele ser una tecla como F12, F9 o Esc al encender) y elige <strong>«Probar NaranjOS»</strong>.</p>
+<p>Es una sesión en vivo: funciona en la memoria y <strong>no se guarda nada</strong>. Sirve para ver si tu teclado, tu WiFi y tu pantalla van bien antes de instalar.</p>
+</div>
+<div data-en>
+<h2 id="boot-and-try-it">Boot and try it</h2>
+<p>Boot the PC from the USB stick (usually a key such as F12, F9 or Esc at power-on) and choose <strong>"Probar NaranjOS"</strong> (Try NaranjOS).</p>
+<p>It is a live session: it runs from memory and <strong>nothing is saved</strong>. Use it to check that your keyboard, WiFi and screen work before installing.</p>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="instalar">Instalar</h2>
+<p>En la sesión en vivo pulsa <strong>Super + Espacio</strong> (Super es la tecla de Windows) y elige <strong>«Instalar NaranjOS»</strong>.</p>
+<ul>
+<li>Puedes instalar en <strong>el disco entero</strong> o en <strong>el espacio libre</strong> de un disco, junto a Windows u otro Linux.</li>
+<li>El sistema queda <strong>cifrado</strong> (LUKS2) y en Btrfs, con «fotos» del sistema para volver atrás.</li>
+<li>El instalador está en <strong>español e inglés</strong>.</li>
+<li>Antes de borrar nada te lo dice y tienes que escribir <code>SI</code>.</li>
+<li>Con Secure Boot, el instalador crea una <strong>clave propia de tu equipo</strong> (MOK). Puede que, al arrancar por primera vez, el equipo te pida confirmarla: sigue las indicaciones de la pantalla.</li>
+</ul>
+</div>
+<div data-en>
+<h2 id="install">Install</h2>
+<p>In the live session press <strong>Super + Space</strong> (Super is the Windows key) and choose <strong>"Instalar NaranjOS"</strong> (Install NaranjOS).</p>
+<ul>
+<li>You can install on <strong>the whole disk</strong> or in <strong>the free space</strong> of a disk, next to Windows or another Linux.</li>
+<li>The system is <strong>encrypted</strong> (LUKS2) and uses Btrfs, with system "snapshots" to go back.</li>
+<li>The installer is in <strong>Spanish and English</strong>.</li>
+<li>It tells you before erasing anything and you must type <code>SI</code> (yes).</li>
+<li>With Secure Boot, the installer creates a <strong>key of your own</strong> for your computer (MOK). On the first boot the computer may ask you to confirm it: follow the on-screen instructions.</li>
+</ul>
+</div></div>
+<div class="paso"><div data-es>
+<h2 id="primer-arranque">Primer arranque</h2>
+<ol>
+<li>Entra con tu usuario y tu contraseña.</li>
+<li><strong>Super + Enter</strong> abre una terminal; <strong>Super + H</strong> abre el <a href="manual.html">manual</a>.</li>
+<li>Actualiza el sistema con <code>zumo actualiza</code>. Antes de cada actualización se hace una foto del sistema.</li>
+<li>Para aplicaciones como Firefox, usa Flathub: <code>flatpak install flathub org.mozilla.firefox</code> (más en el manual, apartado 9).</li>
+</ol>
+</div>
+<div data-en>
+<h2 id="first-boot">First boot</h2>
+<ol>
+<li>Sign in with your user name and password.</li>
+<li><strong>Super + Enter</strong> opens a terminal; <strong>Super + H</strong> opens the <a href="manual.html">manual</a>.</li>
+<li>Update the system with <code>zumo actualiza</code>. A system snapshot is taken before every update.</li>
+<li>For apps such as Firefox, use Flathub: <code>flatpak install flathub org.mozilla.firefox</code> (more in the manual, section 9).</li>
+</ol>
+</div></div>
+<div data-es>
+<h2 id="si-algo-no-va">Si algo no va</h2>
+<p>Mira el apartado 10, «Problemas frecuentes», del <a href="manual.html">manual</a> y cuéntanos qué te ha pasado en <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a>, con el modelo de tu equipo. Mira también la página de <a href="estado.html">estado</a>: ahí está lo que todavía no funciona o no se ha probado.</p>
+</div>
+<div data-en>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<p>See "Common problems" (section 10) in the <a href="manual.html">manual</a> and tell us what happened on <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a>, with your computer's model. Also check the <a href="estado.html">status</a> page: it lists what does not work yet or has not been tested.</p>
+</div>
+</main>
+<footer>NaranjOS · <span data-es>software libre; arte CC BY-SA 4.0</span><span data-en>free software; artwork CC BY-SA 4.0</span> · <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></footer>
+</body>
+</html>

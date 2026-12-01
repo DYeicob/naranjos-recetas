@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual — NaranjOS</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="idioma.js"></script>
+</head>
+<body class="en">
+<nav><a class="marca" href="index.html">Naranj<span>OS</span></a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" target="_blank" rel="noopener">GitHub</a><button onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<main>
+<p><a href="manual.html">Versión en español</a></p>
+<h1 id="naranjos-01-semilla-manual">NaranjOS 0.1 «Semilla» manual</h1>
+<p>Welcome to NaranjOS. Open this manual with <code>naranjos-ayuda</code> or <strong>Super + H</strong>.
+To move around: arrows or space to scroll, <code>/</code> to search and <code>q</code> to quit.</p>
+<h2 id="1-getting-started">1. Getting started</h2>
+<ol>
+<li>On the NaranjOS login screen, type your user name and password.
+   (If it is not enabled, log in on the console and type <code>start-hyprland</code>.)</li>
+<li>The desktop opens.</li>
+<li>Press <strong>Super + Enter</strong> to open a terminal or <strong>Super + Space</strong> to search for applications.</li>
+<li>To leave: <strong>Super + Escape</strong> and choose «Log out».</li>
+</ol>
+<p>The <strong>Super</strong> key is the Windows key.</p>
+<h2 id="2-keyboard-shortcuts">2. Keyboard shortcuts</h2>
+<p>You can see them at any time with <strong>Super + K</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super + Enter</td>
+<td>Open the terminal (foot)</td>
+</tr>
+<tr>
+<td>Super + Space</td>
+<td>Application launcher (fuzzel)</td>
+</tr>
+<tr>
+<td>Super + B</td>
+<td>Web browser (Firefox)</td>
+</tr>
+<tr>
+<td>Super + K</td>
+<td>Shortcut cheat sheet</td>
+</tr>
+<tr>
+<td>Super + H</td>
+<td>This manual</td>
+</tr>
+<tr>
+<td>Super + Shift + B</td>
+<td>Show / hide the bar</td>
+</tr>
+<tr>
+<td>Super + Ctrl + W</td>
+<td>Wi-Fi menu</td>
+</tr>
+<tr>
+<td>Super + Ctrl + B</td>
+<td>Bluetooth menu</td>
+</tr>
+<tr>
+<td>Super + Ctrl + A</td>
+<td>Sound mixer</td>
+</tr>
+<tr>
+<td>Super + Ctrl + S</td>
+<td>Security (naranjos-peel)</td>
+</tr>
+<tr>
+<td>Super + Ctrl + V</td>
+<td>Connect / disconnect the VPN</td>
+</tr>
+<tr>
+<td>Super + Ctrl + U</td>
+<td>Allow a blocked USB device</td>
+</tr>
+<tr>
+<td>Super + Ctrl + I</td>
+<td>Language</td>
+</tr>
+<tr>
+<td>Super + W</td>
+<td>Close the window</td>
+</tr>
+<tr>
+<td>Super + F</td>
+<td>Fullscreen</td>
+</tr>
+<tr>
+<td>Super + Shift + F</td>
+<td>Maximize</td>
+</tr>
+<tr>
+<td>Super + T</td>
+<td>Floating or tiled window</td>
+</tr>
+<tr>
+<td>Super + J</td>
+<td>Toggle the window split</td>
+</tr>
+<tr>
+<td>Super + arrows</td>
+<td>Move focus between windows</td>
+</tr>
+<tr>
+<td>Super + Shift + arrows</td>
+<td>Move the window</td>
+</tr>
+<tr>
+<td>Super + left / right click</td>
+<td>Drag / resize</td>
+</tr>
+<tr>
+<td>Super + 1 … 0</td>
+<td>Go to workspace 1 … 10</td>
+</tr>
+<tr>
+<td>Super + Shift + 1 … 0</td>
+<td>Send the window to another workspace</td>
+</tr>
+<tr>
+<td>Super + S / Super + Alt + S</td>
+<td>Show the drawer / put the window in it</td>
+</tr>
+<tr>
+<td>Super + Shift + S or Print</td>
+<td>Capture an area of the screen</td>
+</tr>
+<tr>
+<td>Shift + Print</td>
+<td>Capture the whole screen</td>
+</tr>
+<tr>
+<td>Super + L</td>
+<td>Lock</td>
+</tr>
+<tr>
+<td>Super + Escape</td>
+<td>System menu (lock, log out, suspend, reboot, power off)</td>
+</tr>
+<tr>
+<td>Super + Shift + Escape</td>
+<td>Quit Hyprland immediately</td>
+</tr>
+<tr>
+<td>Super + Shift + R</td>
+<td>Reload the desktop</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-how-the-desktop-works">3. How the desktop works</h2>
+<p>NaranjOS uses <strong>Hyprland</strong>, a tiling window manager: windows share the screen
+by themselves, without overlapping. On top of it sits the NaranjOS layer:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Program</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows and shortcuts</td>
+<td>Hyprland</td>
+<td><code>~/.config/hypr/hyprland.lua</code></td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td>Waybar</td>
+<td><code>~/.config/waybar/config.jsonc</code> and <code>style.css</code></td>
+</tr>
+<tr>
+<td>GTK app look</td>
+<td>GTK 3</td>
+<td><code>~/.config/gtk-3.0/settings.ini</code></td>
+</tr>
+<tr>
+<td>Wallpaper</td>
+<td>hyprpaper</td>
+<td><code>~/.config/hypr/hyprpaper.conf</code></td>
+</tr>
+<tr>
+<td>Lock screen</td>
+<td>hyprlock</td>
+<td><code>~/.config/hypr/hyprlock.conf</code></td>
+</tr>
+<tr>
+<td>Idle</td>
+<td>hypridle</td>
+<td><code>~/.config/hypr/hypridle.conf</code></td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>mako</td>
+<td><code>~/.config/mako/config</code></td>
+</tr>
+<tr>
+<td>Launcher</td>
+<td>fuzzel</td>
+<td><code>~/.config/fuzzel/fuzzel.ini</code></td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>foot</td>
+<td><code>~/.config/foot/foot.ini</code></td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>zsh</td>
+<td><code>~/.zshrc</code></td>
+</tr>
+</tbody>
+</table>
+<p>The NaranjOS base lives in <code>/usr/share/naranjos/hypr/naranjos.lua</code> and is updated with
+the system. <strong>Do not edit it</strong>: put your changes in <code>~/.config/hypr/hyprland.lua</code>, below
+the line that loads the base. Whatever you write there overrides the base.</p>
+<p>Your personal folders (Downloads, Documents, Pictures, Music and Videos) are created automatically when you
+log in, named in your language, and applications use them to save files. They are listed in
+<code>~/.config/user-dirs.dirs</code> (you can change them there).</p>
+<p>If you break something, <code>naranjos-config-usuario --forzar</code> restores the original
+NaranjOS configuration (yours is kept with the <code>.anterior</code> extension).</p>
+<h2 id="4-the-top-bar">4. The top bar</h2>
+<p>From left to right:</p>
+<ul>
+<li><strong>NaranjOS</strong>: opens the application launcher.</li>
+<li><strong>Workspaces 1–5</strong>: the active one is orange. Click one to go there.</li>
+<li><strong>Active window</strong>: its title.</li>
+<li><strong>Clock</strong>, in the middle. Click it for the full date; hover it for the calendar.</li>
+<li><strong>Shield</strong>: security (naranjos-peel). Orange = all good, yellow = something to check, red = firewall off
+  or VPN down. With the VPN connected a padlock appears next to it. Right click: connect or disconnect the VPN.</li>
+<li><strong>Bluetooth</strong>: click to open the Bluetooth menu (bluetui).</li>
+<li><strong>Volume</strong>: mouse wheel to turn it up or down, click for the mixer (wiremix),
+  right click to mute.</li>
+<li><strong>Network</strong>: click to open the Wi-Fi menu (impala): choose the network with the arrows and press Enter.</li>
+<li><strong>Brightness</strong>: scroll over it to change it.</li>
+<li><strong>Battery</strong>, <strong>processor</strong> and <strong>memory</strong>.</li>
+<li><strong>Power button</strong>: the system menu.</li>
+</ul>
+<p><strong>Super + Shift + B</strong> hides or shows it again.</p>
+<h3 id="sound-wi-fi-and-bluetooth">Sound, Wi-Fi and Bluetooth</h3>
+<p>Sound is handled by <strong>PipeWire</strong>. The laptop volume keys always work,
+even on the lock screen. From the terminal: <code>wpctl status</code> shows the devices
+and <code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%</code> changes the volume.</p>
+<p>The Wi-Fi, Bluetooth and sound menus open in a floating window. In all of them
+you move with the arrows, <strong>Enter</strong> selects and <strong>q</strong> or <strong>Esc</strong> closes; <strong>?</strong> shows their help.</p>
+<h2 id="5-wallpapers">5. Wallpapers</h2>
+<p>The NaranjOS wallpapers are in <code>/usr/share/backgrounds/naranjos/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Wallpaper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-01.jpg</code></td>
+<td>Pincelada · brushstroke (default)</td>
+</tr>
+<tr>
+<td><code>naranjos-02.jpg</code></td>
+<td>Órbita · orbit</td>
+</tr>
+<tr>
+<td><code>naranjos-03.jpg</code></td>
+<td>Gajo · segment</td>
+</tr>
+<tr>
+<td><code>naranjos-04.jpg</code></td>
+<td>Onda · wave</td>
+</tr>
+<tr>
+<td><code>naranjos-05.jpg</code></td>
+<td>Tinta · ink</td>
+</tr>
+<tr>
+<td><code>naranjos-06.jpg</code></td>
+<td>Topográfico · topographic</td>
+</tr>
+<tr>
+<td><code>naranjos-07.jpg</code></td>
+<td>Huerto · orchard</td>
+</tr>
+<tr>
+<td><code>naranjos-bloqueo.jpg</code></td>
+<td>Lock screen</td>
+</tr>
+</tbody>
+</table>
+<p>To change it, edit the <code>path</code> line in <code>~/.config/hypr/hyprpaper.conf</code> and log in to Hyprland again.
+<code>path</code> can also be the whole folder: with <code>timeout = 600</code> the wallpaper changes every 10 minutes.</p>
+<h2 id="6-idle">6. Idle</h2>
+<ul>
+<li>After 2.5 minutes the brightness goes down.</li>
+<li>After 5 minutes the session is locked.</li>
+<li>After 5.5 minutes the screen turns off.</li>
+</ul>
+<p>Change it in <code>~/.config/hypr/hypridle.conf</code>.</p>
+<h2 id="7-screenshots">7. Screenshots</h2>
+<p>They are saved in <code>Screenshots</code>, inside your pictures folder, and also copied to the
+clipboard, ready to paste.</p>
+<h2 id="8-the-terminal-zsh">8. The terminal: zsh</h2>
+<p>zsh is the NaranjOS shell. The prompt looks like this:</p>
+<pre><code>yeicob@naranjos ~/project (main) ❯
+</code></pre>
+<ul>
+<li>The git branch is shown in brackets when you are inside a repository.</li>
+<li>The ❯ symbol turns <strong>red</strong> if the last command failed.</li>
+<li>The grey suggestions come from your history: <strong>right arrow</strong> accepts them.</li>
+<li><strong>Up arrow</strong> searches the history for what you have started typing.</li>
+<li><strong>Tab</strong> opens a completion menu you move through with the arrows.</li>
+</ul>
+<p>Your aliases and settings go in <code>~/.zshrc</code>. The base is in <code>/etc/zsh/zshrc</code>.</p>
+<p>Copy and paste from the terminal: <code>wl-copy &lt; file</code> and <code>wl-paste &gt; file</code>.</p>
+<h2 id="9-the-store-flatpak-and-flathub">9. The store: Flatpak and Flathub</h2>
+<p>Graphical applications (Firefox, LibreOffice, GIMP, Spotify, Discord…) are installed from
+<strong>Flathub</strong>, which is already set up:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flatpak search &lt;text&gt;</code></td>
+<td>Search for applications</td>
+</tr>
+<tr>
+<td><code>flatpak install flathub &lt;id&gt;</code></td>
+<td>Install (e.g. <code>org.mozilla.firefox</code>)</td>
+</tr>
+<tr>
+<td><code>flatpak update</code></td>
+<td>Update all applications</td>
+</tr>
+<tr>
+<td><code>flatpak uninstall &lt;id&gt;</code></td>
+<td>Uninstall</td>
+</tr>
+<tr>
+<td><code>flatpak list --app</code></td>
+<td>List the installed ones</td>
+</tr>
+</tbody>
+</table>
+<p>Installed applications show up in the launcher (Super + Space) after logging in again.
+To share your screen (Meet, Discord…) the app lets you choose: click the screen you
+want to share (an orange frame appears).</p>
+<h2 id="9b-zumo-the-package-manager">9b. zumo, the package manager</h2>
+<p>zumo's commands are in Spanish for now (an English version is coming):</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zumo busca &lt;text&gt;</code></td>
+<td>Search for programs</td>
+</tr>
+<tr>
+<td><code>zumo instala &lt;package&gt;</code></td>
+<td>Install</td>
+</tr>
+<tr>
+<td><code>zumo quita &lt;package&gt;</code></td>
+<td>Uninstall</td>
+</tr>
+<tr>
+<td><code>zumo actualiza</code></td>
+<td>Update the whole system</td>
+</tr>
+<tr>
+<td><code>zumo info &lt;package&gt;</code></td>
+<td>Information about a package</td>
+</tr>
+<tr>
+<td><code>zumo limpia</code></td>
+<td>Remove what is not needed</td>
+</tr>
+<tr>
+<td><code>zumo ayuda</code></td>
+<td>All the commands</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9c-security-naranjos-peel">9c. Security: NaranjOS peel</h2>
+<p><code>naranjos-peel</code> is the NaranjOS security centre (<strong>Super + Ctrl + S</strong> or the shield on the bar).
+Out of the box: a firewall with all incoming traffic closed, an antivirus watching your downloads, a daily
+rootkit detector, USB protection (unknown devices do not work until you allow them with <strong>Super + Ctrl + U</strong>), encrypted DNS (Quad9), random Wi-Fi
+MAC address, an invisible computer on the local network and a hardened kernel.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-peel</code></td>
+<td>Status of everything</td>
+</tr>
+<tr>
+<td><code>naranjos-peel abre 22/tcp</code></td>
+<td>Open an incoming port</td>
+</tr>
+<tr>
+<td><code>naranjos-peel cierra 22/tcp</code></td>
+<td>Close it</td>
+</tr>
+<tr>
+<td><code>naranjos-peel red-local si</code></td>
+<td>Show printers / Chromecast by name (<code>red-local no</code> to hide again)</td>
+</tr>
+<tr>
+<td><code>naranjos-peel portal</code></td>
+<td>Hotel/train Wi-Fi with a login page (<code>portal fin</code> when done)</td>
+</tr>
+<tr>
+<td><code>naranjos-peel antivirus</code></td>
+<td>Antivirus status (<code>analiza</code>, <code>cuarentena</code>…)</td>
+</tr>
+<tr>
+<td><code>naranjos-peel auditoria</code></td>
+<td>Full audit with Lynis</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpn-free">VPN (free)</h3>
+<p>NaranjOS ships its own VPN on top of WireGuard, with a <strong>kill switch</strong>: while it is connected, if the
+tunnel goes down nothing goes out to the Internet. To get it for free with Proton VPN (0 €, no card):</p>
+<ol>
+<li>Create a free account at https://account.protonvpn.com</li>
+<li>Downloads → WireGuard configuration → platform «GNU/Linux» → a free server → Create, and download the <code>.conf</code>.</li>
+<li><code>naranjos-peel vpn importa ~/Downloads/&lt;file&gt;.conf proton</code></li>
+<li><strong>Super + Ctrl + V</strong> (or <code>naranjos-peel vpn conecta</code>) to connect and disconnect.</li>
+</ol>
+<p>Any WireGuard file works (from another provider or from your router). <code>naranjos-peel vpn arranque si</code>
+connects it automatically at boot.</p>
+<p>Full guide: <code>less /usr/share/doc/naranjos/en/peel.md</code></p>
+<h2 id="9d-language">9d. Language</h2>
+<p>NaranjOS can be used in several languages. Press <strong>Super + Ctrl + I</strong> and pick yours, or in a terminal:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-idioma</code></td>
+<td>Current language and list of languages (★ = NaranjOS already translated)</td>
+</tr>
+<tr>
+<td><code>naranjos-idioma en</code></td>
+<td>Changes <strong>your</strong> language (saved in <code>~/.config/locale.conf</code>)</td>
+</tr>
+<tr>
+<td><code>naranjos-idioma --sistema en</code></td>
+<td>Changes the system language: login screen and new users</td>
+</tr>
+</tbody>
+</table>
+<p>You will see the change after logging out and in again. Programs (Firefox, GTK apps…) change
+language too. Want to translate NaranjOS into yours? See <code>/usr/share/doc/naranjos/traducir.md</code>.</p>
+<h2 id="9e-everyday-tools">9e. Everyday tools</h2>
+<ul>
+<li><strong>Clipboard</strong> (Super + V): what you copied recently, text and images. Only on your computer; <code>naranjos-portapapeles borra</code> empties it.</li>
+<li><strong>Emojis</strong> (Super + .): search in Spanish or English; it is typed where you are.</li>
+<li><strong>Text on screen</strong> (Super + Ctrl + O): select an area and its text goes to the clipboard (offline).</li>
+<li><strong>Dictation</strong> (Super + Ctrl + D): speak and press again; the text is typed for you. All on your computer (whisper.cpp).</li>
+<li><strong>Screen recording</strong> (Alt + Print an area, Alt + Shift + Print everything): saved in <code>Videos/Grabaciones</code>; the red dot in the bar stops it.</li>
+<li><strong>Reminders</strong> (Super + Ctrl + R): <code>naranjos-recuerda "call Ana" at 18:30</code>, <code>… in 20m</code>, <code>… tomorrow 9:00</code>.</li>
+<li><strong>Weather</strong>: <code>naranjos-tiempo ciudad London</code> and it shows in the bar (Open-Meteo, free, no account).</li>
+<li><strong>The sea</strong> (wind, gusts, waves, period, tides): <code>naranjos-mar</code> prints the table in the terminal; <code>naranjos-mar lugar</code> picks among example places in Galicia, <code>naranjos-mar añade</code> saves your own and <code>naranjos-mar web</code> opens a page with charts. With a place chosen it shows in the bar. Data from Open-Meteo.com (CC BY 4.0). <strong>Indicative only:</strong> tides and currents are about 8 km and do not replace the official forecast or the nautical almanac.</li>
+<li><strong>Per-monitor workspaces</strong>: with several monitors, <code>naranjos-escritorios separados</code> gives each one its own workspaces (Super + 1…0 goes to that monitor's; the second uses 11-20). <code>naranjos-escritorios compartidos</code> puts it back as before.</li>
+<li><strong>Screen</strong> (Super + Ctrl + P): text size, each monitor's scale and the bar's position or transparency.</li>
+<li><strong>Light / dark mode</strong> (Super + Ctrl + Shift + T): every citrus has a light version.</li>
+<li><strong>Web apps</strong>: <code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code> (own window, in the menu).</li>
+<li><strong>Reset</strong>: <code>naranjos-restablece barra</code> (or <code>todo</code>) goes back to NaranjOS's settings and keeps yours as a copy.</li>
+<li><strong>Security key</strong>: <code>naranjos-llave registra</code> and <code>sudo naranjos-llave activa</code> to use a FIDO2 key for sudo and the lock screen.</li>
+<li><strong>Windows</strong>: each app opens again on the workspace where you left it (<code>naranjos-ventanas olvida</code> to start over).</li>
+<li><strong>Add-ons</strong>: <code>naranjos-complementos instala &lt;git-url&gt;</code> adds other people's shortcuts or commands (it shows you what it brings first).</li>
+<li><strong>Coding</strong>: <code>nvim</code> (Neovim with the theme's colours), <code>lazygit</code>, <code>lazydocker</code>, <code>btop</code> and <code>mise</code> (language versions).</li>
+</ul>
+<h2 id="9f-more-tools">9f. More tools</h2>
+<ul>
+<li><strong>Recommended apps</strong> (Super + Shift + A): Obsidian, LibreOffice, Kdenlive, GIMP, Steam, virtual machines… in one click.</li>
+<li><strong>Keep awake</strong> (Super + Ctrl + C) and <strong>screensaver</strong> (after 4 minutes; any key removes it).</li>
+<li><strong>Your own theme</strong>: <code>naranjos-tema crea "My theme" 8a2be2</code> (dark and light); it lives in <code>~/.local/share/naranjos/temas</code>.</li>
+<li><strong>Font</strong>: <code>naranjos-pantalla fuente "Name"</code> (or Super + Ctrl + P → Change the font).</li>
+<li><strong>Terminal</strong>: <code>cd</code> learns your folders (zoxide), Ctrl + R searches history (fzf), <code>ls</code>/<code>ll</code>/<code>lt</code> with icons (eza),
+  <code>ver file</code> (bat), <code>rg</code> and <code>fd</code> to search; plus <code>comprime</code>, <code>descomprime</code>, <code>convierte</code>, <code>video-ligero</code>, <code>usb-iso</code>, <code>formatea-usb</code>.</li>
+<li><strong>Containers</strong>: rootless Podman (the <code>docker</code> command works too) and <code>lazydocker</code> to see them.</li>
+<li><strong>Tailscale</strong>: <code>naranjos-tailscale activa</code> joins your computers in a private network (free).</li>
+<li><strong>Boot</strong>: the NaranjOS orange while booting; <code>sudo naranjos-inicio bonito</code> logs in by itself and asks for your password on the
+  lock screen. In the boot menu, «modo texto» shows the messages if something fails.</li>
+</ul>
+<h2 id="10-common-problems">10. Common problems</h2>
+<ul>
+<li><strong>Nothing opens when I press a shortcut:</strong> open a terminal with Super + Enter and check that
+  the program exists with <code>which &lt;program&gt;</code>.</li>
+<li><strong>A red warning appears at the top of the screen:</strong> there is an error in your <code>hyprland.lua</code>. The
+  warning tells you the line. Fix it; Hyprland reloads by itself when you save (or press Super + Shift + R).</li>
+<li><strong>Only a few shortcuts work after an update:</strong> press Super + Shift + R to reload the desktop.</li>
+<li><strong>Go to the console without closing Hyprland:</strong> Ctrl + Alt + <strong>Fn</strong> + F2 (on MSI laptops
+  the F keys need Fn). To come back: Ctrl + Alt + Fn + F1.</li>
+<li><strong>I can't power off from the menu:</strong> check that polkit works with <code>systemctl status polkit</code>.</li>
+<li><strong>No sound:</strong> <code>wpctl status</code> must show your sound card. If it doesn't, log out and in again
+  (sound starts with the session). Also check it isn't muted.</li>
+<li><strong>I plug in a USB device (mouse, stick…) and it does not work:</strong> it is blocked for security. Press
+  <strong>Super + Ctrl + U</strong> and allow it; NaranjOS will remember it.</li>
+<li><strong>A public Wi-Fi doesn't load its login page:</strong> <code>naranjos-peel portal</code> (then <code>naranjos-peel portal fin</code>).</li>
+<li><strong>The login screen doesn't appear or fails:</strong> press Ctrl + Alt + Fn + F2, log in there
+  and disable it with <code>sudo systemctl disable greetd</code>.</li>
+</ul>
+<h2 id="11-coming-next">11. Coming next</h2>
+<ul>
+<li>Tray icons on the bar.</li>
+<li>zumo in several languages.</li>
+<li>The ISO installer.</li>
+<li>NVIDIA driver for the dedicated graphics card.</li>
+</ul>
+<h2 id="9g-whats-new-in-phase-6q-everything-from-omarchy-45">9g. What's new in phase 6q (everything from Omarchy 4.5)</h2>
+<ul>
+<li><strong>The single command:</strong> <code>naranjos</code> opens the menu; <code>naranjos ayuda</code> lists every command (Tab completes them). Examples: <code>naranjos tema pon lima</code>, <code>naranjos red</code>, <code>naranjos reloj añade</code>, <code>naranjos actualiza</code>.</li>
+<li><strong>Appearance</strong> (Super + Alt + A): theme and wallpaper with preview, light or dark mode, font, text size, bar, opaque, transparent or glassy windows, corners, animations and the lock screen.</li>
+<li><strong>Layouts</strong> (Super + Ctrl + L): each workspace can be tiling, scrolling or floating. <strong>Desktop mode</strong> (menu → Appearance): everything floating with a dock, like a classic desktop.</li>
+<li><strong>Dock</strong> (Super + Alt + D): pinned and open apps plus the menu. Right-click an icon to pin it. <strong>Super + M</strong> minimizes; <strong>Super + Shift + M</strong> brings a minimized window back.</li>
+<li><strong>Quick panels</strong> (Super + Ctrl + 1…5): network, Bluetooth, sound, power and notifications.</li>
+<li><strong>Network with NetworkManager:</strong> <code>sudo naranjos-red usa networkmanager</code> (brings your saved Wi-Fi networks; if there is no connection within 40 s it goes back to iwd by itself). The network panel has nearby Wi-Fi, status, ping, speed test, live traffic, DNS (Cloudflare, Quad9, Google, Mullvad), Wi-Fi sharing by QR, 2.4/5 GHz band, enterprise Wi-Fi and captive portals (warning in the bar). To go back: <code>sudo naranjos-red usa iwd</code>.</li>
+<li><strong>Notifications:</strong> Super + , opens the last one; Ctrl for its actions; Alt dismisses it; Ctrl + Alt: do not disturb (also with the bell in the bar); Super + Shift + Alt + , shows the last ten.</li>
+<li><strong>Bar:</strong> music (click: pause; wheel: next/previous), microphone, keyboard language, NaranjOS updates, world clock (right-click to add cities), captive portal, remote sessions and the week number in the clock.</li>
+<li><strong>Screenshots:</strong> the notification has «Open» and «Edit» (arrows, text, blur). <strong>QR:</strong> Super + Ctrl + Q reads a QR code from the screen and copies it (without saving it in the history).</li>
+<li><strong>Camera:</strong> Super + Ctrl + M records the camera; Super + Ctrl + Alt + M puts it in a small window on top of everything for your screen recordings.</li>
+<li><strong>Video and slides:</strong> <code>naranjos-recorta video.mp4 1:20 3:05</code> trims without losing quality; <code>naranjos-diapos talk.md</code> turns a Markdown file (slides separated by <code>---</code>) into a presentation with the theme colours (Ctrl + P → PDF).</li>
+<li><strong>World clock:</strong> Super + Ctrl + Alt + E.</li>
+<li><strong>Power:</strong> a different profile on charger and on battery (Super + Ctrl + E); applied automatically when you plug in or unplug.</li>
+<li><strong>System:</strong> compressed memory (zram), systemd-oomd (a program that eats all the memory gets closed on its own), a warning when a program crashes with «See why», a low disk space warning before updating, disk and network speed tests, default kernel (<code>sudo naranjos-arranque kernel</code>), both Shift keys = Caps Lock, keyboard backlight with Ctrl + brightness, brightness of external monitors (DDC/CI) and screen mirroring (<code>naranjos-pantalla espejo</code>).</li>
+<li><strong>SSH:</strong> <code>sudo naranjos-ssh servidor activa</code> (keys only, never passwords) and <code>naranjos-ssh agente activa</code>. <strong>Another computer:</strong> <code>naranjos-remoto</code> opens its programs here over SSH (waypipe).</li>
+<li><strong>tmux:</strong> with Ctrl + a as prefix and the NaranjOS colours (cheat sheet: Super + Alt + K).</li>
+<li><strong>Games:</strong> <code>naranjos-apps juegos</code> (Steam, RetroArch, Lutris and Heroic). <strong>Service web apps:</strong> menu → Utilities (Microsoft 365, Slack, WhatsApp…; just the shortcut).</li>
+<li><strong>Fingerprint</strong> (if your computer has a reader): <code>naranjos-huella guarda</code> and <code>sudo naranjos-huella activa</code>.</li>
+<li><strong>Local AI (optional):</strong> <code>naranjos-ia instala</code> downloads Ollama into your user only; free, no accounts and nothing leaves your computer. NaranjOS doesn't ship it by default.</li>
+</ul>
+</main>
+<footer>NaranjOS · <span data-es>software libre; arte CC BY-SA 4.0</span><span data-en>free software; artwork CC BY-SA 4.0</span> · <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></footer>
+</body>
+</html>
