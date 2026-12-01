@@ -8,7 +8,7 @@
 #   naranjos-instala              (desde el menú: «Instalar NaranjOS»)
 #   naranjos-instala --bienvenida (aviso al entrar en la sesión en vivo)
 set -uo pipefail
-VERSION=0.3.0
+VERSION=0.3.1
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; D=$'\e[2m'; B=$'\e[1m'; Z=$'\e[0m'
 VIVO=/run/naranjos-vivo; ABAJO=$VIVO/abajo
 DEST=/mnt/naranjos-destino; MAPA=naranjos-instala
@@ -194,6 +194,22 @@ if [ "$WINDOWS" = 1 ]; then
 fi
 
 SB=0; [ "$(od -An -t u1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | awk '{print $NF}')" = 1 ] && SB=1
+
+# --- Windows con BitLocker (7i): NaranjOS no lo toca, pero Windows puede pedir su clave al cambiar el arranque -------
+BITLOCKER=0
+for d in $(lsblk -dpno NAME,TYPE 2>/dev/null | awk '$2=="disk" && $1 !~ /zram|loop/ {print $1}'); do
+  [ "$(basename "$d")" = "$MEDIO_DISCO" ] && continue            # el USB/DVD de NaranjOS
+  [ "$MODO" = entero ] && [ "$d" = "$DISCO" ] && continue         # ese disco se va a borrar entero
+  grep -qix BitLocker < <(lsblk -rno FSTYPE "$d" 2>/dev/null) && BITLOCKER=1
+done
+if [ "$BITLOCKER" = 1 ]; then
+  titulo "$(_ 'Windows con BitLocker')"
+  echo "  $(_ 'Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca.')"
+  echo "  $(_ 'Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies.')"
+  echo "  ${B}$(_ 'Antes de seguir, ten esa clave a mano:')${Z} $(_ 'está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste.')"
+  elige "$(_ 'Windows con BitLocker')" "$(_ 'Tengo la clave a mano: continuar')" "$(_ 'Cancelar (no se ha tocado nada)')" || fin_mal "$(_ 'Cancelado.')"
+  [ "$ELEGIDO" = 0 ] || fin_mal "$(_ 'Cancelado.')"
+fi
 
 # --- 4. resumen y confirmación ------------------------------------------------------------------------------
 titulo "$(_ 'Resumen')"

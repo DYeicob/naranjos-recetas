@@ -5221,3 +5221,31 @@ msgstr ""
 #: 7g
 msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
 msgstr ""
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr ""
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr ""
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr ""
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr ""
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr ""
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr ""
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr ""

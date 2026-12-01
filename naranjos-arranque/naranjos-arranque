@@ -1,13 +1,13 @@
 #!/bin/bash
 # naranjos-arranque — el arranque propio de NaranjOS (fase 6g; Btrfs y fotos desde la 6h)
 #   · menú de arranque de NaranjOS en /boot/grub/grub.cfg: los kernels de /boot, las fotos del sistema
-#     (submenú «Fotos de NaranjOS», con naranjos-fotos) y Ubuntu y Windows si están
+#     (submenú «Fotos de NaranjOS», con naranjos-fotos) y Ubuntu y Windows si están (en cualquier disco)
 #   · imagen GRUB firmada con la MOK de NaranjOS y con SBAT, detrás del shim firmado por Microsoft
 #   · escribe ÚNICAMENTE en <EFI>/EFI/naranjos (y guarda una copia de la EFI entera la primera vez)
 # Uso:  naranjos-arranque estado  ·  sudo naranjos-arranque menu  ·  sudo naranjos-arranque instala
 #       (zumo lo lanza solo con «auto» cuando cambia un kernel, GRUB o el shim)
 set -euo pipefail
-VERSION="0.3.6"
+VERSION="0.3.7"
 . /usr/lib/naranjos/naranjos-i18n.sh
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; D=$'\e[2m'; Z=$'\e[0m'
 [ -t 1 ] || { O=; G=; R=; A=; D=; Z=; }
@@ -169,6 +169,75 @@ menu_fotos(){
   return 0
 }
 
+# --- otros sistemas en el menú: Ubuntu y Windows de TODAS las particiones EFI del equipo -----------------------
+# (Windows suele estar en otro disco, con su propia partición EFI: si NaranjOS se instala en otro disco, la EFI de
+#  NaranjOS es otra. Las demás particiones EFI se montan solo para leer, sin escribir, y se sueltan al acabar.)
+# NARANJOS_ESPS_PRUEBA: para pruebas, «<carpeta>|<uuid>|<nombre>» separados por espacios en vez de mirar los discos.
+esps_del_equipo(){
+  if [ -n "${NARANJOS_ESPS_PRUEBA:-}" ]; then printf '%s\n' $NARANJOS_ESPS_PRUEBA; return 0; fi
+  local p u k mod tam
+  while read -r p u k; do
+    [ -n "$p" ] && [ -n "$u" ] && [ -n "$k" ] || continue
+    mod=$(lsblk -dno MODEL "/dev/$k" 2>/dev/null | sed 's/ *$//' || true); tam=$(lsblk -dno SIZE "/dev/$k" 2>/dev/null | tr -d ' ' || true)
+    echo "$p|$u|${mod:-$k} $tam"
+  done < <(lsblk -rpno PATH,PARTTYPE,FSTYPE,UUID,PKNAME 2>/dev/null \
+           | awk -v t="$ESP_TIPO" 'tolower($2)==t && $3=="vfat" {print $1, $4, $5}' || true)
+  return 0
+}
+VISTA_TMP=""
+monta_para_ver(){  # monta_para_ver <dispositivo|carpeta> → VISTA_DIR (solo lectura)
+  VISTA_TMP=""
+  if [ -d "$1" ]; then VISTA_DIR=$1; return 0; fi
+  local m; m=$(findmnt -nro TARGET -S "$1" 2>/dev/null | head -n1 || true)
+  if [ -n "$m" ]; then VISTA_DIR=$m; return 0; fi
+  VISTA_TMP=$(mktemp -d /run/naranjos-vista.XXXXXX 2>/dev/null) || return 1
+  mount -t vfat -o ro,noexec,nosuid,nodev "$1" "$VISTA_TMP" 2>/dev/null || { rmdir "$VISTA_TMP" 2>/dev/null; VISTA_TMP=""; return 1; }
+  VISTA_DIR=$VISTA_TMP
+}
+suelta_vista(){
+  [ -n "$VISTA_TMP" ] || return 0
+  umount "$VISTA_TMP" 2>/dev/null || true; rmdir "$VISTA_TMP" 2>/dev/null || true; VISTA_TMP=""
+}
+otros_sistemas(){
+  local dev uuid nombre d i vistas="" esp_propia ub_uuid ub_pfx
+  local -a W_UUID=() W_NOM=() W_PROPIA=() U_UUID=() U_PFX=() U_NOM=()
+  esp_propia=$(busca_esp 2>/dev/null || true)
+  while IFS='|' read -r dev uuid nombre; do
+    [ -n "$dev" ] || continue
+    [[ "$uuid" =~ ^[0-9A-Fa-f-]+$ ]] || continue
+    case " $vistas " in *" $uuid "*) continue ;; esac   # la misma EFI repetida (discos clonados): una vez
+    vistas+=" $uuid"
+    if [ "$dev" = "$esp_propia" ]; then VISTA_TMP=""; d=$ESP_DIR
+    else monta_para_ver "$dev" || continue; d=$VISTA_DIR; fi
+    # Ubuntu: se carga SU menú (un shim no puede cargar otro shim, y GRUB 2.14 con Secure Boot no carga el GRUB de
+    # Canonical). Su partición se busca por el UUID que Ubuntu apunta en EFI/ubuntu/grub.cfg (solo se lee).
+    if [ -r "$d/EFI/ubuntu/grub.cfg" ]; then
+      ub_uuid=$(awk '$1 == "search.fs_uuid" { print $2; exit }' "$d/EFI/ubuntu/grub.cfg" || true)
+      ub_pfx=$(sed -n "s/^set prefix=(\$root)'\([^']*\)'.*/\1/p" "$d/EFI/ubuntu/grub.cfg" | head -n1 || true)
+      if [[ "$ub_uuid" =~ ^[0-9A-Fa-f-]+$ ]]; then U_UUID+=("$ub_uuid"); U_PFX+=("$ub_pfx"); U_NOM+=("$nombre"); fi
+    fi
+    if [ -e "$d/EFI/Microsoft/Boot/bootmgfw.efi" ]; then
+      W_UUID+=("$uuid"); W_NOM+=("$nombre"); if [ "$dev" = "$esp_propia" ]; then W_PROPIA+=(1); else W_PROPIA+=(0); fi
+    fi
+    suelta_vista
+  done < <(esps_del_equipo)
+  for i in "${!U_UUID[@]}"; do
+    echo "menuentry '$( [ ${#U_UUID[@]} -gt 1 ] && asciiza "Ubuntu (${U_NOM[$i]})" || echo Ubuntu )' --class ubuntu --class os {"
+    echo "	search --no-floppy --fs-uuid --set=root ${U_UUID[$i]}"
+    echo "	configfile (\$root)${U_PFX[$i]:-/boot/grub}/grub.cfg"
+    echo "}"
+  done
+  # Windows: la raíz tiene que ser la partición EFI y la ruta, sin disco (si no, 0xc00000bb al leer el BCD)
+  for i in "${!W_UUID[@]}"; do
+    echo "menuentry '$( [ ${#W_UUID[@]} -gt 1 ] && asciiza "Windows (${W_NOM[$i]})" || echo Windows )' --class windows --class os {"
+    if [ "${W_PROPIA[$i]}" = 1 ]; then echo "	set root=\$esp"
+    else echo "	search --no-floppy --fs-uuid --set=root ${W_UUID[$i]}"; fi
+    echo "	chainloader /EFI/Microsoft/Boot/bootmgfw.efi"
+    echo "}"
+  done
+  return 0
+}
+
 genera_menu(){  # genera_menu <fichero> (con la EFI montada en ESP_DIR)
   local out="$1" n v t ini opc nombre esp_uuid primero=1
   datos_boot
@@ -225,26 +294,7 @@ genera_menu(){  # genera_menu <fichero> (con la EFI montada en ESP_DIR)
       fi
     done
     menu_fotos "$opc"
-    # Ubuntu: se carga SU menú (un shim no puede cargar otro shim, y GRUB 2.14 con Secure Boot no carga el GRUB de
-    # Canonical). Su partición se busca por el UUID que Ubuntu apunta en EFI/ubuntu/grub.cfg (solo se lee).
-    local ub_uuid="" ub_pfx=""
-    if [ -r "$ESP_DIR/EFI/ubuntu/grub.cfg" ]; then
-      ub_uuid=$(awk '$1 == "search.fs_uuid" { print $2; exit }' "$ESP_DIR/EFI/ubuntu/grub.cfg")
-      ub_pfx=$(sed -n "s/^set prefix=(\$root)'\([^']*\)'.*/\1/p" "$ESP_DIR/EFI/ubuntu/grub.cfg" | head -n1)
-    fi
-    if [[ "$ub_uuid" =~ ^[0-9A-Fa-f-]+$ ]]; then
-      echo "menuentry 'Ubuntu' --class ubuntu --class os {"
-      echo "	search --no-floppy --fs-uuid --set=root $ub_uuid"
-      echo "	configfile (\$root)${ub_pfx:-/boot/grub}/grub.cfg"
-      echo "}"
-    fi
-    # Windows: la raíz tiene que ser la partición EFI y la ruta, sin disco (si no, 0xc00000bb al leer el BCD)
-    if [ -e "$ESP_DIR/EFI/Microsoft/Boot/bootmgfw.efi" ]; then
-      echo "menuentry 'Windows' --class windows --class os {"
-      echo "	set root=\$esp"
-      echo "	chainloader /EFI/Microsoft/Boot/bootmgfw.efi"
-      echo "}"
-    fi
+    otros_sistemas
     echo "menuentry '$(_ 'Ajustes del firmware (UEFI)')' --class efi { fwsetup }"
     echo "menuentry '$(_ 'Reiniciar')' --class restart { reboot }"
     echo "menuentry '$(_ 'Apagar')' --class shutdown { halt }"

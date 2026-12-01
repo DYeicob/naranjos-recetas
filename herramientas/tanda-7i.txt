@@ -1,0 +1,3 @@
+naranjos-idiomas
+naranjos-arranque
+naranjos-instalador

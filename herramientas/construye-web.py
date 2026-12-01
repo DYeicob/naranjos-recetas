@@ -193,7 +193,13 @@ En la sesión en vivo pulsa **Super + Espacio** (Super es la tecla de Windows) y
 - El sistema queda **cifrado** (LUKS2) y en Btrfs, con «fotos» del sistema para volver atrás.
 - El instalador está en **español e inglés**.
 - Antes de borrar nada te lo dice y tienes que escribir `SI`.
-- Con Secure Boot, el instalador crea una **clave propia de tu equipo** (MOK). Puede que, al arrancar por primera vez, el equipo te pida confirmarla: sigue las indicaciones de la pantalla.""",
+- Con Secure Boot, el instalador crea una **clave propia de tu equipo** (MOK). Puede que, al arrancar por primera vez, el equipo te pida confirmarla: sigue las indicaciones de la pantalla.
+
+### Si ya tienes Windows o Ubuntu
+
+- **Windows con BitLocker** (viene activado en muchos portátiles con Windows 11): guarda antes tu clave de recuperación en [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). NaranjOS no toca ese disco, pero al cambiar el arranque Windows puede pedirte la clave la primera vez que lo inicies. En nuestras pruebas arrancó sin pedirla, pero no podemos asegurar que pase en todos los equipos.
+- **Hacer sitio:** reduce el volumen desde Windows («Administración de discos»). Linux no puede reducir un disco con BitLocker.
+- **El menú de arranque** de NaranjOS enseña NaranjOS, Windows y Ubuntu si los encuentra, estén en el disco que estén. Otras distribuciones de Linux no salen en ese menú: arráncalas desde el menú de arranque de tu equipo (suele ser F12, F11 o Esc al encender).""",
                                       """## Install
 
 In the live session press **Super + Space** (Super is the Windows key) and choose **"Instalar NaranjOS"** (Install NaranjOS).
@@ -202,7 +208,13 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 - The system is **encrypted** (LUKS2) and uses Btrfs, with system "snapshots" to go back.
 - The installer is in **Spanish and English**.
 - It tells you before erasing anything and you must type `SI` (yes).
-- With Secure Boot, the installer creates a **key of your own** for your computer (MOK). On the first boot the computer may ask you to confirm it: follow the on-screen instructions.""") + "</div>")
+- With Secure Boot, the installer creates a **key of your own** for your computer (MOK). On the first boot the computer may ask you to confirm it: follow the on-screen instructions.
+
+### If you already have Windows or Ubuntu
+
+- **Windows with BitLocker** (it is on by default on many Windows 11 laptops): save your recovery key first at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey). NaranjOS does not touch that disk, but when the boot setup changes Windows may ask for the key the first time you start it. In our tests it booted without asking, but we cannot promise that on every computer.
+- **Making room:** shrink the volume from Windows ("Disk Management"). Linux cannot shrink a BitLocker disk.
+- **The boot menu** of NaranjOS lists NaranjOS, Windows and Ubuntu if it finds them, whichever disk they are on. Other Linux distributions are not in that menu: start them from your computer's boot menu (usually F12, F11 or Esc at power-on).""") + "</div>")
     partes.append('<div class="paso">' + es_en("""## Primer arranque
 
 1. Entra con tu usuario y tu contraseña.
@@ -240,6 +252,8 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta. Por eso la primera publicación es una **prueba (pre-release)**.
 - **Dos monitores** con los escritorios separados por monitor.
+- **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
+- **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
 - Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.
 
 ## Lo que falta
@@ -268,6 +282,8 @@ What works, what has not been tested and what is missing, plainly.
 
 - **The ISO from a USB stick on a real PC.** This is the main gap. That is why the first release is a **test (pre-release)**.
 - **Two monitors** with per-monitor workspaces.
+- **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
+- **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
 - Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.
 
 ## What is missing

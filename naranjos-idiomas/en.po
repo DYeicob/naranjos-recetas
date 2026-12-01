@@ -5321,3 +5321,31 @@ msgstr "Use: naranjos-mar unidades kn|kmh|ms|mph"
 #: 7g
 msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
 msgstr "Unknown command. Try: naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "Windows with BitLocker"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "There is a Windows disk encrypted with BitLocker. NaranjOS does not touch it."
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "When the computer's boot setup changes, Windows may ask for your recovery key the first time you start it."
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "Before you go on, have that key at hand:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "it is at https://aka.ms/myrecoverykey (with your Microsoft account) or in the copy you saved."
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "I have the key at hand: continue"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "Cancel (nothing has been touched)"
