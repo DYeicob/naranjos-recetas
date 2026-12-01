@@ -1,0 +1,18 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7j.sh
+pkgname=libchewing
+pkgver=0.12.0
+pkgrel=1
+pkgdesc='Motor de escritura fonética (zhuyin/bopomofo) para chino, escrito en Rust; incluye el diccionario'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('LGPL-2.1-or-later')
+depends=('sqlite')
+makedepends=('cmake' 'ninja' 'corrosion' 'rust' 'zstd')
+source=('https://github.com/chewing/libchewing/releases/download/v0.12.0/libchewing-0.12.0.tar.zst')
+sha256sums=('6a7fae4aaa6e6ce2bd9f70f0016c553585ed5aca1e086476749a03ac5c3f4cb0')
+# El tarball de la versión ya trae los datos (diccionario tsi/word y símbolos); chewing-cli los compila al construir.
+# Las bibliotecas de Rust (crates) se bajan de crates.io según el Cargo.lock del tarball: hace falta red al construir.
+# Git desactivado: dentro de un repositorio, «git describe» cambiaría la versión de chewing.pc por un hash.
+prepare() { cd libchewing-$pkgver; cargo fetch --locked; }
+build() { cd libchewing-$pkgver; cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -Wno-dev -DCMAKE_DISABLE_FIND_PACKAGE_Git=ON -DBUILD_TESTING=OFF -DBUILD_DOC=OFF; cmake --build build; }
+package() { cd libchewing-$pkgver; DESTDIR="$pkgdir" cmake --install build; install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"; }

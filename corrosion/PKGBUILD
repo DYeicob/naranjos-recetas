@@ -1,0 +1,14 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7j.sh
+pkgname=corrosion
+pkgver=0.6.1
+pkgrel=1
+pkgdesc='Integra proyectos de Rust (cargo) en CMake; lo necesita libchewing'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MIT')
+depends=('cmake' 'rust')
+makedepends=('cmake' 'ninja')
+source=('https://github.com/corrosion-rs/corrosion/archive/v0.6.1/corrosion-0.6.1.tar.gz')
+sha256sums=('e9e95b1ee2bad52681f347993fb1a5af5cce458c5ce8a2636c9e476e4babf8e3')
+build() { cd corrosion-$pkgver; cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -Wno-dev -DCORROSION_BUILD_TESTS=OFF; cmake --build build; }
+package() { cd corrosion-$pkgver; DESTDIR="$pkgdir" cmake --install build; install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"; }

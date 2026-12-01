@@ -1,13 +1,16 @@
 #!/bin/bash
 # naranjos-escritorios — cómo se reparten los escritorios entre varios monitores.
-#   naranjos-escritorios separados    cada monitor tiene los suyos: Super + 1…0 va al escritorio 1…10 DE ESE monitor
-#                                     (el monitor 1 usa el 1-10, el 2 el 11-20…)
+#   naranjos-escritorios separados    cada monitor tiene los suyos y SE LOS QUEDA: Super + 1…0 va al escritorio 1…10 DE ESE monitor
+#                                     (el primero que conoce usa el 1-10, el segundo el 11-20…). Cada monitor se reconoce por su modelo y
+#                                     número de serie, no por su posición: al desenchufar uno (o enchufarlos en otro orden) nadie cambia de escritorios
 #   naranjos-escritorios compartidos  como siempre (un único conjunto de escritorios)
+#   naranjos-escritorios estado       qué escritorios tiene cada monitor (conectado o no)
+#   naranjos-escritorios olvida       olvida qué escritorios tenía cada monitor (se reparten otra vez por orden de conexión)
 #   naranjos-escritorios              dice cuál está puesto
 # Solo cambia con varios monitores; con uno solo da igual.
 set -u
 . /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
-D="${XDG_CONFIG_HOME:-$HOME/.config}/naranjos"; F="$D/escritorios.lua"
+D="${XDG_CONFIG_HOME:-$HOME/.config}/naranjos"; F="$D/escritorios.lua"; B="$D/escritorios-monitores.tsv"
 W="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config.jsonc"
 cuales(){ [ -f "$F" ] && grep -q 'por_monitor *= *true' "$F" && echo separados || echo compartidos; }
 barra(){   # en modo separado, la barra no fuerza los escritorios 1-5 en cada monitor
@@ -24,6 +27,33 @@ case "${1:-}" in
     barra "$1"
     command -v hyprctl >/dev/null 2>&1 && hyprctl reload >/dev/null 2>&1
     printf '%s %s\n' "$(_ 'Escritorios:')" "$1" ;;
+  estado)
+    [ -s "$B" ] || { _ 'Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores.'; echo; exit 0; }
+    printf '%s %s\n' "$(_ 'Escritorios:')" "$(cuales)"
+    conectado=$(_ 'conectado'); fuera=$(_ 'desenchufado')
+    # misma forma de reconocer los monitores que usa naranjos.lua: modelo (sin « (DP-1)») + serie, o el nombre del conector
+    { command -v hyprctl >/dev/null 2>&1 && hyprctl monitors -j 2>/dev/null || echo '[]'; } | python3 -I -c '
+import json, re, sys
+ms = json.load(sys.stdin); ids = {}
+def base(m):
+    d = re.sub(r"\s*\([^()]*\)\s*$", "", m.get("description") or "").strip()
+    s = m.get("serial") or ""
+    if s and s not in d: d = (d + " " + s).strip()
+    return "desc:" + d if d else "name:" + m["name"]
+bases = [base(m) for m in ms]
+for m, b in zip(ms, bases):
+    ids[b + "@" + m["name"] if b.startswith("desc:") and bases.count(b) > 1 else b] = m["name"]
+for linea in open(sys.argv[1], encoding="utf-8"):
+    b, _, ident = linea.rstrip("\n").partition("\t")
+    if not b.isdigit(): continue
+    n = int(b) * 10
+    con = ids.get(ident)
+    print("  %3d-%-3d  %-14s %s" % (n + 1, n + 10, sys.argv[2] + " " + con if con else sys.argv[3], ident))
+' "$B" "$conectado" "$fuera" ;;
+  olvida)
+    rm -f "$B"
+    command -v hyprctl >/dev/null 2>&1 && hyprctl reload >/dev/null 2>&1
+    _ 'Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión.'; echo ;;
   "") printf '%s %s\n' "$(_ 'Escritorios:')" "$(cuales)" ;;
-  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

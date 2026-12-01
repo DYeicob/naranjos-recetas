@@ -5349,3 +5349,19 @@ msgstr "I have the key at hand: continue"
 #: 7i
 msgid "Cancelar (no se ha tocado nada)"
 msgstr "Cancel (nothing has been touched)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "No monitors saved yet: they are saved when you turn on «separados» with several monitors."
+
+#: 7j
+msgid "conectado"
+msgstr "connected"
+
+#: 7j
+msgid "desenchufado"
+msgstr "unplugged"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "Done: the monitors will split the workspaces again in the order they are connected."

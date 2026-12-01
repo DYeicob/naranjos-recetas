@@ -1,6 +1,6 @@
-# Paquete propio de NaranjOS — generado por naranjos-tanda-7e.sh (NO editar a mano)
+# Paquete propio de NaranjOS — generado por naranjos-tanda-7j.sh (NO editar a mano)
 pkgname=naranjos-idiomas
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 pkgdesc='Idiomas de NaranjOS: orden naranjos-idioma, traducciones y guía para traducir'
 arch=('any')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('gettext' 'glibc')
 makedepends=('gettext')
 source=('en.po' 'naranjos-i18n.sh' 'naranjos-idioma' 'naranjos.pot' 'traducir.md')
-sha256sums=('a7467b86fa94ad265f3f1fab4ca1d7a404343a9093ad018eaf06ed9935d6fe32' '7ddf7023754efbdfb55e2220b6e711ea2965ba28aa398bae55fab09169dbeecf' 'cf2cbe3401f2aad2a6745c0549084cc522683cce535340ba8cfa9001b4f0c63e' '3c50768dd4bed80734c57f7350b99c9e0fc26190612fe4a38035a7295b894bc6' '16974bcae3c0d40d0d1f25137ab783e38e5024b6a87e433797f6f99642b11148')
+sha256sums=('92a7ccade7d924ed903a2e869046ff1d327e22d97d9ffd7d14d4ea2910c45ffc' '7ddf7023754efbdfb55e2220b6e711ea2965ba28aa398bae55fab09169dbeecf' 'cf2cbe3401f2aad2a6745c0549084cc522683cce535340ba8cfa9001b4f0c63e' '0c574c5baf7e13df003c6c271ab22b9878f38255739d922593b616ee5acf20e4' '16974bcae3c0d40d0d1f25137ab783e38e5024b6a87e433797f6f99642b11148')
 package() {
   install -Dm755 naranjos-idioma   "$pkgdir/usr/bin/naranjos-idioma"
   install -Dm644 naranjos-i18n.sh  "$pkgdir/usr/lib/naranjos/naranjos-i18n.sh"

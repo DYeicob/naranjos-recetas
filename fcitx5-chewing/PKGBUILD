@@ -1,0 +1,14 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7j.sh
+pkgname=fcitx5-chewing
+pkgver=5.1.13
+pkgrel=1
+pkgdesc='Chino fonético (zhuyin) en fcitx5 (chewing)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('LGPL-2.1-or-later')
+depends=('fcitx5' 'libchewing')
+makedepends=('extra-cmake-modules' 'cmake' 'ninja' 'gettext' 'pkgconf')
+source=('https://github.com/fcitx/fcitx5-chewing/archive/5.1.13/fcitx5-chewing-5.1.13.tar.gz')
+sha256sums=('5416227d8e39de977375bf39952e877e841f8cfa40e1aaf705ad9c9e5ba7798b')
+build() { cd fcitx5-chewing-$pkgver; cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -Wno-dev -DENABLE_TEST=Off; ninja -C build; }
+package() { cd fcitx5-chewing-$pkgver; DESTDIR="$pkgdir" ninja -C build install; install -Dm644 LICENSES/LGPL-2.1-or-later.txt "$pkgdir/usr/share/licenses/$pkgname/LGPL-2.1-or-later.txt"; }

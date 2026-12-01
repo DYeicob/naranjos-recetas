@@ -5249,3 +5249,19 @@ msgstr ""
 #: 7i
 msgid "Cancelar (no se ha tocado nada)"
 msgstr ""
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr ""
+
+#: 7j
+msgid "conectado"
+msgstr ""
+
+#: 7j
+msgid "desenchufado"
+msgstr ""
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr ""

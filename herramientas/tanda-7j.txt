@@ -1,0 +1,5 @@
+corrosion
+libchewing
+fcitx5-chewing
+naranjos-idiomas
+naranjos-escritorio

@@ -193,23 +193,168 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }
 hl.bind(mainMod .. " + mouse:272",     hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273",     hl.dsp.window.resize(), { mouse = true })
 -- Escritorios 1-10 (la tecla 0 es el 10)
--- (7g) Con «naranjos-escritorios separados», cada monitor tiene los suyos: el monitor 1 usa el 1-10, el 2 el 11-20…
+-- (7g, rehecho en 7j) Con «naranjos-escritorios separados», cada monitor tiene SUS escritorios y se los queda.
+--
+-- Antes se repartían por el número del monitor (el 2.º usaba 11-20) y, al desenchufar uno, Hyprland renumeraba los que
+-- quedaban y los escritorios cambiaban de dueño. Ahora cada monitor recibe un BLOQUE (0, 1, 2…) ligado a SU IDENTIDAD
+-- (modelo y número de serie de la pantalla; si no los da, el nombre del conector) y no a su posición en la lista.
+-- El bloque b usa los escritorios b*10+1 … b*10+10 (el 0 usa el 1-10, el 1 el 11-20…).
+--   · Los bloques se guardan en ~/.config/naranjos/escritorios-monitores.tsv (una línea por monitor: bloque<TAB>identidad):
+--     se conservan al desenchufar, al reiniciar y al volver a enchufar el monitor.
+--   · Al desenchufar, Hyprland pasa los escritorios de ese monitor (con sus ventanas) a otro. Al volver a enchufarlo se
+--     devuelven a su monitor, que recupera el último escritorio que tenía.
+--   · Super + 1…0 y Super + Mays + 1…0 actúan siempre sobre el bloque del monitor activo.
+--   · Los escritorios «huérfanos» (de un monitor desenchufado) se alcanzan con Super + rueda del ratón o la barra.
+--   · Para olvidar los bloques guardados:  naranjos-escritorios olvida
+-- >>> escritorios-por-monitor (esta parte se prueba aparte con monitores virtuales: herramientas/prueba-escritorios.sh)
 local por_monitor = false
 do
     local f = (os and os.getenv and os.getenv("HOME") or "") .. "/.config/naranjos/escritorios.lua"
     local ok, t = pcall(dofile, f)
     if ok and type(t) == "table" and t.por_monitor then por_monitor = true end
 end
-local function ws_de(i)
-    local ok, m = pcall(hl.get_active_monitor)
-    if ok and m and type(m.id) == "number" and m.id > 0 then return m.id * 10 + i end
-    return i
+local escritorios = nil
+if por_monitor then
+    escritorios = (function()
+        local M = { activo = false }
+        local HOME = (os and os.getenv and os.getenv("HOME")) or ""
+        local ARCHIVO = HOME .. "/.config/naranjos/escritorios-monitores.tsv"
+        local POR_BLOQUE = 10     -- escritorios por monitor
+        local MAX_BLOQUES = 10    -- con más monitores distintos, se reutiliza el bloque del más antiguo que no esté conectado
+        local bloque_de = {}      -- identidad -> bloque
+        local orden = {}          -- identidades por orden de aparición (la primera es la más antigua)
+        local ultimo = {}         -- bloque -> último escritorio activo de ese bloque (solo en esta sesión)
+
+        local function lee()
+            bloque_de, orden = {}, {}
+            if not (io and io.open) then return end
+            local f = io.open(ARCHIVO, "r")
+            if not f then return end
+            for linea in f:lines() do
+                local b, id = linea:match("^(%d+)\t(.+)$")
+                b = tonumber(b)
+                if b and id and b < MAX_BLOQUES and not bloque_de[id] then bloque_de[id] = b; orden[#orden + 1] = id end
+            end
+            f:close()
+        end
+        local function guarda()
+            if not (io and io.open) then return end
+            local f = io.open(ARCHIVO, "w")
+            if not f then return end   -- sin fichero, los bloques valen igualmente durante esta sesión
+            for _, id in ipairs(orden) do f:write(bloque_de[id], "\t", id, "\n") end
+            f:close()
+        end
+        local function monitores() local ok, l = pcall(hl.get_monitors); return (ok and l) or {} end
+
+        local function identidad_base(m)
+            local d = tostring(m.description or "")
+            d = (d:gsub("%s*%([^()]*%)%s*$", ""))     -- fuera el « (DP-1)» final: el conector cambia, el monitor no
+            d = (d:gsub("^%s+", "")); d = (d:gsub("%s+$", ""))
+            local serie = tostring(m.serial or "")
+            if serie ~= "" and not d:find(serie, 1, true) then d = d .. " " .. serie end
+            d = (d:gsub("^%s+", ""))
+            if d ~= "" then return "desc:" .. d end
+            return "name:" .. tostring(m.name)        -- pantallas sin datos (virtuales…): el nombre del conector
+        end
+        M.identidad_base = identidad_base   -- (para las pruebas)
+        local function identidad(m)
+            local base = identidad_base(m)
+            if base:sub(1, 5) == "desc:" then         -- dos pantallas idénticas sin serie: se distinguen por conector
+                for _, o in ipairs(monitores()) do
+                    if o.name ~= m.name and identidad_base(o) == base then return base .. "@" .. tostring(m.name) end
+                end
+            end
+            return base
+        end
+
+        function M.bloque(m)
+            local id = identidad(m)
+            local b = bloque_de[id]
+            if b ~= nil then return b end
+            local usado = {}
+            for _, x in ipairs(orden) do usado[bloque_de[x]] = true end
+            for c = 0, MAX_BLOQUES - 1 do
+                if not usado[c] then b = c; break end
+            end
+            if b == nil then                          -- todos ocupados: se le quita el bloque al más antiguo no conectado
+                local conectados = {}
+                for _, o in ipairs(monitores()) do conectados[identidad(o)] = true end
+                for k, x in ipairs(orden) do
+                    if not conectados[x] then b = bloque_de[x]; bloque_de[x] = nil; table.remove(orden, k); break end
+                end
+                b = b or 0
+            end
+            bloque_de[id] = b; orden[#orden + 1] = id
+            guarda()
+            return b
+        end
+        function M.escritorio(m, i) return M.bloque(m) * POR_BLOQUE + i end
+
+        local function activo() local ok, m = pcall(hl.get_active_monitor); return (ok and m) or nil end
+        function M.ir(i)
+            local m = activo()
+            pcall(hl.dispatch, hl.dsp.focus({ workspace = m and M.escritorio(m, i) or i }))
+        end
+        function M.mover(i)
+            local m = activo()
+            pcall(hl.dispatch, hl.dsp.window.move({ workspace = m and M.escritorio(m, i) or i }))
+        end
+
+        local function numero(w) return w and tonumber(w.id) end
+        -- devuelve a «m» los escritorios de su bloque y, si le ha tocado uno vacío de otro bloque (monitor recién
+        -- enchufado), le pone el suyo
+        local function coloca(m)
+            if not M.activo or not m then return end
+            local b = M.bloque(m)
+            local lo, hi = b * POR_BLOQUE + 1, b * POR_BLOQUE + POR_BLOQUE
+            local ok, todos = pcall(hl.get_workspaces)
+            for _, w in ipairs((ok and todos) or {}) do
+                local n = numero(w)
+                if n and n >= lo and n <= hi and w.monitor and w.monitor.name ~= m.name then
+                    pcall(hl.dispatch, hl.dsp.workspace.move({ id = n, monitor = m.name }))
+                end
+            end
+            local fresco = hl.get_monitor(m.name)
+            local aw = fresco and fresco.active_workspace
+            local n = numero(aw)
+            if n and n >= lo and n <= hi then return end
+            local vacio = true
+            if aw then
+                local okv, v = pcall(hl.get_workspace_windows, aw)
+                vacio = not (okv and v and #v > 0)
+            end
+            if vacio and fresco then pcall(function() fresco:set_workspace(ultimo[b] or lo) end) end
+        end
+        local function coloca_todos() for _, m in ipairs(monitores()) do coloca(m) end end
+
+        function M.activa()
+            if M.activo then return end
+            M.activo = true
+            lee()
+            hl.on("monitor.added", function(m) coloca(m) end)
+            hl.on("workspace.active", function(w)
+                local n = numero(w)
+                if n and n >= 1 then ultimo[(n - 1) // POR_BLOQUE] = n end
+            end)
+            hl.on("hyprland.start", coloca_todos)
+            hl.on("config.reloaded", coloca_todos)
+            coloca_todos()
+        end
+        function M.estado()   -- «monitor=bloque …» (para las pruebas)
+            local s = {}
+            for _, m in ipairs(monitores()) do s[#s + 1] = tostring(m.name) .. "=" .. M.bloque(m) end
+            return table.concat(s, " ")
+        end
+        return M
+    end)()
+    escritorios.activa()
 end
+-- <<< escritorios-por-monitor
 for i = 1, 10 do
     local key = i % 10
-    if por_monitor then
-        hl.bind(mainMod .. " + " .. key,         function() pcall(hl.dispatch, hl.dsp.focus({ workspace = ws_de(i) })) end)
-        hl.bind(mainMod .. " + SHIFT + " .. key, function() pcall(hl.dispatch, hl.dsp.window.move({ workspace = ws_de(i) })) end)
+    if escritorios then
+        hl.bind(mainMod .. " + " .. key,         function() escritorios.ir(i) end)
+        hl.bind(mainMod .. " + SHIFT + " .. key, function() escritorios.mover(i) end)
     else
         hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i, on_current_monitor = true }))
         hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
