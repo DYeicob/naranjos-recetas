@@ -5365,3 +5365,7 @@ msgstr "unplugged"
 #: 7j
 msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
 msgstr "Done: the monitors will split the workspaces again in the order they are connected."
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "Installation time: %s"

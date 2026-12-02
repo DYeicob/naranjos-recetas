@@ -5265,3 +5265,7 @@ msgstr ""
 #: 7j
 msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
 msgstr ""
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr ""
