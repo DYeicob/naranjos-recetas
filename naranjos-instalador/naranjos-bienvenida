@@ -31,9 +31,9 @@ pregunta_clave(){
 }
 
 clear
-printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n  5) Català\n  6) Euskara\n  7) Português (Portugal)\n  8) Français\n  9) Deutsch\n  10) Italiano\n  11) Nederlands\n  12) Polski\n  13) Русский (Russian)\n  14) Українська (Ukrainian)\n  15) 日本語 (Japanese)\n  16) 中文 (Chinese)\n'; read -rp "[1]: " i
+printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n  5) Català\n  6) Euskara\n  7) Português (Portugal)\n  8) Français\n  9) Deutsch\n  10) Italiano\n  11) Nederlands\n  12) Polski\n  13) Русский (Russian)\n  14) Українська (Ukrainian)\n  15) 日本語 (Japanese)\n  16) 中文 (Chinese)\n  17) 한국어 (Korean)\n'; read -rp "[1]: " i
 i=$(( ${i:-1} - 1 ))
-# idiomas (7n): 16 idiomas (LENGUA = el código que entiende gettext)
+# idiomas (7p): 17 idiomas (LENGUA = el código que entiende gettext)
 case "$i" in
   1) LENGUA=en; LOCAL=en_US.UTF-8 ;;
   2) LENGUA=gl; LOCAL=gl_ES.UTF-8 ;;
@@ -50,10 +50,11 @@ case "$i" in
   13) LENGUA=uk; LOCAL=uk_UA.UTF-8 ;;
   14) LENGUA=ja; LOCAL=ja_JP.UTF-8 ;;
   15) LENGUA=zh; LOCAL=zh_CN.UTF-8 ;;
+  16) LENGUA=ko; LOCAL=ko_KR.UTF-8 ;;
   *) LENGUA=es; LOCAL=es_ES.UTF-8 ;;
 esac
 # sin tipografía (o en la consola de texto de Linux) el cirílico, el japonés y el chino salen como cuadros: el instalador va en English
-case "$LENGUA" in ru|uk|ja|zh)
+case "$LENGUA" in ru|uk|ja|zh|ko)
   FL=$LENGUA; [ "$FL" = zh ] && FL=zh-cn
   if [ "${TERM:-}" = linux ] || ! { command -v fc-list >/dev/null && fc-list ":lang=$FL" 2>/dev/null | grep -q .; }; then
     echo "This screen cannot show that language yet (no font): continuing in English. Change it later with: naranjos-idioma"
@@ -74,10 +75,10 @@ echo "  $(_ '¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro pregun
 
 titulo "$(_ '1 · Teclado')"
 TECLADOS=("$(_ 'Español (España)')|es|es" "$(_ 'Español (Latinoamérica)')|latam|la-latin1" "$(_ 'Inglés (EE. UU.)')|us|us" "$(_ 'Inglés (Reino Unido)')|gb|uk"
-          "$(_ 'Francés')|fr|fr" "$(_ 'Alemán')|de|de" "$(_ 'Italiano')|it|it" "$(_ 'Portugués (Portugal)')|pt|pt-latin1" "$(_ 'Portugués (Brasil)')|br|br-abnt2")
+          "$(_ 'Francés')|fr|fr" "$(_ 'Alemán')|de|de" "$(_ 'Italiano')|it|it" "$(_ 'Portugués (Portugal)')|pt|pt-latin1" "$(_ 'Portugués (Brasil)')|br|br-abnt2" "Japanese (JIS)|jp|jp106")
 [ "$LENGUA" = en ] && TECLADOS=("${TECLADOS[2]}" "${TECLADOS[3]}" "${TECLADOS[0]}" "${TECLADOS[@]:4}" "${TECLADOS[1]}")
-[ "$LENGUA" = pt_BR ] && TECLADOS=("${TECLADOS[8]}" "${TECLADOS[@]:0:8}")
-case "$LENGUA" in pt) PRIM=7 ;; fr) PRIM=4 ;; de) PRIM=5 ;; it) PRIM=6 ;; nl|pl|ru|uk|ja|zh) PRIM=2 ;; *) PRIM=0 ;; esac
+[ "$LENGUA" = pt_BR ] && TECLADOS=("${TECLADOS[8]}" "${TECLADOS[@]:0:8}" "${TECLADOS[@]:9}")
+case "$LENGUA" in pt) PRIM=7 ;; fr) PRIM=4 ;; de) PRIM=5 ;; it) PRIM=6 ;; nl|pl|ru|uk|zh|ko) PRIM=2 ;; ja) PRIM=9 ;; *) PRIM=0 ;; esac
 [ "$PRIM" != 0 ] && TECLADOS=("${TECLADOS[PRIM]}" "${TECLADOS[@]:0:PRIM}" "${TECLADOS[@]:PRIM+1}")
 elige "$(_ 'Teclado')" "${TECLADOS[@]%%|*}"
 IFS='|' read -r TEC XKB KEYMAP <<< "${TECLADOS[$ELEGIDO]}"

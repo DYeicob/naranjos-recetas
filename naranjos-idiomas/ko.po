@@ -1,0 +1,5174 @@
+# 한국어 · NaranjOS
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NaranjOS 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/DYeicob/naranjos-recetas/issues\n"
+"PO-Revision-Date: 2026-12-04 20:00+0100\n"
+"Last-Translator: NaranjOS\n"
+"Language-Team: 한국어\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: adornos/naranjos-barras:12
+msgid "Falta el complemento hyprbars"
+msgstr "hyprbars 플러그인이 없습니다"
+
+#: adornos/naranjos-barras:14
+msgid "Barras de título"
+msgstr "제목 표시줄"
+
+#: adornos/naranjos-barras:14
+msgid "No se pudo cargar el complemento (¿se actualizó Hyprland? reinstala hyprland-plugins)"
+msgstr "플러그인을 불러오지 못했습니다 (Hyprland를 업데이트했나요? hyprland-plugins를 다시 설치하세요)"
+
+#: adornos/naranjos-barras:17
+msgid "Barras de título en las ventanas flotantes"
+msgstr "떠 있는 창의 제목 표시줄"
+
+#: adornos/naranjos-barras:18
+msgid "Sin barras de título"
+msgstr "제목 표시줄 없음"
+
+#: adornos/naranjos-escritura:59 adornos/naranjos-escritura:62
+#: gajos/naranjos-velocidad:21
+msgid "Escritura"
+msgstr "입력"
+
+#: adornos/naranjos-escritura:59
+msgid "Actívala primero: naranjos-escritura activa"
+msgstr "먼저 켜세요: naranjos-escritura activa"
+
+#: adornos/naranjos-escritura:61
+msgid "Mi teclado"
+msgstr "내 키보드"
+
+#: adornos/naranjos-escritura:61
+msgid "Chino (pinyin)"
+msgstr "중국어 (병음)"
+
+#: adornos/naranjos-escritura:61
+msgid "Japonés (anthy)"
+msgstr "일본어 (anthy)"
+
+#: adornos/naranjos-escritura:61
+msgid "Coreano (hangul)"
+msgstr "한국어 (한글)"
+
+#: adornos/naranjos-escritura:70
+msgid "Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión."
+msgstr "중국어·일본어·한국어 입력이 켜졌습니다 (Ctrl + Space). 완전히 적용하려면 세션에 다시 들어오세요."
+
+#: adornos/naranjos-escritura:71
+msgid "Escritura CJK desactivada"
+msgstr "CJK 입력이 꺼졌습니다"
+
+#: adornos/naranjos-fondo-video:36 adornos/naranjos-fondo-video:94
+msgid "Fondo en movimiento"
+msgstr "움직이는 배경"
+
+#: adornos/naranjos-fondo-video:36
+msgid "Preparando el vídeo del tema (unos segundos)…"
+msgstr "테마 영상을 준비하는 중입니다 (잠시만 기다리세요)…"
+
+#: adornos/naranjos-fondo-video:71
+msgid "No encuentro el vídeo"
+msgstr "영상을 찾을 수 없습니다"
+
+#: adornos/naranjos-fondo-video:72
+msgid "No pude crear el vídeo del tema"
+msgstr "테마 영상을 만들 수 없었습니다"
+
+#: adornos/naranjos-fondo-video:73
+msgid "Fondo en movimiento activado"
+msgstr "움직이는 배경이 켜졌습니다"
+
+#: adornos/naranjos-fondo-video:74
+msgid "Fondo normal"
+msgstr "일반 배경"
+
+#: adornos/naranjos-fondo-video:87
+msgid "Animación al cambiar de tema: sí"
+msgstr "테마를 바꿀 때 애니메이션: 켜짐"
+
+#: adornos/naranjos-fondo-video:88
+msgid "Animación al cambiar de tema: no"
+msgstr "테마를 바꿀 때 애니메이션: 꺼짐"
+
+#: adornos/naranjos-fondo-video:94 adornos/naranjos-fondo-video:95
+msgid "no"
+msgstr "끔"
+
+#: adornos/naranjos-fondo-video:95
+msgid "Animación al cambiar de tema"
+msgstr "테마를 바꿀 때 애니메이션"
+
+#: adornos/naranjos-fondo-video:95
+msgid "sí"
+msgstr "켬"
+
+#: adornos/naranjos-sincroniza:14
+msgid "Syncthing activo. Su panel: naranjos-sincroniza (o el menú)"
+msgstr "Syncthing이 실행 중입니다. 패널: naranjos-sincroniza (또는 메뉴)"
+
+#: adornos/naranjos-sincroniza:15
+msgid "Para que los equipos de tu casa se vean directamente (más rápido):"
+msgstr "집 안의 컴퓨터끼리 직접 보이게 하려면 (더 빠릅니다):"
+
+#: adornos/naranjos-sincroniza:16
+msgid "Syncthing parado"
+msgstr "Syncthing이 중지되었습니다"
+
+#: adornos/naranjos-sincroniza:17
+msgid "Syncthing:"
+msgstr "Syncthing:"
+
+#: arranque/naranjos-arranque:38
+msgid "Arrancado en una foto: el arranque no se toca (los cambios se perderían). Para quedarte con ella: sudo fotos vuelve"
+msgstr "스냅샷으로 부팅했습니다: 부팅 설정은 건드리지 않습니다 (변경 사항이 사라집니다). 이 스냅샷을 유지하려면: sudo fotos vuelve"
+
+#: arranque/naranjos-arranque:47 fotos/fotos:24 initramfs/naranjos-kernel:52
+#: initramfs/naranjos-kernel:76
+msgid "Hace falta root:"
+msgstr "root 권한이 필요합니다:"
+
+#: arranque/naranjos-arranque:57
+msgid "No encuentro la partición EFI"
+msgstr "EFI 파티션을 찾을 수 없습니다"
+
+#: arranque/naranjos-arranque:69
+msgid "No pude montar la partición EFI"
+msgstr "EFI 파티션을 마운트할 수 없었습니다"
+
+#: arranque/naranjos-arranque:98
+msgid "No sé identificar la partición de NaranjOS"
+msgstr "NaranjOS 파티션을 식별할 수 없습니다"
+
+#: arranque/naranjos-arranque:131
+msgid "Fotos de NaranjOS (volver atras)"
+msgstr "NaranjOS 스냅샷 (되돌리기)"
+
+#: arranque/naranjos-arranque:135 fotos/fotos:115 fotos/fotos:184
+msgid "Foto"
+msgstr "스냅샷"
+
+#: arranque/naranjos-arranque:137
+msgid "Cargando la foto"
+msgstr "스냅샷을 불러오는 중"
+
+#: arranque/naranjos-arranque:182
+msgid "respaldo"
+msgstr "백업"
+
+#: arranque/naranjos-arranque:186
+msgid "Cargando NaranjOS..."
+msgstr "NaranjOS를 불러오는 중..."
+
+#: arranque/naranjos-arranque:192
+msgid "modo texto"
+msgstr "텍스트 모드"
+
+#: arranque/naranjos-arranque:220
+msgid "Ajustes del firmware (UEFI)"
+msgstr "펌웨어 설정 (UEFI)"
+
+#: arranque/naranjos-arranque:221 esc/naranjos-menu:144 esc/naranjos-sistema:5
+msgid "Reiniciar"
+msgstr "다시 시작"
+
+#: arranque/naranjos-arranque:222 esc/naranjos-menu:145 esc/naranjos-noche:86
+#: esc/naranjos-sistema:5
+msgid "Apagar"
+msgstr "종료"
+
+#: arranque/naranjos-arranque:224 arranque/naranjos-arranque:365
+#: initramfs/naranjos-initramfs:284
+msgid "No hay ningún kernel en /boot"
+msgstr "/boot에 커널이 없습니다"
+
+#: arranque/naranjos-arranque:225
+msgid "El menú generado tiene un error"
+msgstr "생성된 메뉴에 오류가 있습니다"
+
+#: arranque/naranjos-arranque:231
+msgid "No hay /boot en"
+msgstr "다음에 /boot가 없습니다:"
+
+#: arranque/naranjos-arranque:246
+msgid "Menú de arranque al día:"
+msgstr "부팅 메뉴가 최신 상태입니다:"
+
+#: arranque/naranjos-arranque:254
+msgid "GRUB no tiene el módulo"
+msgstr "GRUB에 다음 모듈이 없습니다:"
+
+#: arranque/naranjos-arranque:271
+msgid "grub-mkimage falló"
+msgstr "grub-mkimage가 실패했습니다"
+
+#: arranque/naranjos-arranque:272
+msgid "La imagen GRUB no lleva SBAT: el shim la rechazaría"
+msgstr "GRUB 이미지에 SBAT가 없습니다: shim이 거부할 것입니다"
+
+#: arranque/naranjos-arranque:273
+msgid "Falta la clave MOK en"
+msgstr "MOK 키가 없습니다:"
+
+#: arranque/naranjos-arranque:275
+msgid "No se pudo firmar GRUB"
+msgstr "GRUB에 서명할 수 없었습니다"
+
+#: arranque/naranjos-arranque:276
+msgid "La firma de GRUB no se verifica"
+msgstr "GRUB 서명이 검증되지 않습니다"
+
+#: arranque/naranjos-arranque:284
+msgid "Este equipo no ha arrancado en modo UEFI"
+msgstr "이 컴퓨터는 UEFI 모드로 부팅되지 않았습니다"
+
+#: arranque/naranjos-arranque:286
+msgid "Falta el shim:"
+msgstr "shim이 없습니다:"
+
+#: arranque/naranjos-arranque:294
+msgid "arranque propio"
+msgstr "자체 부팅"
+
+#: arranque/naranjos-arranque:295
+msgid "Partición EFI:"
+msgstr "EFI 파티션:"
+
+#: arranque/naranjos-arranque:295
+msgid "solo se escribe en"
+msgstr "쓰기는 여기에만 합니다:"
+
+#: arranque/naranjos-arranque:296
+msgid "Antes se guarda una copia de la EFI entera en"
+msgstr "먼저 EFI 전체의 사본을 저장합니다:"
+
+#: arranque/naranjos-arranque:297 esc/naranjos-utiles:45 fotos/fotos:187
+#: peel/naranjos-peel:709
+msgid "Escribe SI para continuar:"
+msgstr "계속하려면 SI를 입력하세요:"
+
+#: arranque/naranjos-arranque:298 esc/naranjos-complementos:47
+#: esc/naranjos-utiles:45 fotos/fotos:188 peel/naranjos-peel:710
+msgid "Cancelado."
+msgstr "취소되었습니다."
+
+#: arranque/naranjos-arranque:303
+msgid "No pude hacer la copia de la EFI"
+msgstr "EFI 사본을 만들 수 없었습니다"
+
+#: arranque/naranjos-arranque:304
+msgid "Copia de la EFI en"
+msgstr "EFI 사본:"
+
+#: arranque/naranjos-arranque:309
+msgid "No hay sitio en la partición EFI"
+msgstr "EFI 파티션에 공간이 없습니다"
+
+#: arranque/naranjos-arranque:311
+msgid "Destino no permitido:"
+msgstr "허용되지 않는 대상:"
+
+#: arranque/naranjos-arranque:320
+msgid "Lo copiado a la EFI no coincide"
+msgstr "EFI에 복사된 내용이 일치하지 않습니다"
+
+#: arranque/naranjos-arranque:324
+msgid "Arranque de NaranjOS en"
+msgstr "NaranjOS 부팅:"
+
+#: arranque/naranjos-arranque:324 arranque/naranjos-arranque:351
+#: initramfs/naranjos-kernel:97
+msgid "firmado"
+msgstr "서명됨"
+
+#: arranque/naranjos-arranque:324
+msgid "menú"
+msgstr "메뉴"
+
+#: arranque/naranjos-arranque:326
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
+msgstr "다음 단계: 펌웨어에 항목을 만들고 한 번 시험해 보세요 (Ubuntu 또는 efibootmgr 사용)."
+
+#: arranque/naranjos-arranque:339
+msgid "arranque"
+msgstr "부팅"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:107
+msgid "activo"
+msgstr "켜짐"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:169
+msgid "apagado"
+msgstr "꺼짐"
+
+#: arranque/naranjos-arranque:342
+msgid "Modo BIOS (sin UEFI)"
+msgstr "BIOS 모드 (UEFI 아님)"
+
+#: arranque/naranjos-arranque:343
+msgid "Menú:"
+msgstr "메뉴:"
+
+#: arranque/naranjos-arranque:343
+msgid "sin generar"
+msgstr "생성되지 않음"
+
+#: arranque/naranjos-arranque:344
+msgid "Kernels:"
+msgstr "커널:"
+
+#: arranque/naranjos-arranque:345
+msgid "Raíz:"
+msgstr "루트:"
+
+#: arranque/naranjos-arranque:346 fotos/fotos:229
+msgid "Arrancado en la foto"
+msgstr "스냅샷으로 부팅됨"
+
+#: arranque/naranjos-arranque:350 initramfs/naranjos-kernel:98
+msgid "firma sin comprobar"
+msgstr "서명 미확인"
+
+#: arranque/naranjos-arranque:351 initramfs/naranjos-kernel:97
+msgid "SIN firmar"
+msgstr "서명 없음"
+
+#: arranque/naranjos-arranque:353
+msgid "sin instalar"
+msgstr "설치되지 않음"
+
+#: arranque/naranjos-arranque:355
+msgid "con sudo se ve también la partición EFI"
+msgstr "sudo를 쓰면 EFI 파티션도 보입니다"
+
+#: arranque/naranjos-arranque:357
+msgid "Sin entrada NaranjOS en el firmware"
+msgstr "펌웨어에 NaranjOS 항목이 없습니다"
+
+#: arranque/naranjos-arranque:362 gajos/naranjos-huella:20
+#: gajos/naranjos-huella:28 gajos/naranjos-ssh:23 red/naranjos-red:16
+msgid "Hace falta sudo:"
+msgstr "sudo가 필요합니다:"
+
+#: arranque/naranjos-arranque:367
+msgid "ahora"
+msgstr "지금"
+
+#: arranque/naranjos-arranque:368
+msgid "Número del kernel por defecto:"
+msgstr "기본 커널 번호:"
+
+#: arranque/naranjos-arranque:372
+msgid "No existe ese kernel:"
+msgstr "그런 커널이 없습니다:"
+
+#: arranque/naranjos-arranque:376
+msgid "Arrancará por defecto:"
+msgstr "기본으로 부팅할 커널:"
+
+#: arranque/naranjos-arranque.install:4
+msgid "NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):"
+msgstr "NaranjOS: 자체 부팅을 사용하려면 (EFI/naranjos에 서명된 shim + GRUB):"
+
+#: ciber/naranjos-ciber:5
+msgid "kit de ciberseguridad"
+msgstr "사이버 보안 키트"
+
+#: ciber/naranjos-ciber:9
+msgid "descubrir equipos y puertos de una red"
+msgstr "네트워크의 장비와 포트 찾기"
+
+#: ciber/naranjos-ciber:10
+msgid "capturar el tráfico de red en la terminal"
+msgstr "터미널에서 네트워크 트래픽 캡처"
+
+#: ciber/naranjos-ciber:11
+msgid "auditar contraseñas (John the Ripper)"
+msgstr "비밀번호 감사 (John the Ripper)"
+
+#: ciber/naranjos-ciber:12
+msgid "probar contraseñas contra servicios de red"
+msgstr "네트워크 서비스에 비밀번호 시험하기"
+
+#: ciber/naranjos-ciber:13
+msgid "auditar redes WiFi"
+msgstr "WiFi 네트워크 감사"
+
+#: ciber/naranjos-ciber:14
+msgid "buscar rutas y subdominios web"
+msgstr "웹 경로와 하위 도메인 찾기"
+
+#: ciber/naranjos-ciber:15
+msgid "fuzzing web rápido"
+msgstr "빠른 웹 퍼징"
+
+#: ciber/naranjos-ciber:16
+msgid "detectar inyecciones SQL"
+msgstr "SQL 인젝션 탐지"
+
+#: ciber/naranjos-ciber:18
+msgid "Wireshark (gráfico): naranjos-apps → Wireshark"
+msgstr "Wireshark (그래픽): naranjos-apps → Wireshark"
+
+#: ciber/naranjos-ciber:19
+msgid "Úsalo solo en sistemas tuyos o con autorización por escrito."
+msgstr "본인 소유이거나 서면 승인을 받은 시스템에서만 사용하세요."
+
+#: esc/naranjos:12
+msgid "el menú de NaranjOS"
+msgstr "NaranjOS 메뉴"
+
+#: esc/naranjos:13
+msgid "tema, fondo, fuente, transparencia, esquinas, animaciones"
+msgstr "테마, 배경, 글꼴, 투명도, 모서리, 애니메이션"
+
+#: esc/naranjos:14
+msgid "temas de color (pon, modo, crea…)"
+msgstr "색상 테마 (pon, modo, crea…)"
+
+#: esc/naranjos:15
+msgid "elegir fondo con vista previa"
+msgstr "미리 보며 배경 고르기"
+
+#: esc/naranjos:16
+msgid "cambiar la fuente"
+msgstr "글꼴 바꾸기"
+
+#: esc/naranjos:17
+msgid "pantallas, escala, texto, barra, duplicar"
+msgstr "화면, 배율, 글자, 막대, 복제"
+
+#: esc/naranjos:18
+msgid "mosaico, desplazable o escritorio flotante"
+msgstr "타일, 스크롤 또는 떠 있는 데스크톱"
+
+#: esc/naranjos:19
+msgid "el dock y las ventanas minimizadas"
+msgstr "독과 최소화한 창"
+
+#: esc/naranjos:20
+msgid "barras de título en las ventanas flotantes"
+msgstr "떠 있는 창의 제목 표시줄"
+
+#: esc/naranjos:21
+msgid "fondo en movimiento y animación al cambiar de tema"
+msgstr "움직이는 배경과 테마 변경 애니메이션"
+
+#: esc/naranjos:22
+msgid "escribir en chino, japonés y coreano"
+msgstr "중국어, 일본어, 한국어 입력"
+
+#: esc/naranjos:23
+msgid "sincronizar carpetas entre tus equipos (Syncthing)"
+msgstr "컴퓨터 간 폴더 동기화 (Syncthing)"
+
+#: esc/naranjos:24
+msgid "contraseñas (KeePassXC)"
+msgstr "비밀번호 (KeePassXC)"
+
+#: esc/naranjos:25
+msgid "WiFi, ping, velocidad, DNS, compartir por QR"
+msgstr "WiFi, ping, 속도, DNS, QR로 공유"
+
+#: esc/naranjos:26
+msgid "dispositivos Bluetooth"
+msgstr "블루투스 장치"
+
+#: esc/naranjos:27
+msgid "salidas y entradas de sonido"
+msgstr "소리 출력과 입력"
+
+#: esc/naranjos:28
+msgid "perfil de energía con cargador y con batería"
+msgstr "충전기 연결 시와 배터리 사용 시의 전원 프로필"
+
+#: esc/naranjos:29
+msgid "historial, no molestar, acciones"
+msgstr "기록, 방해 금지, 동작"
+
+#: esc/naranjos:30
+msgid "capturas, grabaciones y texto de la pantalla"
+msgstr "화면 캡처, 녹화, 화면의 글자"
+
+#: esc/naranjos:31
+msgid "grabar la cámara o ponerla encima de una grabación"
+msgstr "카메라 녹화 또는 녹화 위에 카메라 얹기"
+
+#: esc/naranjos:32
+msgid "leer un QR de la pantalla o compartir la WiFi"
+msgstr "화면의 QR 읽기 또는 WiFi 공유"
+
+#: esc/naranjos:33
+msgid "recortar un vídeo"
+msgstr "영상 자르기"
+
+#: esc/naranjos:34
+msgid "presentaciones desde un Markdown"
+msgstr "Markdown으로 프레젠테이션 만들기"
+
+#: esc/naranjos:35
+msgid "dictar texto"
+msgstr "음성으로 입력"
+
+#: esc/naranjos:36 esc/naranjos-recuerda:57
+msgid "recordatorios"
+msgstr "알림"
+
+#: esc/naranjos:37
+msgid "reloj mundial"
+msgstr "세계 시계"
+
+#: esc/naranjos:38
+msgid "el tiempo"
+msgstr "날씨"
+
+#: esc/naranjos:39
+msgid "aplicaciones recomendadas y juegos"
+msgstr "추천 앱과 게임"
+
+#: esc/naranjos:40
+msgid "webs como aplicaciones"
+msgstr "웹 앱"
+
+#: esc/naranjos:41
+msgid "asistente de IA local (opcional, sin cuentas)"
+msgstr "로컬 AI 도우미 (선택 사항, 계정 필요 없음)"
+
+#: esc/naranjos:42
+msgid "abrir programas de otro equipo por SSH"
+msgstr "SSH로 다른 컴퓨터의 프로그램 열기"
+
+#: esc/naranjos:43
+msgid "servidor SSH y agente de claves"
+msgstr "SSH 서버와 키 에이전트"
+
+#: esc/naranjos:44
+msgid "complementos (git)"
+msgstr "플러그인 (git)"
+
+#: esc/naranjos:45
+msgid "guardar y recuperar el tamaño de las ventanas"
+msgstr "창 크기 저장 및 복원"
+
+#: esc/naranjos:46
+msgid "test de velocidad de la red o del disco"
+msgstr "네트워크 또는 디스크 속도 테스트"
+
+#: esc/naranjos:47
+msgid "qué ocupa el disco"
+msgstr "디스크 사용량"
+
+#: esc/naranjos:48
+msgid "fotos del sistema para volver atrás"
+msgstr "이전으로 돌아가기 위한 시스템 스냅샷"
+
+#: esc/naranjos:49
+msgid "cortafuegos, AppArmor, antivirus, VPN, USB"
+msgstr "방화벽, AppArmor, 백신, VPN, USB"
+
+#: esc/naranjos:50
+msgid "huella dactilar (si hay lector)"
+msgstr "지문 (리더가 있는 경우)"
+
+#: esc/naranjos:51
+msgid "kernel que arranca por defecto"
+msgstr "기본으로 부팅할 커널"
+
+#: esc/naranjos:52
+msgid "traer lo último de NaranjOS"
+msgstr "NaranjOS 최신 내용 가져오기"
+
+#: esc/naranjos:53
+msgid "los atajos de teclado"
+msgstr "키보드 단축키"
+
+#: esc/naranjos:54
+msgid "el manual"
+msgstr "설명서"
+
+#: esc/naranjos:55
+msgid "versión de NaranjOS y del sistema"
+msgstr "NaranjOS와 시스템 버전"
+
+#: esc/naranjos:59
+msgid "la orden única"
+msgstr "하나의 명령"
+
+#: esc/naranjos:62
+msgid "Con <Tab> se completan las órdenes y sus opciones."
+msgstr "<Tab>으로 명령과 옵션이 자동 완성됩니다."
+
+#: esc/naranjos:77
+msgid "Queda poco espacio en el disco:"
+msgstr "디스크 공간이 얼마 남지 않았습니다:"
+
+#: esc/naranjos:78
+msgid "Libera espacio antes de actualizar (naranjos disco)."
+msgstr "업데이트하기 전에 공간을 확보하세요 (naranjos disco)."
+
+#: esc/naranjos:81
+msgid "No encuentro ~/naranjos-recetas"
+msgstr "~/naranjos-recetas를 찾을 수 없습니다"
+
+#: esc/naranjos:85
+msgid "Recetas al día."
+msgstr "레시피가 최신 상태입니다."
+
+#: esc/naranjos:86
+msgid "Para instalar lo último:"
+msgstr "최신 버전을 설치하려면:"
+
+#: esc/naranjos:103
+msgid "No conozco la orden"
+msgstr "알 수 없는 명령입니다"
+
+#: esc/naranjos-actualizaciones:14
+msgid "Hay novedades de NaranjOS: clic para traerlas"
+msgstr "NaranjOS에 새 소식이 있습니다: 클릭하여 가져오기"
+
+#: esc/naranjos-anchos:19
+msgid "Tamaños guardados"
+msgstr "저장된 크기"
+
+#: esc/naranjos-anchos:19
+msgid "ventanas flotantes"
+msgstr "떠 있는 창"
+
+#: esc/naranjos-apariencia:13 esc/naranjos-apariencia:80
+msgid "Apariencia"
+msgstr "모양"
+
+#: esc/naranjos-apariencia:57 esc/naranjos-menu:46 esc/naranjos-menu:47
+#: temas/naranjos-tema:169 temas/naranjos-tema:244
+msgid "Tema"
+msgstr "테마"
+
+#: esc/naranjos-apariencia:65
+msgid "No encuentro fondos"
+msgstr "배경을 찾을 수 없습니다"
+
+#: esc/naranjos-apariencia:66
+msgid "Fondo"
+msgstr "배경"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:82
+msgid "Tema (con vista previa)"
+msgstr "테마 (미리 보기)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:83
+msgid "Fondo (con vista previa)"
+msgstr "배경 (미리 보기)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:84 esc/naranjos-menu:49
+msgid "Modo claro / oscuro"
+msgstr "밝은 모드 / 어두운 모드"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:85
+#: esc/naranjos-pantalla:98
+msgid "Fuente"
+msgstr "글꼴"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Tamaño del texto y pantallas"
+msgstr "글자 크기와 화면"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Barra: posición y transparencia"
+msgstr "막대: 위치와 투명도"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:87
+msgid "Ventanas: opacas"
+msgstr "창: 불투명"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:88
+msgid "Ventanas: transparentes"
+msgstr "창: 투명"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:89
+msgid "Ventanas: cristal"
+msgstr "창: 유리"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:90
+msgid "Esquinas: las del tema"
+msgstr "모서리: 테마 기본"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:91
+msgid "Esquinas: rectas"
+msgstr "모서리: 각지게"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:92
+msgid "Esquinas: redondas"
+msgstr "모서리: 둥글게"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:93
+msgid "Animaciones: sí"
+msgstr "애니메이션: 켬"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:94
+msgid "Animaciones: no"
+msgstr "애니메이션: 끔"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:95 esc/naranjos-menu:53
+msgid "Dock: mostrar / ocultar"
+msgstr "독: 표시 / 숨김"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:96 esc/naranjos-menu:54
+msgid "Dock: fijar una app"
+msgstr "독: 앱 고정"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:97 esc/naranjos-menu:55
+msgid "Dock: quitar una app"
+msgstr "독: 앱 제거"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:98 esc/naranjos-menu:56
+msgid "Barras de título: sí / no"
+msgstr "제목 표시줄: 켬 / 끔"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:99 esc/naranjos-menu:57
+msgid "Fondo en movimiento: sí / no"
+msgstr "움직이는 배경: 켬 / 끔"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:100 esc/naranjos-menu:58
+msgid "Animación al cambiar de tema: sí / no"
+msgstr "테마 변경 애니메이션: 켬 / 끔"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:101 esc/naranjos-menu:62
+msgid "Modo escritorio (flotante + dock)"
+msgstr "데스크톱 모드 (떠 있는 창 + 독)"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:102 esc/naranjos-menu:63
+msgid "Modo mosaico"
+msgstr "타일 모드"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:103
+msgid "Pantalla de bloqueo"
+msgstr "잠금 화면"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:104 esc/naranjos-menu:51
+msgid "Crear mi tema…"
+msgstr "내 테마 만들기…"
+
+#: esc/naranjos-apps:9
+msgid "notas en Markdown"
+msgstr "Markdown 메모"
+
+#: esc/naranjos-apps:10
+msgid "documentos, hojas de cálculo y presentaciones"
+msgstr "문서, 스프레드시트, 프레젠테이션"
+
+#: esc/naranjos-apps:11
+msgid "documentos compatibles con Microsoft Office"
+msgstr "Microsoft Office 호환 문서"
+
+#: esc/naranjos-apps:12
+msgid "rellenar y firmar PDF"
+msgstr "PDF 작성 및 서명"
+
+#: esc/naranjos-apps:13
+msgid "editor de vídeo"
+msgstr "영상 편집기"
+
+#: esc/naranjos-apps:14
+msgid "grabar y emitir en directo"
+msgstr "녹화 및 실시간 방송"
+
+#: esc/naranjos-apps:15
+msgid "retocar fotos"
+msgstr "사진 보정"
+
+#: esc/naranjos-apps:16
+msgid "dibujo vectorial"
+msgstr "벡터 그래픽"
+
+#: esc/naranjos-apps:17
+msgid "pintura digital"
+msgstr "디지털 페인팅"
+
+#: esc/naranjos-apps:18
+msgid "reproductor de vídeo"
+msgstr "동영상 플레이어"
+
+#: esc/naranjos-apps:19
+msgid "reproductor de vídeo ligero"
+msgstr "가벼운 동영상 플레이어"
+
+#: esc/naranjos-apps:20
+msgid "Calculadora"
+msgstr "계산기"
+
+#: esc/naranjos-apps:20
+msgid "calculadora"
+msgstr "계산기"
+
+#: esc/naranjos-apps:21
+msgid "pasar ficheros al móvil sin cables"
+msgstr "케이블 없이 휴대폰으로 파일 보내기"
+
+#: esc/naranjos-apps:22
+msgid "mensajería cifrada"
+msgstr "암호화 메신저"
+
+#: esc/naranjos-apps:23
+msgid "contraseñas: una base cifrada en tu disco, sin cuentas"
+msgstr "비밀번호: 계정 없이 디스크에 저장되는 암호화 데이터베이스"
+
+#: esc/naranjos-apps:24
+msgid "escribir en Markdown sin distracciones"
+msgstr "방해 없이 Markdown으로 글쓰기"
+
+#: esc/naranjos-apps:25
+msgid "Uso del disco"
+msgstr "디스크 사용량"
+
+#: esc/naranjos-apps:25
+msgid "mapa de qué ocupa el disco"
+msgstr "디스크 사용량 지도"
+
+#: esc/naranjos-apps:26 esc/naranjos-camara:18 esc/naranjos-camara:20
+#: esc/naranjos-camara:21 esc/naranjos-camara:26 esc/naranjos-camara:33
+msgid "Cámara"
+msgstr "카메라"
+
+#: esc/naranjos-apps:26
+msgid "fotos y vídeos con la cámara"
+msgstr "카메라로 사진과 영상 찍기"
+
+#: esc/naranjos-apps:27
+msgid "escritorio remoto (RDP, VNC, SSH)"
+msgstr "원격 데스크톱 (RDP, VNC, SSH)"
+
+#: esc/naranjos-apps:28
+msgid "jugar en streaming desde otro PC (Sunshine)"
+msgstr "다른 PC에서 스트리밍으로 게임하기 (Sunshine)"
+
+#: esc/naranjos-apps:29
+msgid "consolas clásicas"
+msgstr "클래식 게임기"
+
+#: esc/naranjos-apps:30
+msgid "juegos de Battle.net y otros"
+msgstr "Battle.net 및 기타 게임"
+
+#: esc/naranjos-apps:31
+msgid "juegos de Epic y GOG"
+msgstr "Epic 및 GOG 게임"
+
+#: esc/naranjos-apps:32
+msgid "mensajería"
+msgstr "메신저"
+
+#: esc/naranjos-apps:33
+msgid "chat y voz"
+msgstr "채팅과 음성"
+
+#: esc/naranjos-apps:34
+msgid "música"
+msgstr "음악"
+
+#: esc/naranjos-apps:35
+msgid "juegos"
+msgstr "게임"
+
+#: esc/naranjos-apps:36
+msgid "máquinas virtuales (también Windows)"
+msgstr "가상 머신 (Windows 포함)"
+
+#: esc/naranjos-apps:37
+msgid "editor de código"
+msgstr "코드 편집기"
+
+#: esc/naranjos-apps:38
+msgid "editor de código libre"
+msgstr "자유 소프트웨어 코드 편집기"
+
+#: esc/naranjos-apps:39
+msgid "analizar el tráfico de red"
+msgstr "네트워크 트래픽 분석"
+
+#: esc/naranjos-apps:40
+msgid "navegador (lo usan las web apps)"
+msgstr "브라우저 (웹 앱이 사용합니다)"
+
+#: esc/naranjos-apps:54 esc/naranjos-menu:115
+msgid "Apps recomendadas"
+msgstr "추천 앱"
+
+#: esc/naranjos-apps:58 esc/naranjos-apps:60 esc/naranjos-menu:14
+#: esc/naranjos-qr:19 esc/naranjos-red-panel:8 esc/naranjos-tui:8
+#: esc/naranjos-tui:9 esc/naranjos-tui:10 idiomas/naranjos-idioma:124
+#: idiomas/naranjos-idioma:132
+msgid "Pulsa una tecla para cerrar…"
+msgstr "아무 키나 누르면 닫힙니다…"
+
+#: esc/naranjos-apps:60
+msgid "Instalada:"
+msgstr "설치됨:"
+
+#: esc/naranjos-atajos:5
+msgid "Atajos"
+msgstr "단축키"
+
+#: esc/naranjos-ayuda:5 esc/naranjos-menu:138
+msgid "Manual de NaranjOS"
+msgstr "NaranjOS 설명서"
+
+#: esc/naranjos-camara:18
+msgid "Grabación guardada en"
+msgstr "녹화가 저장된 위치:"
+
+#: esc/naranjos-camara:21
+msgid "camara"
+msgstr "camara"
+
+#: esc/naranjos-camara:26
+msgid "Grabando… (Super + Ctrl + M para parar)"
+msgstr "녹화 중… (중지하려면 Super + Ctrl + M)"
+
+#: esc/naranjos-camara:33
+msgid "Para la ventanita de la cámara instala «Cámara» desde las apps recomendadas (Super + Mayús + A)."
+msgstr "카메라 작은 창을 쓰려면 추천 앱에서 「카메라」를 설치하세요 (Super + Shift + A)."
+
+#: esc/naranjos-captura:15 esc/naranjos-carpetas:11
+msgid "Imágenes"
+msgstr "이미지"
+
+#: esc/naranjos-captura:16 esc/naranjos-menu:153
+msgid "Capturas"
+msgstr "캡처"
+
+#: esc/naranjos-captura:17
+msgid "captura"
+msgstr "captura"
+
+#: esc/naranjos-captura:23
+msgid "Abrir"
+msgstr "열기"
+
+#: esc/naranjos-captura:23
+msgid "Editar"
+msgstr "편집"
+
+#: esc/naranjos-captura:23
+msgid "Captura guardada"
+msgstr "캡처가 저장되었습니다"
+
+#: esc/naranjos-captura:24
+msgid "también está en el portapapeles"
+msgstr "클립보드에도 있습니다"
+
+#: esc/naranjos-captura:33
+msgid "Grabación guardada"
+msgstr "녹화가 저장되었습니다"
+
+#: esc/naranjos-captura:36
+msgid "Falta wf-recorder"
+msgstr "wf-recorder가 없습니다"
+
+#: esc/naranjos-captura:37 esc/naranjos-carpetas:12
+msgid "Vídeos"
+msgstr "동영상"
+
+#: esc/naranjos-captura:38
+msgid "Grabaciones"
+msgstr "녹화"
+
+#: esc/naranjos-captura:39
+msgid "grabacion"
+msgstr "grabacion"
+
+#: esc/naranjos-captura:44
+msgid "Grabando la pantalla"
+msgstr "화면을 녹화하는 중"
+
+#: esc/naranjos-captura:44
+msgid "Para parar: la misma tecla otra vez (o el punto rojo de la barra)"
+msgstr "중지하려면 같은 키를 다시 누르세요 (또는 막대의 빨간 점)"
+
+#: esc/naranjos-captura:51
+msgid "Falta tesseract"
+msgstr "tesseract가 없습니다"
+
+#: esc/naranjos-captura:58
+msgid "Texto copiado"
+msgstr "텍스트를 복사했습니다"
+
+#: esc/naranjos-captura:60
+msgid "No he encontrado texto en esa zona"
+msgstr "그 영역에서 텍스트를 찾지 못했습니다"
+
+#: esc/naranjos-captura:66
+msgid "Grabando la pantalla: clic para parar"
+msgstr "화면 녹화 중: 클릭하면 중지"
+
+#: esc/naranjos-captura:75 esc/naranjos-disposicion:19 esc/naranjos-noche:111
+#: esc/naranjos-pantalla:76 esc/naranjos-portapapeles:54
+#: esc/naranjos-recuerda:87 esc/naranjos-tui:12 esc/naranjos-utiles:18
+#: esc/naranjos-utiles:25 esc/naranjos-utiles:30 esc/naranjos-utiles:34
+#: esc/naranjos-utiles:50 esc/naranjos-utiles:55 esc/naranjos-webapp:22
+#: idiomas/naranjos-idioma:100 peel/naranjos-peel:185 peel/naranjos-peel:194
+#: peel/naranjos-peel:234 peel/naranjos-peel:276 peel/naranjos-peel:325
+#: peel/naranjos-peel:499 peel/naranjos-peel:519 peel/naranjos-peel:544
+#: peel/naranjos-peel:676 peel/naranjos-peel:692 peel/naranjos-peel:728
+#: peel/naranjos-peel:869 peel/naranjos-peel:912 peel/naranjos-peel:933
+#: peel/naranjos-peel:962 peel/naranjos-peel:1016 peel/naranjos-peel:1042
+#: peel/naranjos-peel:1082 red/naranjos-red:77 temas/naranjos-tema:214 zumo:24
+msgid "Uso:"
+msgstr "사용법:"
+
+#: esc/naranjos-carpetas:11
+msgid "Descargas"
+msgstr "다운로드"
+
+#: esc/naranjos-carpetas:11
+msgid "Documentos"
+msgstr "문서"
+
+#: esc/naranjos-carpetas:12
+msgid "Música"
+msgstr "음악"
+
+#: esc/naranjos-complementos:30
+msgid "complementos"
+msgstr "플러그인"
+
+#: esc/naranjos-complementos:35
+msgid "Ninguno. Añade uno con: naranjos-complementos instala <url-git>"
+msgstr "없음. 다음으로 추가하세요: naranjos-complementos instala <url-git>"
+
+#: esc/naranjos-complementos:40
+msgid "Dime la dirección git del complemento"
+msgstr "플러그인의 git 주소를 알려 주세요"
+
+#: esc/naranjos-complementos:42
+msgid "Ya tienes «%s»"
+msgstr "이미 「%s」이(가) 있습니다"
+
+#: esc/naranjos-complementos:43
+msgid "No pude bajarlo"
+msgstr "내려받을 수 없었습니다"
+
+#: esc/naranjos-complementos:44
+msgid "Esto es lo que trae (revísalo: se ejecutará con tu usuario):"
+msgstr "내용은 다음과 같습니다 (확인하세요: 사용자 권한으로 실행됩니다):"
+
+#: esc/naranjos-complementos:46
+msgid "Escribe SI para activarlo:"
+msgstr "활성화하려면 SI를 입력하세요:"
+
+#: esc/naranjos-complementos:49
+msgid "Complemento activo:"
+msgstr "활성화된 플러그인:"
+
+#: esc/naranjos-complementos:53
+msgid "No tienes ese complemento"
+msgstr "그런 플러그인이 없습니다"
+
+#: esc/naranjos-complementos:55
+msgid "Complemento quitado:"
+msgstr "제거된 플러그인:"
+
+#: esc/naranjos-contrasenas:7
+msgid "Instalando KeePassXC (Flathub)…"
+msgstr "KeePassXC를 설치하는 중 (Flathub)…"
+
+#: esc/naranjos-contrasenas:10
+msgid "No pude instalarlo: mira naranjos-apps"
+msgstr "설치할 수 없었습니다: naranjos-apps를 확인하세요"
+
+#: esc/naranjos-cuelgues:21
+msgid "Ver por qué"
+msgstr "이유 보기"
+
+#: esc/naranjos-cuelgues:21
+msgid "No avisar más de este"
+msgstr "이 알림은 더 이상 표시하지 않기"
+
+#: esc/naranjos-cuelgues:22
+msgid "Se ha cerrado de golpe"
+msgstr "갑자기 종료되었습니다"
+
+#: esc/naranjos-cuelgues:22
+msgid "El programa ha fallado. NaranjOS ha guardado el informe."
+msgstr "프로그램이 실패했습니다. NaranjOS가 보고서를 저장했습니다."
+
+#: esc/naranjos-despierto:11
+msgid "Despierto: no se bloquea ni se apaga la pantalla (clic para volver a lo normal)"
+msgstr "깨어 있음: 화면이 잠기거나 꺼지지 않습니다 (클릭하면 원래대로)"
+
+#: esc/naranjos-despierto:15
+msgid "Inactividad normal"
+msgstr "보통 대기 상태"
+
+#: esc/naranjos-despierto:15
+msgid "Se vuelve a bloquear y apagar la pantalla cuando no lo uses"
+msgstr "사용하지 않으면 화면이 다시 잠기고 꺼집니다"
+
+#: esc/naranjos-despierto:17
+msgid "Mantener despierto"
+msgstr "깨어 있게 유지"
+
+#: esc/naranjos-despierto:17
+msgid "Ni bloqueo ni pantalla apagada hasta que lo vuelvas a pulsar"
+msgstr "다시 누를 때까지 화면이 잠기거나 꺼지지 않습니다"
+
+#: esc/naranjos-dictado:14
+msgid "Escuchando: pulsa Super + Ctrl + D para terminar"
+msgstr "듣는 중: 끝내려면 Super + Ctrl + D를 누르세요"
+
+#: esc/naranjos-dictado:21
+msgid "No se ha grabado nada"
+msgstr "녹음된 것이 없습니다"
+
+#: esc/naranjos-dictado:22
+msgid "Pasando la voz a texto…"
+msgstr "음성을 텍스트로 바꾸는 중…"
+
+#: esc/naranjos-dictado:26
+msgid "No he entendido nada"
+msgstr "아무것도 알아듣지 못했습니다"
+
+#: esc/naranjos-dictado:32
+msgid "Falta el dictado (whisper.cpp)"
+msgstr "받아쓰기(whisper.cpp)가 없습니다"
+
+#: esc/naranjos-dictado:37
+msgid "Te escucho…"
+msgstr "듣고 있습니다…"
+
+#: esc/naranjos-dictado:37
+msgid "Habla y pulsa Super + Ctrl + D otra vez para terminar"
+msgstr "말씀하신 뒤 Super + Ctrl + D를 다시 눌러 끝내세요"
+
+#: esc/naranjos-disposicion:9
+msgid "Mosaico"
+msgstr "타일"
+
+#: esc/naranjos-disposicion:9
+msgid "Desplazable"
+msgstr "스크롤"
+
+#: esc/naranjos-disposicion:9
+msgid "Flotante"
+msgstr "떠 있는 창"
+
+#: esc/naranjos-disposicion:11
+msgid "Disposición"
+msgstr "배치"
+
+#: esc/naranjos-disposicion:16 esc/naranjos-disposicion:18
+msgid "Modo escritorio"
+msgstr "데스크톱 모드"
+
+#: esc/naranjos-disposicion:16
+msgid "Ventanas flotantes y dock. Para volver: naranjos disposicion escritorio apaga"
+msgstr "떠 있는 창과 독. 되돌리려면: naranjos disposicion escritorio apaga"
+
+#: esc/naranjos-disposicion:18
+msgid "Desactivado: vuelve el mosaico"
+msgstr "꺼짐: 타일 모드로 돌아갑니다"
+
+#: esc/naranjos-dock:32
+msgid "Menú de NaranjOS"
+msgstr "NaranjOS 메뉴"
+
+#: esc/naranjos-dock:32
+msgid "Clic: abrir · clic derecho: quitar del dock"
+msgstr "클릭: 열기 · 오른쪽 클릭: 독에서 제거"
+
+#: esc/naranjos-dock:121
+msgid "Dock"
+msgstr "독"
+
+#: esc/naranjos-dock:121
+msgid "No encuentro la app"
+msgstr "앱을 찾을 수 없습니다"
+
+#: esc/naranjos-dock:151
+msgid "Fijar en el dock"
+msgstr "독에 고정"
+
+#: esc/naranjos-dock:161
+msgid "Quitar del dock"
+msgstr "독에서 제거"
+
+#: esc/naranjos-dock:175 esc/naranjos-dock:176
+msgid "Minimizadas"
+msgstr "최소화됨"
+
+#: esc/naranjos-dock:176
+msgid "No hay ventanas minimizadas"
+msgstr "최소화한 창이 없습니다"
+
+#: esc/naranjos-emoji:8
+msgid "Faltan los datos de emojis"
+msgstr "이모지 데이터가 없습니다"
+
+#: esc/naranjos-emoji:15
+msgid "Emoji"
+msgstr "이모지"
+
+#: esc/naranjos-escritorio.install:4
+msgid "NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión"
+msgstr "NaranjOS: 데스크톱이 설치되었습니다. 각 사용자는 로그인할 때 자기 설정을 받습니다"
+
+#: esc/naranjos-escritorio.install:5
+msgid "(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda"
+msgstr "(또는 바로 지금: naranjos-config-usuario). 설명서: naranjos-ayuda"
+
+#: esc/naranjos-escritorio.install:19
+msgid "NaranjOS: escritorio de %s recargado"
+msgstr "NaranjOS: %s의 데스크톱을 다시 불러왔습니다"
+
+#: esc/naranjos-escritorio.install:21
+msgid "NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R"
+msgstr "NaranjOS: %s의 데스크톱을 다시 불러올 수 없었습니다. Super + Shift + R로 직접 하세요"
+
+#: esc/naranjos-ia:18
+msgid "Ya está instalado"
+msgstr "이미 설치되어 있습니다"
+
+#: esc/naranjos-ia:19
+msgid "Se descargará Ollama (unos 1-2 GB, con soporte para tu gráfica NVIDIA) en:"
+msgstr "Ollama를 내려받습니다 (약 1-2 GB, NVIDIA 그래픽 지원 포함). 위치:"
+
+#: esc/naranjos-ia:20 esc/naranjos-ia:47
+msgid "Escribe SI para seguir:"
+msgstr "계속하려면 SI를 입력하세요:"
+
+#: esc/naranjos-ia:24 esc/naranjos-ia:51
+msgid "La descarga no coincide con su suma: no se instala"
+msgstr "다운로드가 체크섬과 일치하지 않습니다: 설치하지 않습니다"
+
+#: esc/naranjos-ia:29 esc/naranjos-ia:49 esc/naranjos-ia:53
+msgid "No pude descargarlo"
+msgstr "내려받을 수 없었습니다"
+
+#: esc/naranjos-ia:33
+msgid "Instalado. Ahora baja un modelo:"
+msgstr "설치되었습니다. 이제 모델을 내려받으세요:"
+
+#: esc/naranjos-ia:36 esc/naranjos-ia:81
+msgid "Primero: naranjos-ia instala"
+msgstr "먼저: naranjos-ia instala"
+
+#: esc/naranjos-ia:38
+msgid "equilibrado (8 GB de gráfica)"
+msgstr "균형형 (그래픽 메모리 8 GB)"
+
+#: esc/naranjos-ia:38
+msgid "rápido y ligero"
+msgstr "빠르고 가벼움"
+
+#: esc/naranjos-ia:38
+msgid "bueno con imágenes"
+msgstr "이미지에 강함"
+
+#: esc/naranjos-ia:38
+msgid "programar"
+msgstr "프로그래밍"
+
+#: esc/naranjos-ia:38
+msgid "Modelo"
+msgstr "모델"
+
+#: esc/naranjos-ia:44
+msgid "Primero: naranjos-ia instala (y un modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+msgstr "먼저: naranjos-ia instala (그리고 모델: naranjos-ia modelo qwen2.5-coder:7b)"
+
+#: esc/naranjos-ia:46
+msgid "Se descargará opencode"
+msgstr "opencode를 내려받습니다"
+
+#: esc/naranjos-ia:46
+msgid "en:"
+msgstr "위치:"
+
+#: esc/naranjos-ia:70
+msgid "Listo. En la carpeta de tu proyecto:"
+msgstr "완료되었습니다. 프로젝트 폴더에서:"
+
+#: esc/naranjos-ia:71
+msgid "opencode quitado (tu configuración sigue en ~/.config/opencode)"
+msgstr "opencode를 제거했습니다 (설정은 ~/.config/opencode에 남아 있습니다)"
+
+#: esc/naranjos-ia:72
+msgid "Primero: naranjos-ia agente instala"
+msgstr "먼저: naranjos-ia agente instala"
+
+#: esc/naranjos-ia:82
+msgid "Baja antes un modelo: naranjos-ia modelo"
+msgstr "먼저 모델을 내려받으세요: naranjos-ia modelo"
+
+#: esc/naranjos-ia:85
+msgid "IA local instalada"
+msgstr "로컬 AI가 설치되었습니다"
+
+#: esc/naranjos-ia:86
+msgid "No está instalada (es opcional): naranjos-ia instala"
+msgstr "설치되어 있지 않습니다 (선택 사항): naranjos-ia instala"
+
+#: esc/naranjos-ia:88
+msgid "Se borrarán Ollama y tus modelos. Escribe SI:"
+msgstr "Ollama와 모델이 삭제됩니다. SI를 입력하세요:"
+
+#: esc/naranjos-ia:90
+msgid "IA local quitada"
+msgstr "로컬 AI가 제거되었습니다"
+
+#: esc/naranjos-inicio:24
+msgid "Dime el usuario:"
+msgstr "사용자 이름을 알려 주세요:"
+
+#: esc/naranjos-inicio:25
+msgid "No encuentro"
+msgstr "찾을 수 없습니다"
+
+#: esc/naranjos-inicio:28 esc/naranjos-inicio:33
+msgid "Inicio bonito para"
+msgstr "예쁜 로그인 화면:"
+
+#: esc/naranjos-inicio:31 esc/naranjos-inicio:34
+msgid "Inicio clásico (elegir usuario en texto)"
+msgstr "클래식 로그인 (텍스트로 사용자 선택)"
+
+#: esc/naranjos-llave:15
+msgid "Hazlo con tu usuario, sin sudo"
+msgstr "sudo 없이 본인 사용자로 하세요"
+
+#: esc/naranjos-llave:16
+msgid "Falta pam-u2f"
+msgstr "pam-u2f가 없습니다"
+
+#: esc/naranjos-llave:19
+msgid "Toca la llave cuando parpadee…"
+msgstr "키가 깜박이면 터치하세요…"
+
+#: esc/naranjos-llave:20 esc/naranjos-llave:21
+msgid "No pude leer la llave"
+msgstr "키를 읽을 수 없었습니다"
+
+#: esc/naranjos-llave:22
+msgid "Llave registrada. Para usarla: sudo naranjos-llave activa"
+msgstr "키가 등록되었습니다. 사용하려면: sudo naranjos-llave activa"
+
+#: esc/naranjos-llave:33
+msgid "La llave ya sirve para sudo y para desbloquear la pantalla"
+msgstr "이제 키로 sudo와 화면 잠금 해제를 할 수 있습니다"
+
+#: esc/naranjos-llave:38
+msgid "Vuelve a pedirse solo la contraseña"
+msgstr "다시 비밀번호만 묻습니다"
+
+#: esc/naranjos-llave:41
+msgid "llave de seguridad"
+msgstr "보안 키"
+
+#: esc/naranjos-llave:44
+msgid "llave registrada"
+msgstr "키 등록됨"
+
+#: esc/naranjos-llave:44
+msgid "sin llave (naranjos-llave registra)"
+msgstr "키 없음 (naranjos-llave registra)"
+
+#: esc/naranjos-llave:45
+msgid "activa en sudo y bloqueo"
+msgstr "sudo와 잠금에서 활성화됨"
+
+#: esc/naranjos-llave:45
+msgid "sin activar"
+msgstr "활성화되지 않음"
+
+#: esc/naranjos-menu:50
+msgid "Siguiente fondo"
+msgstr "다음 배경"
+
+#: esc/naranjos-menu:52
+msgid "Apariencia (todo)"
+msgstr "모양 (전체)"
+
+#: esc/naranjos-menu:59
+msgid "Escritura: chino, japonés, coreano"
+msgstr "입력: 중국어, 일본어, 한국어"
+
+#: esc/naranjos-menu:60
+msgid "Contraseñas (KeePassXC)"
+msgstr "비밀번호 (KeePassXC)"
+
+#: esc/naranjos-menu:61
+msgid "Sincronizar carpetas (Syncthing)"
+msgstr "폴더 동기화 (Syncthing)"
+
+#: esc/naranjos-menu:64 esc/naranjos-noche:82 esc/naranjos-noche:88
+msgid "Luz nocturna"
+msgstr "야간 조명"
+
+#: esc/naranjos-menu:65
+msgid "Mostrar / ocultar la barra"
+msgstr "막대 표시 / 숨김"
+
+#: esc/naranjos-menu:66
+msgid "Pantalla, texto y barra"
+msgstr "화면, 글자, 막대"
+
+#: esc/naranjos-menu:67
+msgid "Temas en VS Code"
+msgstr "VS Code 테마"
+
+#: esc/naranjos-menu:68
+msgid "Restablecer una configuración"
+msgstr "설정 초기화"
+
+#: esc/naranjos-menu:73 esc/naranjos-tui:7
+msgid "Sonido"
+msgstr "소리"
+
+#: esc/naranjos-menu:74
+msgid "Energía (cargador / batería)"
+msgstr "전원 (충전기 / 배터리)"
+
+#: esc/naranjos-menu:75
+msgid "Avisos: no molestar, historial"
+msgstr "알림: 방해 금지, 기록"
+
+#: esc/naranjos-menu:76 esc/naranjos-reloj:19
+msgid "Reloj mundial"
+msgstr "세계 시계"
+
+#: esc/naranjos-menu:77
+msgid "Huella dactilar"
+msgstr "지문"
+
+#: esc/naranjos-menu:77
+msgid "Huella"
+msgstr "지문"
+
+#: esc/naranjos-menu:78 esc/naranjos-tui:11 idiomas/naranjos-idioma:117
+#: idiomas/naranjos-idioma:124
+msgid "Idioma"
+msgstr "언어"
+
+#: esc/naranjos-menu:79
+msgid "El tiempo: elegir ciudad"
+msgstr "날씨: 도시 선택"
+
+#: esc/naranjos-menu:80
+msgid "Llave de seguridad (FIDO2)"
+msgstr "보안 키 (FIDO2)"
+
+#: esc/naranjos-menu:80
+msgid "Llave"
+msgstr "키"
+
+#: esc/naranjos-menu:81
+msgid "Mi configuración de Hyprland (avanzado)"
+msgstr "내 Hyprland 설정 (고급)"
+
+#: esc/naranjos-menu:84
+msgid "Estado de la seguridad"
+msgstr "보안 상태"
+
+#: esc/naranjos-menu:85
+msgid "VPN: conectar / desconectar"
+msgstr "VPN: 연결 / 해제"
+
+#: esc/naranjos-menu:86
+msgid "Permitir un USB bloqueado"
+msgstr "차단된 USB 허용"
+
+#: esc/naranjos-menu:87
+msgid "Vaciar la cuarentena del antivirus"
+msgstr "백신 격리 보관함 비우기"
+
+#: esc/naranjos-menu:87
+msgid "Cuarentena"
+msgstr "격리 보관함"
+
+#: esc/naranjos-menu:90
+msgid "Tailscale (red entre tus equipos)"
+msgstr "Tailscale (내 컴퓨터끼리의 네트워크)"
+
+#: esc/naranjos-menu:91
+msgid "Inicio: bonito (bloqueado) / clásico"
+msgstr "로그인: 예쁜 화면 (잠금) / 클래식"
+
+#: esc/naranjos-menu:91
+msgid "Inicio"
+msgstr "로그인"
+
+#: esc/naranjos-menu:92
+msgid "Actualizar NaranjOS"
+msgstr "NaranjOS 업데이트"
+
+#: esc/naranjos-menu:92 esc/naranjos-menu:96
+msgid "Actualizar"
+msgstr "업데이트"
+
+#: esc/naranjos-menu:93
+msgid "Fotos del sistema"
+msgstr "시스템 스냅샷"
+
+#: esc/naranjos-menu:93 esc/naranjos-menu:94
+msgid "Fotos"
+msgstr "스냅샷"
+
+#: esc/naranjos-menu:94
+msgid "Hacer una foto del sistema ahora"
+msgstr "지금 시스템 스냅샷 만들기"
+
+#: esc/naranjos-menu:94
+msgid "desde el menú"
+msgstr "메뉴에서"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar paquetes que sobran"
+msgstr "남는 패키지 정리"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar"
+msgstr "정리"
+
+#: esc/naranjos-menu:96
+msgid "Traer lo último de NaranjOS"
+msgstr "NaranjOS 최신 내용 가져오기"
+
+#: esc/naranjos-menu:97
+msgid "Qué ocupa el disco"
+msgstr "디스크 사용량"
+
+#: esc/naranjos-menu:97
+msgid "Disco"
+msgstr "디스크"
+
+#: esc/naranjos-menu:98 gajos/naranjos-velocidad:20
+msgid "Velocidad del disco"
+msgstr "디스크 속도"
+
+#: esc/naranjos-menu:98 esc/naranjos-menu:99 esc/naranjos-red-panel:102
+msgid "Velocidad"
+msgstr "속도"
+
+#: esc/naranjos-menu:99 gajos/naranjos-velocidad:11
+msgid "Velocidad de la red"
+msgstr "네트워크 속도"
+
+#: esc/naranjos-menu:100
+msgid "Servidor SSH (solo con clave)"
+msgstr "SSH 서버 (키로만 접속)"
+
+#: esc/naranjos-menu:101
+msgid "Agente de claves SSH"
+msgstr "SSH 키 에이전트"
+
+#: esc/naranjos-menu:102
+msgid "Programas de otro equipo (SSH)"
+msgstr "다른 컴퓨터의 프로그램 (SSH)"
+
+#: esc/naranjos-menu:103
+msgid "Kernel por defecto"
+msgstr "기본 커널"
+
+#: esc/naranjos-menu:104
+msgid "IA local (opcional, sin cuentas)"
+msgstr "로컬 AI (선택 사항, 계정 필요 없음)"
+
+#: esc/naranjos-menu:104
+msgid "IA local"
+msgstr "로컬 AI"
+
+#: esc/naranjos-menu:105
+msgid "Agente de IA para programar (opencode, local)"
+msgstr "프로그래밍용 AI 에이전트 (opencode, 로컬)"
+
+#: esc/naranjos-menu:108 esc/naranjos-portapapeles:43
+#: esc/naranjos-portapapeles:44
+msgid "Portapapeles"
+msgstr "클립보드"
+
+#: esc/naranjos-menu:109
+msgid "Emojis"
+msgstr "이모지"
+
+#: esc/naranjos-menu:110
+msgid "Dictar (voz a texto)"
+msgstr "받아쓰기 (음성을 텍스트로)"
+
+#: esc/naranjos-menu:111
+msgid "Nuevo recordatorio"
+msgstr "새 알림"
+
+#: esc/naranjos-menu:112
+msgid "Mis recordatorios"
+msgstr "내 알림"
+
+#: esc/naranjos-menu:112
+msgid "Recordatorios"
+msgstr "알림"
+
+#: esc/naranjos-menu:113
+msgid "Nueva web app"
+msgstr "새 웹 앱"
+
+#: esc/naranjos-menu:114
+msgid "Complementos"
+msgstr "플러그인"
+
+#: esc/naranjos-menu:116
+msgid "Juegos: Steam, RetroArch, Lutris, Heroic"
+msgstr "게임: Steam, RetroArch, Lutris, Heroic"
+
+#: esc/naranjos-menu:116
+msgid "Juegos"
+msgstr "게임"
+
+#: esc/naranjos-menu:117
+msgid "Webs de servicios (Microsoft 365, Slack…)"
+msgstr "서비스 웹사이트 (Microsoft 365, Slack…)"
+
+#: esc/naranjos-menu:118
+msgid "Presentación desde un Markdown"
+msgstr "Markdown으로 프레젠테이션 만들기"
+
+#: esc/naranjos-menu:118
+msgid "Presentación"
+msgstr "프레젠테이션"
+
+#: esc/naranjos-menu:118
+msgid "Fichero .md:"
+msgstr ".md 파일:"
+
+#: esc/naranjos-menu:119
+msgid "Recortar un vídeo"
+msgstr "영상 자르기"
+
+#: esc/naranjos-menu:121
+msgid "Mantener despierto (sí / no)"
+msgstr "깨어 있게 유지 (켬 / 끔)"
+
+#: esc/naranjos-menu:122
+msgid "Salvapantallas"
+msgstr "화면 보호기"
+
+#: esc/naranjos-menu:123
+msgid "Contenedores (lazydocker)"
+msgstr "컨테이너 (lazydocker)"
+
+#: esc/naranjos-menu:124
+msgid "Git (lazygit)"
+msgstr "Git (lazygit)"
+
+#: esc/naranjos-menu:127
+msgid "Captura de una zona"
+msgstr "영역 캡처"
+
+#: esc/naranjos-menu:128
+msgid "Captura de la pantalla"
+msgstr "화면 캡처"
+
+#: esc/naranjos-menu:129
+msgid "Grabar una zona (otra vez: parar)"
+msgstr "영역 녹화 (다시 누르면 중지)"
+
+#: esc/naranjos-menu:130
+msgid "Grabar la pantalla (otra vez: parar)"
+msgstr "화면 녹화 (다시 누르면 중지)"
+
+#: esc/naranjos-menu:131
+msgid "Copiar el texto de una zona"
+msgstr "영역의 텍스트 복사"
+
+#: esc/naranjos-menu:132
+msgid "Leer un QR de la pantalla"
+msgstr "화면의 QR 읽기"
+
+#: esc/naranjos-menu:133
+msgid "Grabar la cámara (otra vez: parar)"
+msgstr "카메라 녹화 (다시 누르면 중지)"
+
+#: esc/naranjos-menu:134
+msgid "La cámara encima de todo"
+msgstr "카메라를 맨 위에 표시"
+
+#: esc/naranjos-menu:137
+msgid "Atajos de teclado"
+msgstr "키보드 단축키"
+
+#: esc/naranjos-menu:141 esc/naranjos-sistema:5
+msgid "Bloquear"
+msgstr "잠금"
+
+#: esc/naranjos-menu:142 esc/naranjos-sistema:5
+msgid "Cerrar sesión"
+msgstr "로그아웃"
+
+#: esc/naranjos-menu:143 esc/naranjos-sistema:5
+msgid "Suspender"
+msgstr "절전"
+
+#: esc/naranjos-menu:151
+msgid "Aplicaciones"
+msgstr "응용 프로그램"
+
+#: esc/naranjos-menu:151
+msgid "Utilidades"
+msgstr "유틸리티"
+
+#: esc/naranjos-menu:151
+msgid "Aspecto"
+msgstr "모양"
+
+#: esc/naranjos-menu:152
+msgid "Ajustes"
+msgstr "설정"
+
+#: esc/naranjos-menu:152 esc/naranjos-tui:8
+msgid "Seguridad"
+msgstr "보안"
+
+#: esc/naranjos-menu:153
+msgid "Sistema"
+msgstr "시스템"
+
+#: esc/naranjos-menu:154
+msgid "Ayuda"
+msgstr "도움말"
+
+#: esc/naranjos-menu:154 gajos/naranjos-energia:42 gajos/naranjos-energia:44
+#: gajos/naranjos-energia:45
+msgid "Energía"
+msgstr "전원"
+
+#: esc/naranjos-menu:160
+msgid "Nombre del tema"
+msgstr "테마 이름"
+
+#: esc/naranjos-menu:161
+msgid "naranja"
+msgstr "주황"
+
+#: esc/naranjos-menu:161
+msgid "violeta"
+msgstr "보라"
+
+#: esc/naranjos-menu:161
+msgid "turquesa"
+msgstr "청록"
+
+#: esc/naranjos-menu:161
+msgid "frambuesa"
+msgstr "라즈베리"
+
+#: esc/naranjos-menu:161
+msgid "pizarra"
+msgstr "슬레이트"
+
+#: esc/naranjos-menu:162
+msgid "Color (o escribe uno, p. ej. 3d9bff)"
+msgstr "색상 (또는 직접 입력, 예: 3d9bff)"
+
+#: esc/naranjos-menu:163 temas/naranjos-tema:218
+msgid "No pude crear el tema"
+msgstr "테마를 만들 수 없었습니다"
+
+#: esc/naranjos-menu:178
+msgid "Volver"
+msgstr "뒤로"
+
+#: esc/naranjos-navegador:7
+msgid "Firefox no está instalado"
+msgstr "Firefox가 설치되어 있지 않습니다"
+
+#: esc/naranjos-navegador:7
+msgid "En una terminal:"
+msgstr "터미널에서:"
+
+#: esc/naranjos-noche:65
+msgid "automática"
+msgstr "자동"
+
+#: esc/naranjos-noche:66
+msgid "encendida"
+msgstr "켜짐"
+
+#: esc/naranjos-noche:67 peel/naranjos-peel:584
+msgid "apagada"
+msgstr "꺼짐"
+
+#: esc/naranjos-noche:72
+msgid "luz nocturna"
+msgstr "야간 조명"
+
+#: esc/naranjos-noche:73
+msgid "Modo:"
+msgstr "모드:"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz cálida"
+msgstr "지금: 따뜻한 조명"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz normal"
+msgstr "지금: 보통 조명"
+
+#: esc/naranjos-noche:86 esc/naranjos-red-panel:66
+msgid "Automática"
+msgstr "자동"
+
+#: esc/naranjos-noche:86
+msgid "Encender ahora"
+msgstr "지금 켜기"
+
+#: esc/naranjos-noche:87
+msgid "Más cálida"
+msgstr "더 따뜻하게"
+
+#: esc/naranjos-noche:87
+msgid "Menos cálida"
+msgstr "덜 따뜻하게"
+
+#: esc/naranjos-noche:95 esc/naranjos-noche:101 esc/naranjos-noche:112
+msgid "Luz nocturna:"
+msgstr "야간 조명:"
+
+#: esc/naranjos-noche:98
+msgid "Dime la temperatura en K, p. ej.:"
+msgstr "온도를 K 단위로 알려 주세요. 예:"
+
+#: esc/naranjos-noche:120
+msgid "Orden desconocida. Mira:"
+msgstr "알 수 없는 명령입니다. 확인하세요:"
+
+#: esc/naranjos-notificaciones:15
+msgid "Acción"
+msgstr "동작"
+
+#: esc/naranjos-notificaciones:15
+msgid "Avisos"
+msgstr "알림"
+
+#: esc/naranjos-notificaciones:15
+msgid "Ningún aviso tiene acciones ahora"
+msgstr "지금은 동작이 있는 알림이 없습니다"
+
+#: esc/naranjos-notificaciones:19
+msgid "No molestar"
+msgstr "방해 금지"
+
+#: esc/naranjos-notificaciones:19
+msgid "Avisos activados"
+msgstr "알림이 켜졌습니다"
+
+#: esc/naranjos-notificaciones:23
+msgid "No molestar (clic para quitarlo)"
+msgstr "방해 금지 (클릭하면 해제)"
+
+#: esc/naranjos-notificaciones:24
+msgid "Avisos (clic: no molestar · clic derecho: historial)"
+msgstr "알림 (클릭: 방해 금지 · 오른쪽 클릭: 기록)"
+
+#: esc/naranjos-notificaciones:29
+msgid "Ver atajos"
+msgstr "단축키 보기"
+
+#: esc/naranjos-notificaciones:29
+msgid "Novedades: dock, modo escritorio, paneles rápidos y la orden «naranjos». Pulsa para ver los atajos (Super + K)."
+msgstr "새 기능: 독, 데스크톱 모드, 빠른 패널, 그리고 「naranjos」 명령. 눌러서 단축키를 확인하세요 (Super + K)."
+
+#: esc/naranjos-osd:38
+msgid "Sin salida de sonido"
+msgstr "소리 출력 없음"
+
+#: esc/naranjos-osd:40
+msgid "Silencio"
+msgstr "음소거"
+
+#: esc/naranjos-osd:48
+msgid "Micrófono silenciado"
+msgstr "마이크 음소거됨"
+
+#: esc/naranjos-osd:49
+msgid "Micrófono activo"
+msgstr "마이크 켜짐"
+
+#: esc/naranjos-pantalla:39
+msgid "Dime un número, p. ej.:"
+msgstr "숫자를 알려 주세요. 예:"
+
+#: esc/naranjos-pantalla:41
+msgid "Entre 0.8 y 2"
+msgstr "0.8에서 2 사이"
+
+#: esc/naranjos-pantalla:42
+msgid "Tamaño del texto:"
+msgstr "글자 크기:"
+
+#: esc/naranjos-pantalla:43
+msgid "Las terminales y programas que abras a partir de ahora ya salen así."
+msgstr "지금부터 여는 터미널과 프로그램에 적용됩니다."
+
+#: esc/naranjos-pantalla:48
+msgid "Dime la fuente, p. ej.:"
+msgstr "글꼴을 알려 주세요. 예:"
+
+#: esc/naranjos-pantalla:48 fotos/fotos:181 temas/naranjos-tema:151
+#: temas/naranjos-tema:153
+msgid "mira:"
+msgstr "확인하세요:"
+
+#: esc/naranjos-pantalla:49
+msgid "No tengo esa fuente instalada:"
+msgstr "그 글꼴이 설치되어 있지 않습니다:"
+
+#: esc/naranjos-pantalla:52 esc/naranjos-pantalla:83
+msgid "Fuente:"
+msgstr "글꼴:"
+
+#: esc/naranjos-pantalla:59
+msgid "Dime la escala, p. ej.:"
+msgstr "배율을 알려 주세요. 예:"
+
+#: esc/naranjos-pantalla:68
+msgid "Escala de"
+msgstr "배율:"
+
+#: esc/naranjos-pantalla:75
+msgid "De 0 (opaca) a 90"
+msgstr "0(불투명)에서 90까지"
+
+#: esc/naranjos-pantalla:78
+msgid "Barra cambiada"
+msgstr "막대가 바뀌었습니다"
+
+#: esc/naranjos-pantalla:82
+msgid "pantalla"
+msgstr "화면"
+
+#: esc/naranjos-pantalla:83
+msgid "Texto:"
+msgstr "글자:"
+
+#: esc/naranjos-pantalla:83
+msgid "Barra:"
+msgstr "막대:"
+
+#: esc/naranjos-pantalla:83
+msgid "transparencia"
+msgstr "투명도"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto normal"
+msgstr "보통 글자"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto grande"
+msgstr "큰 글자"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto muy grande"
+msgstr "아주 큰 글자"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto pequeño"
+msgstr "작은 글자"
+
+#: esc/naranjos-pantalla:91
+msgid "Escala de la pantalla"
+msgstr "화면 배율"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra arriba"
+msgstr "막대 위쪽"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra abajo"
+msgstr "막대 아래쪽"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la izquierda"
+msgstr "막대 왼쪽"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la derecha"
+msgstr "막대 오른쪽"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra opaca"
+msgstr "불투명한 막대"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra transparente"
+msgstr "투명한 막대"
+
+#: esc/naranjos-pantalla:92
+msgid "Cambiar la fuente"
+msgstr "글꼴 바꾸기"
+
+#: esc/naranjos-pantalla:92
+msgid "Pantalla"
+msgstr "화면"
+
+#: esc/naranjos-pantalla:95
+msgid "Escala"
+msgstr "배율"
+
+#: esc/naranjos-pantalla:104
+msgid "Pantallas separadas"
+msgstr "화면 분리"
+
+#: esc/naranjos-pantalla:110
+msgid "Hace falta la pantalla del portátil y un monitor externo conectado"
+msgstr "노트북 화면과 연결된 외부 모니터가 필요합니다"
+
+#: esc/naranjos-pantalla:112
+msgid "Duplicando"
+msgstr "복제하는 중"
+
+#: esc/naranjos-portapapeles:38
+msgid "Imagen"
+msgstr "이미지"
+
+#: esc/naranjos-portapapeles:43
+msgid "Aún no has copiado nada"
+msgstr "아직 복사한 것이 없습니다"
+
+#: esc/naranjos-portapapeles:50
+msgid "Historial del portapapeles vaciado"
+msgstr "클립보드 기록을 비웠습니다"
+
+#: esc/naranjos-qr:14
+msgid "No encuentro ningún QR en esa zona"
+msgstr "그 영역에서 QR을 찾을 수 없습니다"
+
+#: esc/naranjos-qr:16
+msgid "Copiado al portapapeles:"
+msgstr "클립보드에 복사됨:"
+
+#: esc/naranjos-qr:18
+msgid "WiFi por QR"
+msgstr "QR로 WiFi 공유"
+
+#: esc/naranjos-qr:19
+msgid "Hace falta NetworkManager (sudo naranjos-red usa networkmanager)"
+msgstr "NetworkManager가 필요합니다 (sudo naranjos-red usa networkmanager)"
+
+#: esc/naranjos-recorta:13
+msgid "Vídeo"
+msgstr "동영상"
+
+#: esc/naranjos-recorta:15
+msgid "No encuentro el vídeo:"
+msgstr "영상을 찾을 수 없습니다:"
+
+#: esc/naranjos-recorta:17
+msgid "Desde (0:00)"
+msgstr "시작 (0:00)"
+
+#: esc/naranjos-recorta:18
+msgid "Hasta (vacío = el final;"
+msgstr "끝 (비우면 끝까지;"
+
+#: esc/naranjos-recorta:19
+msgid "recorte"
+msgstr "자르기"
+
+#: esc/naranjos-recorta:24
+msgid "Vídeo recortado"
+msgstr "영상을 잘랐습니다"
+
+#: esc/naranjos-recorta:26
+msgid "No pude recortar el vídeo"
+msgstr "영상을 자를 수 없었습니다"
+
+#: esc/naranjos-recuerda:11 esc/naranjos-recuerda:37 esc/naranjos-recuerda:47
+msgid "Recordatorio"
+msgstr "알림"
+
+#: esc/naranjos-recuerda:34
+msgid "No entiendo cuándo. Ejemplos: «en 20m», «a las 18:30», «mañana 9:00»"
+msgstr "언제인지 모르겠습니다. 예: 「en 20m」, 「a las 18:30」, 「mañana 9:00」"
+
+#: esc/naranjos-recuerda:39
+msgid "No pude crear el recordatorio"
+msgstr "알림을 만들 수 없었습니다"
+
+#: esc/naranjos-recuerda:41
+msgid "Recordatorio creado"
+msgstr "알림을 만들었습니다"
+
+#: esc/naranjos-recuerda:62
+msgid "No tienes recordatorios pendientes"
+msgstr "대기 중인 알림이 없습니다"
+
+#: esc/naranjos-recuerda:67
+msgid "Dime el número (míralo con: naranjos-recuerda lista)"
+msgstr "번호를 알려 주세요 (확인: naranjos-recuerda lista)"
+
+#: esc/naranjos-recuerda:69
+msgid "Recordatorio quitado"
+msgstr "알림을 삭제했습니다"
+
+#: esc/naranjos-recuerda:74
+msgid "Recordarme"
+msgstr "나에게 알림"
+
+#: esc/naranjos-recuerda:76 esc/naranjos-recuerda:87
+msgid "en"
+msgstr "en"
+
+#: esc/naranjos-recuerda:76
+msgid "a las"
+msgstr "a las"
+
+#: esc/naranjos-recuerda:76
+msgid "mañana"
+msgstr "mañana"
+
+#: esc/naranjos-recuerda:77
+msgid "Cuándo"
+msgstr "언제"
+
+#: esc/naranjos-recuerda:87
+msgid "texto"
+msgstr "내용"
+
+#: esc/naranjos-red-panel:21
+msgid "Portal"
+msgstr "포털"
+
+#: esc/naranjos-red-panel:21
+msgid "Esta red pide iniciar sesión: pulsa para abrir la página"
+msgstr "이 네트워크는 로그인이 필요합니다: 눌러서 페이지 열기"
+
+#: esc/naranjos-red-panel:35 esc/naranjos-red-panel:43
+#: esc/naranjos-red-panel:45
+msgid "Conectado a"
+msgstr "연결됨:"
+
+#: esc/naranjos-red-panel:41
+msgid "Contraseña de"
+msgstr "비밀번호:"
+
+#: esc/naranjos-red-panel:43
+msgid "No pude conectar a"
+msgstr "연결할 수 없었습니다:"
+
+#: esc/naranjos-red-panel:51 esc/naranjos-red-panel:73
+#: esc/naranjos-red-panel:98
+msgid "Red"
+msgstr "네트워크"
+
+#: esc/naranjos-red-panel:51
+msgid "No hay ninguna conexión activa"
+msgstr "활성 연결이 없습니다"
+
+#: esc/naranjos-red-panel:52
+msgid "Automático (el de la red)"
+msgstr "자동 (네트워크 기본값)"
+
+#: esc/naranjos-red-panel:66
+msgid "Banda WiFi"
+msgstr "WiFi 대역"
+
+#: esc/naranjos-red-panel:69
+msgid "Banda"
+msgstr "대역"
+
+#: esc/naranjos-red-panel:78
+msgid "Tráfico de red"
+msgstr "네트워크 트래픽"
+
+#: esc/naranjos-red-panel:88 esc/naranjos-red-panel:100
+msgid "Redes WiFi cercanas"
+msgstr "주변 WiFi 네트워크"
+
+#: esc/naranjos-red-panel:89 esc/naranjos-red-panel:101
+msgid "Estado"
+msgstr "상태"
+
+#: esc/naranjos-red-panel:89
+msgid "sin conexión"
+msgstr "연결 안 됨"
+
+#: esc/naranjos-red-panel:90 esc/naranjos-red-panel:102
+msgid "Test de velocidad"
+msgstr "속도 테스트"
+
+#: esc/naranjos-red-panel:91
+msgid "Ping (Cloudflare)"
+msgstr "Ping (Cloudflare)"
+
+#: esc/naranjos-red-panel:92 esc/naranjos-red-panel:104
+msgid "Tráfico en directo"
+msgstr "실시간 트래픽"
+
+#: esc/naranjos-red-panel:93
+msgid "Servidor DNS"
+msgstr "DNS 서버"
+
+#: esc/naranjos-red-panel:94
+msgid "Compartir esta WiFi por QR"
+msgstr "이 WiFi를 QR로 공유"
+
+#: esc/naranjos-red-panel:95 esc/naranjos-red-panel:107
+msgid "Banda WiFi (2,4 / 5 GHz)"
+msgstr "WiFi 대역 (2.4 / 5 GHz)"
+
+#: esc/naranjos-red-panel:96 esc/naranjos-red-panel:108
+msgid "Abrir el portal de inicio de sesión"
+msgstr "로그인 포털 열기"
+
+#: esc/naranjos-red-panel:97 esc/naranjos-red-panel:109
+msgid "Activar / desactivar la WiFi"
+msgstr "WiFi 켜기 / 끄기"
+
+#: esc/naranjos-red-panel:98 esc/naranjos-red-panel:111
+msgid "Olvidar una red"
+msgstr "네트워크 삭제"
+
+#: esc/naranjos-red-panel:112
+msgid "Olvidar"
+msgstr "삭제"
+
+#: esc/naranjos-red-panel:113
+msgid "Olvidada"
+msgstr "삭제되었습니다"
+
+#: esc/naranjos-reloj:29
+msgid "Zona"
+msgstr "지역"
+
+#: esc/naranjos-reloj:31
+msgid "No conozco esa zona:"
+msgstr "그 지역을 모르겠습니다:"
+
+#: esc/naranjos-reloj:32
+msgid "Nombre (p. ej. Nueva York)"
+msgstr "이름 (예: 뉴욕)"
+
+#: esc/naranjos-reloj:33
+msgid "Contactos allí (opcional)"
+msgstr "그곳의 연락처 (선택 사항)"
+
+#: esc/naranjos-reloj:37
+msgid "Quitar"
+msgstr "제거"
+
+#: esc/naranjos-remoto:13
+msgid "Sesiones remotas abiertas"
+msgstr "열려 있는 원격 세션"
+
+#: esc/naranjos-remoto:20
+msgid "Equipo (usuario@equipo)"
+msgstr "컴퓨터 (사용자@컴퓨터)"
+
+#: esc/naranjos-remoto:23
+msgid "Programa"
+msgstr "프로그램"
+
+#: esc/naranjos-restablece:24
+msgid "No conozco:"
+msgstr "알 수 없음:"
+
+#: esc/naranjos-restablece:32 esc/naranjos-restablece:49
+msgid "Restablecido:"
+msgstr "초기화됨:"
+
+#: esc/naranjos-restablece:40
+msgid "restablecer configuración"
+msgstr "설정 초기화"
+
+#: esc/naranjos-restablece:42
+msgid "todo lo anterior"
+msgstr "위의 모든 것"
+
+#: esc/naranjos-restablece:48
+msgid "Restablecer"
+msgstr "초기화"
+
+#: esc/naranjos-restablece:49
+msgid "Tu versión queda como copia .antes-…"
+msgstr "기존 설정은 .antes-… 복사본으로 남습니다"
+
+#: esc/naranjos-tailscale:14
+msgid "Tailscale encendido"
+msgstr "Tailscale 켜짐"
+
+#: esc/naranjos-tailscale:16
+msgid "Tailscale apagado"
+msgstr "Tailscale 꺼짐"
+
+#: esc/naranjos-tailscale:25
+msgid "Tailscale está apagado. Para encenderlo: naranjos-tailscale activa"
+msgstr "Tailscale이 꺼져 있습니다. 켜려면: naranjos-tailscale activa"
+
+#: esc/naranjos-tiempo:20
+msgid "Dime la ciudad, p. ej.:"
+msgstr "도시를 알려 주세요. 예:"
+
+#: esc/naranjos-tiempo:22 esc/naranjos-tiempo:87
+msgid "Sin conexión con Open-Meteo"
+msgstr "Open-Meteo에 연결할 수 없습니다"
+
+#: esc/naranjos-tiempo:23 esc/naranjos-tiempo:85
+msgid "No encuentro esa ciudad"
+msgstr "그 도시를 찾을 수 없습니다"
+
+#: esc/naranjos-tiempo:47
+msgid "Despejado"
+msgstr "맑음"
+
+#: esc/naranjos-tiempo:47
+msgid "Algunas nubes"
+msgstr "구름 조금"
+
+#: esc/naranjos-tiempo:47
+msgid "Nublado"
+msgstr "흐림"
+
+#: esc/naranjos-tiempo:47
+msgid "Niebla"
+msgstr "안개"
+
+#: esc/naranjos-tiempo:47
+msgid "Llovizna"
+msgstr "이슬비"
+
+#: esc/naranjos-tiempo:47
+msgid "Lluvia"
+msgstr "비"
+
+#: esc/naranjos-tiempo:48
+msgid "Nieve"
+msgstr "눈"
+
+#: esc/naranjos-tiempo:48
+msgid "Chubascos"
+msgstr "소나기"
+
+#: esc/naranjos-tiempo:48
+msgid "Tormenta"
+msgstr "뇌우"
+
+#: esc/naranjos-tiempo:48
+msgid "Sensación"
+msgstr "체감"
+
+#: esc/naranjos-tiempo:48
+msgid "Viento"
+msgstr "바람"
+
+#: esc/naranjos-tiempo:48
+msgid "Humedad"
+msgstr "습도"
+
+#: esc/naranjos-tiempo:48
+msgid "lluvia"
+msgstr "비"
+
+#: esc/naranjos-tiempo:80 esc/naranjos-tiempo:85
+msgid "Ciudad del tiempo:"
+msgstr "날씨 도시:"
+
+#: esc/naranjos-tiempo:81
+msgid "El tiempo ya no sale en la barra"
+msgstr "날씨가 더 이상 막대에 표시되지 않습니다"
+
+#: esc/naranjos-tiempo:84
+msgid "Ciudad del tiempo"
+msgstr "날씨 도시"
+
+#: esc/naranjos-tiempo:86
+msgid "Primero elige ciudad:"
+msgstr "먼저 도시를 고르세요:"
+
+#: esc/naranjos-utiles:42
+msgid "No existe el disco"
+msgstr "그런 디스크가 없습니다"
+
+#: esc/naranjos-utiles:42
+msgid "míralo con: naranjos-utiles discos"
+msgstr "확인하세요: naranjos-utiles discos"
+
+#: esc/naranjos-utiles:43
+msgid "no es un USB: por seguridad, solo se borran USB"
+msgstr "USB가 아닙니다: 안전을 위해 USB만 지웁니다"
+
+#: esc/naranjos-utiles:44
+msgid "Se BORRARÁ todo lo que hay en:"
+msgstr "다음 위치의 모든 내용이 삭제됩니다:"
+
+#: esc/naranjos-utiles:52
+msgid "USB listo para arrancar"
+msgstr "부팅 가능한 USB가 준비되었습니다"
+
+#: esc/naranjos-utiles:57
+msgid "Falta mkfs.exfat (exfatprogs)"
+msgstr "mkfs.exfat(exfatprogs)가 없습니다"
+
+#: esc/naranjos-utiles:59
+msgid "USB vacío y listo:"
+msgstr "USB가 비워져 준비되었습니다:"
+
+#: esc/naranjos-webapp:11 esc/naranjos-webapp:56
+msgid "Web apps"
+msgstr "웹 앱"
+
+#: esc/naranjos-webapp:16
+msgid "Las web apps usan Chromium (Flatpak). Se instala ahora (unos 300 MB)."
+msgstr "웹 앱은 Chromium(Flatpak)을 사용합니다. 지금 설치합니다 (약 300 MB)."
+
+#: esc/naranjos-webapp:17
+msgid "No pude instalar Chromium"
+msgstr "Chromium을 설치할 수 없었습니다"
+
+#: esc/naranjos-webapp:22
+msgid "Nombre"
+msgstr "이름"
+
+#: esc/naranjos-webapp:31
+msgid "Web app de NaranjOS"
+msgstr "NaranjOS 웹 앱"
+
+#: esc/naranjos-webapp:39
+msgid "Web app creada:"
+msgstr "웹 앱을 만들었습니다:"
+
+#: esc/naranjos-webapp:43
+msgid "web apps"
+msgstr "웹 앱"
+
+#: esc/naranjos-webapp:48
+msgid "No existe esa web app"
+msgstr "그런 웹 앱이 없습니다"
+
+#: esc/naranjos-webapp:49
+msgid "Web app quitada"
+msgstr "웹 앱을 삭제했습니다"
+
+#: esc/naranjos-webapp:53
+msgid "Nombre de la web app"
+msgstr "웹 앱 이름"
+
+#: esc/naranjos-webapp:54
+msgid "Dirección (https://…)"
+msgstr "주소 (https://…)"
+
+#: esc/naranjos-webapp:63
+msgid "Servicio"
+msgstr "서비스"
+
+#: fotos/fotos:47
+msgid "NaranjOS no está en Btrfs: las fotos se activan tras la migración (fase 6h2)"
+msgstr "NaranjOS가 Btrfs가 아닙니다: 스냅샷은 마이그레이션 후에 켜집니다 (6h2단계)"
+
+#: fotos/fotos:62
+msgid "No pude montar la raíz del Btrfs"
+msgstr "Btrfs 루트를 마운트할 수 없었습니다"
+
+#: fotos/fotos:64
+msgid "No encuentro el subvolumen"
+msgstr "서브볼륨을 찾을 수 없습니다"
+
+#: fotos/fotos:83 fotos/fotos:203
+msgid "No pude rehacer el menú de arranque"
+msgstr "부팅 메뉴를 다시 만들 수 없었습니다"
+
+#: fotos/fotos:88
+msgid "No pude borrar la foto"
+msgstr "스냅샷을 삭제할 수 없었습니다"
+
+#: fotos/fotos:99
+msgid "foto manual"
+msgstr "수동 스냅샷"
+
+#: fotos/fotos:102
+msgid "Estás arrancado en una foto: lo que cambies se pierde al apagar. Primero: sudo fotos vuelve"
+msgstr "스냅샷으로 부팅한 상태입니다: 바꾼 내용은 종료하면 사라집니다. 먼저: sudo fotos vuelve"
+
+#: fotos/fotos:103
+msgid "Has vuelto a una foto: reinicia antes de seguir (lo que cambies ahora se perdería)"
+msgstr "스냅샷으로 되돌렸습니다: 계속하기 전에 다시 시작하세요 (지금 바꾸는 내용은 사라집니다)"
+
+#: fotos/fotos:106 fotos/fotos:165 fotos/fotos:191
+msgid "Hay otra operación de fotos en marcha"
+msgstr "다른 스냅샷 작업이 진행 중입니다"
+
+#: fotos/fotos:110
+msgid "No pude hacer la foto"
+msgstr "스냅샷을 만들 수 없었습니다"
+
+#: fotos/fotos:122
+msgid "Borrada la foto automática más vieja:"
+msgstr "가장 오래된 자동 스냅샷을 삭제했습니다:"
+
+#: fotos/fotos:150 fotos/fotos:224
+msgid "fotos del sistema"
+msgstr "시스템 스냅샷"
+
+#: fotos/fotos:154
+msgid "arrancada ahora"
+msgstr "지금 부팅됨"
+
+#: fotos/fotos:158
+msgid "Aún no hay ninguna foto. Haz una con:"
+msgstr "아직 스냅샷이 없습니다. 다음으로 만드세요:"
+
+#: fotos/fotos:158
+msgid "motivo"
+msgstr "사유"
+
+#: fotos/fotos:163
+msgid "Dime qué foto borrar:"
+msgstr "삭제할 스냅샷을 알려 주세요:"
+
+#: fotos/fotos:168 fotos/fotos:181
+msgid "No existe la foto"
+msgstr "그런 스냅샷이 없습니다"
+
+#: fotos/fotos:169
+msgid "No se puede borrar la foto con la que has arrancado"
+msgstr "부팅에 사용 중인 스냅샷은 삭제할 수 없습니다"
+
+#: fotos/fotos:171
+msgid "Borrada la foto"
+msgstr "스냅샷을 삭제했습니다"
+
+#: fotos/fotos:183
+msgid "volver a una foto"
+msgstr "스냅샷으로 되돌리기"
+
+#: fotos/fotos:185
+msgid "El sistema (todo menos /home, /var/log, /srv y la caché de paquetes) volverá a como estaba entonces."
+msgstr "시스템(/home, /var/log, /srv, 패키지 캐시를 제외한 모든 것)이 그때의 상태로 돌아갑니다."
+
+#: fotos/fotos:186
+msgid "Antes se guarda una foto del estado actual, por si quieres deshacerlo."
+msgstr "되돌리기 전에 현재 상태의 스냅샷을 먼저 저장합니다. 취소하고 싶을 때를 위해서입니다."
+
+#: fotos/fotos:190
+msgid "antes de volver a la foto"
+msgstr "스냅샷으로 되돌리기 전"
+
+#: fotos/fotos:193
+msgid "No pude copiar la foto"
+msgstr "스냅샷을 복사할 수 없었습니다"
+
+#: fotos/fotos:195
+msgid "No pude apartar el sistema actual"
+msgstr "현재 시스템을 따로 옮길 수 없었습니다"
+
+#: fotos/fotos:197
+msgid "No pude poner la foto en su sitio (no ha cambiado nada)"
+msgstr "스냅샷을 제자리에 놓을 수 없었습니다 (바뀐 것은 없습니다)"
+
+#: fotos/fotos:205
+msgid "Hecho: al reiniciar, NaranjOS será la foto"
+msgstr "완료: 다시 시작하면 NaranjOS가 그 스냅샷이 됩니다"
+
+#: fotos/fotos:206
+msgid "Reinicia y elige la primera entrada («NaranjOS»)."
+msgstr "다시 시작한 뒤 첫 번째 항목(「NaranjOS」)을 고르세요."
+
+#: fotos/fotos:207
+msgid "El sistema de antes queda aparte y se borra solo en el siguiente arranque (tienes su foto)."
+msgstr "이전 시스템은 따로 남고 다음 부팅 때 자동으로 삭제됩니다 (그 스냅샷이 있습니다)."
+
+#: fotos/fotos:218
+msgid "Borrado:"
+msgstr "삭제됨:"
+
+#: fotos/fotos:218
+msgid "No pude borrar"
+msgstr "삭제할 수 없었습니다"
+
+#: fotos/fotos:227
+msgid "Activas: la raíz es Btrfs"
+msgstr "활성: 루트가 Btrfs입니다"
+
+#: fotos/fotos:227
+msgid "se guardan"
+msgstr "저장됨"
+
+#: fotos/fotos:227
+msgid "automáticas"
+msgstr "자동"
+
+#: fotos/fotos:228
+msgid "Sin activar: NaranjOS aún no está en Btrfs (fase 6h2)"
+msgstr "비활성: NaranjOS가 아직 Btrfs가 아닙니다 (6h2단계)"
+
+#: fotos/fotos:229
+msgid "lo que cambies se pierde al apagar."
+msgstr "바꾼 내용은 종료하면 사라집니다."
+
+#: fotos/fotos:230
+msgid "Para quedarte con ella:"
+msgstr "유지하려면:"
+
+#: fotos/fotos:231
+msgid "Has vuelto a una foto: reinicia para entrar en ella."
+msgstr "스냅샷으로 되돌렸습니다: 그 스냅샷으로 들어가려면 다시 시작하세요."
+
+#: fotos/fotos:239
+msgid "fotos del sistema de NaranjOS (vuelta atrás)"
+msgstr "NaranjOS 시스템 스냅샷 (되돌리기)"
+
+#: fotos/fotos:240
+msgid "estado"
+msgstr "상태"
+
+#: fotos/fotos:241
+msgid "las fotos que hay"
+msgstr "있는 스냅샷"
+
+#: fotos/fotos:242
+msgid "hace una foto ahora"
+msgstr "지금 스냅샷을 만듭니다"
+
+#: fotos/fotos:243
+msgid "borra fotos"
+msgstr "스냅샷을 삭제합니다"
+
+#: fotos/fotos:244
+msgid "vuelve a la foto n (al reiniciar)"
+msgstr "n번 스냅샷으로 되돌립니다 (다시 시작할 때)"
+
+#: fotos/fotos:245
+msgid "zumo hace una foto sola antes de cada «zumo actualiza». Cada foto sale en el menú de arranque,"
+msgstr "zumo는 「zumo actualiza」를 하기 전에 스냅샷을 자동으로 만듭니다. 각 스냅샷은 부팅 메뉴의"
+
+#: fotos/fotos:246
+msgid "en «Fotos de NaranjOS»: se arranca sin tocar nada, y si te convence, «fotos vuelve»."
+msgstr "「NaranjOS 스냅샷」에 나타납니다: 아무것도 건드리지 않고 부팅할 수 있고, 마음에 들면 「fotos vuelve」를 하세요."
+
+#: gajos/naranjos-energia:29
+msgid "Tu equipo admite:"
+msgstr "이 컴퓨터가 지원하는 것:"
+
+#: gajos/naranjos-energia:31
+msgid "Guardado"
+msgstr "저장됨"
+
+#: gajos/naranjos-energia:35
+msgid "Perfil"
+msgstr "프로필"
+
+#: gajos/naranjos-energia:35
+msgid "con cargador"
+msgstr "충전기 연결 시"
+
+#: gajos/naranjos-energia:35
+msgid "con batería"
+msgstr "배터리 사용 시"
+
+#: gajos/naranjos-energia:36
+msgid "Admite:"
+msgstr "지원:"
+
+#: gajos/naranjos-energia:36
+msgid "Cargador:"
+msgstr "충전기:"
+
+#: gajos/naranjos-energia:36
+msgid "Batería:"
+msgstr "배터리:"
+
+#: gajos/naranjos-energia:41 gajos/naranjos-energia:44
+msgid "Con cargador"
+msgstr "충전기 연결 시"
+
+#: gajos/naranjos-energia:41
+msgid "Con batería"
+msgstr "배터리 사용 시"
+
+#: gajos/naranjos-huella:16
+msgid "Falta fprintd"
+msgstr "fprintd가 없습니다"
+
+#: gajos/naranjos-huella:17 gajos/naranjos-huella:18 gajos/naranjos-huella:21
+msgid "Este equipo no tiene lector de huellas."
+msgstr "이 컴퓨터에는 지문 리더가 없습니다."
+
+#: gajos/naranjos-huella:26
+msgid "Huella activa (desbloqueo, sudo y permisos). La contraseña sigue funcionando."
+msgstr "지문이 켜졌습니다 (잠금 해제, sudo, 권한). 비밀번호도 계속 사용할 수 있습니다."
+
+#: gajos/naranjos-huella:31
+msgid "Huella desactivada y huellas borradas"
+msgstr "지문이 꺼졌고 등록된 지문이 삭제되었습니다"
+
+#: gajos/naranjos-ssh:16
+msgid "Servidor"
+msgstr "서버"
+
+#: gajos/naranjos-ssh:17
+msgid "Agente"
+msgstr "에이전트"
+
+#: gajos/naranjos-ssh:18
+msgid "Tus claves"
+msgstr "내 키"
+
+#: gajos/naranjos-ssh:19
+msgid "No tienes clave. Crea una con:"
+msgstr "키가 없습니다. 다음으로 만드세요:"
+
+#: gajos/naranjos-ssh:26
+msgid "Lánzalo con sudo desde tu usuario"
+msgstr "본인 사용자로 sudo와 함께 실행하세요"
+
+#: gajos/naranjos-ssh:28
+msgid "Primero añade la clave pública del otro equipo a ~/.ssh/authorized_keys (ssh-copy-id desde allí no funciona sin contraseña: cópiala a mano o con un USB)."
+msgstr "먼저 다른 컴퓨터의 공개 키를 ~/.ssh/authorized_keys에 추가하세요 (비밀번호 없이는 그쪽에서 ssh-copy-id가 되지 않습니다: 직접 복사하거나 USB로 옮기세요)."
+
+#: gajos/naranjos-ssh:33
+msgid "Servidor SSH activo: solo con clave, solo para"
+msgstr "SSH 서버 켜짐: 키로만, 다음 사용자만:"
+
+#: gajos/naranjos-ssh:37
+msgid "Servidor SSH apagado"
+msgstr "SSH 서버 꺼짐"
+
+#: gajos/naranjos-ssh:44
+msgid "Agente SSH activo (desde la próxima sesión, en todas las terminales)"
+msgstr "SSH 에이전트 켜짐 (다음 세션부터 모든 터미널에서)"
+
+#: gajos/naranjos-ssh:45
+msgid "Agente SSH apagado"
+msgstr "SSH 에이전트 꺼짐"
+
+#: gajos/naranjos-velocidad:13
+msgid "Latencia"
+msgstr "지연 시간"
+
+#: gajos/naranjos-velocidad:15
+msgid "Bajada"
+msgstr "다운로드"
+
+#: gajos/naranjos-velocidad:17
+msgid "Subida"
+msgstr "업로드"
+
+#: gajos/naranjos-velocidad:23
+msgid "Lectura"
+msgstr "읽기"
+
+#: idiomas/naranjos-idioma:45
+msgid "Idioma de NaranjOS"
+msgstr "NaranjOS 언어"
+
+#: idiomas/naranjos-idioma:45
+msgid "(ahora: %s)"
+msgstr "(현재: %s)"
+
+#: idiomas/naranjos-idioma:51
+msgid "NaranjOS traducido; en los demás, los programas salen en ese idioma y lo de NaranjOS aún no"
+msgstr "NaranjOS가 번역되었습니다. 다른 언어에서는 프로그램은 그 언어로 나오지만 NaranjOS 부분은 아직 아닙니다"
+
+#: idiomas/naranjos-idioma:53
+msgid "cambia tu idioma"
+msgstr "내 언어를 바꿉니다"
+
+#: idiomas/naranjos-idioma:54
+msgid "cambia el del sistema (inicio de sesión y usuarios nuevos)"
+msgstr "시스템 언어를 바꿉니다 (로그인 화면과 새 사용자)"
+
+#: idiomas/naranjos-idioma:55
+msgid "¿Falta tu idioma? Puedes traducir NaranjOS: /usr/share/doc/naranjos/traducir.md"
+msgstr "내 언어가 없나요? NaranjOS를 번역할 수 있습니다: /usr/share/doc/naranjos/traducir.md"
+
+#: idiomas/naranjos-idioma:62
+msgid "glibc no tiene el idioma %s"
+msgstr "glibc에 %s 언어가 없습니다"
+
+#: idiomas/naranjos-idioma:63
+msgid "Preparando %s (solo la primera vez)…"
+msgstr "%s을(를) 준비하는 중 (처음 한 번만)…"
+
+#: idiomas/naranjos-idioma:64
+msgid "No se pudo preparar el idioma"
+msgstr "언어를 준비할 수 없었습니다"
+
+#: idiomas/naranjos-idioma:90
+msgid "Idioma desconocido: %s (mira la lista con: naranjos-idioma)"
+msgstr "알 수 없는 언어: %s (목록 보기: naranjos-idioma)"
+
+#: idiomas/naranjos-idioma:91
+msgid "Hazlo como tu usuario, sin sudo (para todo el sistema: --sistema)"
+msgstr "sudo 없이 본인 사용자로 하세요 (시스템 전체는: --sistema)"
+
+#: idiomas/naranjos-idioma:104
+msgid "No se pudo cambiar el idioma del sistema"
+msgstr "시스템 언어를 바꿀 수 없었습니다"
+
+#: idiomas/naranjos-idioma:108
+msgid "Idioma del sistema"
+msgstr "시스템 언어"
+
+#: idiomas/naranjos-idioma:130
+msgid "Escribe el código del idioma (Enter para salir):"
+msgstr "언어 코드를 입력하세요 (Enter로 종료):"
+
+#: initramfs/naranjos-initramfs:95
+msgid "Este kernel no tiene módulos: solo va el microcódigo"
+msgstr "이 커널에는 모듈이 없습니다: 마이크로코드만 사용합니다"
+
+#: initramfs/naranjos-initramfs:113
+msgid "depmod ha fallado"
+msgstr "depmod가 실패했습니다"
+
+#: initramfs/naranjos-initramfs:191
+msgid "No puedo leer %s (prueba con sudo)"
+msgstr "%s을(를) 읽을 수 없습니다 (sudo로 해 보세요)"
+
+#: initramfs/naranjos-initramfs:214
+msgid "No existe /boot/vmlinuz-%s"
+msgstr "/boot/vmlinuz-%s가 없습니다"
+
+#: initramfs/naranjos-initramfs:217
+msgid "Creando el initramfs del kernel %s…"
+msgstr "커널 %s의 initramfs를 만드는 중…"
+
+#: initramfs/naranjos-initramfs:231
+msgid "No se pudo crear el initramfs"
+msgstr "initramfs를 만들 수 없었습니다"
+
+#: initramfs/naranjos-initramfs:235
+msgid "%s (%s, en %s s)"
+msgstr "%s (%s, %s초)"
+
+#: initramfs/naranjos-initramfs:257
+msgid "sin initramfs"
+msgstr "initramfs 없음"
+
+#: initramfs/naranjos-initramfs:261
+msgid "Microcódigo: %s · módulos extra: %s"
+msgstr "마이크로코드: %s · 추가 모듈: %s"
+
+#: initramfs/naranjos-initramfs:261 peel/naranjos-peel:56
+msgid "ninguno"
+msgstr "없음"
+
+#: initramfs/naranjos-initramfs:262
+msgid "Ajustes: %s"
+msgstr "설정: %s"
+
+#: initramfs/naranjos-initramfs:266
+msgid "el initramfs de NaranjOS"
+msgstr "NaranjOS의 initramfs"
+
+#: initramfs/naranjos-initramfs:267
+msgid "estado de los initramfs"
+msgstr "initramfs 상태"
+
+#: initramfs/naranjos-initramfs:268
+msgid "rehacer el de todos los kernels"
+msgstr "모든 커널의 initramfs를 다시 만듭니다"
+
+#: initramfs/naranjos-initramfs:269
+msgid "rehacer el de un kernel"
+msgstr "한 커널의 initramfs를 다시 만듭니다"
+
+#: initramfs/naranjos-initramfs:270
+msgid "lista lo que hay dentro"
+msgstr "안에 든 것을 나열합니다"
+
+#: initramfs/naranjos-initramfs:272
+msgid "Se rehace solo cuando zumo instala un kernel, módulos o microcódigo nuevos."
+msgstr "zumo가 새 커널, 모듈, 마이크로코드를 설치할 때만 자동으로 다시 만듭니다."
+
+#: initramfs/naranjos-initramfs:273
+msgid "Ajustes (módulos extra, microcódigo):"
+msgstr "설정 (추가 모듈, 마이크로코드):"
+
+#: initramfs/naranjos-kernel:40
+msgid "No se pudo firmar el kernel"
+msgstr "커널에 서명할 수 없었습니다"
+
+#: initramfs/naranjos-kernel:41
+msgid "La firma del kernel no se verifica"
+msgstr "커널 서명이 검증되지 않습니다"
+
+#: initramfs/naranjos-kernel:46
+msgid "Secure Boot está activo y no hay clave MOK en /etc/naranjos/mok: este kernel NO arrancará"
+msgstr "Secure Boot가 켜져 있는데 /etc/naranjos/mok에 MOK 키가 없습니다: 이 커널은 부팅되지 않습니다"
+
+#: initramfs/naranjos-kernel:66
+msgid "firmado para Secure Boot"
+msgstr "Secure Boot용으로 서명됨"
+
+#: initramfs/naranjos-kernel:66
+msgid "sin firmar"
+msgstr "서명 없음"
+
+#: initramfs/naranjos-kernel:71
+msgid "Kernel %s en /boot/vmlinuz-%s (%s)"
+msgstr "커널 %s이(가) /boot/vmlinuz-%s에 있습니다 (%s)"
+
+#: initramfs/naranjos-kernel:84
+msgid "Quitado de /boot: %s"
+msgstr "/boot에서 제거됨: %s"
+
+#: initramfs/naranjos-kernel:90
+msgid "en uso"
+msgstr "사용 중"
+
+#: keyring/naranjos-keyring.install:6
+msgid "llavero de NaranjOS al día"
+msgstr "NaranjOS 키링이 최신 상태입니다"
+
+#: keyring/naranjos-keyring.install:7
+msgid "no se pudo actualizar el llavero: sudo pacman-key --populate naranjos"
+msgstr "키링을 업데이트할 수 없었습니다: sudo pacman-key --populate naranjos"
+
+#: keyring/naranjos-keyring.install:9
+msgid "pacman aún no tiene llavero: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+msgstr "pacman에 아직 키링이 없습니다: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+
+#: peel/naranjos-peel:37
+msgid "Las reglas tienen un error; no se ha cambiado nada"
+msgstr "규칙에 오류가 있습니다. 아무것도 바꾸지 않았습니다"
+
+#: peel/naranjos-peel:38
+msgid "No se pudo recargar el cortafuegos"
+msgstr "방화벽을 다시 불러올 수 없었습니다"
+
+#: peel/naranjos-peel:47
+msgid "(la piel que protege la naranja)"
+msgstr "(오렌지를 지키는 껍질)"
+
+#: peel/naranjos-peel:49
+msgid "Cortafuegos"
+msgstr "방화벽"
+
+#: peel/naranjos-peel:51 peel/naranjos-peel:53
+msgid "cortafuegos"
+msgstr "방화벽"
+
+#: peel/naranjos-peel:51
+msgid "activo (entrante cerrado, saliente abierto)"
+msgstr "켜짐 (들어오는 연결 차단, 나가는 연결 허용)"
+
+#: peel/naranjos-peel:53
+msgid "APAGADO"
+msgstr "꺼짐"
+
+#: peel/naranjos-peel:56
+msgid "puertos abiertos"
+msgstr "열린 포트"
+
+#: peel/naranjos-peel:61 peel/naranjos-peel:719
+msgid "Antivirus"
+msgstr "백신"
+
+#: peel/naranjos-peel:64
+msgid "Integridad y USB"
+msgstr "무결성과 USB"
+
+#: peel/naranjos-peel:79
+msgid "apagada con el interruptor o la tecla del avión"
+msgstr "스위치나 비행기 모드 키로 꺼짐"
+
+#: peel/naranjos-peel:80
+msgid "en modo avión"
+msgstr "비행기 모드"
+
+#: peel/naranjos-peel:83 peel/naranjos-peel:85
+msgid "MAC aleatoria"
+msgstr "무작위 MAC"
+
+#: peel/naranjos-peel:83
+msgid "sí (una distinta por cada red; se aplica al reiniciar iwd)"
+msgstr "예 (네트워크마다 다르게 사용; iwd를 다시 시작할 때 적용)"
+
+#: peel/naranjos-peel:85
+msgid "no configurada"
+msgstr "설정되지 않음"
+
+#: peel/naranjos-peel:99 peel/naranjos-peel:102
+msgid "endurecimiento"
+msgstr "보안 강화"
+
+#: peel/naranjos-peel:99
+msgid "aplicado (%s/%s)"
+msgstr "적용됨 (%s/%s)"
+
+#: peel/naranjos-peel:100
+msgid "(%s más solo se pueden comprobar con: sudo naranjos-peel)"
+msgstr "(나머지 %s개는 다음으로만 확인할 수 있습니다: sudo naranjos-peel)"
+
+#: peel/naranjos-peel:102
+msgid "%s/%s (reinicia para aplicarlo todo)"
+msgstr "%s/%s (모두 적용하려면 다시 시작하세요)"
+
+#: peel/naranjos-peel:103
+msgid "faltan:"
+msgstr "부족:"
+
+#: peel/naranjos-peel:108
+msgid "desactivado"
+msgstr "비활성화됨"
+
+#: peel/naranjos-peel:109 peel/naranjos-peel:1051
+msgid "desconocido"
+msgstr "알 수 없음"
+
+#: peel/naranjos-peel:114
+msgid "Auditoría"
+msgstr "감사"
+
+#: peel/naranjos-peel:118
+msgid "última auditoría"
+msgstr "마지막 감사"
+
+#: peel/naranjos-peel:118
+msgid "puntuación Lynis: %s/100"
+msgstr "Lynis 점수: %s/100"
+
+#: peel/naranjos-peel:120
+msgid "Hay una auditoría hecha; para ver la puntuación: sudo naranjos-peel"
+msgstr "완료된 감사가 있습니다. 점수를 보려면: sudo naranjos-peel"
+
+#: peel/naranjos-peel:122
+msgid "Haz una con: naranjos-peel auditoria"
+msgstr "감사를 하려면: naranjos-peel auditoria"
+
+#: peel/naranjos-peel:125
+msgid "Más: naranjos-peel ayuda"
+msgstr "더 보기: naranjos-peel ayuda"
+
+#: peel/naranjos-peel:132
+msgid "Cortafuegos activo"
+msgstr "방화벽 켜짐"
+
+#: peel/naranjos-peel:133
+msgid "abiertos:"
+msgstr "열림:"
+
+#: peel/naranjos-peel:135
+msgid "¡Cortafuegos APAGADO!"
+msgstr "방화벽이 꺼져 있습니다!"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "caída"
+msgstr "끊김"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "Internet bloqueado por el kill switch"
+msgstr "킬 스위치가 인터넷을 차단했습니다"
+
+#: peel/naranjos-peel:143 peel/naranjos-peel:316
+msgid "desconectada"
+msgstr "연결 끊김"
+
+#: peel/naranjos-peel:145 peel/naranjos-peel:206 peel/naranjos-peel:208
+msgid "DNS cifrado"
+msgstr "암호화된 DNS"
+
+#: peel/naranjos-peel:146
+msgid "DNS sin cifrar"
+msgstr "암호화되지 않은 DNS"
+
+#: peel/naranjos-peel:150
+msgid "Antivirus: firmas sin actualizar"
+msgstr "백신: 시그니처가 업데이트되지 않았습니다"
+
+#: peel/naranjos-peel:151
+msgid "Antivirus: al día"
+msgstr "백신: 최신 상태"
+
+#: peel/naranjos-peel:153
+msgid "Cuarentena: %s fichero(s)"
+msgstr "격리: 파일 %s개"
+
+#: peel/naranjos-peel:159
+msgid "Integridad: hay cosas que revisar"
+msgstr "무결성: 확인할 것이 있습니다"
+
+#: peel/naranjos-peel:160
+msgid "Integridad: algo ha cambiado en el sistema"
+msgstr "무결성: 시스템에서 무언가 바뀌었습니다"
+
+#: peel/naranjos-peel:161
+msgid "Integridad: sin cambios"
+msgstr "무결성: 변경 없음"
+
+#: peel/naranjos-peel:166
+msgid "USB bloqueados: %s (Super + Ctrl + U)"
+msgstr "차단된 USB: %s (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:167
+msgid "USB: protegido"
+msgstr "USB: 보호됨"
+
+#: peel/naranjos-peel:170
+msgid "clic: centro de seguridad"
+msgstr "클릭: 보안 센터"
+
+#: peel/naranjos-peel:171
+msgid "clic derecho: conectar/desconectar la VPN"
+msgstr "오른쪽 클릭: VPN 연결/해제"
+
+#: peel/naranjos-peel:179
+msgid "Puerto no válido: %s (ejemplo: 22/tcp)"
+msgstr "올바르지 않은 포트: %s (예: 22/tcp)"
+
+#: peel/naranjos-peel:181
+msgid "Protocolo no válido: %s (tcp o udp)"
+msgstr "올바르지 않은 프로토콜: %s (tcp 또는 udp)"
+
+#: peel/naranjos-peel:190
+msgid "Regla no válida; no se ha cambiado nada"
+msgstr "올바르지 않은 규칙입니다. 아무것도 바꾸지 않았습니다"
+
+#: peel/naranjos-peel:191
+msgid "Abierto:"
+msgstr "열림:"
+
+#: peel/naranjos-peel:198
+msgid "Cerrado:"
+msgstr "닫힘:"
+
+#: peel/naranjos-peel:204
+msgid "DNS del sistema"
+msgstr "시스템 DNS"
+
+#: peel/naranjos-peel:204
+msgid "/etc/resolv.conf no usa systemd-resolved (el DNS NO va cifrado)"
+msgstr "/etc/resolv.conf가 systemd-resolved를 쓰지 않습니다 (DNS가 암호화되지 않습니다)"
+
+#: peel/naranjos-peel:206
+msgid "estricto (solo DNS-over-TLS)"
+msgstr "엄격 (DNS-over-TLS만)"
+
+#: peel/naranjos-peel:208
+msgid "flexible (cifra siempre que la red lo permite)"
+msgstr "유연 (네트워크가 허용하면 항상 암호화)"
+
+#: peel/naranjos-peel:212
+msgid "servidores: %s"
+msgstr "서버: %s"
+
+#: peel/naranjos-peel:214
+msgid "(systemd-resolved no dice que use DNS-over-TLS: puede ir sin cifrar)"
+msgstr "(systemd-resolved가 DNS-over-TLS 사용 여부를 알려 주지 않습니다: 암호화 없이 갈 수 있습니다)"
+
+#: peel/naranjos-peel:216 peel/naranjos-peel:218
+msgid "red local"
+msgstr "로컬 네트워크"
+
+#: peel/naranjos-peel:216
+msgid "visible (LLMNR/mDNS encendidos)"
+msgstr "보임 (LLMNR/mDNS 켜짐)"
+
+#: peel/naranjos-peel:218
+msgid "invisible (tu nombre de equipo no se anuncia)"
+msgstr "보이지 않음 (컴퓨터 이름을 알리지 않습니다)"
+
+#: peel/naranjos-peel:230
+msgid "DNS estricto: si la red bloquea DNS-over-TLS no habrá DNS (vuelve con: naranjos-peel dns flexible)"
+msgstr "엄격한 DNS: 네트워크가 DNS-over-TLS를 막으면 DNS가 되지 않습니다 (되돌리기: naranjos-peel dns flexible)"
+
+#: peel/naranjos-peel:233
+msgid "DNS flexible: cifrado siempre que la red lo permita"
+msgstr "유연한 DNS: 네트워크가 허용하면 항상 암호화"
+
+#: peel/naranjos-peel:244
+msgid "No hay conexión de red"
+msgstr "네트워크 연결이 없습니다"
+
+#: peel/naranjos-peel:247
+msgid "Vuelve el DNS cifrado de NaranjOS en %s"
+msgstr "%s 후에 NaranjOS의 암호화된 DNS로 돌아옵니다"
+
+#: peel/naranjos-peel:250
+msgid "No encuentro el router de %s"
+msgstr "%s의 라우터를 찾을 수 없습니다"
+
+#: peel/naranjos-peel:253
+msgid "Modo portal en %s: usa el DNS de la red (%s). Abre el navegador e inicia sesión."
+msgstr "%s 포털 모드: 네트워크의 DNS(%s)를 사용합니다. 브라우저를 열고 로그인하세요."
+
+#: peel/naranjos-peel:254
+msgid "Cuando termines:"
+msgstr "끝나면:"
+
+#: peel/naranjos-peel:258
+msgid "Falta lynis (zumo instala lynis)"
+msgstr "lynis가 없습니다 (zumo instala lynis)"
+
+#: peel/naranjos-peel:261
+msgid "Informe completo:"
+msgstr "전체 보고서:"
+
+#: peel/naranjos-peel:271
+msgid "Red local visible: impresoras, Chromecast y equipos por nombre (vuelve con: naranjos-peel red-local no)"
+msgstr "로컬 네트워크 보임: 프린터, Chromecast, 이름으로 보이는 컴퓨터 (되돌리기: naranjos-peel red-local no)"
+
+#: peel/naranjos-peel:275
+msgid "Red local invisible: tu equipo no anuncia su nombre"
+msgstr "로컬 네트워크 보이지 않음: 컴퓨터가 이름을 알리지 않습니다"
+
+#: peel/naranjos-peel:305 peel/naranjos-peel:492
+msgid "conectada"
+msgstr "연결됨"
+
+#: peel/naranjos-peel:306
+msgid "kill switch activo: si el túnel se cae, no sale nada a Internet"
+msgstr "킬 스위치 켜짐: 터널이 끊기면 인터넷으로 아무것도 나가지 않습니다"
+
+#: peel/naranjos-peel:310
+msgid "último contacto con el servidor: hace %s s"
+msgstr "서버와의 마지막 통신: %s초 전"
+
+#: peel/naranjos-peel:311
+msgid "todavía sin contacto con el servidor"
+msgstr "아직 서버와 통신하지 않았습니다"
+
+#: peel/naranjos-peel:318 peel/naranjos-peel:495
+msgid "sin perfiles. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "프로필이 없습니다. 다음으로 가져오세요: naranjos-peel vpn importa <파일.conf>"
+
+#: peel/naranjos-peel:329
+msgid "Nombre de perfil no válido"
+msgstr "올바르지 않은 프로필 이름입니다"
+
+#: peel/naranjos-peel:357
+msgid "Este fichero no trae la clave: Proton la tapa con ***** si lo descargas más tarde desde la lista."
+msgstr "이 파일에는 키가 없습니다: 나중에 목록에서 내려받으면 Proton이 *****로 가립니다."
+
+#: peel/naranjos-peel:358
+msgid "Crea una configuración NUEVA y pulsa Download en la ventana que sale justo después de Create."
+msgstr "새 설정을 만들고 Create 직후에 나오는 창에서 Download를 누르세요."
+
+#: peel/naranjos-peel:361
+msgid "El fichero no tiene una clave privada de WireGuard válida"
+msgstr "파일에 올바른 WireGuard 개인 키가 없습니다"
+
+#: peel/naranjos-peel:362
+msgid "El fichero no tiene la clave pública del servidor"
+msgstr "파일에 서버의 공개 키가 없습니다"
+
+#: peel/naranjos-peel:363
+msgid "La clave precompartida no es válida"
+msgstr "사전 공유 키가 올바르지 않습니다"
+
+#: peel/naranjos-peel:364
+msgid "Faltan la dirección (Address) o el servidor (Endpoint)"
+msgstr "주소(Address) 또는 서버(Endpoint)가 없습니다"
+
+#: peel/naranjos-peel:365
+msgid "el fichero tiene varios servidores; NaranjOS usa el primero"
+msgstr "파일에 서버가 여러 개 있습니다. NaranjOS는 첫 번째를 사용합니다"
+
+#: peel/naranjos-peel:379
+msgid "Perfil «%s» importado. Conéctate con: naranjos-peel vpn conecta %s"
+msgstr "프로필 「%s」을(를) 가져왔습니다. 연결하려면: naranjos-peel vpn conecta %s"
+
+#: peel/naranjos-peel:380
+msgid "Ya puedes borrar el fichero original: la clave queda guardada solo para root."
+msgstr "이제 원본 파일을 삭제해도 됩니다: 키는 root만 볼 수 있게 저장되었습니다."
+
+#: peel/naranjos-peel:388
+msgid "No hay perfiles de VPN. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "VPN 프로필이 없습니다. 다음으로 가져오세요: naranjos-peel vpn importa <파일.conf>"
+
+#: peel/naranjos-peel:390 peel/naranjos-peel:502
+msgid "No existe el perfil «%s»"
+msgstr "「%s」 프로필이 없습니다"
+
+#: peel/naranjos-peel:392
+msgid "El kernel no tiene WireGuard (módulo «wireguard»)"
+msgstr "커널에 WireGuard가 없습니다 (「wireguard」 모듈)"
+
+#: peel/naranjos-peel:402
+msgid "No encuentro la dirección del servidor %s"
+msgstr "서버 %s의 주소를 찾을 수 없습니다"
+
+#: peel/naranjos-peel:446
+msgid "No se pudo poner el kill switch; no se ha conectado"
+msgstr "킬 스위치를 설정할 수 없었습니다. 연결하지 않았습니다"
+
+#: peel/naranjos-peel:451
+msgid "Conectando a «%s»…"
+msgstr "「%s」에 연결하는 중…"
+
+#: peel/naranjos-peel:463
+msgid "VPN conectada: %s (kill switch activo)"
+msgstr "VPN 연결됨: %s (킬 스위치 켜짐)"
+
+#: peel/naranjos-peel:465
+msgid "el servidor aún no responde; Internet queda bloqueado hasta que conecte o desconectes"
+msgstr "서버가 아직 응답하지 않습니다. 연결되거나 해제할 때까지 인터넷이 차단됩니다"
+
+#: peel/naranjos-peel:482
+msgid "VPN desconectada (kill switch quitado)"
+msgstr "VPN 연결 해제됨 (킬 스위치 해제)"
+
+#: peel/naranjos-peel:508
+msgid "Perfil «%s» borrado"
+msgstr "프로필 「%s」을(를) 삭제했습니다"
+
+#: peel/naranjos-peel:515
+msgid "La VPN se conectará sola al encender (con el último perfil usado)"
+msgstr "켤 때 VPN이 자동으로 연결됩니다 (마지막으로 쓴 프로필로)"
+
+#: peel/naranjos-peel:518
+msgid "La VPN ya no se conecta sola al encender"
+msgstr "이제 켤 때 VPN이 자동으로 연결되지 않습니다"
+
+#: peel/naranjos-peel:525
+msgid "VPN gratis con Proton VPN (0 €, sin tarjeta):"
+msgstr "Proton VPN으로 무료 VPN 쓰기 (0 €, 카드 필요 없음):"
+
+#: peel/naranjos-peel:526
+msgid "Crea una cuenta gratuita en https://account.protonvpn.com"
+msgstr "https://account.protonvpn.com 에서 무료 계정을 만드세요"
+
+#: peel/naranjos-peel:527
+msgid "Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create"
+msgstr "Downloads → WireGuard configuration → 플랫폼 「GNU/Linux」 → 무료 서버 → Create"
+
+#: peel/naranjos-peel:528
+msgid "Descarga el fichero .conf y en una terminal:"
+msgstr ".conf 파일을 내려받고 터미널에서:"
+
+#: peel/naranjos-peel:530
+msgid "(o Super + Ctrl + V)"
+msgstr "(또는 Super + Ctrl + V)"
+
+#: peel/naranjos-peel:571 peel/naranjos-peel:628
+msgid "antivirus"
+msgstr "백신"
+
+#: peel/naranjos-peel:571
+msgid "no instalado"
+msgstr "설치되지 않음"
+
+#: peel/naranjos-peel:574 peel/naranjos-peel:578 peel/naranjos-peel:579
+msgid "firmas"
+msgstr "시그니처"
+
+#: peel/naranjos-peel:574
+msgid "aún no descargadas"
+msgstr "아직 내려받지 않았습니다"
+
+#: peel/naranjos-peel:578 peel/naranjos-peel:1070
+msgid "al día (%s)"
+msgstr "최신 상태 (%s)"
+
+#: peel/naranjos-peel:579
+msgid "de hace %s días"
+msgstr "%s일 전"
+
+#: peel/naranjos-peel:582 peel/naranjos-peel:584
+msgid "vigilancia"
+msgstr "감시"
+
+#: peel/naranjos-peel:582
+msgid "activa en"
+msgstr "켜짐:"
+
+#: peel/naranjos-peel:588 peel/naranjos-peel:589 peel/naranjos-peel:620
+msgid "cuarentena"
+msgstr "격리"
+
+#: peel/naranjos-peel:588
+msgid "%s fichero(s)"
+msgstr "파일 %s개"
+
+#: peel/naranjos-peel:589
+msgid "vacía"
+msgstr "비어 있음"
+
+#: peel/naranjos-peel:590
+msgid "último análisis:"
+msgstr "마지막 검사:"
+
+#: peel/naranjos-peel:610
+msgid "Falta el motor del antivirus (zumo instala clamav)"
+msgstr "백신 엔진이 없습니다 (zumo instala clamav)"
+
+#: peel/naranjos-peel:611
+msgid "Aún no hay firmas. Descárgalas con: naranjos-peel antivirus actualiza"
+msgstr "아직 시그니처가 없습니다. 다음으로 내려받으세요: naranjos-peel antivirus actualiza"
+
+#: peel/naranjos-peel:620 peel/naranjos-peel:623
+msgid "amenaza"
+msgstr "위협"
+
+#: peel/naranjos-peel:621
+msgid "NaranjOS peel: amenaza bloqueada"
+msgstr "NaranjOS peel: 위협을 차단했습니다"
+
+#: peel/naranjos-peel:621
+msgid "está en cuarentena"
+msgstr "격리되었습니다"
+
+#: peel/naranjos-peel:623
+msgid "no se pudo mover a la cuarentena"
+msgstr "격리 보관함으로 옮길 수 없었습니다"
+
+#: peel/naranjos-peel:624
+msgid "NaranjOS peel: amenaza encontrada"
+msgstr "NaranjOS peel: 위협을 발견했습니다"
+
+#: peel/naranjos-peel:628
+msgid "algunos ficheros no se pudieron leer"
+msgstr "일부 파일을 읽을 수 없었습니다"
+
+#: peel/naranjos-peel:633
+msgid "Analiza como tu usuario, sin sudo"
+msgstr "sudo 없이 본인 사용자로 검사하세요"
+
+#: peel/naranjos-peel:636
+msgid "Analizando %s… (cargar las firmas tarda unos segundos)"
+msgstr "%s 검사 중… (시그니처를 불러오는 데 몇 초 걸립니다)"
+
+#: peel/naranjos-peel:637
+msgid "Todo limpio"
+msgstr "모두 깨끗합니다"
+
+#: peel/naranjos-peel:662
+msgid "Descargando las firmas del antivirus (la primera vez son unos 200 MB)…"
+msgstr "백신 시그니처를 내려받는 중 (처음에는 약 200 MB입니다)…"
+
+#: peel/naranjos-peel:663
+msgid "No se pudieron descargar las firmas (mira: journalctl -u naranjos-firmas)"
+msgstr "시그니처를 내려받을 수 없었습니다 (확인: journalctl -u naranjos-firmas)"
+
+#: peel/naranjos-peel:664
+msgid "Firmas al día"
+msgstr "시그니처가 최신 상태입니다"
+
+#: peel/naranjos-peel:673
+msgid "Vigilancia de descargas activada (y análisis semanal)"
+msgstr "다운로드 감시가 켜졌습니다 (그리고 주간 검사)"
+
+#: peel/naranjos-peel:675
+msgid "Vigilancia de descargas apagada"
+msgstr "다운로드 감시가 꺼졌습니다"
+
+#: peel/naranjos-peel:687 peel/naranjos-peel:704
+msgid "La cuarentena está vacía"
+msgstr "격리 보관함이 비어 있습니다"
+
+#: peel/naranjos-peel:692
+msgid "míralo con: naranjos-peel antivirus cuarentena"
+msgstr "확인하세요: naranjos-peel antivirus cuarentena"
+
+#: peel/naranjos-peel:695
+msgid "No está en la cuarentena: %s"
+msgstr "격리 보관함에 없습니다: %s"
+
+#: peel/naranjos-peel:698
+msgid "No se pudo restaurar"
+msgstr "복원할 수 없었습니다"
+
+#: peel/naranjos-peel:699
+msgid "restaurado"
+msgstr "복원됨"
+
+#: peel/naranjos-peel:699
+msgid "el antivirus lo consideraba peligroso: ábrelo solo si estás seguro"
+msgstr "백신이 위험하다고 판단했습니다: 확실할 때만 여세요"
+
+#: peel/naranjos-peel:708
+msgid "Se borrarán %s fichero(s) de la cuarentena para siempre."
+msgstr "격리 보관함의 파일 %s개가 영구적으로 삭제됩니다."
+
+#: peel/naranjos-peel:714
+msgid "Cuarentena vaciada (%s fichero(s) borrados)"
+msgstr "격리 보관함을 비웠습니다 (파일 %s개 삭제)"
+
+#: peel/naranjos-peel:763
+msgid "Guardando las huellas de la base del sistema (tarda un poco)…"
+msgstr "시스템 기본 파일의 지문을 저장하는 중 (잠시 걸립니다)…"
+
+#: peel/naranjos-peel:768
+msgid "Huellas guardadas: %s ficheros de la base"
+msgstr "지문 저장됨: 기본 파일 %s개"
+
+#: peel/naranjos-peel:788
+msgid "zumo está instalando paquetes: la comprobación se hará más tarde"
+msgstr "zumo가 패키지를 설치하는 중입니다: 검사는 나중에 합니다"
+
+#: peel/naranjos-peel:797
+msgid "modificado (paquete)"
+msgstr "수정됨 (패키지)"
+
+#: peel/naranjos-peel:806
+msgid "desaparecido (base)"
+msgstr "사라짐 (기본)"
+
+#: peel/naranjos-peel:807
+msgid "modificado (base)"
+msgstr "수정됨 (기본)"
+
+#: peel/naranjos-peel:810
+msgid "programa nuevo sin paquete"
+msgstr "패키지 없는 새 프로그램"
+
+#: peel/naranjos-peel:813
+msgid "/etc/ld.so.preload no está vacío (carga código en todos los programas)"
+msgstr "/etc/ld.so.preload가 비어 있지 않습니다 (모든 프로그램에 코드를 불러옵니다)"
+
+#: peel/naranjos-peel:815
+msgid "usuario con poderes de root"
+msgstr "root 권한을 가진 사용자"
+
+#: peel/naranjos-peel:818
+msgid "usuario sin contraseña"
+msgstr "비밀번호 없는 사용자"
+
+#: peel/naranjos-peel:821
+msgid "módulo del kernel sin fichero en el sistema"
+msgstr "시스템에 파일이 없는 커널 모듈"
+
+#: peel/naranjos-peel:823
+msgid "nuevo programa con permisos de root (SUID)"
+msgstr "root 권한(SUID)을 가진 새 프로그램"
+
+#: peel/naranjos-peel:825
+msgid "ejecutable en una carpeta temporal"
+msgstr "임시 폴더의 실행 파일"
+
+#: peel/naranjos-peel:828
+msgid "tarjeta de red escuchando todo el tráfico (modo promiscuo)"
+msgstr "모든 트래픽을 듣는 네트워크 카드 (무차별 모드)"
+
+#: peel/naranjos-peel:841
+msgid "NaranjOS peel: algo ha cambiado en el sistema"
+msgstr "NaranjOS peel: 시스템에서 무언가 바뀌었습니다"
+
+#: peel/naranjos-peel:842
+msgid "%s cosa(s) que revisar: sudo naranjos-peel integridad"
+msgstr "확인할 것 %s개: sudo naranjos-peel integridad"
+
+#: peel/naranjos-peel:850
+msgid "Aún no se ha comprobado: sudo naranjos-peel integridad comprueba"
+msgstr "아직 검사하지 않았습니다: sudo naranjos-peel integridad comprueba"
+
+#: peel/naranjos-peel:853 peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "integridad"
+msgstr "무결성"
+
+#: peel/naranjos-peel:853
+msgid "sin cambios"
+msgstr "변경 없음"
+
+#: peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "cosa(s) que revisar"
+msgstr "확인할 것"
+
+#: peel/naranjos-peel:859
+msgid "Si lo cambiaste tú (o un programa que instalaste a mano): sudo naranjos-peel integridad acepta"
+msgstr "직접 바꾼 것이라면 (또는 직접 설치한 프로그램이라면): sudo naranjos-peel integridad acepta"
+
+#: peel/naranjos-peel:865
+msgid "Integridad"
+msgstr "무결성"
+
+#: peel/naranjos-peel:889
+msgid "dispositivo USB"
+msgstr "USB 장치"
+
+#: peel/naranjos-peel:895
+msgid "protegido: los dispositivos desconocidos no funcionan hasta que los permites"
+msgstr "보호됨: 모르는 장치는 허용하기 전까지 작동하지 않습니다"
+
+#: peel/naranjos-peel:896
+msgid "abierto: cualquier USB funciona al enchufarlo"
+msgstr "열림: 연결하면 모든 USB가 작동합니다"
+
+#: peel/naranjos-peel:899
+msgid "bloqueado"
+msgstr "차단됨"
+
+#: peel/naranjos-peel:903
+msgid "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permitirlos"
+msgstr "장치 %s개가 차단되었습니다. 허용하려면 Super + Ctrl + U"
+
+#: peel/naranjos-peel:924
+msgid "Permitido"
+msgstr "허용됨"
+
+#: peel/naranjos-peel:927
+msgid "No encuentro ese dispositivo: %s (míralos con: naranjos-peel usb lista)"
+msgstr "그 장치를 찾을 수 없습니다: %s (목록: naranjos-peel usb lista)"
+
+#: peel/naranjos-peel:941
+msgid "Olvidado"
+msgstr "제거됨"
+
+#: peel/naranjos-peel:957
+msgid "USB protegido. Lo que estaba conectado queda permitido; lo nuevo habrá que permitirlo."
+msgstr "USB 보호됨. 지금 연결된 것은 허용되고, 새것은 허용해야 합니다."
+
+#: peel/naranjos-peel:961
+msgid "USB abierto: cualquier dispositivo funciona al enchufarlo"
+msgstr "USB 열림: 연결하면 모든 장치가 작동합니다"
+
+#: peel/naranjos-peel:970
+msgid "Dispositivos USB bloqueados"
+msgstr "차단된 USB 장치"
+
+#: peel/naranjos-peel:971
+msgid "No hay ninguno bloqueado."
+msgstr "차단된 것이 없습니다."
+
+#: peel/naranjos-peel:973
+msgid "¡Ojo! Permite solo lo que acabas de enchufar tú. Un «teclado» que no esperabas puede ser un ataque."
+msgstr "주의! 방금 직접 연결한 것만 허용하세요. 예상하지 못한 「키보드」는 공격일 수 있습니다."
+
+#: peel/naranjos-peel:974
+msgid "Número a permitir (t = todos, Enter = ninguno):"
+msgstr "허용할 번호 (t = 전부, Enter = 없음):"
+
+#: peel/naranjos-peel:990
+msgid "estricto (los perfiles bloquean)"
+msgstr "엄격 (프로필이 차단함)"
+
+#: peel/naranjos-peel:991
+msgid "aprendiz (los perfiles solo avisan)"
+msgstr "학습 (프로필이 알리기만 함)"
+
+#: peel/naranjos-peel:996
+msgid "apagado en el kernel"
+msgstr "커널에서 꺼짐"
+
+#: peel/naranjos-peel:999
+msgid "activo en el kernel, pero faltan sus herramientas"
+msgstr "커널에서 켜져 있지만 도구가 없습니다"
+
+#: peel/naranjos-peel:1006
+msgid "%s perfiles · modo %s"
+msgstr "프로필 %s개 · %s 모드"
+
+#: peel/naranjos-peel:1008
+msgid "activo, pero sin perfiles cargados"
+msgstr "켜져 있지만 불러온 프로필이 없습니다"
+
+#: peel/naranjos-peel:1021
+msgid "No se pudieron cargar los perfiles"
+msgstr "프로필을 불러올 수 없었습니다"
+
+#: peel/naranjos-peel:1036
+msgid "Algunos perfiles no se pudieron cargar (programas que NaranjOS no tiene):"
+msgstr "일부 프로필을 불러올 수 없었습니다 (NaranjOS에 없는 프로그램):"
+
+#: peel/naranjos-peel:1041
+msgid "Perfiles recargados"
+msgstr "프로필을 다시 불러왔습니다"
+
+#: peel/naranjos-peel:1051 peel/naranjos-peel:1063 peel/naranjos-peel:1065
+#: peel/naranjos-peel:1070
+msgid "microcódigo"
+msgstr "마이크로코드"
+
+#: peel/naranjos-peel:1063
+msgid "%s → %s al reiniciar"
+msgstr "%s → 다시 시작하면 %s"
+
+#: peel/naranjos-peel:1065
+msgid "%s, hay uno más nuevo pero falta el initramfs"
+msgstr "%s, 더 새로운 것이 있지만 initramfs가 없습니다"
+
+#: peel/naranjos-peel:1105
+msgid "centro de seguridad de NaranjOS"
+msgstr "NaranjOS 보안 센터"
+
+#: peel/naranjos-peel:1108
+msgid "estado de todo (cortafuegos, DNS, WiFi, kernel…)"
+msgstr "전체 상태 (방화벽, DNS, WiFi, 커널…)"
+
+#: peel/naranjos-peel:1109
+msgid "abre un puerto de entrada (tcp por defecto)"
+msgstr "들어오는 포트를 엽니다 (기본은 tcp)"
+
+#: peel/naranjos-peel:1110
+msgid "lo vuelve a cerrar"
+msgstr "다시 닫습니다"
+
+#: peel/naranjos-peel:1111
+msgid "lo último que ha frenado el cortafuegos (hoy)"
+msgstr "방화벽이 최근에 막은 것 (오늘)"
+
+#: peel/naranjos-peel:1112
+msgid "estado de la VPN (y cómo conseguir una gratis)"
+msgstr "VPN 상태 (그리고 무료로 얻는 방법)"
+
+#: peel/naranjos-peel:1113
+msgid "importa un perfil de WireGuard (Proton VPN, etc.)"
+msgstr "WireGuard 프로필을 가져옵니다 (Proton VPN 등)"
+
+#: peel/naranjos-peel:1114
+msgid "conecta (con kill switch)"
+msgstr "연결합니다 (킬 스위치 포함)"
+
+#: peel/naranjos-peel:1115
+msgid "desconecta"
+msgstr "연결을 해제합니다"
+
+#: peel/naranjos-peel:1116
+msgid "perfiles guardados / borrar uno"
+msgstr "저장된 프로필 / 삭제"
+
+#: peel/naranjos-peel:1117
+msgid "conectar sola al encender"
+msgstr "켤 때 자동으로 연결"
+
+#: peel/naranjos-peel:1118
+msgid "estado del antivirus"
+msgstr "백신 상태"
+
+#: peel/naranjos-peel:1119
+msgid "analiza (por defecto, tus descargas)"
+msgstr "검사합니다 (기본은 다운로드 폴더)"
+
+#: peel/naranjos-peel:1120
+msgid "pone al día las firmas"
+msgstr "시그니처를 최신으로 만듭니다"
+
+#: peel/naranjos-peel:1121
+msgid "vigilar las descargas (por defecto: sí)"
+msgstr "다운로드 감시 (기본: 예)"
+
+#: peel/naranjos-peel:1122
+msgid "lo bloqueado (restaura <n> / vacia)"
+msgstr "차단된 것 (restaura <n> / vacia)"
+
+#: peel/naranjos-peel:1123
+msgid "detector de rootkits: ¿algo del sistema ha cambiado?"
+msgstr "루트킷 탐지: 시스템에서 바뀐 것이 있나요?"
+
+#: peel/naranjos-peel:1124
+msgid "comprobar ahora (tarda unos minutos)"
+msgstr "지금 확인합니다 (몇 분 걸립니다)"
+
+#: peel/naranjos-peel:1125
+msgid "dar por buenos los cambios que hiciste tú"
+msgstr "직접 한 변경을 정상으로 인정합니다"
+
+#: peel/naranjos-peel:1126
+msgid "protección USB y dispositivos conectados"
+msgstr "USB 보호와 연결된 장치"
+
+#: peel/naranjos-peel:1127
+msgid "permitir un USB bloqueado (Super + Ctrl + U)"
+msgstr "차단된 USB를 허용합니다 (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:1128
+msgid "dejar de permitir un USB"
+msgstr "USB 허용을 취소합니다"
+
+#: peel/naranjos-peel:1129
+msgid "bloquear lo desconocido o no"
+msgstr "모르는 장치를 차단하거나 허용합니다"
+
+#: peel/naranjos-peel:1130
+msgid "AppArmor: cada programa solo toca lo suyo"
+msgstr "AppArmor: 각 프로그램은 자기 것만 건드립니다"
+
+#: peel/naranjos-peel:1131
+msgid "que los perfiles solo avisen o que bloqueen"
+msgstr "프로필이 알리기만 할지 차단할지 정합니다"
+
+#: peel/naranjos-peel:1132
+msgid "lo que AppArmor ha frenado o frenaría (hoy)"
+msgstr "AppArmor가 막았거나 막을 것 (오늘)"
+
+#: peel/naranjos-peel:1133
+msgid "DNS siempre cifrado (si la red lo bloquea, no hay DNS)"
+msgstr "항상 암호화된 DNS (네트워크가 막으면 DNS가 되지 않음)"
+
+#: peel/naranjos-peel:1134
+msgid "cifrado cuando se puede (por defecto)"
+msgstr "가능하면 암호화 (기본)"
+
+#: peel/naranjos-peel:1135
+msgid "ver impresoras/Chromecast por nombre (por defecto: no)"
+msgstr "프린터/Chromecast를 이름으로 보기 (기본: 아니오)"
+
+#: peel/naranjos-peel:1136
+msgid "para WiFi de hotel/tren con página de acceso"
+msgstr "로그인 페이지가 있는 호텔/기차 WiFi용"
+
+#: peel/naranjos-peel:1137
+msgid "auditoría completa del sistema con Lynis"
+msgstr "Lynis로 시스템 전체 감사"
+
+#: peel/naranjos-peel:1140
+msgid "En el escritorio: Super + Ctrl + S, o clic en el escudo de la barra."
+msgstr "데스크톱에서: Super + Ctrl + S, 또는 막대의 방패를 클릭하세요."
+
+#: peel/naranjos-peel:1141
+msgid "VPN: Super + Ctrl + V, o clic derecho en el escudo."
+msgstr "VPN: Super + Ctrl + V, 또는 방패를 오른쪽 클릭하세요."
+
+#: peel/naranjos-peel:1142
+msgid "Más información:"
+msgstr "더 많은 정보:"
+
+#: peel/naranjos-peel.install:4
+msgid "NaranjOS peel: preparando la seguridad…"
+msgstr "NaranjOS peel: 보안을 준비하는 중…"
+
+#: peel/naranjos-peel.install:10
+msgid "cortafuegos activo"
+msgstr "방화벽 켜짐"
+
+#: peel/naranjos-peel.install:10
+msgid "no se pudo arrancar el cortafuegos: systemctl status nftables"
+msgstr "방화벽을 시작할 수 없었습니다: systemctl status nftables"
+
+#: peel/naranjos-peel.install:12
+msgid "las reglas del cortafuegos no cargan (¿faltan módulos nf_tables en el kernel?)"
+msgstr "방화벽 규칙이 불러와지지 않습니다 (커널에 nf_tables 모듈이 없나요?)"
+
+#: peel/naranjos-peel.install:19
+msgid "MAC aleatoria en la WiFi (se aplica al reiniciar)"
+msgstr "WiFi 무작위 MAC (다시 시작할 때 적용)"
+
+#: peel/naranjos-peel.install:27
+msgid "/etc/resolv.conf ahora usa systemd-resolved (copia: /etc/resolv.conf.antes-de-peel)"
+msgstr "/etc/resolv.conf가 이제 systemd-resolved를 씁니다 (사본: /etc/resolv.conf.antes-de-peel)"
+
+#: peel/naranjos-peel.install:30
+msgid "DNS cifrado (Quad9, DNS-over-TLS)"
+msgstr "암호화된 DNS (Quad9, DNS-over-TLS)"
+
+#: peel/naranjos-peel.install:32
+msgid "systemd-resolved no está activo: el DNS cifrado no funcionará"
+msgstr "systemd-resolved가 켜져 있지 않습니다: 암호화된 DNS가 작동하지 않습니다"
+
+#: peel/naranjos-peel.install:40
+msgid "AppArmor: perfiles cargados en modo aprendiz (solo avisan)"
+msgstr "AppArmor: 프로필이 학습 모드로 불러와졌습니다 (알리기만 함)"
+
+#: peel/naranjos-peel.install:41
+msgid "protección USB: lo conectado ahora queda permitido; lo nuevo habrá que permitirlo (Super + Ctrl + U)"
+msgstr "USB 보호: 지금 연결된 것은 허용되고, 새것은 허용해야 합니다 (Super + Ctrl + U)"
+
+#: peel/naranjos-peel.install:42
+msgid "integridad: guardando las huellas del sistema en segundo plano"
+msgstr "무결성: 시스템 지문을 백그라운드에서 저장하는 중"
+
+#: peel/naranjos-peel.install:43
+msgid "antivirus: descargando las firmas en segundo plano (unos 200 MB la primera vez)"
+msgstr "백신: 시그니처를 백그라운드에서 내려받는 중 (처음에는 약 200 MB)"
+
+#: peel/naranjos-peel.install:44
+msgid "Mira el estado con: naranjos-peel"
+msgstr "상태 확인: naranjos-peel"
+
+#: peel/naranjos-usb:23
+msgid "NaranjOS peel: USB bloqueado"
+msgstr "NaranjOS peel: USB가 차단되었습니다"
+
+#: peel/naranjos-usb:24
+msgid "si lo has enchufado tú, permítelo con Super + Ctrl + U"
+msgstr "직접 연결한 것이라면 Super + Ctrl + U로 허용하세요"
+
+#: red/naranjos-red:51
+msgid "NetworkManager no está instalado"
+msgstr "NetworkManager가 설치되어 있지 않습니다"
+
+#: red/naranjos-red:53
+msgid "WiFi guardadas traídas de iwd:"
+msgstr "iwd에서 가져온 저장된 WiFi:"
+
+#: red/naranjos-red:54
+msgid "Las WiFi de empresa (802.1X) hay que volver a añadirlas desde el panel de red."
+msgstr "회사 WiFi(802.1X)는 네트워크 패널에서 다시 추가해야 합니다."
+
+#: red/naranjos-red:58
+msgid "NetworkManager no arranca"
+msgstr "NetworkManager가 시작되지 않습니다"
+
+#: red/naranjos-red:59
+msgid "Comprobando la conexión"
+msgstr "연결을 확인하는 중"
+
+#: red/naranjos-red:61
+msgid "Red con NetworkManager: conectada"
+msgstr "NetworkManager 네트워크: 연결됨"
+
+#: red/naranjos-red:64
+msgid "Sin conexión en 40 s: vuelvo a iwd."
+msgstr "40초 안에 연결되지 않았습니다: iwd로 돌아갑니다."
+
+#: red/naranjos-red:73
+msgid "Red con iwd + systemd-networkd"
+msgstr "iwd + systemd-networkd 네트워크"
+
+#: red/naranjos-red:78
+msgid "La red la lleva:"
+msgstr "네트워크를 관리하는 것:"
+
+#: temas/naranjos-tema:28
+msgid "Cada usuario elige su tema: ejecútalo sin sudo."
+msgstr "테마는 사용자마다 고릅니다: sudo 없이 실행하세요."
+
+#: temas/naranjos-tema:43
+msgid "temas"
+msgstr "테마"
+
+#: temas/naranjos-tema:65
+msgid "Estos ficheros tuyos no siguen el tema (los cambiaste):"
+msgstr "다음 파일은 테마를 따르지 않습니다 (직접 바꿨습니다):"
+
+#: temas/naranjos-tema:70
+msgid "Para ponerlos como los de NaranjOS (se guarda copia .anterior):"
+msgstr "NaranjOS 기본값으로 되돌리려면 (.anterior 사본이 저장됩니다):"
+
+#: temas/naranjos-tema:151
+msgid "Dime qué tema:"
+msgstr "어떤 테마인지 알려 주세요:"
+
+#: temas/naranjos-tema:153 temas/naranjos-tema:195
+msgid "No existe el tema"
+msgstr "그런 테마가 없습니다"
+
+#: temas/naranjos-tema:169
+msgid "Las terminales nuevas ya salen con el tema."
+msgstr "새 터미널은 이미 테마대로 나옵니다."
+
+#: temas/naranjos-tema:170
+msgid "Tema puesto:"
+msgstr "테마를 적용했습니다:"
+
+#: temas/naranjos-tema:180
+msgid "No encuentro fondos en"
+msgstr "다음에서 배경을 찾을 수 없습니다:"
+
+#: temas/naranjos-tema:185
+msgid "Fondo:"
+msgstr "배경:"
+
+#: temas/naranjos-tema:208
+msgid "No encuentro VS Code ni VSCodium en tu usuario"
+msgstr "사용자 계정에서 VS Code나 VSCodium을 찾을 수 없습니다"
+
+#: temas/naranjos-tema:214
+msgid "Mi tema"
+msgstr "내 테마"
+
+#: temas/naranjos-tema:216
+msgid "Ese nombre no vale"
+msgstr "그 이름은 쓸 수 없습니다"
+
+#: temas/naranjos-tema:217
+msgid "Ya hay un tema de NaranjOS con ese nombre"
+msgstr "그 이름의 NaranjOS 테마가 이미 있습니다"
+
+#: temas/naranjos-tema:219
+msgid "claro"
+msgstr "밝음"
+
+#: temas/naranjos-tema:220
+msgid "Tema creado:"
+msgstr "테마를 만들었습니다:"
+
+#: temas/naranjos-tema:221
+msgid "Retócalo a tu gusto: cambia los COLOR_… de «colores» y los demás ficheros de esa carpeta."
+msgstr "원하는 대로 다듬으세요: 「colores」의 COLOR_… 값과 그 폴더의 다른 파일을 바꾸면 됩니다."
+
+#: temas/naranjos-tema:226
+msgid "No tienes un tema con ese nombre"
+msgstr "그 이름의 테마가 없습니다"
+
+#: temas/naranjos-tema:228
+msgid "Tema borrado"
+msgstr "테마를 삭제했습니다"
+
+#: temas/naranjos-tema:261
+msgid "Todo sigue el tema."
+msgstr "모두 테마를 따릅니다."
+
+#: zumo:24
+msgid "orden"
+msgstr "명령"
+
+#: zumo:24
+msgid "paquetes"
+msgstr "패키지"
+
+#: zumo:25
+msgid "Instalar y quitar"
+msgstr "설치와 제거"
+
+#: zumo:28
+msgid "Instala paquetes (y sus dependencias)"
+msgstr "패키지를 설치합니다 (의존성 포함)"
+
+#: zumo:29
+msgid "Desinstala paquetes y lo que ya no haga falta"
+msgstr "패키지와 더 이상 필요 없는 것을 제거합니다"
+
+#: zumo:30
+msgid "Instala un fichero .pkg.tar.zst"
+msgstr ".pkg.tar.zst 파일을 설치합니다"
+
+#: zumo:31
+msgid "Mantener el sistema al día"
+msgstr "시스템을 최신으로 유지하기"
+
+#: zumo:32
+msgid "Actualiza todo el sistema"
+msgstr "시스템 전체를 업데이트합니다"
+
+#: zumo:33
+msgid "Quita huérfanos y vacía la caché antigua"
+msgstr "고아 패키지를 제거하고 오래된 캐시를 비웁니다"
+
+#: zumo:34
+msgid "Consultar"
+msgstr "조회"
+
+#: zumo:35
+msgid "Busca en los repositorios"
+msgstr "저장소에서 검색합니다"
+
+#: zumo:36
+msgid "Información de un paquete"
+msgstr "패키지 정보"
+
+#: zumo:37
+msgid "Paquetes instalados"
+msgstr "설치된 패키지"
+
+#: zumo:38
+msgid "Ficheros que instaló un paquete"
+msgstr "패키지가 설치한 파일"
+
+#: zumo:39
+msgid "Qué paquete instaló un fichero"
+msgstr "파일을 설치한 패키지"
+
+#: zumo:40
+msgid "Dependencias que ya nadie usa"
+msgstr "더 이상 아무도 쓰지 않는 의존성"
+
+#: zumo:41
+msgid "Licencia de un paquete"
+msgstr "패키지 라이선스"
+
+#: zumo:42
+msgid "Baja su código fuente (receta, parches y original)"
+msgstr "소스 코드를 내려받습니다 (레시피, 패치, 원본)"
+
+#: zumo:43
+msgid "Para quien crea paquetes"
+msgstr "패키지를 만드는 사람을 위해"
+
+#: zumo:45
+msgid "Construye, firma y añade al repositorio"
+msgstr "빌드하고, 서명하고, 저장소에 추가합니다"
+
+#: zumo:46
+msgid "(-i: además lo instala · -y: sin preguntar)."
+msgstr "(-i: 설치까지 · -y: 묻지 않음)."
+
+#: zumo:47
+msgid "(-a: adopta lo que la base de LFS ya instaló suelto: lo sobrescribe)."
+msgstr "(-a: LFS 기본 시스템이 이미 따로 설치한 것을 인수합니다: 덮어씁니다)."
+
+#: zumo:48
+msgid "Las recetas se buscan en ~/naranjos-recetas"
+msgstr "레시피는 ~/naranjos-recetas에서 찾습니다"
+
+#: zumo:50
+msgid "Versión de zumo y de pacman"
+msgstr "zumo와 pacman 버전"
+
+#: zumo:51
+msgid "Esta ayuda"
+msgstr "이 도움말"
+
+#: zumo:53
+msgid "Ejemplos:"
+msgstr "예:"
+
+#: zumo:54
+msgid "Cada orden tiene también su nombre en inglés (install, remove, update…)."
+msgstr "각 명령은 영어 이름도 있습니다 (install, remove, update…)."
+
+#: zumo:59
+msgid "'exprime' se usa con tu usuario normal, no como root."
+msgstr "'exprime'은 root가 아니라 일반 사용자로 사용합니다."
+
+#: zumo:69
+msgid "no encuentro la clave de firma de NaranjOS (gpg)"
+msgstr "NaranjOS 서명 키(gpg)를 찾을 수 없습니다"
+
+#: zumo:82
+msgid "dime qué receta(s) exprimir. Ejemplo: zumo exprime wayland"
+msgstr "어떤 레시피를 빌드할지 알려 주세요. 예: zumo exprime wayland"
+
+#: zumo:84
+msgid "Refrescando la lista de paquetes…"
+msgstr "패키지 목록을 새로 고치는 중…"
+
+#: zumo:85
+msgid "pacman -Sy falló"
+msgstr "pacman -Sy가 실패했습니다"
+
+#: zumo:93
+msgid "makepkg no dijo qué paquetes generó"
+msgstr "makepkg가 어떤 패키지를 만들었는지 알려 주지 않았습니다"
+
+#: zumo:117
+msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
+msgstr "완료되었습니다. GitHub에 게시하려면: naranjos-github.sh (Ubuntu에서)"
+
+#: zumo:127
+msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"
+msgstr "스냅샷으로 부팅한 상태입니다: 업데이트한 내용은 종료하면 사라집니다. 먼저: sudo fotos vuelve"
+
+#: zumo:128
+msgid "Has vuelto a una foto: reinicia antes de actualizar (lo que actualices ahora se perdería)"
+msgstr "스냅샷으로 되돌렸습니다: 업데이트하기 전에 다시 시작하세요 (지금 업데이트하면 사라집니다)"
+
+#: zumo:130
+msgid "Actualizando NaranjOS…"
+msgstr "NaranjOS를 업데이트하는 중…"
+
+#: zumo:131
+msgid "No pude leer los repositorios"
+msgstr "저장소를 읽을 수 없었습니다"
+
+#: zumo:132
+msgid "Todo al día."
+msgstr "모두 최신 상태입니다."
+
+#: zumo:134
+msgid "Haciendo una foto del sistema antes de actualizar…"
+msgstr "업데이트하기 전에 시스템 스냅샷을 만드는 중…"
+
+#: zumo:136
+msgid "No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto"
+msgstr "스냅샷을 만들 수 없었습니다. 스냅샷 없이 업데이트하려면: zumo actualiza --sin-foto"
+
+#: zumo:204 zumo:206
+msgid "No hay huérfanos."
+msgstr "고아 패키지가 없습니다."
+
+#: zumo:206
+msgid "Quitando huérfanos…"
+msgstr "고아 패키지를 제거하는 중…"
+
+#: zumo:207
+msgid "Vaciando la caché de versiones antiguas…"
+msgstr "오래된 버전의 캐시를 비우는 중…"
+
+#: 7e
+msgid "NaranjOS en vivo"
+msgstr "NaranjOS 라이브"
+
+#: 7e
+msgid "Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS»."
+msgstr "걱정 없이 써 보세요: 아무것도 저장되지 않습니다. 설치하려면: Super + Space → 「NaranjOS 설치」."
+
+#: 7e
+msgid "Instalar NaranjOS"
+msgstr "NaranjOS 설치"
+
+#: 7e
+msgid "(todo lo que ha pasado está en /tmp/naranjos-instala.log)"
+msgstr "(진행된 모든 내용은 /tmp/naranjos-instala.log에 있습니다)"
+
+#: 7e
+msgid "naranjos-instala solo funciona en la sesión en vivo de la ISO de NaranjOS."
+msgstr "naranjos-instala는 NaranjOS ISO의 라이브 세션에서만 작동합니다."
+
+#: 7e
+msgid "Este equipo ha arrancado en modo BIOS (sin UEFI): NaranjOS necesita UEFI."
+msgstr "이 컴퓨터는 BIOS 모드(UEFI 아님)로 부팅했습니다: NaranjOS는 UEFI가 필요합니다."
+
+#: 7e
+msgid "Hace falta sudo sin contraseña (la sesión en vivo lo trae)."
+msgstr "비밀번호 없는 sudo가 필요합니다 (라이브 세션에는 있습니다)."
+
+#: 7e
+msgid "Número:"
+msgstr "번호:"
+
+#: 7e
+msgid "Otra vez:"
+msgstr "다시 입력:"
+
+#: 7e
+msgid "No coinciden. Otra vez."
+msgstr "일치하지 않습니다. 다시 입력하세요."
+
+#: 7e
+msgid "Mínimo 6 caracteres."
+msgstr "최소 6자입니다."
+
+#: 7e
+msgid "Vamos a instalar NaranjOS en este equipo. Primero te pregunto todo;"
+msgstr "이 컴퓨터에 NaranjOS를 설치합니다. 먼저 모든 것을 물어봅니다."
+
+#: 7e
+msgid "no se toca ningún disco hasta el final, cuando escribas SI."
+msgstr "마지막에 SI를 입력하기 전까지는 어떤 디스크도 건드리지 않습니다."
+
+#: 7e
+msgid "1 · Teclado"
+msgstr "1 · 키보드"
+
+#: 7e
+msgid "Español (España)"
+msgstr "스페인어 (스페인)"
+
+#: 7e
+msgid "Español (Latinoamérica)"
+msgstr "스페인어 (라틴 아메리카)"
+
+#: 7e
+msgid "Inglés (EE. UU.)"
+msgstr "영어 (미국)"
+
+#: 7e
+msgid "Inglés (Reino Unido)"
+msgstr "영어 (영국)"
+
+#: 7e
+msgid "Francés"
+msgstr "프랑스어"
+
+#: 7e
+msgid "Alemán"
+msgstr "독일어"
+
+#: 7e
+msgid "Italiano"
+msgstr "이탈리아어"
+
+#: 7e
+msgid "Portugués (Portugal)"
+msgstr "포르투갈어 (포르투갈)"
+
+#: 7e
+msgid "Portugués (Brasil)"
+msgstr "포르투갈어 (브라질)"
+
+#: 7e
+msgid "Teclado"
+msgstr "키보드"
+
+#: 7e
+msgid "2 · Zona horaria"
+msgstr "2 · 시간대"
+
+#: 7e
+msgid "Zona horaria"
+msgstr "시간대"
+
+#: 7e
+msgid "3 · Disco"
+msgstr "3 · 디스크"
+
+#: 7e
+msgid "vacío"
+msgstr "비어 있음"
+
+#: 7e
+msgid "disco"
+msgstr "디스크"
+
+#: 7e
+msgid "con datos"
+msgstr "데이터 있음"
+
+#: 7e
+msgid "No hay ningún disco de al menos %s GB (sin contar el USB/DVD de NaranjOS)."
+msgstr "%s GB 이상인 디스크가 없습니다 (NaranjOS의 USB/DVD는 제외)."
+
+#: 7e
+msgid "Disco donde instalar"
+msgstr "설치할 디스크"
+
+#: 7e
+msgid "Algo de ese disco está en uso (montado). Desmóntalo y vuelve a empezar."
+msgstr "그 디스크의 일부가 사용 중입니다 (마운트됨). 마운트를 해제하고 다시 시작하세요."
+
+#: 7e
+msgid "Borrar TODO el disco e instalar NaranjOS"
+msgstr "디스크 전체를 지우고 NaranjOS 설치"
+
+#: 7e
+msgid "Usar el espacio libre (%s GB) y dejar lo demás como está"
+msgstr "여유 공간(%s GB)을 사용하고 나머지는 그대로 두기"
+
+#: 7e
+msgid "Cómo usar %s"
+msgstr "%s 사용 방법"
+
+#: 7e
+msgid "Disco entero: SE BORRARÁ TODO lo que hay en %s"
+msgstr "디스크 전체: %s의 모든 내용이 삭제됩니다"
+
+#: 7e
+msgid "Espacio libre: %s GB (se usa la partición EFI que ya hay: %s)"
+msgstr "여유 공간: %s GB (이미 있는 EFI 파티션을 사용합니다: %s)"
+
+#: 7e
+msgid "(para instalar junto a otro sistema hace falta un hueco libre de %s GB o más en un disco GPT con partición EFI;"
+msgstr "(다른 시스템과 함께 설치하려면 EFI 파티션이 있는 GPT 디스크에 %s GB 이상의 빈 공간이 필요합니다."
+
+#: 7e
+msgid "hazlo antes desde ese sistema, p. ej. «Administración de discos» en Windows → Reducir volumen)"
+msgstr "먼저 그 시스템에서 만드세요. 예: Windows의 「디스크 관리」 → 볼륨 축소)"
+
+#: 7e
+msgid "4 · Tu usuario"
+msgstr "4 · 사용자"
+
+#: 7e
+msgid "Tu nombre (p. ej. Ana García):"
+msgstr "이름 (예: 홍길동):"
+
+#: 7e
+msgid "Nombre de usuario"
+msgstr "사용자 이름"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no sea root ni naranjos)."
+msgstr "영소문자, 숫자, -, _만 쓸 수 있고 글자로 시작해야 합니다 (root나 naranjos는 안 됩니다)."
+
+#: 7e
+msgid "Contraseña de %s"
+msgstr "%s의 비밀번호"
+
+#: 7e
+msgid "Nombre del equipo"
+msgstr "컴퓨터 이름"
+
+#: 7e
+msgid "Letras, números y guiones."
+msgstr "영문자, 숫자, 하이픈."
+
+#: 7e
+msgid "5 · Cifrado del disco"
+msgstr "5 · 디스크 암호화"
+
+#: 7e
+msgid "NaranjOS cifra el disco: sin la contraseña, nadie puede leer tus datos aunque se lleve el equipo."
+msgstr "NaranjOS는 디스크를 암호화합니다: 비밀번호가 없으면 컴퓨터를 가져가도 아무도 데이터를 읽을 수 없습니다."
+
+#: 7e
+msgid "Se pide al encender."
+msgstr "켤 때 물어봅니다."
+
+#: 7e
+msgid "Si la olvidas, los datos se pierden para siempre."
+msgstr "잊어버리면 데이터는 영영 사라집니다."
+
+#: 7e
+msgid "Contraseña del disco"
+msgstr "디스크 비밀번호"
+
+#: 7e
+msgid "La misma que la de %s"
+msgstr "%s의 비밀번호와 같게"
+
+#: 7e
+msgid "Otra distinta"
+msgstr "다르게 지정"
+
+#: 7e
+msgid "6 · La hora (hay Windows)"
+msgstr "6 · 시간 (Windows가 있음)"
+
+#: 7e
+msgid "Windows guarda la hora del reloj del equipo en hora local; Linux, en UTC. Si no coinciden, al pasar"
+msgstr "Windows는 컴퓨터 시계를 현지 시간으로 저장하고, Linux는 UTC로 저장합니다. 맞지 않으면 한쪽에서"
+
+#: 7e
+msgid "de uno a otro la hora sale mal (1 o 2 horas)."
+msgstr "다른 쪽으로 넘어갈 때 시간이 틀립니다 (1~2시간)."
+
+#: 7e
+msgid "Hora del reloj del equipo"
+msgstr "컴퓨터 시계 시간"
+
+#: 7e
+msgid "Hora local, como Windows (recomendado con Windows)"
+msgstr "Windows처럼 현지 시간 (Windows가 있으면 권장)"
+
+#: 7e
+msgid "UTC (lo normal en Linux)"
+msgstr "UTC (Linux에서 일반적)"
+
+#: 7e
+msgid "Resumen"
+msgstr "요약"
+
+#: 7e
+msgid "Idioma:"
+msgstr "언어:"
+
+#: 7e
+msgid "Teclado:"
+msgstr "키보드:"
+
+#: 7e
+msgid "Zona:"
+msgstr "시간대:"
+
+#: 7e
+msgid "reloj en hora local"
+msgstr "시계가 현지 시간"
+
+#: 7e
+msgid "Usuario:"
+msgstr "사용자:"
+
+#: 7e
+msgid "Equipo:"
+msgstr "컴퓨터:"
+
+#: 7e
+msgid "Disco:"
+msgstr "디스크:"
+
+#: 7e
+msgid "SE BORRA TODO EL DISCO %s"
+msgstr "디스크 %s 전체가 삭제됩니다"
+
+#: 7e
+msgid "y se crean: EFI 1 GB · /boot 1 GB · NaranjOS cifrado (el resto)"
+msgstr "그리고 EFI 1 GB · /boot 1 GB · 암호화된 NaranjOS(나머지)를 만듭니다"
+
+#: 7e
+msgid "En el espacio libre (%s GB): /boot 1 GB · NaranjOS cifrado (el resto). Lo demás no se toca."
+msgstr "여유 공간(%s GB)에: /boot 1 GB · 암호화된 NaranjOS(나머지). 나머지는 건드리지 않습니다."
+
+#: 7e
+msgid "El arranque se añade a la partición EFI que ya hay (%s), en EFI/naranjos (nada más)."
+msgstr "이미 있는 EFI 파티션(%s)의 EFI/naranjos에 부팅 항목을 추가합니다 (그 외에는 아무것도 없습니다)."
+
+#: 7e
+msgid "activo → al reiniciar tendrás que registrar la clave de este equipo (te explico cómo)"
+msgstr "켜짐 → 다시 시작하면 이 컴퓨터의 키를 등록해야 합니다 (방법을 안내합니다)"
+
+#: 7e
+msgid "Escribe SI (en mayúsculas) para instalar:"
+msgstr "설치하려면 SI를 (대문자로) 입력하세요:"
+
+#: 7e
+msgid "No se ha tocado nada."
+msgstr "아무것도 건드리지 않았습니다."
+
+#: 7e
+msgid "Instalando"
+msgstr "설치하는 중"
+
+#: 7e
+msgid "Creando las particiones…"
+msgstr "파티션을 만드는 중…"
+
+#: 7e
+msgid "sfdisk no pudo crear las particiones"
+msgstr "sfdisk가 파티션을 만들 수 없었습니다"
+
+#: 7e
+msgid "Creando las particiones en el espacio libre…"
+msgstr "여유 공간에 파티션을 만드는 중…"
+
+#: 7e
+msgid "No veo las particiones nuevas"
+msgstr "새 파티션이 보이지 않습니다"
+
+#: 7e
+msgid "Particiones:"
+msgstr "파티션:"
+
+#: 7e
+msgid "Cifrando %s (LUKS2)…"
+msgstr "%s을(를) 암호화하는 중 (LUKS2)…"
+
+#: 7e
+msgid "Cifrado y Btrfs listos"
+msgstr "암호화와 Btrfs 준비 완료"
+
+#: 7e
+msgid "Copiando NaranjOS al disco (unos minutos)…"
+msgstr "NaranjOS를 디스크에 복사하는 중 (몇 분 걸립니다)…"
+
+#: 7e
+msgid "%s escritos en el disco (comprimidos)…"
+msgstr "디스크에 %s 기록됨 (압축)…"
+
+#: 7e
+msgid "La copia falló"
+msgstr "복사에 실패했습니다"
+
+#: 7e
+msgid "Sistema copiado"
+msgstr "시스템 복사 완료"
+
+#: 7e
+msgid "Configurando el sistema nuevo…"
+msgstr "새 시스템을 설정하는 중…"
+
+#: 7e
+msgid "quitando lo de la sesión en vivo"
+msgstr "라이브 세션의 내용을 제거하는 중"
+
+#: 7e
+msgid "llavero de pacman"
+msgstr "pacman 키링"
+
+#: 7e
+msgid "equipo, hora, idioma y teclado"
+msgstr "컴퓨터, 시간, 언어, 키보드"
+
+#: 7e
+msgid "usuario"
+msgstr "사용자"
+
+#: 7e
+msgid "clave MOK de este equipo"
+msgstr "이 컴퓨터의 MOK 키"
+
+#: 7e
+msgid "kernel firmado"
+msgstr "서명된 커널"
+
+#: 7e
+msgid "arranque (GRUB firmado y menú)"
+msgstr "부팅 (서명된 GRUB과 메뉴)"
+
+#: 7e
+msgid "entrada en el firmware"
+msgstr "펌웨어 항목"
+
+#: 7e
+msgid "foto de fábrica"
+msgstr "출고 스냅샷"
+
+#: 7e
+msgid "La configuración del sistema nuevo falló"
+msgstr "새 시스템 설정에 실패했습니다"
+
+#: 7e
+msgid "Usuario %s, clave MOK de %s, kernel firmado, initramfs y arranque"
+msgstr "사용자 %s, %s의 MOK 키, 서명된 커널, initramfs, 부팅"
+
+#: 7e
+msgid "¡NaranjOS está instalado!"
+msgstr "NaranjOS가 설치되었습니다!"
+
+#: 7e
+msgid "1. Apaga, quita el USB/DVD de NaranjOS y enciende."
+msgstr "1. 종료하고 NaranjOS USB/DVD를 뺀 뒤 켜세요."
+
+#: 7e
+msgid "2. Al arrancar te pedirá la contraseña del disco y luego la de %s."
+msgstr "2. 부팅하면 디스크 비밀번호를 묻고, 그다음 %s의 비밀번호를 묻습니다."
+
+#: 7e
+msgid "Con Secure Boot, la primera vez saldrá una pantalla azul (MokManager):"
+msgstr "Secure Boot를 쓰면 처음에 파란 화면(MokManager)이 나옵니다:"
+
+#: 7e
+msgid "«Verification failed» → Enter · «Press any key to perform MOK management» → pulsa una tecla YA (10 s)"
+msgstr "「Verification failed」 → Enter · 「Press any key to perform MOK management」 → 지금 바로 아무 키나 누르세요 (10초)"
+
+#: 7e
+msgid "→ Enroll key from disk → la partición EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+msgstr "→ Enroll key from disk → EFI 파티션 → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+
+#: 7e
+msgid "Si algún día quieres dejarlo como recién instalado: Super + Espacio → «Restablecer NaranjOS»."
+msgstr "언젠가 설치 직후 상태로 되돌리고 싶다면: Super + Space → 「NaranjOS 초기화」."
+
+#: 7e
+msgid "Pulsa una tecla…"
+msgstr "아무 키나 누르세요…"
+
+#: 7e
+msgid "Restablecer NaranjOS"
+msgstr "NaranjOS 초기화"
+
+#: 7e
+msgid "Esto es para un NaranjOS instalado, no para la sesión en vivo."
+msgstr "이 기능은 설치된 NaranjOS용이며 라이브 세션에서는 쓸 수 없습니다."
+
+#: 7e
+msgid "Has arrancado una foto: arranca NaranjOS normal antes."
+msgstr "스냅샷으로 부팅했습니다: 먼저 일반 NaranjOS로 부팅하세요."
+
+#: 7e
+msgid "Falta fotos (naranjos-fotos)"
+msgstr "fotos(naranjos-fotos)가 없습니다"
+
+#: 7e
+msgid "No encuentro la foto «fábrica» (la hace el instalador al terminar). Sin ella no se puede restablecer."
+msgstr "「fábrica」 스냅샷을 찾을 수 없습니다 (설치가 끝날 때 만들어집니다). 이것이 없으면 초기화할 수 없습니다."
+
+#: 7e
+msgid "restablecer"
+msgstr "초기화"
+
+#: 7e
+msgid "foto de fábrica:"
+msgstr "출고 스냅샷:"
+
+#: 7e
+msgid "Restablecer el sistema"
+msgstr "시스템 초기화"
+
+#: 7e
+msgid "NaranjOS como recién instalado."
+msgstr "NaranjOS를 설치 직후 상태로 되돌립니다."
+
+#: 7e
+msgid "Tus usuarios y archivos se quedan."
+msgstr "사용자와 파일은 그대로 남습니다."
+
+#: 7e
+msgid "(programas instalados después, ajustes del sistema, Wi-Fi guardadas… vuelven a como estaban)"
+msgstr "(나중에 설치한 프로그램, 시스템 설정, 저장된 Wi-Fi 등은 이전 상태로 돌아갑니다)"
+
+#: 7e
+msgid "Nuevo dueño"
+msgstr "새 소유자"
+
+#: 7e
+msgid "se borra TODO lo tuyo"
+msgstr "내 것이 모두 삭제됩니다"
+
+#: 7e
+msgid "(usuarios, archivos, Wi-Fi, fotos del sistema)."
+msgstr "(사용자, 파일, Wi-Fi, 시스템 스냅샷)."
+
+#: 7e
+msgid "Para venderlo o regalarlo: al encender, la otra persona crea su usuario y su contraseña del disco."
+msgstr "판매하거나 선물할 때: 켜면 새 사용자가 자기 사용자 이름과 디스크 비밀번호를 만듭니다."
+
+#: 7e
+msgid "Elige 1 o 2 (otra cosa para salir):"
+msgstr "1 또는 2를 고르세요 (그 외에는 종료):"
+
+#: 7e
+msgid "Escribe SI para restablecer el sistema:"
+msgstr "시스템을 초기화하려면 SI를 입력하세요:"
+
+#: 7e
+msgid "No pude volver a la foto de fábrica"
+msgstr "출고 스냅샷으로 되돌릴 수 없었습니다"
+
+#: 7e
+msgid "Listo: al reiniciar, NaranjOS estará como recién instalado (tus archivos siguen ahí)."
+msgstr "완료: 다시 시작하면 NaranjOS가 설치 직후 상태가 됩니다 (파일은 그대로 있습니다)."
+
+#: 7e
+msgid "Se borrará TODO lo tuyo de este equipo"
+msgstr "이 컴퓨터의 내 것이 모두 삭제됩니다"
+
+#: 7e
+msgid "usuarios, archivos de /home, Wi-Fi, registros y fotos."
+msgstr "사용자, /home의 파일, Wi-Fi, 기록, 스냅샷."
+
+#: 7e
+msgid "BORRAR TODO"
+msgstr "모두 삭제"
+
+#: 7e
+msgid "Escribe %s para seguir:"
+msgstr "계속하려면 %s을(를) 입력하세요:"
+
+#: 7e
+msgid "Ahora la contraseña del disco: primero la tuya de ahora; luego una temporal para el nuevo dueño"
+msgstr "이제 디스크 비밀번호: 먼저 지금 쓰는 비밀번호, 그다음 새 소유자를 위한 임시 비밀번호"
+
+#: 7e
+msgid "(dásela: la necesitará al encender y la cambiará por la suya)."
+msgstr "(새 소유자에게 알려 주세요: 켤 때 필요하며 자기 것으로 바꿀 것입니다)."
+
+#: 7e
+msgid "No se cambió. ¿Otra vez? (s/n)"
+msgstr "변경되지 않았습니다. 다시 하시겠습니까? (s/n)"
+
+#: 7e
+msgid "Cancelado: no se ha borrado nada."
+msgstr "취소되었습니다: 아무것도 삭제하지 않았습니다."
+
+#: 7e
+msgid "Contraseña temporal del disco puesta"
+msgstr "임시 디스크 비밀번호를 설정했습니다"
+
+#: 7e
+msgid "Volviendo a la foto de fábrica…"
+msgstr "출고 스냅샷으로 되돌리는 중…"
+
+#: 7e
+msgid "No pude montar el Btrfs"
+msgstr "Btrfs를 마운트할 수 없었습니다"
+
+#: 7e
+msgid "No pude quitar los usuarios"
+msgstr "사용자를 제거할 수 없었습니다"
+
+#: 7e
+msgid "Sistema de fábrica, sin usuarios"
+msgstr "사용자가 없는 출고 상태 시스템"
+
+#: 7e
+msgid "Borrando tus archivos, registros y fotos…"
+msgstr "내 파일, 기록, 스냅샷을 삭제하는 중…"
+
+#: 7e
+msgid "Archivos, registros y fotos borrados (queda solo la de fábrica)"
+msgstr "파일, 기록, 스냅샷이 삭제되었습니다 (출고 스냅샷만 남습니다)"
+
+#: 7e
+msgid "Listo."
+msgstr "완료."
+
+#: 7e
+msgid "Apaga el equipo. Al encenderlo, el nuevo dueño:"
+msgstr "컴퓨터를 끄세요. 켜면 새 소유자는:"
+
+#: 7e
+msgid "1. escribe la contraseña temporal del disco que le des,"
+msgstr "1. 받은 임시 디스크 비밀번호를 입력하고,"
+
+#: 7e
+msgid "2. y NaranjOS le da la bienvenida: teclado, hora, su usuario y su contraseña."
+msgstr "2. NaranjOS의 환영 화면에서 키보드, 시간, 사용자 이름, 비밀번호를 정합니다."
+
+#: 7e
+msgid "¿Reiniciar ahora?"
+msgstr "지금 다시 시작할까요?"
+
+#: 7e
+msgid "¿Apagar ahora?"
+msgstr "지금 끌까요?"
+
+#: 7e
+msgid "Vale: se aplicará la próxima vez que enciendas el equipo."
+msgstr "알겠습니다: 다음에 컴퓨터를 켤 때 적용됩니다."
+
+#: 7e
+msgid "¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro preguntas y a estrenarlo."
+msgstr "NaranjOS에 오신 것을 환영합니다! 이제 이 컴퓨터는 당신의 것입니다. 질문 네 개만 답하면 시작할 수 있습니다."
+
+#: 7e
+msgid "Otra (la escribo)"
+msgstr "기타 (직접 입력)"
+
+#: 7e
+msgid "Zona (p. ej. America/Caracas):"
+msgstr "시간대 (예: Asia/Seoul):"
+
+#: 7e
+msgid "No la encuentro."
+msgstr "찾을 수 없습니다."
+
+#: 7e
+msgid "3 · Tu usuario"
+msgstr "3 · 사용자"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no exista ya)."
+msgstr "영소문자, 숫자, -, _만 쓸 수 있고 글자로 시작해야 합니다 (이미 있는 이름은 안 됩니다)."
+
+#: 7e
+msgid "4 · Contraseña del disco"
+msgstr "4 · 디스크 비밀번호"
+
+#: 7e
+msgid "El disco está cifrado. Pon tu propia contraseña: primero escribe la temporal que te dieron"
+msgstr "디스크는 암호화되어 있습니다. 자기만의 비밀번호를 정하세요. 먼저 받은 임시 비밀번호(켤 때 쓰는 것)를 입력하고"
+
+#: 7e
+msgid "(la de al encender) y luego la tuya, dos veces."
+msgstr "그다음 새 비밀번호를 두 번 입력하세요."
+
+#: 7e
+msgid "No se cambió: sigue valiendo la temporal (cámbiala luego con: sudo cryptsetup luksChangeKey %s)"
+msgstr "변경되지 않았습니다: 임시 비밀번호가 계속 유효합니다 (나중에 바꾸세요: sudo cryptsetup luksChangeKey %s)"
+
+#: 7e
+msgid "No se cambió. Otra vez."
+msgstr "변경되지 않았습니다. 다시 입력하세요."
+
+#: 7e
+msgid "Contraseña del disco cambiada"
+msgstr "디스크 비밀번호를 바꿨습니다"
+
+#: 7e
+msgid "Preparando tu NaranjOS"
+msgstr "NaranjOS를 준비하는 중"
+
+#: 7e
+msgid "No pude crear el usuario"
+msgstr "사용자를 만들 수 없었습니다"
+
+#: 7e
+msgid "No pude rehacer el initramfs (el teclado del arranque sigue siendo el de antes)"
+msgstr "initramfs를 다시 만들 수 없었습니다 (부팅 키보드는 이전 그대로입니다)"
+
+#: 7e
+msgid "¡Listo, %s! Ahora entra con tu usuario: %s"
+msgstr "완료되었습니다, %s님! 이제 사용자 %s(으)로 로그인하세요"
+
+#: 7e
+msgid "Instalando desde Flathub (gratis y sin cuenta)…"
+msgstr "Flathub에서 설치하는 중 (무료, 계정 필요 없음)…"
+
+#: 7e
+msgid "gráficas"
+msgstr "그래픽"
+
+#: 7e
+msgid "virtual"
+msgstr "가상"
+
+#: 7e
+msgid "controlador:"
+msgstr "드라이버:"
+
+#: 7e
+msgid "Hay una NVIDIA sin su controlador: naranjos-graficos nvidia"
+msgstr "드라이버가 없는 NVIDIA가 있습니다: naranjos-graficos nvidia"
+
+#: 7e
+msgid "Este equipo no tiene gráfica NVIDIA."
+msgstr "이 컴퓨터에는 NVIDIA 그래픽이 없습니다."
+
+#: 7e
+msgid "El controlador de NVIDIA ya está instalado."
+msgstr "NVIDIA 드라이버가 이미 설치되어 있습니다."
+
+#: 7e
+msgid "Se instalará el controlador de NVIDIA (unos 900 MB) desde el repositorio de NaranjOS."
+msgstr "NaranjOS 저장소에서 NVIDIA 드라이버를 설치합니다 (약 900 MB)."
+
+#: 7e
+msgid "No se pudo instalar (¿hay internet?)"
+msgstr "설치할 수 없었습니다 (인터넷에 연결되어 있나요?)"
+
+#: 7e
+msgid "Listo: reinicia para usar la NVIDIA."
+msgstr "완료: NVIDIA를 쓰려면 다시 시작하세요."
+
+#: 7e
+msgid "Nombre:"
+msgstr "이름:"
+
+#: 7e
+msgid "Correo:"
+msgstr "이메일:"
+
+#: 7e
+msgid "Tu nombre para git:"
+msgstr "git에 쓸 이름:"
+
+#: 7e
+msgid "Tu correo para git:"
+msgstr "git에 쓸 이메일:"
+
+#: 7e
+msgid "Listo. (Si no quieres que se vea tu correo de verdad, usa el «noreply» que te da GitHub o tu forja.)"
+msgstr "완료. (실제 이메일을 보이고 싶지 않다면 GitHub나 포지가 주는 「noreply」를 쓰세요.)"
+
+#: 7e
+msgid "Ventanas opacas"
+msgstr "불투명한 창"
+
+#: 7e
+msgid "Ventanas transparentes"
+msgstr "투명한 창"
+
+#: 7e
+msgid "Ventanas de cristal (desenfoque)"
+msgstr "유리 창 (흐림)"
+
+#: 7e
+msgid "Esquinas del tema"
+msgstr "테마 기본 모서리"
+
+#: 7e
+msgid "Esquinas rectas"
+msgstr "각진 모서리"
+
+#: 7e
+msgid "Esquinas redondas"
+msgstr "둥근 모서리"
+
+#: 7e
+msgid "Con animaciones"
+msgstr "애니메이션 사용"
+
+#: 7e
+msgid "Sin animaciones"
+msgstr "애니메이션 없음"
+
+#: 7e
+msgid "Estilo"
+msgstr "스타일"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "Flathub에 연결할 수 없었습니다: 인터넷에 연결되어 있나요?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "설치할 수 없었습니다. 자세한 내용: %s"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "복원된 시스템을 마운트할 수 없었습니다"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "커널, initramfs, /boot의 부팅이 스냅샷에 맞게 최신 상태입니다"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "스냅샷으로 /boot를 다시 만들 수 없었습니다. 자세한 내용:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "부팅하고 로그인한 뒤 실행하세요:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "최대 절전"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "최대 절전이 준비되었습니다"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "최대 절전이 제거되었습니다"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "initramfs를 다시 만들었습니다"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "부팅 메뉴를 다시 만들었습니다"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "initramfs를 다시 만들 수 없었습니다: sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "부팅을 다시 만들 수 없었습니다: sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "커널이 최대 절전을 지원합니다"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "이 컴퓨터에서는 커널이 최대 절전을 제공하지 않습니다"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "이 컴퓨터에서는 보안 부팅(lockdown)이 최대 절전을 막습니다"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s은(는) Btrfs입니다"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s은(는) Btrfs가 아닙니다: 여기서는 준비할 수 없습니다"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s은(는) Btrfs가 아닙니다: Btrfs 설치에서만 준비됩니다"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "최대 절전 파일: %s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "파일이 메모리보다 작습니다: 메모리를 많이 쓰고 있으면 실패할 수 있습니다"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "활성화된 최대 절전 파일이 없습니다: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "부팅이 재개를 지원합니다"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "부팅에 resume=이 없습니다"
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "준비되지 않았습니다: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "크기는 GB 단위 숫자여야 합니다"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "공간이 필요합니다: 파일 %s GB와 여유 2 GB가 필요한데, 현재 %s입니다"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "%s GB 최대 절전 파일을 만드는 중 (몇 초 걸립니다)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "최대 절전 파일을 만들 수 없었습니다"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "최대 절전 파일을 활성화할 수 없었습니다"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "파일이 디스크의 어디에 있는지 계산할 수 없었습니다"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "파일의 UUID나 위치를 읽을 수 없었습니다"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "완료. 시험하려면: naranjos-hibernacion ahora (켜면 하던 곳으로 돌아옵니다)."
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "중국어 (창힐)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "중국어 (주음)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "데스크톱:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "모니터별로 분리하거나 모니터끼리 공유하는 데스크톱"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "항해 장소의 바람, 파도, 조수"
+
+#: 7g
+msgid "Mar"
+msgstr "바다"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "바다: 바람, 파도, 조수"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "바다: 장소 선택"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "바다: 한 페이지에 그래프"
+
+#: 7g
+msgid "Lugar"
+msgstr "장소"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "장소 이름:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "위도 (예: 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "경도 (예: -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "올바르지 않은 데이터: 아무것도 저장하지 않았습니다."
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "저장됨: %s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "단위: %s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "사용법: naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "알 수 없는 명령입니다. 다음을 해 보세요: naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "BitLocker가 있는 Windows"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "BitLocker로 암호화된 Windows 디스크가 있습니다. NaranjOS는 건드리지 않습니다."
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "컴퓨터의 부팅을 바꾸면 Windows를 처음 시작할 때 복구 키를 요구할 수 있습니다."
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "계속하기 전에 그 키를 준비해 두세요:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "https://aka.ms/myrecoverykey (Microsoft 계정으로) 또는 직접 보관한 사본에 있습니다."
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "키를 준비했습니다: 계속"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "취소 (아무것도 건드리지 않았습니다)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "저장된 모니터가 아직 없습니다: 모니터가 여러 대일 때 「분리」를 켜면 저장됩니다."
+
+#: 7j
+msgid "conectado"
+msgstr "연결됨"
+
+#: 7j
+msgid "desenchufado"
+msgstr "연결 해제됨"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "완료: 모니터가 다시 연결 순서대로 데스크톱을 나눠 가집니다."
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "설치 소요 시간: %s"

@@ -27,7 +27,8 @@ pl|pl_PL|Polski|en
 ru|ru_RU|Русский|en
 uk|uk_UA|Українська|en
 ja|ja_JP|日本語|en
-zh|zh_CN|中文|en"
+zh|zh_CN|中文|en
+ko|ko_KR|한국어|en"
 
 campo(){ printf '%s\n' "$IDIOMAS" | awk -F'|' -v c="$1" -v n="$2" '$1==c{print $n}'; }
 traducido(){ [ "$1" = es ] || [ -r "/usr/share/locale/$1/LC_MESSAGES/naranjos.mo" ]; }
