@@ -31,8 +31,14 @@ pregunta_clave(){
 }
 
 clear
-printf 'Idioma · Language\n  1) Español\n  2) English\n'; read -rp "[1]: " i
-if [ "${i:-1}" = 2 ]; then LENGUA=en; LOCAL=en_US.UTF-8; else LENGUA=es; LOCAL=es_ES.UTF-8; fi
+printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n'; read -rp "[1]: " i
+i=$(( ${i:-1} - 1 ))
+# idiomas (7l): Español, English y Galego (LENGUA = el código que entiende gettext)
+case "$i" in
+  1) LENGUA=en; LOCAL=en_US.UTF-8 ;;
+  2) LENGUA=gl; LOCAL=gl_ES.UTF-8 ;;
+  *) LENGUA=es; LOCAL=es_ES.UTF-8 ;;
+esac
 export LANGUAGE=$LENGUA
 clear
 printf '%s' "$O"
