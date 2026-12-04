@@ -168,6 +168,10 @@ while [ -z "$vivo" ]; do
 
   [ -n "$tipo" ] || tipo=$(blkid -o value -s TYPE "$dev")
   [ -n "$tipo" ] && modprobe -q "$tipo" 2>/dev/null
+  # un Btrfs repartido en varias particiones: el kernel debe conocerlas todas antes de montar
+  if [ "$tipo" = btrfs ] && command -v btrfs >/dev/null 2>&1; then
+    btrfs device scan >/dev/null 2>&1 || true
+  fi
   if mount ${tipo:+-t "$tipo"} -o "$modo${flags:+,$flags}" "$dev" /sysroot; then
     if [ -e "/sysroot$programa" ] || [ -L "/sysroot$programa" ]; then break; fi
     umount /sysroot
