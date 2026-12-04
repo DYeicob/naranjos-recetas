@@ -31,12 +31,13 @@ pregunta_clave(){
 }
 
 clear
-printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n'; read -rp "[1]: " i
+printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n'; read -rp "[1]: " i
 i=$(( ${i:-1} - 1 ))
-# idiomas (7l): Español, English y Galego (LENGUA = el código que entiende gettext)
+# idiomas (7m): Español, English, Galego y Português (Brasil) (LENGUA = el código que entiende gettext)
 case "$i" in
   1) LENGUA=en; LOCAL=en_US.UTF-8 ;;
   2) LENGUA=gl; LOCAL=gl_ES.UTF-8 ;;
+  3) LENGUA=pt_BR; LOCAL=pt_BR.UTF-8 ;;
   *) LENGUA=es; LOCAL=es_ES.UTF-8 ;;
 esac
 export LANGUAGE=$LENGUA
@@ -55,6 +56,7 @@ titulo "$(_ '1 · Teclado')"
 TECLADOS=("$(_ 'Español (España)')|es|es" "$(_ 'Español (Latinoamérica)')|latam|la-latin1" "$(_ 'Inglés (EE. UU.)')|us|us" "$(_ 'Inglés (Reino Unido)')|gb|uk"
           "$(_ 'Francés')|fr|fr" "$(_ 'Alemán')|de|de" "$(_ 'Italiano')|it|it" "$(_ 'Portugués (Portugal)')|pt|pt-latin1" "$(_ 'Portugués (Brasil)')|br|br-abnt2")
 [ "$LENGUA" = en ] && TECLADOS=("${TECLADOS[2]}" "${TECLADOS[3]}" "${TECLADOS[0]}" "${TECLADOS[@]:4}" "${TECLADOS[1]}")
+[ "$LENGUA" = pt_BR ] && TECLADOS=("${TECLADOS[8]}" "${TECLADOS[@]:0:8}")
 elige "$(_ 'Teclado')" "${TECLADOS[@]%%|*}"
 IFS='|' read -r TEC XKB KEYMAP <<< "${TECLADOS[$ELEGIDO]}"
 loadkeys -q "$KEYMAP" 2>/dev/null; bien "$TEC"

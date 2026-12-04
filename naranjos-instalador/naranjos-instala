@@ -8,7 +8,7 @@
 #   naranjos-instala              (desde el menú: «Instalar NaranjOS»)
 #   naranjos-instala --bienvenida (aviso al entrar en la sesión en vivo)
 set -uo pipefail
-VERSION=0.3.3
+VERSION=0.3.4
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; D=$'\e[2m'; B=$'\e[1m'; Z=$'\e[0m'
 VIVO=/run/naranjos-vivo; ABAJO=$VIVO/abajo
 DEST=/mnt/naranjos-destino; MAPA=naranjos-instala
@@ -78,14 +78,15 @@ trap 'echo; fin_mal "$(_ 'Cancelado.')"' INT
 clear
 # --- 0. idioma ----------------------------------------------------------------------------------------------
 if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v fuzzel >/dev/null; then
-  i=$(printf 'Español\nEnglish\nGalego\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 3 --width 40) || i=0
+  i=$(printf 'Español\nEnglish\nGalego\nPortuguês (Brasil)\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 4 --width 40) || i=0
 else
-  printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n'; read -rp "[1]: " i; i=$(( ${i:-1} - 1 ))
+  printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n'; read -rp "[1]: " i; i=$(( ${i:-1} - 1 ))
 fi
-# idiomas (7l): Español, English y Galego (LENGUA = el código que entiende gettext)
+# idiomas (7m): Español, English, Galego y Português (Brasil) (LENGUA = el código que entiende gettext)
 case "$i" in
   1) LENGUA=en; LOCAL=en_US.UTF-8 ;;
   2) LENGUA=gl; LOCAL=gl_ES.UTF-8 ;;
+  3) LENGUA=pt_BR; LOCAL=pt_BR.UTF-8 ;;
   *) LENGUA=es; LOCAL=es_ES.UTF-8 ;;
 esac
 export LANGUAGE=$LENGUA
@@ -105,6 +106,7 @@ titulo "$(_ '1 · Teclado')"
 TECLADOS=("$(_ 'Español (España)')|es|es" "$(_ 'Español (Latinoamérica)')|latam|la-latin1" "$(_ 'Inglés (EE. UU.)')|us|us" "$(_ 'Inglés (Reino Unido)')|gb|uk"
           "$(_ 'Francés')|fr|fr" "$(_ 'Alemán')|de|de" "$(_ 'Italiano')|it|it" "$(_ 'Portugués (Portugal)')|pt|pt-latin1" "$(_ 'Portugués (Brasil)')|br|br-abnt2")
 [ "$LENGUA" = en ] && TECLADOS=("${TECLADOS[2]}" "${TECLADOS[3]}" "${TECLADOS[0]}" "${TECLADOS[@]:4}" "${TECLADOS[1]}")
+[ "$LENGUA" = pt_BR ] && TECLADOS=("${TECLADOS[8]}" "${TECLADOS[@]:0:8}")
 elige "$(_ 'Teclado')" "${TECLADOS[@]%%|*}" || fin_mal "$(_ 'Cancelado.')"
 IFS='|' read -r TEC_NOMBRE XKB KEYMAP <<< "${TECLADOS[$ELEGIDO]}"
 bien "$TEC_NOMBRE"
@@ -113,6 +115,7 @@ titulo "$(_ '2 · Zona horaria')"
 mapfile -t ZONAS < <(cd /usr/share/zoneinfo && find . -type f -path './[A-Z]*/*' ! -path './Etc/*' ! -path './right/*' ! -path './posix/*' \
                      | sed 's|^\./||' | sort)
 ZONAS=("Europe/Madrid" "Atlantic/Canary" "${ZONAS[@]}")
+[ "$LENGUA" = pt_BR ] && ZONAS=("America/Sao_Paulo" "${ZONAS[@]}")
 elige "$(_ 'Zona horaria')" "${ZONAS[@]}" || fin_mal "$(_ 'Cancelado.')"
 ZONA=${ZONAS[$ELEGIDO]}; bien "$ZONA"
 
@@ -220,7 +223,7 @@ fi
 
 # --- 4. resumen y confirmación ------------------------------------------------------------------------------
 titulo "$(_ 'Resumen')"
-echo "  $(_ 'Idioma:')      $(case "$LENGUA" in en) echo English ;; gl) echo Galego ;; *) echo Español ;; esac)      $(_ 'Teclado:') $TEC_NOMBRE"
+echo "  $(_ 'Idioma:')      $(case "$LENGUA" in en) echo English ;; gl) echo Galego ;; pt_BR) echo "Português (Brasil)" ;; *) echo Español ;; esac)      $(_ 'Teclado:') $TEC_NOMBRE"
 echo "  $(_ 'Zona:')        $ZONA$([ "$HORA_LOCAL" = 1 ] && echo "  ($(_ 'reloj en hora local'))")"
 echo "  $(_ 'Usuario:')     $USUARIO ($NOMBRE)      $(_ 'Equipo:') $EQUIPO"
 echo "  $(_ 'Disco:')       $DISCO  ($(gib "$(lsblk -dbno SIZE "$DISCO")") GB)"
