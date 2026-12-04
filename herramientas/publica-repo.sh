@@ -28,7 +28,7 @@ sincroniza(){
   id=$(gh api "repos/$GH/releases/tags/$tag" -q .id 2>/dev/null) || { echo "  No pude leer la Release «$tag» (¿se creará con --sube?)"; return 0; }
   declare -A rem=() loc=()
   while IFS=$'\t' read -r n s; do [ -n "$n" ] && rem[$n]=$s; done < <(gh api --paginate "repos/$GH/releases/$id/assets?per_page=100" -q '.[] | [.name, .size] | @tsv')
-  while IFS= read -r f; do n=$(basename "$f"); [ -f "$f" ] && loc[$n]=$(stat -L -c %s "$f"); done < <(find "$dir" -maxdepth 1 \( -type f -o -type l \) -name "$pat" ! -name '*.old' ! -name '*.part' 2>/dev/null | sort)
+  while IFS= read -r f; do n=$(basename "$f"); [ -f "$f" ] && loc[$n]=$(stat -L -c %s "$f"); done < <(find "$dir" -maxdepth 1 \( -type f -o -type l \) -name "$pat" ! -name '*.old' ! -name '*.old.*' ! -name '*.part' 2>/dev/null | sort)
   [ ${#loc[@]} -gt 0 ] || { echo "  Aquí no hay nada que publicar."; return 0; }
   local subir=() quitar=() k
   for k in "${!loc[@]}"; do
@@ -36,8 +36,8 @@ sincroniza(){
   done
   for k in "${!rem[@]}"; do [ -z "${loc[$k]:-}" ] && quitar+=("$k"); done
   echo "  En tu equipo: ${#loc[@]} ficheros · en GitHub: ${#rem[@]} · por subir: ${#subir[@]} · por quitar: ${#quitar[@]}"
-  [ ${#subir[@]} -gt 0 ] && printf '    sube  %s\n' $(printf '%s\n' "${subir[@]}" | sort | head -8)
-  [ ${#quitar[@]} -gt 0 ] && printf '    quita %s\n' $(printf '%s\n' "${quitar[@]}" | sort | head -8)
+  [ ${#subir[@]} -gt 0 ] && printf '    sube  %s\n' $(printf '%s\n' "${subir[@]}" | sort | head -30)
+  [ ${#quitar[@]} -gt 0 ] && printf '    quita %s\n' $(printf '%s\n' "${quitar[@]}" | sort | head -30)
   [ $SUBE = 1 ] || return 0
   # freno de seguridad: no se borra la mitad de una Release por un error
   if [ ${#rem[@]} -gt 20 ] && [ ${#quitar[@]} -gt $(( ${#rem[@]} / 2 )) ]; then die "Iba a quitar ${#quitar[@]} de ${#rem[@]} ficheros de «$tag»: no lo hago. Revisa $dir"; fi
