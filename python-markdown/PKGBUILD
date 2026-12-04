@@ -1,0 +1,21 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7r.sh
+pkgname=python-markdown
+pkgver=3.11.4
+pkgrel=1
+pkgdesc='Markdown para Python (lo usa la web de NaranjOS al generarse)'
+arch=('any')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('BSD-3-Clause')
+depends=('python')
+source=('https://files.pythonhosted.org/packages/source/M/Markdown/markdown-3.11.4.tar.gz')
+sha256sums=('c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead')
+makedepends=('python-setuptools' 'python-wheel')
+build() {
+  cd markdown-$pkgver
+  pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps $PWD
+}
+package() {
+  cd markdown-$pkgver
+  pip3 install --root="$pkgdir" --prefix=/usr --no-index --find-links dist --no-deps --no-warn-script-location --ignore-installed Markdown
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+}

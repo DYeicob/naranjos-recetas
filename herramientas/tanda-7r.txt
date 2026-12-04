@@ -1,0 +1,3 @@
+python-markdown
+github-cli
+naranjos-licencias

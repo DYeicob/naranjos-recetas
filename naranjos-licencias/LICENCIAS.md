@@ -129,6 +129,7 @@ del repositorio `naranjos-core`.
 | `gettext` | 1.0-1 | GPL-3.0-or-later · LGPL-2.1-or-later |
 | `giflib` | 6.1.3-1 | MIT |
 | `git` | 2.55.0-1 | GPL-2.0-only |
+| `github-cli` | 2.106.1-1 | MIT |
 | `glaze` | 9.1.0-1 | MIT |
 | `glib2` | 2.88.3-1 | LGPL-2.1-or-later |
 | `glibc` | 2.44-1 | LGPL-2.1-or-later · GPL-2.0-or-later |
@@ -342,7 +343,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.0-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-1 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-2 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -398,6 +399,7 @@ del repositorio `naranjos-core`.
 | `python-flit-core` | 4.0.2-1 | BSD-3-Clause |
 | `python-jinja` | 3.1.6-1 | BSD-3-Clause |
 | `python-mako` | 1.4.1-1 | MIT |
+| `python-markdown` | 3.11.4-1 | BSD-3-Clause |
 | `python-markupsafe` | 3.0.3-1 | BSD-3-Clause |
 | `python-packaging` | 26.3-1 | Apache-2.0 |
 | `python-pyparsing` | 3.3.3-1 | MIT |

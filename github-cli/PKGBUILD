@@ -1,0 +1,30 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7r.sh
+pkgname=github-cli
+pkgver=2.106.1
+pkgrel=1
+pkgdesc='GitHub en la terminal (orden gh): repositorios, releases y autenticación'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MIT')
+depends=('git')
+makedepends=('go')
+source=('https://github.com/cli/cli/archive/v2.106.1/github-cli-2.106.1.tar.gz')
+sha256sums=('d466990f0fd150049e82d780b4144f950bc40c1e163945f42909a26d7a882544')
+build() {
+  cd cli-$pkgver
+  export CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-mod=mod -trimpath -modcacherw" GOPATH="$srcdir/gopath" GOCACHE="$srcdir/gocache"
+  go build -ldflags "-s -w -X github.com/cli/cli/v2/internal/build.Version=$pkgver" -o bin/gh ./cmd/gh
+  go run ./cmd/gen-docs --man-page --doc-path ./share/man/man1/
+  ./bin/gh completion -s bash > gh.bash
+  ./bin/gh completion -s zsh  > gh.zsh
+  ./bin/gh completion -s fish > gh.fish
+}
+package() {
+  cd cli-$pkgver
+  install -Dm755 bin/gh "$pkgdir/usr/bin/gh"
+  install -Dm644 share/man/man1/*.1 -t "$pkgdir/usr/share/man/man1/"
+  install -Dm644 gh.bash "$pkgdir/usr/share/bash-completion/completions/gh"
+  install -Dm644 gh.zsh  "$pkgdir/usr/share/zsh/site-functions/_gh"
+  install -Dm644 gh.fish "$pkgdir/usr/share/fish/vendor_completions.d/gh.fish"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
