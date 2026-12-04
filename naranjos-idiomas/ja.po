@@ -1,0 +1,5174 @@
+# 日本語 · NaranjOS
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NaranjOS 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/DYeicob/naranjos-recetas/issues\n"
+"PO-Revision-Date: 2026-12-04 20:00+0100\n"
+"Last-Translator: NaranjOS\n"
+"Language-Team: 日本語\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: adornos/naranjos-barras:12
+msgid "Falta el complemento hyprbars"
+msgstr "hyprbars プラグインが見つかりません"
+
+#: adornos/naranjos-barras:14
+msgid "Barras de título"
+msgstr "タイトルバー"
+
+#: adornos/naranjos-barras:14
+msgid "No se pudo cargar el complemento (¿se actualizó Hyprland? reinstala hyprland-plugins)"
+msgstr "プラグインを読み込めません(Hyprland が更新されましたか? hyprland-plugins を再インストールしてください)"
+
+#: adornos/naranjos-barras:17
+msgid "Barras de título en las ventanas flotantes"
+msgstr "フローティングウィンドウのタイトルバー"
+
+#: adornos/naranjos-barras:18
+msgid "Sin barras de título"
+msgstr "タイトルバーなし"
+
+#: adornos/naranjos-escritura:59 adornos/naranjos-escritura:62
+#: gajos/naranjos-velocidad:21
+msgid "Escritura"
+msgstr "入力"
+
+#: adornos/naranjos-escritura:59
+msgid "Actívala primero: naranjos-escritura activa"
+msgstr "先に有効にしてください: naranjos-escritura activa"
+
+#: adornos/naranjos-escritura:61
+msgid "Mi teclado"
+msgstr "マイキーボード"
+
+#: adornos/naranjos-escritura:61
+msgid "Chino (pinyin)"
+msgstr "中国語(拼音)"
+
+#: adornos/naranjos-escritura:61
+msgid "Japonés (anthy)"
+msgstr "日本語(anthy)"
+
+#: adornos/naranjos-escritura:61
+msgid "Coreano (hangul)"
+msgstr "韓国語(ハングル)"
+
+#: adornos/naranjos-escritura:70
+msgid "Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión."
+msgstr "中国語・日本語・韓国語の入力を有効にしました(Ctrl + スペース)。完全に反映されるのは次回ログイン時です。"
+
+#: adornos/naranjos-escritura:71
+msgid "Escritura CJK desactivada"
+msgstr "CJK 入力を無効にしました"
+
+#: adornos/naranjos-fondo-video:36 adornos/naranjos-fondo-video:94
+msgid "Fondo en movimiento"
+msgstr "動く壁紙"
+
+#: adornos/naranjos-fondo-video:36
+msgid "Preparando el vídeo del tema (unos segundos)…"
+msgstr "テーマの動画を準備しています(数秒)…"
+
+#: adornos/naranjos-fondo-video:71
+msgid "No encuentro el vídeo"
+msgstr "動画が見つかりません"
+
+#: adornos/naranjos-fondo-video:72
+msgid "No pude crear el vídeo del tema"
+msgstr "テーマの動画を作成できません"
+
+#: adornos/naranjos-fondo-video:73
+msgid "Fondo en movimiento activado"
+msgstr "動く壁紙を有効にしました"
+
+#: adornos/naranjos-fondo-video:74
+msgid "Fondo normal"
+msgstr "通常の壁紙"
+
+#: adornos/naranjos-fondo-video:87
+msgid "Animación al cambiar de tema: sí"
+msgstr "テーマ切り替え時のアニメーション: あり"
+
+#: adornos/naranjos-fondo-video:88
+msgid "Animación al cambiar de tema: no"
+msgstr "テーマ切り替え時のアニメーション: なし"
+
+#: adornos/naranjos-fondo-video:94 adornos/naranjos-fondo-video:95
+msgid "no"
+msgstr "なし"
+
+#: adornos/naranjos-fondo-video:95
+msgid "Animación al cambiar de tema"
+msgstr "テーマ切り替え時のアニメーション"
+
+#: adornos/naranjos-fondo-video:95
+msgid "sí"
+msgstr "あり"
+
+#: adornos/naranjos-sincroniza:14
+msgid "Syncthing activo. Su panel: naranjos-sincroniza (o el menú)"
+msgstr "Syncthing が動作中です。管理画面: naranjos-sincroniza(またはメニュー)"
+
+#: adornos/naranjos-sincroniza:15
+msgid "Para que los equipos de tu casa se vean directamente (más rápido):"
+msgstr "自宅のデバイス同士が直接つながるようにするには(より高速):"
+
+#: adornos/naranjos-sincroniza:16
+msgid "Syncthing parado"
+msgstr "Syncthing を停止しました"
+
+#: adornos/naranjos-sincroniza:17
+msgid "Syncthing:"
+msgstr "Syncthing:"
+
+#: arranque/naranjos-arranque:38
+msgid "Arrancado en una foto: el arranque no se toca (los cambios se perderían). Para quedarte con ella: sudo fotos vuelve"
+msgstr "スナップショットから起動しています: 起動設定は変更されません(変更は失われます)。保持するには: sudo fotos vuelve"
+
+#: arranque/naranjos-arranque:47 fotos/fotos:24 initramfs/naranjos-kernel:52
+#: initramfs/naranjos-kernel:76
+msgid "Hace falta root:"
+msgstr "root 権限が必要です:"
+
+#: arranque/naranjos-arranque:57
+msgid "No encuentro la partición EFI"
+msgstr "EFI パーティションが見つかりません"
+
+#: arranque/naranjos-arranque:69
+msgid "No pude montar la partición EFI"
+msgstr "EFI パーティションをマウントできません"
+
+#: arranque/naranjos-arranque:98
+msgid "No sé identificar la partición de NaranjOS"
+msgstr "NaranjOS のパーティションを特定できません"
+
+#: arranque/naranjos-arranque:131
+msgid "Fotos de NaranjOS (volver atras)"
+msgstr "NaranjOS スナップショット(元に戻す)"
+
+#: arranque/naranjos-arranque:135 fotos/fotos:115 fotos/fotos:184
+msgid "Foto"
+msgstr "スナップショット"
+
+#: arranque/naranjos-arranque:137
+msgid "Cargando la foto"
+msgstr "スナップショットを読み込んでいます"
+
+#: arranque/naranjos-arranque:182
+msgid "respaldo"
+msgstr "バックアップ"
+
+#: arranque/naranjos-arranque:186
+msgid "Cargando NaranjOS..."
+msgstr "NaranjOS を読み込んでいます..."
+
+#: arranque/naranjos-arranque:192
+msgid "modo texto"
+msgstr "テキストモード"
+
+#: arranque/naranjos-arranque:220
+msgid "Ajustes del firmware (UEFI)"
+msgstr "ファームウェア設定(UEFI)"
+
+#: arranque/naranjos-arranque:221 esc/naranjos-menu:144 esc/naranjos-sistema:5
+msgid "Reiniciar"
+msgstr "再起動"
+
+#: arranque/naranjos-arranque:222 esc/naranjos-menu:145 esc/naranjos-noche:86
+#: esc/naranjos-sistema:5
+msgid "Apagar"
+msgstr "シャットダウン"
+
+#: arranque/naranjos-arranque:224 arranque/naranjos-arranque:365
+#: initramfs/naranjos-initramfs:284
+msgid "No hay ningún kernel en /boot"
+msgstr "/boot にカーネルがありません"
+
+#: arranque/naranjos-arranque:225
+msgid "El menú generado tiene un error"
+msgstr "生成されたメニューにエラーがあります"
+
+#: arranque/naranjos-arranque:231
+msgid "No hay /boot en"
+msgstr "/boot がありません:"
+
+#: arranque/naranjos-arranque:246
+msgid "Menú de arranque al día:"
+msgstr "ブートメニューを更新しました:"
+
+#: arranque/naranjos-arranque:254
+msgid "GRUB no tiene el módulo"
+msgstr "GRUB にモジュールがありません"
+
+#: arranque/naranjos-arranque:271
+msgid "grub-mkimage falló"
+msgstr "grub-mkimage が失敗しました"
+
+#: arranque/naranjos-arranque:272
+msgid "La imagen GRUB no lleva SBAT: el shim la rechazaría"
+msgstr "GRUB イメージに SBAT がありません: shim が拒否します"
+
+#: arranque/naranjos-arranque:273
+msgid "Falta la clave MOK en"
+msgstr "MOK 鍵がありません:"
+
+#: arranque/naranjos-arranque:275
+msgid "No se pudo firmar GRUB"
+msgstr "GRUB に署名できません"
+
+#: arranque/naranjos-arranque:276
+msgid "La firma de GRUB no se verifica"
+msgstr "GRUB の署名が検証されていません"
+
+#: arranque/naranjos-arranque:284
+msgid "Este equipo no ha arrancado en modo UEFI"
+msgstr "このコンピューターは UEFI モードで起動していません"
+
+#: arranque/naranjos-arranque:286
+msgid "Falta el shim:"
+msgstr "shim がありません:"
+
+#: arranque/naranjos-arranque:294
+msgid "arranque propio"
+msgstr "クリーンブート"
+
+#: arranque/naranjos-arranque:295
+msgid "Partición EFI:"
+msgstr "EFI パーティション:"
+
+#: arranque/naranjos-arranque:295
+msgid "solo se escribe en"
+msgstr "書き込み先は次のみです:"
+
+#: arranque/naranjos-arranque:296
+msgid "Antes se guarda una copia de la EFI entera en"
+msgstr "その前に EFI 全体のコピーを次に保存します:"
+
+#: arranque/naranjos-arranque:297 esc/naranjos-utiles:45 fotos/fotos:187
+#: peel/naranjos-peel:709
+msgid "Escribe SI para continuar:"
+msgstr "続行するには SI と入力してください:"
+
+#: arranque/naranjos-arranque:298 esc/naranjos-complementos:47
+#: esc/naranjos-utiles:45 fotos/fotos:188 peel/naranjos-peel:710
+msgid "Cancelado."
+msgstr "キャンセルしました。"
+
+#: arranque/naranjos-arranque:303
+msgid "No pude hacer la copia de la EFI"
+msgstr "EFI のコピーを作成できません"
+
+#: arranque/naranjos-arranque:304
+msgid "Copia de la EFI en"
+msgstr "EFI のコピー先:"
+
+#: arranque/naranjos-arranque:309
+msgid "No hay sitio en la partición EFI"
+msgstr "EFI パーティションに空きがありません"
+
+#: arranque/naranjos-arranque:311
+msgid "Destino no permitido:"
+msgstr "許可されていない保存先:"
+
+#: arranque/naranjos-arranque:320
+msgid "Lo copiado a la EFI no coincide"
+msgstr "EFI にコピーした内容が一致しません"
+
+#: arranque/naranjos-arranque:324
+msgid "Arranque de NaranjOS en"
+msgstr "NaranjOS の起動先:"
+
+#: arranque/naranjos-arranque:324 arranque/naranjos-arranque:351
+#: initramfs/naranjos-kernel:97
+msgid "firmado"
+msgstr "署名済み"
+
+#: arranque/naranjos-arranque:324
+msgid "menú"
+msgstr "メニュー"
+
+#: arranque/naranjos-arranque:326
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
+msgstr "次の手順: ファームウェアにエントリーを作成し、一度試してください(Ubuntu から、または efibootmgr で)。"
+
+#: arranque/naranjos-arranque:339
+msgid "arranque"
+msgstr "起動"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:107
+msgid "activo"
+msgstr "有効"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:169
+msgid "apagado"
+msgstr "無効"
+
+#: arranque/naranjos-arranque:342
+msgid "Modo BIOS (sin UEFI)"
+msgstr "BIOS モード(UEFI なし)"
+
+#: arranque/naranjos-arranque:343
+msgid "Menú:"
+msgstr "メニュー:"
+
+#: arranque/naranjos-arranque:343
+msgid "sin generar"
+msgstr "未生成"
+
+#: arranque/naranjos-arranque:344
+msgid "Kernels:"
+msgstr "カーネル:"
+
+#: arranque/naranjos-arranque:345
+msgid "Raíz:"
+msgstr "ルート:"
+
+#: arranque/naranjos-arranque:346 fotos/fotos:229
+msgid "Arrancado en la foto"
+msgstr "スナップショットから起動"
+
+#: arranque/naranjos-arranque:350 initramfs/naranjos-kernel:98
+msgid "firma sin comprobar"
+msgstr "署名は未検証"
+
+#: arranque/naranjos-arranque:351 initramfs/naranjos-kernel:97
+msgid "SIN firmar"
+msgstr "署名なし"
+
+#: arranque/naranjos-arranque:353
+msgid "sin instalar"
+msgstr "未インストール"
+
+#: arranque/naranjos-arranque:355
+msgid "con sudo se ve también la partición EFI"
+msgstr "sudo を使うと EFI パーティションも表示されます"
+
+#: arranque/naranjos-arranque:357
+msgid "Sin entrada NaranjOS en el firmware"
+msgstr "ファームウェアに NaranjOS のエントリーがありません"
+
+#: arranque/naranjos-arranque:362 gajos/naranjos-huella:20
+#: gajos/naranjos-huella:28 gajos/naranjos-ssh:23 red/naranjos-red:16
+msgid "Hace falta sudo:"
+msgstr "sudo が必要です:"
+
+#: arranque/naranjos-arranque:367
+msgid "ahora"
+msgstr "今すぐ"
+
+#: arranque/naranjos-arranque:368
+msgid "Número del kernel por defecto:"
+msgstr "既定のカーネル番号:"
+
+#: arranque/naranjos-arranque:372
+msgid "No existe ese kernel:"
+msgstr "そのカーネルは存在しません:"
+
+#: arranque/naranjos-arranque:376
+msgid "Arrancará por defecto:"
+msgstr "既定で起動するのは:"
+
+#: arranque/naranjos-arranque.install:4
+msgid "NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):"
+msgstr "NaranjOS: クリーンブートを使うには(EFI/naranjos に署名済みの shim + GRUB):"
+
+#: ciber/naranjos-ciber:5
+msgid "kit de ciberseguridad"
+msgstr "サイバーセキュリティキット"
+
+#: ciber/naranjos-ciber:9
+msgid "descubrir equipos y puertos de una red"
+msgstr "ネットワーク上のマシンとポートを検出"
+
+#: ciber/naranjos-ciber:10
+msgid "capturar el tráfico de red en la terminal"
+msgstr "ターミナルでネットワークトラフィックを取得"
+
+#: ciber/naranjos-ciber:11
+msgid "auditar contraseñas (John the Ripper)"
+msgstr "パスワードを監査(John the Ripper)"
+
+#: ciber/naranjos-ciber:12
+msgid "probar contraseñas contra servicios de red"
+msgstr "ネットワークサービスのパスワードを試験"
+
+#: ciber/naranjos-ciber:13
+msgid "auditar redes WiFi"
+msgstr "WiFi ネットワークを監査"
+
+#: ciber/naranjos-ciber:14
+msgid "buscar rutas y subdominios web"
+msgstr "Web のパスとサブドメインを探索"
+
+#: ciber/naranjos-ciber:15
+msgid "fuzzing web rápido"
+msgstr "高速 Web ファジング"
+
+#: ciber/naranjos-ciber:16
+msgid "detectar inyecciones SQL"
+msgstr "SQL インジェクションを検出"
+
+#: ciber/naranjos-ciber:18
+msgid "Wireshark (gráfico): naranjos-apps → Wireshark"
+msgstr "Wireshark(グラフィカル): naranjos-apps → Wireshark"
+
+#: ciber/naranjos-ciber:19
+msgid "Úsalo solo en sistemas tuyos o con autorización por escrito."
+msgstr "ご自身のシステム、または書面による許可がある場合にのみ使用してください。"
+
+#: esc/naranjos:12
+msgid "el menú de NaranjOS"
+msgstr "NaranjOS メニュー"
+
+#: esc/naranjos:13
+msgid "tema, fondo, fuente, transparencia, esquinas, animaciones"
+msgstr "テーマ、壁紙、フォント、透明度、角、アニメーション"
+
+#: esc/naranjos:14
+msgid "temas de color (pon, modo, crea…)"
+msgstr "カラーテーマ(設定、モード、作成…)"
+
+#: esc/naranjos:15
+msgid "elegir fondo con vista previa"
+msgstr "プレビュー付きで壁紙を選ぶ"
+
+#: esc/naranjos:16
+msgid "cambiar la fuente"
+msgstr "フォントを変更"
+
+#: esc/naranjos:17
+msgid "pantallas, escala, texto, barra, duplicar"
+msgstr "画面、拡大率、文字、バー、複製"
+
+#: esc/naranjos:18
+msgid "mosaico, desplazable o escritorio flotante"
+msgstr "タイル、スクロール、またはフローティングデスクトップ"
+
+#: esc/naranjos:19
+msgid "el dock y las ventanas minimizadas"
+msgstr "ドックと最小化したウィンドウ"
+
+#: esc/naranjos:20
+msgid "barras de título en las ventanas flotantes"
+msgstr "フローティングウィンドウのタイトルバー"
+
+#: esc/naranjos:21
+msgid "fondo en movimiento y animación al cambiar de tema"
+msgstr "動く壁紙とテーマ切り替え時のアニメーション"
+
+#: esc/naranjos:22
+msgid "escribir en chino, japonés y coreano"
+msgstr "中国語・日本語・韓国語で入力"
+
+#: esc/naranjos:23
+msgid "sincronizar carpetas entre tus equipos (Syncthing)"
+msgstr "デバイス間でフォルダーを同期(Syncthing)"
+
+#: esc/naranjos:24
+msgid "contraseñas (KeePassXC)"
+msgstr "パスワード(KeePassXC)"
+
+#: esc/naranjos:25
+msgid "WiFi, ping, velocidad, DNS, compartir por QR"
+msgstr "WiFi、ping、速度、DNS、QR で共有"
+
+#: esc/naranjos:26
+msgid "dispositivos Bluetooth"
+msgstr "Bluetooth デバイス"
+
+#: esc/naranjos:27
+msgid "salidas y entradas de sonido"
+msgstr "音声の出力と入力"
+
+#: esc/naranjos:28
+msgid "perfil de energía con cargador y con batería"
+msgstr "電源接続時とバッテリー時のエネルギープロファイル"
+
+#: esc/naranjos:29
+msgid "historial, no molestar, acciones"
+msgstr "履歴、通知を止める、アクション"
+
+#: esc/naranjos:30
+msgid "capturas, grabaciones y texto de la pantalla"
+msgstr "画面のスクリーンショット、録画、テキスト"
+
+#: esc/naranjos:31
+msgid "grabar la cámara o ponerla encima de una grabación"
+msgstr "カメラを録画、または録画に重ねる"
+
+#: esc/naranjos:32
+msgid "leer un QR de la pantalla o compartir la WiFi"
+msgstr "画面の QR を読み取る、または WiFi を共有"
+
+#: esc/naranjos:33
+msgid "recortar un vídeo"
+msgstr "動画をトリミング"
+
+#: esc/naranjos:34
+msgid "presentaciones desde un Markdown"
+msgstr "Markdown からプレゼンテーション"
+
+#: esc/naranjos:35
+msgid "dictar texto"
+msgstr "音声入力"
+
+#: esc/naranjos:36 esc/naranjos-recuerda:57
+msgid "recordatorios"
+msgstr "リマインダー"
+
+#: esc/naranjos:37
+msgid "reloj mundial"
+msgstr "世界時計"
+
+#: esc/naranjos:38
+msgid "el tiempo"
+msgstr "天気"
+
+#: esc/naranjos:39
+msgid "aplicaciones recomendadas y juegos"
+msgstr "おすすめアプリとゲーム"
+
+#: esc/naranjos:40
+msgid "webs como aplicaciones"
+msgstr "Web サイトをアプリとして使う"
+
+#: esc/naranjos:41
+msgid "asistente de IA local (opcional, sin cuentas)"
+msgstr "ローカル AI アシスタント(任意、アカウント不要)"
+
+#: esc/naranjos:42
+msgid "abrir programas de otro equipo por SSH"
+msgstr "SSH で別のコンピューターのプログラムを開く"
+
+#: esc/naranjos:43
+msgid "servidor SSH y agente de claves"
+msgstr "SSH サーバーと鍵エージェント"
+
+#: esc/naranjos:44
+msgid "complementos (git)"
+msgstr "プラグイン(git)"
+
+#: esc/naranjos:45
+msgid "guardar y recuperar el tamaño de las ventanas"
+msgstr "ウィンドウサイズを保存・復元"
+
+#: esc/naranjos:46
+msgid "test de velocidad de la red o del disco"
+msgstr "ネットワークまたはディスクの速度テスト"
+
+#: esc/naranjos:47
+msgid "qué ocupa el disco"
+msgstr "ディスクを占有しているもの"
+
+#: esc/naranjos:48
+msgid "fotos del sistema para volver atrás"
+msgstr "元に戻すためのシステムスナップショット"
+
+#: esc/naranjos:49
+msgid "cortafuegos, AppArmor, antivirus, VPN, USB"
+msgstr "ファイアウォール、AppArmor、ウイルス対策、VPN、USB"
+
+#: esc/naranjos:50
+msgid "huella dactilar (si hay lector)"
+msgstr "指紋認証(リーダーがある場合)"
+
+#: esc/naranjos:51
+msgid "kernel que arranca por defecto"
+msgstr "既定で起動するカーネル"
+
+#: esc/naranjos:52
+msgid "traer lo último de NaranjOS"
+msgstr "NaranjOS の新着情報を取得"
+
+#: esc/naranjos:53
+msgid "los atajos de teclado"
+msgstr "キーボードショートカット"
+
+#: esc/naranjos:54
+msgid "el manual"
+msgstr "マニュアル"
+
+#: esc/naranjos:55
+msgid "versión de NaranjOS y del sistema"
+msgstr "NaranjOS とシステムのバージョン"
+
+#: esc/naranjos:59
+msgid "la orden única"
+msgstr "統一コマンド"
+
+#: esc/naranjos:62
+msgid "Con <Tab> se completan las órdenes y sus opciones."
+msgstr "<Tab> でコマンドとそのオプションが補完されます。"
+
+#: esc/naranjos:77
+msgid "Queda poco espacio en el disco:"
+msgstr "ディスクの空き容量が少なくなっています:"
+
+#: esc/naranjos:78
+msgid "Libera espacio antes de actualizar (naranjos disco)."
+msgstr "更新する前に空き容量を確保してください(naranjos disco)。"
+
+#: esc/naranjos:81
+msgid "No encuentro ~/naranjos-recetas"
+msgstr "~/naranjos-recetas が見つかりません"
+
+#: esc/naranjos:85
+msgid "Recetas al día."
+msgstr "レシピは最新です。"
+
+#: esc/naranjos:86
+msgid "Para instalar lo último:"
+msgstr "新着情報をインストールするには:"
+
+#: esc/naranjos:103
+msgid "No conozco la orden"
+msgstr "このコマンドは不明です"
+
+#: esc/naranjos-actualizaciones:14
+msgid "Hay novedades de NaranjOS: clic para traerlas"
+msgstr "NaranjOS の新着情報: クリックして取得"
+
+#: esc/naranjos-anchos:19
+msgid "Tamaños guardados"
+msgstr "サイズを保存しました"
+
+#: esc/naranjos-anchos:19
+msgid "ventanas flotantes"
+msgstr "フローティングウィンドウ"
+
+#: esc/naranjos-apariencia:13 esc/naranjos-apariencia:80
+msgid "Apariencia"
+msgstr "外観"
+
+#: esc/naranjos-apariencia:57 esc/naranjos-menu:46 esc/naranjos-menu:47
+#: temas/naranjos-tema:169 temas/naranjos-tema:244
+msgid "Tema"
+msgstr "テーマ"
+
+#: esc/naranjos-apariencia:65
+msgid "No encuentro fondos"
+msgstr "壁紙が見つかりません"
+
+#: esc/naranjos-apariencia:66
+msgid "Fondo"
+msgstr "壁紙"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:82
+msgid "Tema (con vista previa)"
+msgstr "テーマ(プレビュー付き)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:83
+msgid "Fondo (con vista previa)"
+msgstr "壁紙(プレビュー付き)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:84 esc/naranjos-menu:49
+msgid "Modo claro / oscuro"
+msgstr "ライト / ダークモード"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:85
+#: esc/naranjos-pantalla:98
+msgid "Fuente"
+msgstr "フォント"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Tamaño del texto y pantallas"
+msgstr "文字サイズと画面"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Barra: posición y transparencia"
+msgstr "バー: 位置と透明度"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:87
+msgid "Ventanas: opacas"
+msgstr "ウィンドウ: 不透明"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:88
+msgid "Ventanas: transparentes"
+msgstr "ウィンドウ: 透明"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:89
+msgid "Ventanas: cristal"
+msgstr "ウィンドウ: ガラス"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:90
+msgid "Esquinas: las del tema"
+msgstr "角: テーマに従う"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:91
+msgid "Esquinas: rectas"
+msgstr "角: 直角"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:92
+msgid "Esquinas: redondas"
+msgstr "角: 丸み"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:93
+msgid "Animaciones: sí"
+msgstr "アニメーション: あり"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:94
+msgid "Animaciones: no"
+msgstr "アニメーション: なし"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:95 esc/naranjos-menu:53
+msgid "Dock: mostrar / ocultar"
+msgstr "ドック: 表示 / 非表示"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:96 esc/naranjos-menu:54
+msgid "Dock: fijar una app"
+msgstr "ドック: アプリを固定"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:97 esc/naranjos-menu:55
+msgid "Dock: quitar una app"
+msgstr "ドック: アプリを外す"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:98 esc/naranjos-menu:56
+msgid "Barras de título: sí / no"
+msgstr "タイトルバー: あり / なし"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:99 esc/naranjos-menu:57
+msgid "Fondo en movimiento: sí / no"
+msgstr "動く壁紙: あり / なし"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:100 esc/naranjos-menu:58
+msgid "Animación al cambiar de tema: sí / no"
+msgstr "テーマ切り替え時のアニメーション: あり / なし"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:101 esc/naranjos-menu:62
+msgid "Modo escritorio (flotante + dock)"
+msgstr "デスクトップモード(フローティング + ドック)"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:102 esc/naranjos-menu:63
+msgid "Modo mosaico"
+msgstr "タイルモード"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:103
+msgid "Pantalla de bloqueo"
+msgstr "ロック画面"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:104 esc/naranjos-menu:51
+msgid "Crear mi tema…"
+msgstr "マイテーマを作成…"
+
+#: esc/naranjos-apps:9
+msgid "notas en Markdown"
+msgstr "Markdown のメモ"
+
+#: esc/naranjos-apps:10
+msgid "documentos, hojas de cálculo y presentaciones"
+msgstr "ドキュメント、表計算、プレゼンテーション"
+
+#: esc/naranjos-apps:11
+msgid "documentos compatibles con Microsoft Office"
+msgstr "Microsoft Office 互換のドキュメント"
+
+#: esc/naranjos-apps:12
+msgid "rellenar y firmar PDF"
+msgstr "PDF の入力と署名"
+
+#: esc/naranjos-apps:13
+msgid "editor de vídeo"
+msgstr "動画エディター"
+
+#: esc/naranjos-apps:14
+msgid "grabar y emitir en directo"
+msgstr "録画とライブ配信"
+
+#: esc/naranjos-apps:15
+msgid "retocar fotos"
+msgstr "写真のレタッチ"
+
+#: esc/naranjos-apps:16
+msgid "dibujo vectorial"
+msgstr "ベクター描画"
+
+#: esc/naranjos-apps:17
+msgid "pintura digital"
+msgstr "デジタルペイント"
+
+#: esc/naranjos-apps:18
+msgid "reproductor de vídeo"
+msgstr "動画プレーヤー"
+
+#: esc/naranjos-apps:19
+msgid "reproductor de vídeo ligero"
+msgstr "軽量動画プレーヤー"
+
+#: esc/naranjos-apps:20
+msgid "Calculadora"
+msgstr "電卓"
+
+#: esc/naranjos-apps:20
+msgid "calculadora"
+msgstr "電卓"
+
+#: esc/naranjos-apps:21
+msgid "pasar ficheros al móvil sin cables"
+msgstr "ケーブルなしでスマートフォンにファイルを送る"
+
+#: esc/naranjos-apps:22
+msgid "mensajería cifrada"
+msgstr "暗号化メッセージ"
+
+#: esc/naranjos-apps:23
+msgid "contraseñas: una base cifrada en tu disco, sin cuentas"
+msgstr "パスワード: ディスク上の暗号化データベース、アカウント不要"
+
+#: esc/naranjos-apps:24
+msgid "escribir en Markdown sin distracciones"
+msgstr "気を散らさずに Markdown で書く"
+
+#: esc/naranjos-apps:25
+msgid "Uso del disco"
+msgstr "ディスク使用量"
+
+#: esc/naranjos-apps:25
+msgid "mapa de qué ocupa el disco"
+msgstr "ディスクを占有しているものの地図"
+
+#: esc/naranjos-apps:26 esc/naranjos-camara:18 esc/naranjos-camara:20
+#: esc/naranjos-camara:21 esc/naranjos-camara:26 esc/naranjos-camara:33
+msgid "Cámara"
+msgstr "カメラ"
+
+#: esc/naranjos-apps:26
+msgid "fotos y vídeos con la cámara"
+msgstr "カメラで写真と動画を撮る"
+
+#: esc/naranjos-apps:27
+msgid "escritorio remoto (RDP, VNC, SSH)"
+msgstr "リモートデスクトップ(RDP、VNC、SSH)"
+
+#: esc/naranjos-apps:28
+msgid "jugar en streaming desde otro PC (Sunshine)"
+msgstr "別の PC からストリーミングでプレイ(Sunshine)"
+
+#: esc/naranjos-apps:29
+msgid "consolas clásicas"
+msgstr "クラシックなゲーム機"
+
+#: esc/naranjos-apps:30
+msgid "juegos de Battle.net y otros"
+msgstr "Battle.net などのゲーム"
+
+#: esc/naranjos-apps:31
+msgid "juegos de Epic y GOG"
+msgstr "Epic と GOG のゲーム"
+
+#: esc/naranjos-apps:32
+msgid "mensajería"
+msgstr "メッセージ"
+
+#: esc/naranjos-apps:33
+msgid "chat y voz"
+msgstr "チャットと音声"
+
+#: esc/naranjos-apps:34
+msgid "música"
+msgstr "音楽"
+
+#: esc/naranjos-apps:35
+msgid "juegos"
+msgstr "ゲーム"
+
+#: esc/naranjos-apps:36
+msgid "máquinas virtuales (también Windows)"
+msgstr "仮想マシン(Windows も可)"
+
+#: esc/naranjos-apps:37
+msgid "editor de código"
+msgstr "コードエディター"
+
+#: esc/naranjos-apps:38
+msgid "editor de código libre"
+msgstr "フリーのコードエディター"
+
+#: esc/naranjos-apps:39
+msgid "analizar el tráfico de red"
+msgstr "ネットワークトラフィックを解析"
+
+#: esc/naranjos-apps:40
+msgid "navegador (lo usan las web apps)"
+msgstr "ブラウザー(Web アプリが使用)"
+
+#: esc/naranjos-apps:54 esc/naranjos-menu:115
+msgid "Apps recomendadas"
+msgstr "おすすめアプリ"
+
+#: esc/naranjos-apps:58 esc/naranjos-apps:60 esc/naranjos-menu:14
+#: esc/naranjos-qr:19 esc/naranjos-red-panel:8 esc/naranjos-tui:8
+#: esc/naranjos-tui:9 esc/naranjos-tui:10 idiomas/naranjos-idioma:124
+#: idiomas/naranjos-idioma:132
+msgid "Pulsa una tecla para cerrar…"
+msgstr "閉じるには何かキーを押してください…"
+
+#: esc/naranjos-apps:60
+msgid "Instalada:"
+msgstr "インストール済み:"
+
+#: esc/naranjos-atajos:5
+msgid "Atajos"
+msgstr "ショートカット"
+
+#: esc/naranjos-ayuda:5 esc/naranjos-menu:138
+msgid "Manual de NaranjOS"
+msgstr "NaranjOS マニュアル"
+
+#: esc/naranjos-camara:18
+msgid "Grabación guardada en"
+msgstr "録画を保存しました:"
+
+#: esc/naranjos-camara:21
+msgid "camara"
+msgstr "camara"
+
+#: esc/naranjos-camara:26
+msgid "Grabando… (Super + Ctrl + M para parar)"
+msgstr "録画中…(停止するには Super + Ctrl + M)"
+
+#: esc/naranjos-camara:33
+msgid "Para la ventanita de la cámara instala «Cámara» desde las apps recomendadas (Super + Mayús + A)."
+msgstr "小さなカメラウィンドウを使うには、おすすめアプリから「カメラ」をインストールしてください(Super + Shift + A)。"
+
+#: esc/naranjos-captura:15 esc/naranjos-carpetas:11
+msgid "Imágenes"
+msgstr "画像"
+
+#: esc/naranjos-captura:16 esc/naranjos-menu:153
+msgid "Capturas"
+msgstr "スクリーンショット"
+
+#: esc/naranjos-captura:17
+msgid "captura"
+msgstr "captura"
+
+#: esc/naranjos-captura:23
+msgid "Abrir"
+msgstr "開く"
+
+#: esc/naranjos-captura:23
+msgid "Editar"
+msgstr "編集"
+
+#: esc/naranjos-captura:23
+msgid "Captura guardada"
+msgstr "スクリーンショットを保存しました"
+
+#: esc/naranjos-captura:24
+msgid "también está en el portapapeles"
+msgstr "クリップボードにもあります"
+
+#: esc/naranjos-captura:33
+msgid "Grabación guardada"
+msgstr "録画を保存しました"
+
+#: esc/naranjos-captura:36
+msgid "Falta wf-recorder"
+msgstr "wf-recorder がありません"
+
+#: esc/naranjos-captura:37 esc/naranjos-carpetas:12
+msgid "Vídeos"
+msgstr "ビデオ"
+
+#: esc/naranjos-captura:38
+msgid "Grabaciones"
+msgstr "録画"
+
+#: esc/naranjos-captura:39
+msgid "grabacion"
+msgstr "grabacion"
+
+#: esc/naranjos-captura:44
+msgid "Grabando la pantalla"
+msgstr "画面の録画"
+
+#: esc/naranjos-captura:44
+msgid "Para parar: la misma tecla otra vez (o el punto rojo de la barra)"
+msgstr "停止するには: もう一度同じキー(またはバーの赤い点)"
+
+#: esc/naranjos-captura:51
+msgid "Falta tesseract"
+msgstr "tesseract がありません"
+
+#: esc/naranjos-captura:58
+msgid "Texto copiado"
+msgstr "テキストをコピーしました"
+
+#: esc/naranjos-captura:60
+msgid "No he encontrado texto en esa zona"
+msgstr "その範囲にテキストが見つかりません"
+
+#: esc/naranjos-captura:66
+msgid "Grabando la pantalla: clic para parar"
+msgstr "画面を録画中: クリックして停止"
+
+#: esc/naranjos-captura:75 esc/naranjos-disposicion:19 esc/naranjos-noche:111
+#: esc/naranjos-pantalla:76 esc/naranjos-portapapeles:54
+#: esc/naranjos-recuerda:87 esc/naranjos-tui:12 esc/naranjos-utiles:18
+#: esc/naranjos-utiles:25 esc/naranjos-utiles:30 esc/naranjos-utiles:34
+#: esc/naranjos-utiles:50 esc/naranjos-utiles:55 esc/naranjos-webapp:22
+#: idiomas/naranjos-idioma:100 peel/naranjos-peel:185 peel/naranjos-peel:194
+#: peel/naranjos-peel:234 peel/naranjos-peel:276 peel/naranjos-peel:325
+#: peel/naranjos-peel:499 peel/naranjos-peel:519 peel/naranjos-peel:544
+#: peel/naranjos-peel:676 peel/naranjos-peel:692 peel/naranjos-peel:728
+#: peel/naranjos-peel:869 peel/naranjos-peel:912 peel/naranjos-peel:933
+#: peel/naranjos-peel:962 peel/naranjos-peel:1016 peel/naranjos-peel:1042
+#: peel/naranjos-peel:1082 red/naranjos-red:77 temas/naranjos-tema:214 zumo:24
+msgid "Uso:"
+msgstr "使い方:"
+
+#: esc/naranjos-carpetas:11
+msgid "Descargas"
+msgstr "ダウンロード"
+
+#: esc/naranjos-carpetas:11
+msgid "Documentos"
+msgstr "ドキュメント"
+
+#: esc/naranjos-carpetas:12
+msgid "Música"
+msgstr "ミュージック"
+
+#: esc/naranjos-complementos:30
+msgid "complementos"
+msgstr "プラグイン"
+
+#: esc/naranjos-complementos:35
+msgid "Ninguno. Añade uno con: naranjos-complementos instala <url-git>"
+msgstr "なし。追加するには: naranjos-complementos instala <git の URL>"
+
+#: esc/naranjos-complementos:40
+msgid "Dime la dirección git del complemento"
+msgstr "プラグインの git アドレスを指定してください"
+
+#: esc/naranjos-complementos:42
+msgid "Ya tienes «%s»"
+msgstr "「%s」はすでにあります"
+
+#: esc/naranjos-complementos:43
+msgid "No pude bajarlo"
+msgstr "ダウンロードできません"
+
+#: esc/naranjos-complementos:44
+msgid "Esto es lo que trae (revísalo: se ejecutará con tu usuario):"
+msgstr "中身は次のとおりです(確認してください: あなたのユーザーで実行されます):"
+
+#: esc/naranjos-complementos:46
+msgid "Escribe SI para activarlo:"
+msgstr "有効にするには SI と入力してください:"
+
+#: esc/naranjos-complementos:49
+msgid "Complemento activo:"
+msgstr "プラグインを有効にしました:"
+
+#: esc/naranjos-complementos:53
+msgid "No tienes ese complemento"
+msgstr "そのプラグインはありません"
+
+#: esc/naranjos-complementos:55
+msgid "Complemento quitado:"
+msgstr "プラグインを削除しました:"
+
+#: esc/naranjos-contrasenas:7
+msgid "Instalando KeePassXC (Flathub)…"
+msgstr "KeePassXC をインストールしています(Flathub)…"
+
+#: esc/naranjos-contrasenas:10
+msgid "No pude instalarlo: mira naranjos-apps"
+msgstr "インストールできません: naranjos-apps を参照してください"
+
+#: esc/naranjos-cuelgues:21
+msgid "Ver por qué"
+msgstr "理由を見る"
+
+#: esc/naranjos-cuelgues:21
+msgid "No avisar más de este"
+msgstr "これについては今後警告しない"
+
+#: esc/naranjos-cuelgues:22
+msgid "Se ha cerrado de golpe"
+msgstr "異常終了しました"
+
+#: esc/naranjos-cuelgues:22
+msgid "El programa ha fallado. NaranjOS ha guardado el informe."
+msgstr "プログラムがクラッシュしました。NaranjOS がレポートを保存しました。"
+
+#: esc/naranjos-despierto:11
+msgid "Despierto: no se bloquea ni se apaga la pantalla (clic para volver a lo normal)"
+msgstr "スリープ抑止中: 画面はロックも消灯もされません(クリックで通常に戻す)"
+
+#: esc/naranjos-despierto:15
+msgid "Inactividad normal"
+msgstr "通常のアイドル"
+
+#: esc/naranjos-despierto:15
+msgid "Se vuelve a bloquear y apagar la pantalla cuando no lo uses"
+msgstr "使っていないときに画面が再びロック・消灯されます"
+
+#: esc/naranjos-despierto:17
+msgid "Mantener despierto"
+msgstr "スリープさせない"
+
+#: esc/naranjos-despierto:17
+msgid "Ni bloqueo ni pantalla apagada hasta que lo vuelvas a pulsar"
+msgstr "もう一度押すまで、ロックも画面オフもしません"
+
+#: esc/naranjos-dictado:14
+msgid "Escuchando: pulsa Super + Ctrl + D para terminar"
+msgstr "聞いています: 終了するには Super + Ctrl + D を押してください"
+
+#: esc/naranjos-dictado:21
+msgid "No se ha grabado nada"
+msgstr "何も録音されませんでした"
+
+#: esc/naranjos-dictado:22
+msgid "Pasando la voz a texto…"
+msgstr "音声をテキストに変換しています…"
+
+#: esc/naranjos-dictado:26
+msgid "No he entendido nada"
+msgstr "聞き取れませんでした"
+
+#: esc/naranjos-dictado:32
+msgid "Falta el dictado (whisper.cpp)"
+msgstr "音声入力がありません(whisper.cpp)"
+
+#: esc/naranjos-dictado:37
+msgid "Te escucho…"
+msgstr "聞いています…"
+
+#: esc/naranjos-dictado:37
+msgid "Habla y pulsa Super + Ctrl + D otra vez para terminar"
+msgstr "話したら、もう一度 Super + Ctrl + D を押して終了してください"
+
+#: esc/naranjos-disposicion:9
+msgid "Mosaico"
+msgstr "タイル"
+
+#: esc/naranjos-disposicion:9
+msgid "Desplazable"
+msgstr "スクロール"
+
+#: esc/naranjos-disposicion:9
+msgid "Flotante"
+msgstr "フローティング"
+
+#: esc/naranjos-disposicion:11
+msgid "Disposición"
+msgstr "レイアウト"
+
+#: esc/naranjos-disposicion:16 esc/naranjos-disposicion:18
+msgid "Modo escritorio"
+msgstr "デスクトップモード"
+
+#: esc/naranjos-disposicion:16
+msgid "Ventanas flotantes y dock. Para volver: naranjos disposicion escritorio apaga"
+msgstr "フローティングウィンドウとドック。戻すには: naranjos disposicion escritorio apaga"
+
+#: esc/naranjos-disposicion:18
+msgid "Desactivado: vuelve el mosaico"
+msgstr "無効にしました: タイル表示に戻ります"
+
+#: esc/naranjos-dock:32
+msgid "Menú de NaranjOS"
+msgstr "NaranjOS メニュー"
+
+#: esc/naranjos-dock:32
+msgid "Clic: abrir · clic derecho: quitar del dock"
+msgstr "クリック: 開く · 右クリック: ドックから外す"
+
+#: esc/naranjos-dock:121
+msgid "Dock"
+msgstr "ドック"
+
+#: esc/naranjos-dock:121
+msgid "No encuentro la app"
+msgstr "アプリが見つかりません"
+
+#: esc/naranjos-dock:151
+msgid "Fijar en el dock"
+msgstr "ドックに固定"
+
+#: esc/naranjos-dock:161
+msgid "Quitar del dock"
+msgstr "ドックから外す"
+
+#: esc/naranjos-dock:175 esc/naranjos-dock:176
+msgid "Minimizadas"
+msgstr "最小化"
+
+#: esc/naranjos-dock:176
+msgid "No hay ventanas minimizadas"
+msgstr "最小化したウィンドウはありません"
+
+#: esc/naranjos-emoji:8
+msgid "Faltan los datos de emojis"
+msgstr "絵文字データがありません"
+
+#: esc/naranjos-emoji:15
+msgid "Emoji"
+msgstr "絵文字"
+
+#: esc/naranjos-escritorio.install:4
+msgid "NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión"
+msgstr "NaranjOS: デスクトップをインストールしました。各ユーザーはログイン時に設定を受け取ります"
+
+#: esc/naranjos-escritorio.install:5
+msgid "(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda"
+msgstr "(またはすぐに: naranjos-config-usuario)。マニュアル: naranjos-ayuda"
+
+#: esc/naranjos-escritorio.install:19
+msgid "NaranjOS: escritorio de %s recargado"
+msgstr "NaranjOS: %s のデスクトップを再読み込みしました"
+
+#: esc/naranjos-escritorio.install:21
+msgid "NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R"
+msgstr "NaranjOS: %s のデスクトップを再読み込みできません。Super + Shift + R で行ってください"
+
+#: esc/naranjos-ia:18
+msgid "Ya está instalado"
+msgstr "すでにインストールされています"
+
+#: esc/naranjos-ia:19
+msgid "Se descargará Ollama (unos 1-2 GB, con soporte para tu gráfica NVIDIA) en:"
+msgstr "Ollama をダウンロードします(約 1〜2 GB、NVIDIA カード対応)。保存先:"
+
+#: esc/naranjos-ia:20 esc/naranjos-ia:47
+msgid "Escribe SI para seguir:"
+msgstr "続行するには SI と入力してください:"
+
+#: esc/naranjos-ia:24 esc/naranjos-ia:51
+msgid "La descarga no coincide con su suma: no se instala"
+msgstr "ダウンロードしたファイルがチェックサムと一致しません: インストールしません"
+
+#: esc/naranjos-ia:29 esc/naranjos-ia:49 esc/naranjos-ia:53
+msgid "No pude descargarlo"
+msgstr "ダウンロードできません"
+
+#: esc/naranjos-ia:33
+msgid "Instalado. Ahora baja un modelo:"
+msgstr "インストールしました。次にモデルをダウンロードしてください:"
+
+#: esc/naranjos-ia:36 esc/naranjos-ia:81
+msgid "Primero: naranjos-ia instala"
+msgstr "先に: naranjos-ia instala"
+
+#: esc/naranjos-ia:38
+msgid "equilibrado (8 GB de gráfica)"
+msgstr "バランス型(VRAM 8 GB)"
+
+#: esc/naranjos-ia:38
+msgid "rápido y ligero"
+msgstr "高速・軽量"
+
+#: esc/naranjos-ia:38
+msgid "bueno con imágenes"
+msgstr "画像に強い"
+
+#: esc/naranjos-ia:38
+msgid "programar"
+msgstr "プログラミング"
+
+#: esc/naranjos-ia:38
+msgid "Modelo"
+msgstr "モデル"
+
+#: esc/naranjos-ia:44
+msgid "Primero: naranjos-ia instala (y un modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+msgstr "先に: naranjos-ia instala(そしてモデル: naranjos-ia modelo qwen2.5-coder:7b)"
+
+#: esc/naranjos-ia:46
+msgid "Se descargará opencode"
+msgstr "opencode をダウンロードします"
+
+#: esc/naranjos-ia:46
+msgid "en:"
+msgstr "保存先:"
+
+#: esc/naranjos-ia:70
+msgid "Listo. En la carpeta de tu proyecto:"
+msgstr "準備完了。プロジェクトのフォルダーで:"
+
+#: esc/naranjos-ia:71
+msgid "opencode quitado (tu configuración sigue en ~/.config/opencode)"
+msgstr "opencode を削除しました(設定は ~/.config/opencode に残ります)"
+
+#: esc/naranjos-ia:72
+msgid "Primero: naranjos-ia agente instala"
+msgstr "先に: naranjos-ia agente instala"
+
+#: esc/naranjos-ia:82
+msgid "Baja antes un modelo: naranjos-ia modelo"
+msgstr "先にモデルをダウンロードしてください: naranjos-ia modelo"
+
+#: esc/naranjos-ia:85
+msgid "IA local instalada"
+msgstr "ローカル AI をインストールしました"
+
+#: esc/naranjos-ia:86
+msgid "No está instalada (es opcional): naranjos-ia instala"
+msgstr "未インストール(任意): naranjos-ia instala"
+
+#: esc/naranjos-ia:88
+msgid "Se borrarán Ollama y tus modelos. Escribe SI:"
+msgstr "Ollama とモデルが削除されます。SI と入力してください:"
+
+#: esc/naranjos-ia:90
+msgid "IA local quitada"
+msgstr "ローカル AI を削除しました"
+
+#: esc/naranjos-inicio:24
+msgid "Dime el usuario:"
+msgstr "ユーザーを指定してください:"
+
+#: esc/naranjos-inicio:25
+msgid "No encuentro"
+msgstr "見つかりません"
+
+#: esc/naranjos-inicio:28 esc/naranjos-inicio:33
+msgid "Inicio bonito para"
+msgstr "グラフィカルログイン: 対象"
+
+#: esc/naranjos-inicio:31 esc/naranjos-inicio:34
+msgid "Inicio clásico (elegir usuario en texto)"
+msgstr "従来のログイン(ユーザー選択はテキスト)"
+
+#: esc/naranjos-llave:15
+msgid "Hazlo con tu usuario, sin sudo"
+msgstr "sudo なしで、ご自身のユーザーで実行してください"
+
+#: esc/naranjos-llave:16
+msgid "Falta pam-u2f"
+msgstr "pam-u2f がありません"
+
+#: esc/naranjos-llave:19
+msgid "Toca la llave cuando parpadee…"
+msgstr "点滅したらキーに触れてください…"
+
+#: esc/naranjos-llave:20 esc/naranjos-llave:21
+msgid "No pude leer la llave"
+msgstr "キーを読み取れません"
+
+#: esc/naranjos-llave:22
+msgid "Llave registrada. Para usarla: sudo naranjos-llave activa"
+msgstr "キーを登録しました。使用するには: sudo naranjos-llave activa"
+
+#: esc/naranjos-llave:33
+msgid "La llave ya sirve para sudo y para desbloquear la pantalla"
+msgstr "このキーを sudo と画面のロック解除に使うようになりました"
+
+#: esc/naranjos-llave:38
+msgid "Vuelve a pedirse solo la contraseña"
+msgstr "再びパスワードのみが求められます"
+
+#: esc/naranjos-llave:41
+msgid "llave de seguridad"
+msgstr "セキュリティキー"
+
+#: esc/naranjos-llave:44
+msgid "llave registrada"
+msgstr "キー登録済み"
+
+#: esc/naranjos-llave:44
+msgid "sin llave (naranjos-llave registra)"
+msgstr "キーなし(naranjos-llave registra)"
+
+#: esc/naranjos-llave:45
+msgid "activa en sudo y bloqueo"
+msgstr "sudo とロックで有効"
+
+#: esc/naranjos-llave:45
+msgid "sin activar"
+msgstr "無効"
+
+#: esc/naranjos-menu:50
+msgid "Siguiente fondo"
+msgstr "次の壁紙"
+
+#: esc/naranjos-menu:52
+msgid "Apariencia (todo)"
+msgstr "外観(すべて)"
+
+#: esc/naranjos-menu:59
+msgid "Escritura: chino, japonés, coreano"
+msgstr "入力: 中国語、日本語、韓国語"
+
+#: esc/naranjos-menu:60
+msgid "Contraseñas (KeePassXC)"
+msgstr "パスワード(KeePassXC)"
+
+#: esc/naranjos-menu:61
+msgid "Sincronizar carpetas (Syncthing)"
+msgstr "フォルダーを同期(Syncthing)"
+
+#: esc/naranjos-menu:64 esc/naranjos-noche:82 esc/naranjos-noche:88
+msgid "Luz nocturna"
+msgstr "夜間モード"
+
+#: esc/naranjos-menu:65
+msgid "Mostrar / ocultar la barra"
+msgstr "バーの表示 / 非表示"
+
+#: esc/naranjos-menu:66
+msgid "Pantalla, texto y barra"
+msgstr "画面、文字、バー"
+
+#: esc/naranjos-menu:67
+msgid "Temas en VS Code"
+msgstr "VS Code のテーマ"
+
+#: esc/naranjos-menu:68
+msgid "Restablecer una configuración"
+msgstr "設定をリセット"
+
+#: esc/naranjos-menu:73 esc/naranjos-tui:7
+msgid "Sonido"
+msgstr "サウンド"
+
+#: esc/naranjos-menu:74
+msgid "Energía (cargador / batería)"
+msgstr "エネルギー(電源 / バッテリー)"
+
+#: esc/naranjos-menu:75
+msgid "Avisos: no molestar, historial"
+msgstr "通知: 通知を止める、履歴"
+
+#: esc/naranjos-menu:76 esc/naranjos-reloj:19
+msgid "Reloj mundial"
+msgstr "世界時計"
+
+#: esc/naranjos-menu:77
+msgid "Huella dactilar"
+msgstr "指紋"
+
+#: esc/naranjos-menu:77
+msgid "Huella"
+msgstr "指紋"
+
+#: esc/naranjos-menu:78 esc/naranjos-tui:11 idiomas/naranjos-idioma:117
+#: idiomas/naranjos-idioma:124
+msgid "Idioma"
+msgstr "言語"
+
+#: esc/naranjos-menu:79
+msgid "El tiempo: elegir ciudad"
+msgstr "天気: 都市を選ぶ"
+
+#: esc/naranjos-menu:80
+msgid "Llave de seguridad (FIDO2)"
+msgstr "セキュリティキー(FIDO2)"
+
+#: esc/naranjos-menu:80
+msgid "Llave"
+msgstr "キー"
+
+#: esc/naranjos-menu:81
+msgid "Mi configuración de Hyprland (avanzado)"
+msgstr "私の Hyprland 設定(上級者向け)"
+
+#: esc/naranjos-menu:84
+msgid "Estado de la seguridad"
+msgstr "セキュリティの状態"
+
+#: esc/naranjos-menu:85
+msgid "VPN: conectar / desconectar"
+msgstr "VPN: 接続 / 切断"
+
+#: esc/naranjos-menu:86
+msgid "Permitir un USB bloqueado"
+msgstr "ブロックされた USB メモリーを許可"
+
+#: esc/naranjos-menu:87
+msgid "Vaciar la cuarentena del antivirus"
+msgstr "ウイルス対策の隔離フォルダーを空にする"
+
+#: esc/naranjos-menu:87
+msgid "Cuarentena"
+msgstr "隔離"
+
+#: esc/naranjos-menu:90
+msgid "Tailscale (red entre tus equipos)"
+msgstr "Tailscale(デバイス間のネットワーク)"
+
+#: esc/naranjos-menu:91
+msgid "Inicio: bonito (bloqueado) / clásico"
+msgstr "ログイン: グラフィカル(ロック) / 従来型"
+
+#: esc/naranjos-menu:91
+msgid "Inicio"
+msgstr "ログイン"
+
+#: esc/naranjos-menu:92
+msgid "Actualizar NaranjOS"
+msgstr "NaranjOS を更新"
+
+#: esc/naranjos-menu:92 esc/naranjos-menu:96
+msgid "Actualizar"
+msgstr "更新"
+
+#: esc/naranjos-menu:93
+msgid "Fotos del sistema"
+msgstr "システムスナップショット"
+
+#: esc/naranjos-menu:93 esc/naranjos-menu:94
+msgid "Fotos"
+msgstr "スナップショット"
+
+#: esc/naranjos-menu:94
+msgid "Hacer una foto del sistema ahora"
+msgstr "今すぐシステムスナップショットを作成"
+
+#: esc/naranjos-menu:94
+msgid "desde el menú"
+msgstr "メニューから"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar paquetes que sobran"
+msgstr "不要なパッケージを整理"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar"
+msgstr "整理"
+
+#: esc/naranjos-menu:96
+msgid "Traer lo último de NaranjOS"
+msgstr "NaranjOS の新着情報を取得"
+
+#: esc/naranjos-menu:97
+msgid "Qué ocupa el disco"
+msgstr "ディスクを占有しているもの"
+
+#: esc/naranjos-menu:97
+msgid "Disco"
+msgstr "ディスク"
+
+#: esc/naranjos-menu:98 gajos/naranjos-velocidad:20
+msgid "Velocidad del disco"
+msgstr "ディスク速度"
+
+#: esc/naranjos-menu:98 esc/naranjos-menu:99 esc/naranjos-red-panel:102
+msgid "Velocidad"
+msgstr "速度"
+
+#: esc/naranjos-menu:99 gajos/naranjos-velocidad:11
+msgid "Velocidad de la red"
+msgstr "ネットワーク速度"
+
+#: esc/naranjos-menu:100
+msgid "Servidor SSH (solo con clave)"
+msgstr "SSH サーバー(鍵のみ)"
+
+#: esc/naranjos-menu:101
+msgid "Agente de claves SSH"
+msgstr "SSH 鍵エージェント"
+
+#: esc/naranjos-menu:102
+msgid "Programas de otro equipo (SSH)"
+msgstr "別のコンピューターのプログラム(SSH)"
+
+#: esc/naranjos-menu:103
+msgid "Kernel por defecto"
+msgstr "既定のカーネル"
+
+#: esc/naranjos-menu:104
+msgid "IA local (opcional, sin cuentas)"
+msgstr "ローカル AI(任意、アカウント不要)"
+
+#: esc/naranjos-menu:104
+msgid "IA local"
+msgstr "ローカル AI"
+
+#: esc/naranjos-menu:105
+msgid "Agente de IA para programar (opencode, local)"
+msgstr "プログラミング用 AI エージェント(opencode、ローカル)"
+
+#: esc/naranjos-menu:108 esc/naranjos-portapapeles:43
+#: esc/naranjos-portapapeles:44
+msgid "Portapapeles"
+msgstr "クリップボード"
+
+#: esc/naranjos-menu:109
+msgid "Emojis"
+msgstr "絵文字"
+
+#: esc/naranjos-menu:110
+msgid "Dictar (voz a texto)"
+msgstr "音声入力(音声からテキスト)"
+
+#: esc/naranjos-menu:111
+msgid "Nuevo recordatorio"
+msgstr "新しいリマインダー"
+
+#: esc/naranjos-menu:112
+msgid "Mis recordatorios"
+msgstr "マイリマインダー"
+
+#: esc/naranjos-menu:112
+msgid "Recordatorios"
+msgstr "リマインダー"
+
+#: esc/naranjos-menu:113
+msgid "Nueva web app"
+msgstr "新しい Web アプリ"
+
+#: esc/naranjos-menu:114
+msgid "Complementos"
+msgstr "プラグイン"
+
+#: esc/naranjos-menu:116
+msgid "Juegos: Steam, RetroArch, Lutris, Heroic"
+msgstr "ゲーム: Steam、RetroArch、Lutris、Heroic"
+
+#: esc/naranjos-menu:116
+msgid "Juegos"
+msgstr "ゲーム"
+
+#: esc/naranjos-menu:117
+msgid "Webs de servicios (Microsoft 365, Slack…)"
+msgstr "サービスのサイト(Microsoft 365、Slack…)"
+
+#: esc/naranjos-menu:118
+msgid "Presentación desde un Markdown"
+msgstr "Markdown からプレゼンテーション"
+
+#: esc/naranjos-menu:118
+msgid "Presentación"
+msgstr "プレゼンテーション"
+
+#: esc/naranjos-menu:118
+msgid "Fichero .md:"
+msgstr ".md ファイル:"
+
+#: esc/naranjos-menu:119
+msgid "Recortar un vídeo"
+msgstr "動画をトリミング"
+
+#: esc/naranjos-menu:121
+msgid "Mantener despierto (sí / no)"
+msgstr "スリープさせない(オン / オフ)"
+
+#: esc/naranjos-menu:122
+msgid "Salvapantallas"
+msgstr "スクリーンセーバー"
+
+#: esc/naranjos-menu:123
+msgid "Contenedores (lazydocker)"
+msgstr "コンテナー(lazydocker)"
+
+#: esc/naranjos-menu:124
+msgid "Git (lazygit)"
+msgstr "Git(lazygit)"
+
+#: esc/naranjos-menu:127
+msgid "Captura de una zona"
+msgstr "範囲のスクリーンショット"
+
+#: esc/naranjos-menu:128
+msgid "Captura de la pantalla"
+msgstr "画面のスクリーンショット"
+
+#: esc/naranjos-menu:129
+msgid "Grabar una zona (otra vez: parar)"
+msgstr "範囲を録画(もう一度: 停止)"
+
+#: esc/naranjos-menu:130
+msgid "Grabar la pantalla (otra vez: parar)"
+msgstr "画面を録画(もう一度: 停止)"
+
+#: esc/naranjos-menu:131
+msgid "Copiar el texto de una zona"
+msgstr "範囲のテキストをコピー"
+
+#: esc/naranjos-menu:132
+msgid "Leer un QR de la pantalla"
+msgstr "画面の QR を読み取る"
+
+#: esc/naranjos-menu:133
+msgid "Grabar la cámara (otra vez: parar)"
+msgstr "カメラを録画(もう一度: 停止)"
+
+#: esc/naranjos-menu:134
+msgid "La cámara encima de todo"
+msgstr "カメラを最前面に"
+
+#: esc/naranjos-menu:137
+msgid "Atajos de teclado"
+msgstr "キーボードショートカット"
+
+#: esc/naranjos-menu:141 esc/naranjos-sistema:5
+msgid "Bloquear"
+msgstr "ロック"
+
+#: esc/naranjos-menu:142 esc/naranjos-sistema:5
+msgid "Cerrar sesión"
+msgstr "ログアウト"
+
+#: esc/naranjos-menu:143 esc/naranjos-sistema:5
+msgid "Suspender"
+msgstr "サスペンド"
+
+#: esc/naranjos-menu:151
+msgid "Aplicaciones"
+msgstr "アプリ"
+
+#: esc/naranjos-menu:151
+msgid "Utilidades"
+msgstr "ユーティリティ"
+
+#: esc/naranjos-menu:151
+msgid "Aspecto"
+msgstr "外観"
+
+#: esc/naranjos-menu:152
+msgid "Ajustes"
+msgstr "設定"
+
+#: esc/naranjos-menu:152 esc/naranjos-tui:8
+msgid "Seguridad"
+msgstr "セキュリティ"
+
+#: esc/naranjos-menu:153
+msgid "Sistema"
+msgstr "システム"
+
+#: esc/naranjos-menu:154
+msgid "Ayuda"
+msgstr "ヘルプ"
+
+#: esc/naranjos-menu:154 gajos/naranjos-energia:42 gajos/naranjos-energia:44
+#: gajos/naranjos-energia:45
+msgid "Energía"
+msgstr "エネルギー"
+
+#: esc/naranjos-menu:160
+msgid "Nombre del tema"
+msgstr "テーマの名前"
+
+#: esc/naranjos-menu:161
+msgid "naranja"
+msgstr "オレンジ"
+
+#: esc/naranjos-menu:161
+msgid "violeta"
+msgstr "紫"
+
+#: esc/naranjos-menu:161
+msgid "turquesa"
+msgstr "ターコイズ"
+
+#: esc/naranjos-menu:161
+msgid "frambuesa"
+msgstr "ラズベリー"
+
+#: esc/naranjos-menu:161
+msgid "pizarra"
+msgstr "スレート"
+
+#: esc/naranjos-menu:162
+msgid "Color (o escribe uno, p. ej. 3d9bff)"
+msgstr "色(または 3d9bff のように入力)"
+
+#: esc/naranjos-menu:163 temas/naranjos-tema:218
+msgid "No pude crear el tema"
+msgstr "テーマを作成できません"
+
+#: esc/naranjos-menu:178
+msgid "Volver"
+msgstr "戻る"
+
+#: esc/naranjos-navegador:7
+msgid "Firefox no está instalado"
+msgstr "Firefox がインストールされていません"
+
+#: esc/naranjos-navegador:7
+msgid "En una terminal:"
+msgstr "ターミナルで:"
+
+#: esc/naranjos-noche:65
+msgid "automática"
+msgstr "自動"
+
+#: esc/naranjos-noche:66
+msgid "encendida"
+msgstr "オン"
+
+#: esc/naranjos-noche:67 peel/naranjos-peel:584
+msgid "apagada"
+msgstr "オフ"
+
+#: esc/naranjos-noche:72
+msgid "luz nocturna"
+msgstr "夜間モード"
+
+#: esc/naranjos-noche:73
+msgid "Modo:"
+msgstr "モード:"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz cálida"
+msgstr "現在: 暖かい光"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz normal"
+msgstr "現在: 通常の光"
+
+#: esc/naranjos-noche:86 esc/naranjos-red-panel:66
+msgid "Automática"
+msgstr "自動"
+
+#: esc/naranjos-noche:86
+msgid "Encender ahora"
+msgstr "今すぐオンにする"
+
+#: esc/naranjos-noche:87
+msgid "Más cálida"
+msgstr "もっと暖かく"
+
+#: esc/naranjos-noche:87
+msgid "Menos cálida"
+msgstr "暖かさを抑える"
+
+#: esc/naranjos-noche:95 esc/naranjos-noche:101 esc/naranjos-noche:112
+msgid "Luz nocturna:"
+msgstr "夜間モード:"
+
+#: esc/naranjos-noche:98
+msgid "Dime la temperatura en K, p. ej.:"
+msgstr "温度を K で指定してください。例:"
+
+#: esc/naranjos-noche:120
+msgid "Orden desconocida. Mira:"
+msgstr "不明なコマンドです。参照:"
+
+#: esc/naranjos-notificaciones:15
+msgid "Acción"
+msgstr "アクション"
+
+#: esc/naranjos-notificaciones:15
+msgid "Avisos"
+msgstr "通知"
+
+#: esc/naranjos-notificaciones:15
+msgid "Ningún aviso tiene acciones ahora"
+msgstr "現在、アクションのある通知はありません"
+
+#: esc/naranjos-notificaciones:19
+msgid "No molestar"
+msgstr "通知を止める"
+
+#: esc/naranjos-notificaciones:19
+msgid "Avisos activados"
+msgstr "通知を有効にしました"
+
+#: esc/naranjos-notificaciones:23
+msgid "No molestar (clic para quitarlo)"
+msgstr "通知を止める(クリックで解除)"
+
+#: esc/naranjos-notificaciones:24
+msgid "Avisos (clic: no molestar · clic derecho: historial)"
+msgstr "通知(クリック: 通知を止める · 右クリック: 履歴)"
+
+#: esc/naranjos-notificaciones:29
+msgid "Ver atajos"
+msgstr "ショートカットを見る"
+
+#: esc/naranjos-notificaciones:29
+msgid "Novedades: dock, modo escritorio, paneles rápidos y la orden «naranjos». Pulsa para ver los atajos (Super + K)."
+msgstr "新機能: ドック、デスクトップモード、クイックパネル、そして「naranjos」コマンド。押してショートカットを確認(Super + K)。"
+
+#: esc/naranjos-osd:38
+msgid "Sin salida de sonido"
+msgstr "音声出力がありません"
+
+#: esc/naranjos-osd:40
+msgid "Silencio"
+msgstr "ミュート"
+
+#: esc/naranjos-osd:48
+msgid "Micrófono silenciado"
+msgstr "マイクをオフにしました"
+
+#: esc/naranjos-osd:49
+msgid "Micrófono activo"
+msgstr "マイクをオンにしました"
+
+#: esc/naranjos-pantalla:39
+msgid "Dime un número, p. ej.:"
+msgstr "数値を指定してください。例:"
+
+#: esc/naranjos-pantalla:41
+msgid "Entre 0.8 y 2"
+msgstr "0.8 から 2 の間"
+
+#: esc/naranjos-pantalla:42
+msgid "Tamaño del texto:"
+msgstr "文字サイズ:"
+
+#: esc/naranjos-pantalla:43
+msgid "Las terminales y programas que abras a partir de ahora ya salen así."
+msgstr "これから開くターミナルとプログラムはこのように表示されます。"
+
+#: esc/naranjos-pantalla:48
+msgid "Dime la fuente, p. ej.:"
+msgstr "フォントを指定してください。例:"
+
+#: esc/naranjos-pantalla:48 fotos/fotos:181 temas/naranjos-tema:151
+#: temas/naranjos-tema:153
+msgid "mira:"
+msgstr "参照:"
+
+#: esc/naranjos-pantalla:49
+msgid "No tengo esa fuente instalada:"
+msgstr "そのフォントはインストールされていません:"
+
+#: esc/naranjos-pantalla:52 esc/naranjos-pantalla:83
+msgid "Fuente:"
+msgstr "フォント:"
+
+#: esc/naranjos-pantalla:59
+msgid "Dime la escala, p. ej.:"
+msgstr "拡大率を指定してください。例:"
+
+#: esc/naranjos-pantalla:68
+msgid "Escala de"
+msgstr "拡大率:"
+
+#: esc/naranjos-pantalla:75
+msgid "De 0 (opaca) a 90"
+msgstr "0(不透明)から 90 まで"
+
+#: esc/naranjos-pantalla:78
+msgid "Barra cambiada"
+msgstr "バーを変更しました"
+
+#: esc/naranjos-pantalla:82
+msgid "pantalla"
+msgstr "画面"
+
+#: esc/naranjos-pantalla:83
+msgid "Texto:"
+msgstr "文字:"
+
+#: esc/naranjos-pantalla:83
+msgid "Barra:"
+msgstr "バー:"
+
+#: esc/naranjos-pantalla:83
+msgid "transparencia"
+msgstr "透明度"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto normal"
+msgstr "通常の文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto grande"
+msgstr "大きい文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto muy grande"
+msgstr "とても大きい文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto pequeño"
+msgstr "小さい文字"
+
+#: esc/naranjos-pantalla:91
+msgid "Escala de la pantalla"
+msgstr "画面の拡大率"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra arriba"
+msgstr "バーを上に"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra abajo"
+msgstr "バーを下に"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la izquierda"
+msgstr "バーを左に"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la derecha"
+msgstr "バーを右に"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra opaca"
+msgstr "不透明なバー"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra transparente"
+msgstr "透明なバー"
+
+#: esc/naranjos-pantalla:92
+msgid "Cambiar la fuente"
+msgstr "フォントを変更"
+
+#: esc/naranjos-pantalla:92
+msgid "Pantalla"
+msgstr "画面"
+
+#: esc/naranjos-pantalla:95
+msgid "Escala"
+msgstr "拡大率"
+
+#: esc/naranjos-pantalla:104
+msgid "Pantallas separadas"
+msgstr "別々の画面"
+
+#: esc/naranjos-pantalla:110
+msgid "Hace falta la pantalla del portátil y un monitor externo conectado"
+msgstr "ノートパソコンの画面と接続済みの外部モニターが必要です"
+
+#: esc/naranjos-pantalla:112
+msgid "Duplicando"
+msgstr "複製"
+
+#: esc/naranjos-portapapeles:38
+msgid "Imagen"
+msgstr "画像"
+
+#: esc/naranjos-portapapeles:43
+msgid "Aún no has copiado nada"
+msgstr "まだ何もコピーしていません"
+
+#: esc/naranjos-portapapeles:50
+msgid "Historial del portapapeles vaciado"
+msgstr "クリップボードの履歴を消去しました"
+
+#: esc/naranjos-qr:14
+msgid "No encuentro ningún QR en esa zona"
+msgstr "その範囲に QR が見つかりません"
+
+#: esc/naranjos-qr:16
+msgid "Copiado al portapapeles:"
+msgstr "クリップボードにコピーしました:"
+
+#: esc/naranjos-qr:18
+msgid "WiFi por QR"
+msgstr "QR で WiFi"
+
+#: esc/naranjos-qr:19
+msgid "Hace falta NetworkManager (sudo naranjos-red usa networkmanager)"
+msgstr "NetworkManager が必要です(sudo naranjos-red usa networkmanager)"
+
+#: esc/naranjos-recorta:13
+msgid "Vídeo"
+msgstr "動画"
+
+#: esc/naranjos-recorta:15
+msgid "No encuentro el vídeo:"
+msgstr "動画が見つかりません:"
+
+#: esc/naranjos-recorta:17
+msgid "Desde (0:00)"
+msgstr "開始(0:00)"
+
+#: esc/naranjos-recorta:18
+msgid "Hasta (vacío = el final;"
+msgstr "終了(空欄 = 最後まで;"
+
+#: esc/naranjos-recorta:19
+msgid "recorte"
+msgstr "切り出し"
+
+#: esc/naranjos-recorta:24
+msgid "Vídeo recortado"
+msgstr "動画をトリミングしました"
+
+#: esc/naranjos-recorta:26
+msgid "No pude recortar el vídeo"
+msgstr "動画をトリミングできません"
+
+#: esc/naranjos-recuerda:11 esc/naranjos-recuerda:37 esc/naranjos-recuerda:47
+msgid "Recordatorio"
+msgstr "リマインダー"
+
+#: esc/naranjos-recuerda:34
+msgid "No entiendo cuándo. Ejemplos: «en 20m», «a las 18:30», «mañana 9:00»"
+msgstr "いつか分かりません。例: 「en 20m」「a las 18:30」「mañana 9:00」"
+
+#: esc/naranjos-recuerda:39
+msgid "No pude crear el recordatorio"
+msgstr "リマインダーを作成できません"
+
+#: esc/naranjos-recuerda:41
+msgid "Recordatorio creado"
+msgstr "リマインダーを作成しました"
+
+#: esc/naranjos-recuerda:62
+msgid "No tienes recordatorios pendientes"
+msgstr "保留中のリマインダーはありません"
+
+#: esc/naranjos-recuerda:67
+msgid "Dime el número (míralo con: naranjos-recuerda lista)"
+msgstr "番号を指定してください(確認: naranjos-recuerda lista)"
+
+#: esc/naranjos-recuerda:69
+msgid "Recordatorio quitado"
+msgstr "リマインダーを削除しました"
+
+#: esc/naranjos-recuerda:74
+msgid "Recordarme"
+msgstr "リマインドする"
+
+#: esc/naranjos-recuerda:76 esc/naranjos-recuerda:87
+msgid "en"
+msgstr "en"
+
+#: esc/naranjos-recuerda:76
+msgid "a las"
+msgstr "a las"
+
+#: esc/naranjos-recuerda:76
+msgid "mañana"
+msgstr "mañana"
+
+#: esc/naranjos-recuerda:77
+msgid "Cuándo"
+msgstr "いつ"
+
+#: esc/naranjos-recuerda:87
+msgid "texto"
+msgstr "テキスト"
+
+#: esc/naranjos-red-panel:21
+msgid "Portal"
+msgstr "ポータル"
+
+#: esc/naranjos-red-panel:21
+msgid "Esta red pide iniciar sesión: pulsa para abrir la página"
+msgstr "このネットワークはログインが必要です: 押してページを開く"
+
+#: esc/naranjos-red-panel:35 esc/naranjos-red-panel:43
+#: esc/naranjos-red-panel:45
+msgid "Conectado a"
+msgstr "接続先:"
+
+#: esc/naranjos-red-panel:41
+msgid "Contraseña de"
+msgstr "パスワード:"
+
+#: esc/naranjos-red-panel:43
+msgid "No pude conectar a"
+msgstr "接続できません:"
+
+#: esc/naranjos-red-panel:51 esc/naranjos-red-panel:73
+#: esc/naranjos-red-panel:98
+msgid "Red"
+msgstr "ネットワーク"
+
+#: esc/naranjos-red-panel:51
+msgid "No hay ninguna conexión activa"
+msgstr "有効な接続がありません"
+
+#: esc/naranjos-red-panel:52
+msgid "Automático (el de la red)"
+msgstr "自動(ネットワークの設定)"
+
+#: esc/naranjos-red-panel:66
+msgid "Banda WiFi"
+msgstr "WiFi 帯域"
+
+#: esc/naranjos-red-panel:69
+msgid "Banda"
+msgstr "帯域"
+
+#: esc/naranjos-red-panel:78
+msgid "Tráfico de red"
+msgstr "ネットワークトラフィック"
+
+#: esc/naranjos-red-panel:88 esc/naranjos-red-panel:100
+msgid "Redes WiFi cercanas"
+msgstr "近くの WiFi ネットワーク"
+
+#: esc/naranjos-red-panel:89 esc/naranjos-red-panel:101
+msgid "Estado"
+msgstr "状態"
+
+#: esc/naranjos-red-panel:89
+msgid "sin conexión"
+msgstr "オフライン"
+
+#: esc/naranjos-red-panel:90 esc/naranjos-red-panel:102
+msgid "Test de velocidad"
+msgstr "速度テスト"
+
+#: esc/naranjos-red-panel:91
+msgid "Ping (Cloudflare)"
+msgstr "ping(Cloudflare)"
+
+#: esc/naranjos-red-panel:92 esc/naranjos-red-panel:104
+msgid "Tráfico en directo"
+msgstr "リアルタイムのトラフィック"
+
+#: esc/naranjos-red-panel:93
+msgid "Servidor DNS"
+msgstr "DNS サーバー"
+
+#: esc/naranjos-red-panel:94
+msgid "Compartir esta WiFi por QR"
+msgstr "この WiFi を QR で共有"
+
+#: esc/naranjos-red-panel:95 esc/naranjos-red-panel:107
+msgid "Banda WiFi (2,4 / 5 GHz)"
+msgstr "WiFi 帯域(2.4 / 5 GHz)"
+
+#: esc/naranjos-red-panel:96 esc/naranjos-red-panel:108
+msgid "Abrir el portal de inicio de sesión"
+msgstr "ログインポータルを開く"
+
+#: esc/naranjos-red-panel:97 esc/naranjos-red-panel:109
+msgid "Activar / desactivar la WiFi"
+msgstr "WiFi のオン / オフ"
+
+#: esc/naranjos-red-panel:98 esc/naranjos-red-panel:111
+msgid "Olvidar una red"
+msgstr "ネットワークを削除"
+
+#: esc/naranjos-red-panel:112
+msgid "Olvidar"
+msgstr "削除"
+
+#: esc/naranjos-red-panel:113
+msgid "Olvidada"
+msgstr "削除しました"
+
+#: esc/naranjos-reloj:29
+msgid "Zona"
+msgstr "ゾーン"
+
+#: esc/naranjos-reloj:31
+msgid "No conozco esa zona:"
+msgstr "そのゾーンは不明です:"
+
+#: esc/naranjos-reloj:32
+msgid "Nombre (p. ej. Nueva York)"
+msgstr "名前(例: ニューヨーク)"
+
+#: esc/naranjos-reloj:33
+msgid "Contactos allí (opcional)"
+msgstr "そこでの連絡先(任意)"
+
+#: esc/naranjos-reloj:37
+msgid "Quitar"
+msgstr "削除"
+
+#: esc/naranjos-remoto:13
+msgid "Sesiones remotas abiertas"
+msgstr "開いているリモートセッション"
+
+#: esc/naranjos-remoto:20
+msgid "Equipo (usuario@equipo)"
+msgstr "マシン(ユーザー@マシン)"
+
+#: esc/naranjos-remoto:23
+msgid "Programa"
+msgstr "プログラム"
+
+#: esc/naranjos-restablece:24
+msgid "No conozco:"
+msgstr "不明です:"
+
+#: esc/naranjos-restablece:32 esc/naranjos-restablece:49
+msgid "Restablecido:"
+msgstr "リセットしました:"
+
+#: esc/naranjos-restablece:40
+msgid "restablecer configuración"
+msgstr "設定をリセット"
+
+#: esc/naranjos-restablece:42
+msgid "todo lo anterior"
+msgstr "上記すべて"
+
+#: esc/naranjos-restablece:48
+msgid "Restablecer"
+msgstr "リセット"
+
+#: esc/naranjos-restablece:49
+msgid "Tu versión queda como copia .antes-…"
+msgstr "元の設定は .antes-… のコピーとして残ります"
+
+#: esc/naranjos-tailscale:14
+msgid "Tailscale encendido"
+msgstr "Tailscale をオンにしました"
+
+#: esc/naranjos-tailscale:16
+msgid "Tailscale apagado"
+msgstr "Tailscale をオフにしました"
+
+#: esc/naranjos-tailscale:25
+msgid "Tailscale está apagado. Para encenderlo: naranjos-tailscale activa"
+msgstr "Tailscale はオフです。オンにするには: naranjos-tailscale activa"
+
+#: esc/naranjos-tiempo:20
+msgid "Dime la ciudad, p. ej.:"
+msgstr "都市を指定してください。例:"
+
+#: esc/naranjos-tiempo:22 esc/naranjos-tiempo:87
+msgid "Sin conexión con Open-Meteo"
+msgstr "Open-Meteo に接続できません"
+
+#: esc/naranjos-tiempo:23 esc/naranjos-tiempo:85
+msgid "No encuentro esa ciudad"
+msgstr "都市が見つかりません"
+
+#: esc/naranjos-tiempo:47
+msgid "Despejado"
+msgstr "快晴"
+
+#: esc/naranjos-tiempo:47
+msgid "Algunas nubes"
+msgstr "ところどころ曇り"
+
+#: esc/naranjos-tiempo:47
+msgid "Nublado"
+msgstr "曇り"
+
+#: esc/naranjos-tiempo:47
+msgid "Niebla"
+msgstr "霧"
+
+#: esc/naranjos-tiempo:47
+msgid "Llovizna"
+msgstr "霧雨"
+
+#: esc/naranjos-tiempo:47
+msgid "Lluvia"
+msgstr "雨"
+
+#: esc/naranjos-tiempo:48
+msgid "Nieve"
+msgstr "雪"
+
+#: esc/naranjos-tiempo:48
+msgid "Chubascos"
+msgstr "にわか雨"
+
+#: esc/naranjos-tiempo:48
+msgid "Tormenta"
+msgstr "雷雨"
+
+#: esc/naranjos-tiempo:48
+msgid "Sensación"
+msgstr "体感"
+
+#: esc/naranjos-tiempo:48
+msgid "Viento"
+msgstr "風"
+
+#: esc/naranjos-tiempo:48
+msgid "Humedad"
+msgstr "湿度"
+
+#: esc/naranjos-tiempo:48
+msgid "lluvia"
+msgstr "雨"
+
+#: esc/naranjos-tiempo:80 esc/naranjos-tiempo:85
+msgid "Ciudad del tiempo:"
+msgstr "天気の都市:"
+
+#: esc/naranjos-tiempo:81
+msgid "El tiempo ya no sale en la barra"
+msgstr "天気はバーに表示されなくなりました"
+
+#: esc/naranjos-tiempo:84
+msgid "Ciudad del tiempo"
+msgstr "天気の都市"
+
+#: esc/naranjos-tiempo:86
+msgid "Primero elige ciudad:"
+msgstr "先に都市を選んでください:"
+
+#: esc/naranjos-utiles:42
+msgid "No existe el disco"
+msgstr "そのディスクは存在しません"
+
+#: esc/naranjos-utiles:42
+msgid "míralo con: naranjos-utiles discos"
+msgstr "確認: naranjos-utiles discos"
+
+#: esc/naranjos-utiles:43
+msgid "no es un USB: por seguridad, solo se borran USB"
+msgstr "USB メモリーではありません: 安全のため USB メモリーのみ消去します"
+
+#: esc/naranjos-utiles:44
+msgid "Se BORRARÁ todo lo que hay en:"
+msgstr "この中のすべてが消去されます:"
+
+#: esc/naranjos-utiles:52
+msgid "USB listo para arrancar"
+msgstr "起動可能な USB メモリーが完成しました"
+
+#: esc/naranjos-utiles:57
+msgid "Falta mkfs.exfat (exfatprogs)"
+msgstr "mkfs.exfat がありません(exfatprogs)"
+
+#: esc/naranjos-utiles:59
+msgid "USB vacío y listo:"
+msgstr "空の USB メモリーが完成しました:"
+
+#: esc/naranjos-webapp:11 esc/naranjos-webapp:56
+msgid "Web apps"
+msgstr "Web アプリ"
+
+#: esc/naranjos-webapp:16
+msgid "Las web apps usan Chromium (Flatpak). Se instala ahora (unos 300 MB)."
+msgstr "Web アプリは Chromium(Flatpak)を使います。今からインストールします(約 300 MB)。"
+
+#: esc/naranjos-webapp:17
+msgid "No pude instalar Chromium"
+msgstr "Chromium をインストールできません"
+
+#: esc/naranjos-webapp:22
+msgid "Nombre"
+msgstr "名前"
+
+#: esc/naranjos-webapp:31
+msgid "Web app de NaranjOS"
+msgstr "NaranjOS の Web アプリ"
+
+#: esc/naranjos-webapp:39
+msgid "Web app creada:"
+msgstr "Web アプリを作成しました:"
+
+#: esc/naranjos-webapp:43
+msgid "web apps"
+msgstr "Web アプリ"
+
+#: esc/naranjos-webapp:48
+msgid "No existe esa web app"
+msgstr "その Web アプリは存在しません"
+
+#: esc/naranjos-webapp:49
+msgid "Web app quitada"
+msgstr "Web アプリを削除しました"
+
+#: esc/naranjos-webapp:53
+msgid "Nombre de la web app"
+msgstr "Web アプリの名前"
+
+#: esc/naranjos-webapp:54
+msgid "Dirección (https://…)"
+msgstr "アドレス(https://…)"
+
+#: esc/naranjos-webapp:63
+msgid "Servicio"
+msgstr "サービス"
+
+#: fotos/fotos:47
+msgid "NaranjOS no está en Btrfs: las fotos se activan tras la migración (fase 6h2)"
+msgstr "NaranjOS は Btrfs ではありません: スナップショットは移行後に有効になります(フェーズ 6h2)"
+
+#: fotos/fotos:62
+msgid "No pude montar la raíz del Btrfs"
+msgstr "Btrfs のルートをマウントできません"
+
+#: fotos/fotos:64
+msgid "No encuentro el subvolumen"
+msgstr "サブボリュームが見つかりません"
+
+#: fotos/fotos:83 fotos/fotos:203
+msgid "No pude rehacer el menú de arranque"
+msgstr "ブートメニューを再作成できません"
+
+#: fotos/fotos:88
+msgid "No pude borrar la foto"
+msgstr "スナップショットを削除できません"
+
+#: fotos/fotos:99
+msgid "foto manual"
+msgstr "手動スナップショット"
+
+#: fotos/fotos:102
+msgid "Estás arrancado en una foto: lo que cambies se pierde al apagar. Primero: sudo fotos vuelve"
+msgstr "スナップショットから起動しています: 変更した内容はシャットダウン時に失われます。先に: sudo fotos vuelve"
+
+#: fotos/fotos:103
+msgid "Has vuelto a una foto: reinicia antes de seguir (lo que cambies ahora se perdería)"
+msgstr "スナップショットに戻りました: 続ける前に再起動してください(今変更する内容は失われます)"
+
+#: fotos/fotos:106 fotos/fotos:165 fotos/fotos:191
+msgid "Hay otra operación de fotos en marcha"
+msgstr "別のスナップショット操作が実行中です"
+
+#: fotos/fotos:110
+msgid "No pude hacer la foto"
+msgstr "スナップショットを作成できません"
+
+#: fotos/fotos:122
+msgid "Borrada la foto automática más vieja:"
+msgstr "最も古い自動スナップショットを削除しました:"
+
+#: fotos/fotos:150 fotos/fotos:224
+msgid "fotos del sistema"
+msgstr "システムスナップショット"
+
+#: fotos/fotos:154
+msgid "arrancada ahora"
+msgstr "現在起動中"
+
+#: fotos/fotos:158
+msgid "Aún no hay ninguna foto. Haz una con:"
+msgstr "まだスナップショットがありません。次で作成してください:"
+
+#: fotos/fotos:158
+msgid "motivo"
+msgstr "理由"
+
+#: fotos/fotos:163
+msgid "Dime qué foto borrar:"
+msgstr "削除するスナップショットを指定してください:"
+
+#: fotos/fotos:168 fotos/fotos:181
+msgid "No existe la foto"
+msgstr "そのスナップショットは存在しません"
+
+#: fotos/fotos:169
+msgid "No se puede borrar la foto con la que has arrancado"
+msgstr "起動元のスナップショットは削除できません"
+
+#: fotos/fotos:171
+msgid "Borrada la foto"
+msgstr "スナップショットを削除しました"
+
+#: fotos/fotos:183
+msgid "volver a una foto"
+msgstr "スナップショットに戻す"
+
+#: fotos/fotos:185
+msgid "El sistema (todo menos /home, /var/log, /srv y la caché de paquetes) volverá a como estaba entonces."
+msgstr "システム(/home、/var/log、/srv、パッケージキャッシュ以外のすべて)がその時点の状態に戻ります。"
+
+#: fotos/fotos:186
+msgid "Antes se guarda una foto del estado actual, por si quieres deshacerlo."
+msgstr "その前に、取り消したい場合に備えて現在の状態のスナップショットを保存します。"
+
+#: fotos/fotos:190
+msgid "antes de volver a la foto"
+msgstr "スナップショットに戻す前"
+
+#: fotos/fotos:193
+msgid "No pude copiar la foto"
+msgstr "スナップショットをコピーできません"
+
+#: fotos/fotos:195
+msgid "No pude apartar el sistema actual"
+msgstr "現在のシステムを退避できません"
+
+#: fotos/fotos:197
+msgid "No pude poner la foto en su sitio (no ha cambiado nada)"
+msgstr "スナップショットを元の場所に戻せません(何も変わっていません)"
+
+#: fotos/fotos:205
+msgid "Hecho: al reiniciar, NaranjOS será la foto"
+msgstr "完了: 再起動すると NaranjOS はそのスナップショットになります"
+
+#: fotos/fotos:206
+msgid "Reinicia y elige la primera entrada («NaranjOS»)."
+msgstr "再起動して最初の項目(「NaranjOS」)を選んでください。"
+
+#: fotos/fotos:207
+msgid "El sistema de antes queda aparte y se borra solo en el siguiente arranque (tienes su foto)."
+msgstr "古いシステムは退避され、次回の起動時に自動で削除されます(そのスナップショットがあります)。"
+
+#: fotos/fotos:218
+msgid "Borrado:"
+msgstr "削除しました:"
+
+#: fotos/fotos:218
+msgid "No pude borrar"
+msgstr "削除できません"
+
+#: fotos/fotos:227
+msgid "Activas: la raíz es Btrfs"
+msgstr "有効: ルートは Btrfs です"
+
+#: fotos/fotos:227
+msgid "se guardan"
+msgstr "保持されます"
+
+#: fotos/fotos:227
+msgid "automáticas"
+msgstr "自動"
+
+#: fotos/fotos:228
+msgid "Sin activar: NaranjOS aún no está en Btrfs (fase 6h2)"
+msgstr "無効: NaranjOS はまだ Btrfs ではありません(フェーズ 6h2)"
+
+#: fotos/fotos:229
+msgid "lo que cambies se pierde al apagar."
+msgstr "変更した内容はシャットダウン時に失われます。"
+
+#: fotos/fotos:230
+msgid "Para quedarte con ella:"
+msgstr "保持するには:"
+
+#: fotos/fotos:231
+msgid "Has vuelto a una foto: reinicia para entrar en ella."
+msgstr "スナップショットに戻りました: 再起動して入ってください。"
+
+#: fotos/fotos:239
+msgid "fotos del sistema de NaranjOS (vuelta atrás)"
+msgstr "NaranjOS システムスナップショット(元に戻す)"
+
+#: fotos/fotos:240
+msgid "estado"
+msgstr "状態"
+
+#: fotos/fotos:241
+msgid "las fotos que hay"
+msgstr "既存のスナップショット"
+
+#: fotos/fotos:242
+msgid "hace una foto ahora"
+msgstr "今すぐスナップショットを作成"
+
+#: fotos/fotos:243
+msgid "borra fotos"
+msgstr "スナップショットを削除"
+
+#: fotos/fotos:244
+msgid "vuelve a la foto n (al reiniciar)"
+msgstr "スナップショット n に戻す(再起動時)"
+
+#: fotos/fotos:245
+msgid "zumo hace una foto sola antes de cada «zumo actualiza». Cada foto sale en el menú de arranque,"
+msgstr "zumo は「zumo actualiza」の前に自動でスナップショットを作成します。各スナップショットはブートメニューの"
+
+#: fotos/fotos:246
+msgid "en «Fotos de NaranjOS»: se arranca sin tocar nada, y si te convence, «fotos vuelve»."
+msgstr "「NaranjOS スナップショット」に表示されます。何も触らずに起動し、問題なければ「fotos vuelve」を実行します。"
+
+#: gajos/naranjos-energia:29
+msgid "Tu equipo admite:"
+msgstr "このコンピューターが対応しているもの:"
+
+#: gajos/naranjos-energia:31
+msgid "Guardado"
+msgstr "保存しました"
+
+#: gajos/naranjos-energia:35
+msgid "Perfil"
+msgstr "プロファイル"
+
+#: gajos/naranjos-energia:35
+msgid "con cargador"
+msgstr "電源接続時"
+
+#: gajos/naranjos-energia:35
+msgid "con batería"
+msgstr "バッテリー時"
+
+#: gajos/naranjos-energia:36
+msgid "Admite:"
+msgstr "対応:"
+
+#: gajos/naranjos-energia:36
+msgid "Cargador:"
+msgstr "電源:"
+
+#: gajos/naranjos-energia:36
+msgid "Batería:"
+msgstr "バッテリー:"
+
+#: gajos/naranjos-energia:41 gajos/naranjos-energia:44
+msgid "Con cargador"
+msgstr "電源接続時"
+
+#: gajos/naranjos-energia:41
+msgid "Con batería"
+msgstr "バッテリー時"
+
+#: gajos/naranjos-huella:16
+msgid "Falta fprintd"
+msgstr "fprintd がありません"
+
+#: gajos/naranjos-huella:17 gajos/naranjos-huella:18 gajos/naranjos-huella:21
+msgid "Este equipo no tiene lector de huellas."
+msgstr "このコンピューターには指紋リーダーがありません。"
+
+#: gajos/naranjos-huella:26
+msgid "Huella activa (desbloqueo, sudo y permisos). La contraseña sigue funcionando."
+msgstr "指紋を有効にしました(ロック解除、sudo、権限確認)。パスワードも引き続き使えます。"
+
+#: gajos/naranjos-huella:31
+msgid "Huella desactivada y huellas borradas"
+msgstr "指紋を無効にし、登録した指紋を削除しました"
+
+#: gajos/naranjos-ssh:16
+msgid "Servidor"
+msgstr "サーバー"
+
+#: gajos/naranjos-ssh:17
+msgid "Agente"
+msgstr "エージェント"
+
+#: gajos/naranjos-ssh:18
+msgid "Tus claves"
+msgstr "あなたの鍵"
+
+#: gajos/naranjos-ssh:19
+msgid "No tienes clave. Crea una con:"
+msgstr "鍵がありません。次で作成してください:"
+
+#: gajos/naranjos-ssh:26
+msgid "Lánzalo con sudo desde tu usuario"
+msgstr "ご自身のユーザーから sudo で実行してください"
+
+#: gajos/naranjos-ssh:28
+msgid "Primero añade la clave pública del otro equipo a ~/.ssh/authorized_keys (ssh-copy-id desde allí no funciona sin contraseña: cópiala a mano o con un USB)."
+msgstr "先にもう一方のコンピューターの公開鍵を ~/.ssh/authorized_keys に追加してください(パスワードなしでは向こうからの ssh-copy-id は使えません: 手動か USB メモリーでコピーしてください)。"
+
+#: gajos/naranjos-ssh:33
+msgid "Servidor SSH activo: solo con clave, solo para"
+msgstr "SSH サーバーが有効です: 鍵のみ、対象は次のみ:"
+
+#: gajos/naranjos-ssh:37
+msgid "Servidor SSH apagado"
+msgstr "SSH サーバーをオフにしました"
+
+#: gajos/naranjos-ssh:44
+msgid "Agente SSH activo (desde la próxima sesión, en todas las terminales)"
+msgstr "SSH エージェントが有効です(次のセッションから、すべてのターミナルで)"
+
+#: gajos/naranjos-ssh:45
+msgid "Agente SSH apagado"
+msgstr "SSH エージェントをオフにしました"
+
+#: gajos/naranjos-velocidad:13
+msgid "Latencia"
+msgstr "レイテンシ"
+
+#: gajos/naranjos-velocidad:15
+msgid "Bajada"
+msgstr "ダウンロード"
+
+#: gajos/naranjos-velocidad:17
+msgid "Subida"
+msgstr "アップロード"
+
+#: gajos/naranjos-velocidad:23
+msgid "Lectura"
+msgstr "読み取り"
+
+#: idiomas/naranjos-idioma:45
+msgid "Idioma de NaranjOS"
+msgstr "NaranjOS の言語"
+
+#: idiomas/naranjos-idioma:45
+msgid "(ahora: %s)"
+msgstr "(現在: %s)"
+
+#: idiomas/naranjos-idioma:51
+msgid "NaranjOS traducido; en los demás, los programas salen en ese idioma y lo de NaranjOS aún no"
+msgstr "NaranjOS は翻訳済みです。それ以外の言語では、プログラムはその言語で表示されますが NaranjOS はまだ翻訳されていません"
+
+#: idiomas/naranjos-idioma:53
+msgid "cambia tu idioma"
+msgstr "あなたの言語を変更します"
+
+#: idiomas/naranjos-idioma:54
+msgid "cambia el del sistema (inicio de sesión y usuarios nuevos)"
+msgstr "システムの言語を変更します(ログイン画面と新しいユーザー)"
+
+#: idiomas/naranjos-idioma:55
+msgid "¿Falta tu idioma? Puedes traducir NaranjOS: /usr/share/doc/naranjos/traducir.md"
+msgstr "お使いの言語がありませんか? NaranjOS を翻訳できます: /usr/share/doc/naranjos/traducir.md"
+
+#: idiomas/naranjos-idioma:62
+msgid "glibc no tiene el idioma %s"
+msgstr "glibc に言語 %s がありません"
+
+#: idiomas/naranjos-idioma:63
+msgid "Preparando %s (solo la primera vez)…"
+msgstr "%s を準備しています(初回のみ)…"
+
+#: idiomas/naranjos-idioma:64
+msgid "No se pudo preparar el idioma"
+msgstr "言語を準備できません"
+
+#: idiomas/naranjos-idioma:90
+msgid "Idioma desconocido: %s (mira la lista con: naranjos-idioma)"
+msgstr "不明な言語: %s(一覧は naranjos-idioma で確認)"
+
+#: idiomas/naranjos-idioma:91
+msgid "Hazlo como tu usuario, sin sudo (para todo el sistema: --sistema)"
+msgstr "sudo なしで、ご自身のユーザーで実行してください(システム全体の場合: --sistema)"
+
+#: idiomas/naranjos-idioma:104
+msgid "No se pudo cambiar el idioma del sistema"
+msgstr "システムの言語を変更できません"
+
+#: idiomas/naranjos-idioma:108
+msgid "Idioma del sistema"
+msgstr "システムの言語"
+
+#: idiomas/naranjos-idioma:130
+msgid "Escribe el código del idioma (Enter para salir):"
+msgstr "言語コードを入力してください(Enter で終了):"
+
+#: initramfs/naranjos-initramfs:95
+msgid "Este kernel no tiene módulos: solo va el microcódigo"
+msgstr "このカーネルにはモジュールがありません: マイクロコードのみ読み込みます"
+
+#: initramfs/naranjos-initramfs:113
+msgid "depmod ha fallado"
+msgstr "depmod が失敗しました"
+
+#: initramfs/naranjos-initramfs:191
+msgid "No puedo leer %s (prueba con sudo)"
+msgstr "%s を読み取れません(sudo で試してください)"
+
+#: initramfs/naranjos-initramfs:214
+msgid "No existe /boot/vmlinuz-%s"
+msgstr "/boot/vmlinuz-%s は存在しません"
+
+#: initramfs/naranjos-initramfs:217
+msgid "Creando el initramfs del kernel %s…"
+msgstr "カーネル %s の initramfs を作成しています…"
+
+#: initramfs/naranjos-initramfs:231
+msgid "No se pudo crear el initramfs"
+msgstr "initramfs を作成できません"
+
+#: initramfs/naranjos-initramfs:235
+msgid "%s (%s, en %s s)"
+msgstr "%s(%s、%s 秒)"
+
+#: initramfs/naranjos-initramfs:257
+msgid "sin initramfs"
+msgstr "initramfs なし"
+
+#: initramfs/naranjos-initramfs:261
+msgid "Microcódigo: %s · módulos extra: %s"
+msgstr "マイクロコード: %s · 追加モジュール: %s"
+
+#: initramfs/naranjos-initramfs:261 peel/naranjos-peel:56
+msgid "ninguno"
+msgstr "なし"
+
+#: initramfs/naranjos-initramfs:262
+msgid "Ajustes: %s"
+msgstr "設定: %s"
+
+#: initramfs/naranjos-initramfs:266
+msgid "el initramfs de NaranjOS"
+msgstr "NaranjOS の initramfs"
+
+#: initramfs/naranjos-initramfs:267
+msgid "estado de los initramfs"
+msgstr "initramfs の状態"
+
+#: initramfs/naranjos-initramfs:268
+msgid "rehacer el de todos los kernels"
+msgstr "すべてのカーネルの initramfs を作り直す"
+
+#: initramfs/naranjos-initramfs:269
+msgid "rehacer el de un kernel"
+msgstr "1 つのカーネルの initramfs を作り直す"
+
+#: initramfs/naranjos-initramfs:270
+msgid "lista lo que hay dentro"
+msgstr "内容を一覧表示"
+
+#: initramfs/naranjos-initramfs:272
+msgid "Se rehace solo cuando zumo instala un kernel, módulos o microcódigo nuevos."
+msgstr "zumo が新しいカーネル、モジュール、マイクロコードをインストールしたときだけ作り直されます。"
+
+#: initramfs/naranjos-initramfs:273
+msgid "Ajustes (módulos extra, microcódigo):"
+msgstr "設定(追加モジュール、マイクロコード):"
+
+#: initramfs/naranjos-kernel:40
+msgid "No se pudo firmar el kernel"
+msgstr "カーネルに署名できません"
+
+#: initramfs/naranjos-kernel:41
+msgid "La firma del kernel no se verifica"
+msgstr "カーネルの署名が検証されていません"
+
+#: initramfs/naranjos-kernel:46
+msgid "Secure Boot está activo y no hay clave MOK en /etc/naranjos/mok: este kernel NO arrancará"
+msgstr "Secure Boot が有効なのに /etc/naranjos/mok に MOK 鍵がありません: このカーネルは起動しません"
+
+#: initramfs/naranjos-kernel:66
+msgid "firmado para Secure Boot"
+msgstr "Secure Boot 用に署名済み"
+
+#: initramfs/naranjos-kernel:66
+msgid "sin firmar"
+msgstr "署名なし"
+
+#: initramfs/naranjos-kernel:71
+msgid "Kernel %s en /boot/vmlinuz-%s (%s)"
+msgstr "カーネル %s(/boot/vmlinuz-%s)(%s)"
+
+#: initramfs/naranjos-kernel:84
+msgid "Quitado de /boot: %s"
+msgstr "/boot から削除しました: %s"
+
+#: initramfs/naranjos-kernel:90
+msgid "en uso"
+msgstr "使用中"
+
+#: keyring/naranjos-keyring.install:6
+msgid "llavero de NaranjOS al día"
+msgstr "NaranjOS のキーリングは最新です"
+
+#: keyring/naranjos-keyring.install:7
+msgid "no se pudo actualizar el llavero: sudo pacman-key --populate naranjos"
+msgstr "キーリングを更新できません: sudo pacman-key --populate naranjos"
+
+#: keyring/naranjos-keyring.install:9
+msgid "pacman aún no tiene llavero: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+msgstr "pacman にはまだキーリングがありません: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+
+#: peel/naranjos-peel:37
+msgid "Las reglas tienen un error; no se ha cambiado nada"
+msgstr "ルールにエラーがあります。何も変更していません"
+
+#: peel/naranjos-peel:38
+msgid "No se pudo recargar el cortafuegos"
+msgstr "ファイアウォールを再読み込みできません"
+
+#: peel/naranjos-peel:47
+msgid "(la piel que protege la naranja)"
+msgstr "(オレンジを守る皮)"
+
+#: peel/naranjos-peel:49
+msgid "Cortafuegos"
+msgstr "ファイアウォール"
+
+#: peel/naranjos-peel:51 peel/naranjos-peel:53
+msgid "cortafuegos"
+msgstr "ファイアウォール"
+
+#: peel/naranjos-peel:51
+msgid "activo (entrante cerrado, saliente abierto)"
+msgstr "有効(受信は遮断、送信は許可)"
+
+#: peel/naranjos-peel:53
+msgid "APAGADO"
+msgstr "オフ"
+
+#: peel/naranjos-peel:56
+msgid "puertos abiertos"
+msgstr "開いているポート"
+
+#: peel/naranjos-peel:61 peel/naranjos-peel:719
+msgid "Antivirus"
+msgstr "ウイルス対策"
+
+#: peel/naranjos-peel:64
+msgid "Integridad y USB"
+msgstr "整合性と USB"
+
+#: peel/naranjos-peel:79
+msgid "apagada con el interruptor o la tecla del avión"
+msgstr "スイッチまたは機内モードキーでオフ"
+
+#: peel/naranjos-peel:80
+msgid "en modo avión"
+msgstr "機内モード"
+
+#: peel/naranjos-peel:83 peel/naranjos-peel:85
+msgid "MAC aleatoria"
+msgstr "ランダム MAC"
+
+#: peel/naranjos-peel:83
+msgid "sí (una distinta por cada red; se aplica al reiniciar iwd)"
+msgstr "はい(ネットワークごとに別の MAC; iwd の再起動時に適用)"
+
+#: peel/naranjos-peel:85
+msgid "no configurada"
+msgstr "未設定"
+
+#: peel/naranjos-peel:99 peel/naranjos-peel:102
+msgid "endurecimiento"
+msgstr "セキュリティ強化"
+
+#: peel/naranjos-peel:99
+msgid "aplicado (%s/%s)"
+msgstr "適用済み(%s/%s)"
+
+#: peel/naranjos-peel:100
+msgid "(%s más solo se pueden comprobar con: sudo naranjos-peel)"
+msgstr "(さらに %s 件は次のコマンドでのみ確認できます: sudo naranjos-peel)"
+
+#: peel/naranjos-peel:102
+msgid "%s/%s (reinicia para aplicarlo todo)"
+msgstr "%s/%s(すべて適用するには再起動してください)"
+
+#: peel/naranjos-peel:103
+msgid "faltan:"
+msgstr "不足:"
+
+#: peel/naranjos-peel:108
+msgid "desactivado"
+msgstr "無効"
+
+#: peel/naranjos-peel:109 peel/naranjos-peel:1051
+msgid "desconocido"
+msgstr "不明"
+
+#: peel/naranjos-peel:114
+msgid "Auditoría"
+msgstr "監査"
+
+#: peel/naranjos-peel:118
+msgid "última auditoría"
+msgstr "最後の監査"
+
+#: peel/naranjos-peel:118
+msgid "puntuación Lynis: %s/100"
+msgstr "Lynis スコア: %s/100"
+
+#: peel/naranjos-peel:120
+msgid "Hay una auditoría hecha; para ver la puntuación: sudo naranjos-peel"
+msgstr "監査を実行済みです。スコアを見るには: sudo naranjos-peel"
+
+#: peel/naranjos-peel:122
+msgid "Haz una con: naranjos-peel auditoria"
+msgstr "次で実行してください: naranjos-peel auditoria"
+
+#: peel/naranjos-peel:125
+msgid "Más: naranjos-peel ayuda"
+msgstr "詳細: naranjos-peel ayuda"
+
+#: peel/naranjos-peel:132
+msgid "Cortafuegos activo"
+msgstr "ファイアウォールは有効です"
+
+#: peel/naranjos-peel:133
+msgid "abiertos:"
+msgstr "開放:"
+
+#: peel/naranjos-peel:135
+msgid "¡Cortafuegos APAGADO!"
+msgstr "ファイアウォールがオフです!"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "caída"
+msgstr "停止"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "Internet bloqueado por el kill switch"
+msgstr "キルスイッチによりインターネットを遮断中"
+
+#: peel/naranjos-peel:143 peel/naranjos-peel:316
+msgid "desconectada"
+msgstr "切断"
+
+#: peel/naranjos-peel:145 peel/naranjos-peel:206 peel/naranjos-peel:208
+msgid "DNS cifrado"
+msgstr "DNS は暗号化されています"
+
+#: peel/naranjos-peel:146
+msgid "DNS sin cifrar"
+msgstr "DNS は暗号化されていません"
+
+#: peel/naranjos-peel:150
+msgid "Antivirus: firmas sin actualizar"
+msgstr "ウイルス対策: シグネチャが更新されていません"
+
+#: peel/naranjos-peel:151
+msgid "Antivirus: al día"
+msgstr "ウイルス対策: 最新"
+
+#: peel/naranjos-peel:153
+msgid "Cuarentena: %s fichero(s)"
+msgstr "隔離: %s 個のファイル"
+
+#: peel/naranjos-peel:159
+msgid "Integridad: hay cosas que revisar"
+msgstr "整合性: 確認すべき項目があります"
+
+#: peel/naranjos-peel:160
+msgid "Integridad: algo ha cambiado en el sistema"
+msgstr "整合性: システムに変更がありました"
+
+#: peel/naranjos-peel:161
+msgid "Integridad: sin cambios"
+msgstr "整合性: 変更なし"
+
+#: peel/naranjos-peel:166
+msgid "USB bloqueados: %s (Super + Ctrl + U)"
+msgstr "ブロック中の USB: %s(Super + Ctrl + U)"
+
+#: peel/naranjos-peel:167
+msgid "USB: protegido"
+msgstr "USB: 保護中"
+
+#: peel/naranjos-peel:170
+msgid "clic: centro de seguridad"
+msgstr "クリック: セキュリティセンター"
+
+#: peel/naranjos-peel:171
+msgid "clic derecho: conectar/desconectar la VPN"
+msgstr "右クリック: VPN の接続/切断"
+
+#: peel/naranjos-peel:179
+msgid "Puerto no válido: %s (ejemplo: 22/tcp)"
+msgstr "無効なポート: %s(例: 22/tcp)"
+
+#: peel/naranjos-peel:181
+msgid "Protocolo no válido: %s (tcp o udp)"
+msgstr "無効なプロトコル: %s(tcp または udp)"
+
+#: peel/naranjos-peel:190
+msgid "Regla no válida; no se ha cambiado nada"
+msgstr "無効なルールです。何も変更していません"
+
+#: peel/naranjos-peel:191
+msgid "Abierto:"
+msgstr "開放しました:"
+
+#: peel/naranjos-peel:198
+msgid "Cerrado:"
+msgstr "閉鎖しました:"
+
+#: peel/naranjos-peel:204
+msgid "DNS del sistema"
+msgstr "システムの DNS"
+
+#: peel/naranjos-peel:204
+msgid "/etc/resolv.conf no usa systemd-resolved (el DNS NO va cifrado)"
+msgstr "/etc/resolv.conf が systemd-resolved を使っていません(DNS は暗号化されていません)"
+
+#: peel/naranjos-peel:206
+msgid "estricto (solo DNS-over-TLS)"
+msgstr "厳格(DNS-over-TLS のみ)"
+
+#: peel/naranjos-peel:208
+msgid "flexible (cifra siempre que la red lo permite)"
+msgstr "柔軟(ネットワークが許す限り暗号化)"
+
+#: peel/naranjos-peel:212
+msgid "servidores: %s"
+msgstr "サーバー: %s"
+
+#: peel/naranjos-peel:214
+msgid "(systemd-resolved no dice que use DNS-over-TLS: puede ir sin cifrar)"
+msgstr "(systemd-resolved が DNS-over-TLS を使用していると示していません: 平文で流れる可能性があります)"
+
+#: peel/naranjos-peel:216 peel/naranjos-peel:218
+msgid "red local"
+msgstr "ローカルネットワーク"
+
+#: peel/naranjos-peel:216
+msgid "visible (LLMNR/mDNS encendidos)"
+msgstr "可視(LLMNR/mDNS 有効)"
+
+#: peel/naranjos-peel:218
+msgid "invisible (tu nombre de equipo no se anuncia)"
+msgstr "不可視(マシン名を通知しません)"
+
+#: peel/naranjos-peel:230
+msgid "DNS estricto: si la red bloquea DNS-over-TLS no habrá DNS (vuelve con: naranjos-peel dns flexible)"
+msgstr "厳格な DNS: ネットワークが DNS-over-TLS を遮断すると DNS が使えません(戻すには: naranjos-peel dns flexible)"
+
+#: peel/naranjos-peel:233
+msgid "DNS flexible: cifrado siempre que la red lo permita"
+msgstr "柔軟な DNS: ネットワークが許す限り暗号化"
+
+#: peel/naranjos-peel:244
+msgid "No hay conexión de red"
+msgstr "ネットワーク接続がありません"
+
+#: peel/naranjos-peel:247
+msgid "Vuelve el DNS cifrado de NaranjOS en %s"
+msgstr "NaranjOS の暗号化 DNS は %s 後に戻ります"
+
+#: peel/naranjos-peel:250
+msgid "No encuentro el router de %s"
+msgstr "%s のルーターが見つかりません"
+
+#: peel/naranjos-peel:253
+msgid "Modo portal en %s: usa el DNS de la red (%s). Abre el navegador e inicia sesión."
+msgstr "%s のポータルモード: ネットワークの DNS(%s)を使用します。ブラウザーを開いてログインしてください。"
+
+#: peel/naranjos-peel:254
+msgid "Cuando termines:"
+msgstr "終わったら:"
+
+#: peel/naranjos-peel:258
+msgid "Falta lynis (zumo instala lynis)"
+msgstr "lynis がありません(zumo instala lynis)"
+
+#: peel/naranjos-peel:261
+msgid "Informe completo:"
+msgstr "完全なレポート:"
+
+#: peel/naranjos-peel:271
+msgid "Red local visible: impresoras, Chromecast y equipos por nombre (vuelve con: naranjos-peel red-local no)"
+msgstr "ローカルネットワークが可視: プリンター、Chromecast、マシンを名前で検出(戻すには: naranjos-peel red-local no)"
+
+#: peel/naranjos-peel:275
+msgid "Red local invisible: tu equipo no anuncia su nombre"
+msgstr "ローカルネットワークが不可視: マシン名を通知しません"
+
+#: peel/naranjos-peel:305 peel/naranjos-peel:492
+msgid "conectada"
+msgstr "接続済み"
+
+#: peel/naranjos-peel:306
+msgid "kill switch activo: si el túnel se cae, no sale nada a Internet"
+msgstr "キルスイッチ有効: トンネルが落ちるとインターネットへ何も出ません"
+
+#: peel/naranjos-peel:310
+msgid "último contacto con el servidor: hace %s s"
+msgstr "サーバーとの最後の通信: %s 秒前"
+
+#: peel/naranjos-peel:311
+msgid "todavía sin contacto con el servidor"
+msgstr "サーバーとはまだ通信していません"
+
+#: peel/naranjos-peel:318 peel/naranjos-peel:495
+msgid "sin perfiles. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "プロファイルがありません。次でインポートしてください: naranjos-peel vpn importa <ファイル.conf>"
+
+#: peel/naranjos-peel:329
+msgid "Nombre de perfil no válido"
+msgstr "プロファイル名が無効です"
+
+#: peel/naranjos-peel:357
+msgid "Este fichero no trae la clave: Proton la tapa con ***** si lo descargas más tarde desde la lista."
+msgstr "このファイルには鍵がありません: 後から一覧でダウンロードすると Proton は鍵を ***** で伏せます。"
+
+#: peel/naranjos-peel:358
+msgid "Crea una configuración NUEVA y pulsa Download en la ventana que sale justo después de Create."
+msgstr "新しい設定を作成し、Create の直後に表示されるウィンドウで Download をクリックしてください。"
+
+#: peel/naranjos-peel:361
+msgid "El fichero no tiene una clave privada de WireGuard válida"
+msgstr "ファイルに有効な WireGuard の秘密鍵がありません"
+
+#: peel/naranjos-peel:362
+msgid "El fichero no tiene la clave pública del servidor"
+msgstr "ファイルにサーバーの公開鍵がありません"
+
+#: peel/naranjos-peel:363
+msgid "La clave precompartida no es válida"
+msgstr "事前共有鍵が無効です"
+
+#: peel/naranjos-peel:364
+msgid "Faltan la dirección (Address) o el servidor (Endpoint)"
+msgstr "アドレス(Address)またはサーバー(Endpoint)がありません"
+
+#: peel/naranjos-peel:365
+msgid "el fichero tiene varios servidores; NaranjOS usa el primero"
+msgstr "ファイルに複数のサーバーがあります。NaranjOS は最初のものを使います"
+
+#: peel/naranjos-peel:379
+msgid "Perfil «%s» importado. Conéctate con: naranjos-peel vpn conecta %s"
+msgstr "プロファイル「%s」をインポートしました。接続するには: naranjos-peel vpn conecta %s"
+
+#: peel/naranjos-peel:380
+msgid "Ya puedes borrar el fichero original: la clave queda guardada solo para root."
+msgstr "元のファイルは削除して構いません: 鍵は root だけが読める形で保存されています。"
+
+#: peel/naranjos-peel:388
+msgid "No hay perfiles de VPN. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "VPN プロファイルがありません。次でインポートしてください: naranjos-peel vpn importa <ファイル.conf>"
+
+#: peel/naranjos-peel:390 peel/naranjos-peel:502
+msgid "No existe el perfil «%s»"
+msgstr "プロファイル「%s」は存在しません"
+
+#: peel/naranjos-peel:392
+msgid "El kernel no tiene WireGuard (módulo «wireguard»)"
+msgstr "カーネルに WireGuard(モジュール「wireguard」)がありません"
+
+#: peel/naranjos-peel:402
+msgid "No encuentro la dirección del servidor %s"
+msgstr "サーバー %s のアドレスが見つかりません"
+
+#: peel/naranjos-peel:446
+msgid "No se pudo poner el kill switch; no se ha conectado"
+msgstr "キルスイッチを設定できません。接続は確立していません"
+
+#: peel/naranjos-peel:451
+msgid "Conectando a «%s»…"
+msgstr "「%s」に接続しています…"
+
+#: peel/naranjos-peel:463
+msgid "VPN conectada: %s (kill switch activo)"
+msgstr "VPN 接続済み: %s(キルスイッチ有効)"
+
+#: peel/naranjos-peel:465
+msgid "el servidor aún no responde; Internet queda bloqueado hasta que conecte o desconectes"
+msgstr "サーバーがまだ応答しません。接続するか切断するまでインターネットは遮断されたままです"
+
+#: peel/naranjos-peel:482
+msgid "VPN desconectada (kill switch quitado)"
+msgstr "VPN を切断しました(キルスイッチを解除)"
+
+#: peel/naranjos-peel:508
+msgid "Perfil «%s» borrado"
+msgstr "プロファイル「%s」を削除しました"
+
+#: peel/naranjos-peel:515
+msgid "La VPN se conectará sola al encender (con el último perfil usado)"
+msgstr "起動時に VPN が自動で接続します(最後に使ったプロファイルで)"
+
+#: peel/naranjos-peel:518
+msgid "La VPN ya no se conecta sola al encender"
+msgstr "起動時に VPN は自動で接続しなくなりました"
+
+#: peel/naranjos-peel:525
+msgid "VPN gratis con Proton VPN (0 €, sin tarjeta):"
+msgstr "Proton VPN の無料 VPN(0 円、カード不要):"
+
+#: peel/naranjos-peel:526
+msgid "Crea una cuenta gratuita en https://account.protonvpn.com"
+msgstr "https://account.protonvpn.com で無料アカウントを作成してください"
+
+#: peel/naranjos-peel:527
+msgid "Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create"
+msgstr "Downloads → WireGuard configuration → プラットフォーム「GNU/Linux」→ 無料サーバー → Create"
+
+#: peel/naranjos-peel:528
+msgid "Descarga el fichero .conf y en una terminal:"
+msgstr ".conf ファイルをダウンロードして、ターミナルで:"
+
+#: peel/naranjos-peel:530
+msgid "(o Super + Ctrl + V)"
+msgstr "(または Super + Ctrl + V)"
+
+#: peel/naranjos-peel:571 peel/naranjos-peel:628
+msgid "antivirus"
+msgstr "ウイルス対策"
+
+#: peel/naranjos-peel:571
+msgid "no instalado"
+msgstr "未インストール"
+
+#: peel/naranjos-peel:574 peel/naranjos-peel:578 peel/naranjos-peel:579
+msgid "firmas"
+msgstr "シグネチャ"
+
+#: peel/naranjos-peel:574
+msgid "aún no descargadas"
+msgstr "未ダウンロード"
+
+#: peel/naranjos-peel:578 peel/naranjos-peel:1070
+msgid "al día (%s)"
+msgstr "最新(%s)"
+
+#: peel/naranjos-peel:579
+msgid "de hace %s días"
+msgstr "%s 日前"
+
+#: peel/naranjos-peel:582 peel/naranjos-peel:584
+msgid "vigilancia"
+msgstr "監視"
+
+#: peel/naranjos-peel:582
+msgid "activa en"
+msgstr "有効:"
+
+#: peel/naranjos-peel:588 peel/naranjos-peel:589 peel/naranjos-peel:620
+msgid "cuarentena"
+msgstr "隔離"
+
+#: peel/naranjos-peel:588
+msgid "%s fichero(s)"
+msgstr "%s 個のファイル"
+
+#: peel/naranjos-peel:589
+msgid "vacía"
+msgstr "空"
+
+#: peel/naranjos-peel:590
+msgid "último análisis:"
+msgstr "最後のスキャン:"
+
+#: peel/naranjos-peel:610
+msgid "Falta el motor del antivirus (zumo instala clamav)"
+msgstr "ウイルス対策エンジンがありません(zumo instala clamav)"
+
+#: peel/naranjos-peel:611
+msgid "Aún no hay firmas. Descárgalas con: naranjos-peel antivirus actualiza"
+msgstr "シグネチャがまだありません。次でダウンロードしてください: naranjos-peel antivirus actualiza"
+
+#: peel/naranjos-peel:620 peel/naranjos-peel:623
+msgid "amenaza"
+msgstr "脅威"
+
+#: peel/naranjos-peel:621
+msgid "NaranjOS peel: amenaza bloqueada"
+msgstr "NaranjOS peel: 脅威をブロックしました"
+
+#: peel/naranjos-peel:621
+msgid "está en cuarentena"
+msgstr "を隔離しました"
+
+#: peel/naranjos-peel:623
+msgid "no se pudo mover a la cuarentena"
+msgstr "隔離できません"
+
+#: peel/naranjos-peel:624
+msgid "NaranjOS peel: amenaza encontrada"
+msgstr "NaranjOS peel: 脅威を検出しました"
+
+#: peel/naranjos-peel:628
+msgid "algunos ficheros no se pudieron leer"
+msgstr "一部のファイルを読み取れませんでした"
+
+#: peel/naranjos-peel:633
+msgid "Analiza como tu usuario, sin sudo"
+msgstr "sudo なしで、ご自身のユーザーでスキャンしてください"
+
+#: peel/naranjos-peel:636
+msgid "Analizando %s… (cargar las firmas tarda unos segundos)"
+msgstr "%s をスキャンしています…(シグネチャの読み込みに数秒かかります)"
+
+#: peel/naranjos-peel:637
+msgid "Todo limpio"
+msgstr "すべて問題ありません"
+
+#: peel/naranjos-peel:662
+msgid "Descargando las firmas del antivirus (la primera vez son unos 200 MB)…"
+msgstr "ウイルス対策のシグネチャをダウンロードしています(初回は約 200 MB)…"
+
+#: peel/naranjos-peel:663
+msgid "No se pudieron descargar las firmas (mira: journalctl -u naranjos-firmas)"
+msgstr "シグネチャをダウンロードできません(参照: journalctl -u naranjos-firmas)"
+
+#: peel/naranjos-peel:664
+msgid "Firmas al día"
+msgstr "シグネチャは最新です"
+
+#: peel/naranjos-peel:673
+msgid "Vigilancia de descargas activada (y análisis semanal)"
+msgstr "ダウンロードの監視を有効にしました(週次スキャンも)"
+
+#: peel/naranjos-peel:675
+msgid "Vigilancia de descargas apagada"
+msgstr "ダウンロードの監視をオフにしました"
+
+#: peel/naranjos-peel:687 peel/naranjos-peel:704
+msgid "La cuarentena está vacía"
+msgstr "隔離フォルダーは空です"
+
+#: peel/naranjos-peel:692
+msgid "míralo con: naranjos-peel antivirus cuarentena"
+msgstr "確認: naranjos-peel antivirus cuarentena"
+
+#: peel/naranjos-peel:695
+msgid "No está en la cuarentena: %s"
+msgstr "隔離されていません: %s"
+
+#: peel/naranjos-peel:698
+msgid "No se pudo restaurar"
+msgstr "復元できません"
+
+#: peel/naranjos-peel:699
+msgid "restaurado"
+msgstr "復元しました"
+
+#: peel/naranjos-peel:699
+msgid "el antivirus lo consideraba peligroso: ábrelo solo si estás seguro"
+msgstr "ウイルス対策は危険と判断しました: 確かな場合のみ開いてください"
+
+#: peel/naranjos-peel:708
+msgid "Se borrarán %s fichero(s) de la cuarentena para siempre."
+msgstr "隔離された %s 個のファイルが完全に削除されます。"
+
+#: peel/naranjos-peel:714
+msgid "Cuarentena vaciada (%s fichero(s) borrados)"
+msgstr "隔離フォルダーを空にしました(%s 個のファイルを削除)"
+
+#: peel/naranjos-peel:763
+msgid "Guardando las huellas de la base del sistema (tarda un poco)…"
+msgstr "システムベースのフィンガープリントを保存しています(少し時間がかかります)…"
+
+#: peel/naranjos-peel:768
+msgid "Huellas guardadas: %s ficheros de la base"
+msgstr "フィンガープリントを保存しました: ベースの %s 個のファイル"
+
+#: peel/naranjos-peel:788
+msgid "zumo está instalando paquetes: la comprobación se hará más tarde"
+msgstr "zumo がパッケージをインストール中です: 確認は後で行います"
+
+#: peel/naranjos-peel:797
+msgid "modificado (paquete)"
+msgstr "変更あり(パッケージ)"
+
+#: peel/naranjos-peel:806
+msgid "desaparecido (base)"
+msgstr "消失(ベース)"
+
+#: peel/naranjos-peel:807
+msgid "modificado (base)"
+msgstr "変更あり(ベース)"
+
+#: peel/naranjos-peel:810
+msgid "programa nuevo sin paquete"
+msgstr "パッケージのない新しいプログラム"
+
+#: peel/naranjos-peel:813
+msgid "/etc/ld.so.preload no está vacío (carga código en todos los programas)"
+msgstr "/etc/ld.so.preload が空ではありません(すべてのプログラムにコードを読み込みます)"
+
+#: peel/naranjos-peel:815
+msgid "usuario con poderes de root"
+msgstr "root 権限を持つユーザー"
+
+#: peel/naranjos-peel:818
+msgid "usuario sin contraseña"
+msgstr "パスワードのないユーザー"
+
+#: peel/naranjos-peel:821
+msgid "módulo del kernel sin fichero en el sistema"
+msgstr "システム上にファイルのないカーネルモジュール"
+
+#: peel/naranjos-peel:823
+msgid "nuevo programa con permisos de root (SUID)"
+msgstr "root 権限(SUID)を持つ新しいプログラム"
+
+#: peel/naranjos-peel:825
+msgid "ejecutable en una carpeta temporal"
+msgstr "一時フォルダー内の実行ファイル"
+
+#: peel/naranjos-peel:828
+msgid "tarjeta de red escuchando todo el tráfico (modo promiscuo)"
+msgstr "すべてのトラフィックを傍受しているネットワークカード(プロミスキャスモード)"
+
+#: peel/naranjos-peel:841
+msgid "NaranjOS peel: algo ha cambiado en el sistema"
+msgstr "NaranjOS peel: システムに変更がありました"
+
+#: peel/naranjos-peel:842
+msgid "%s cosa(s) que revisar: sudo naranjos-peel integridad"
+msgstr "確認すべき項目が %s 件あります: sudo naranjos-peel integridad"
+
+#: peel/naranjos-peel:850
+msgid "Aún no se ha comprobado: sudo naranjos-peel integridad comprueba"
+msgstr "まだ確認していません: sudo naranjos-peel integridad comprueba"
+
+#: peel/naranjos-peel:853 peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "integridad"
+msgstr "整合性"
+
+#: peel/naranjos-peel:853
+msgid "sin cambios"
+msgstr "変更なし"
+
+#: peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "cosa(s) que revisar"
+msgstr "件の確認すべき項目"
+
+#: peel/naranjos-peel:859
+msgid "Si lo cambiaste tú (o un programa que instalaste a mano): sudo naranjos-peel integridad acepta"
+msgstr "ご自身が変更した場合(または手動でインストールしたプログラムの場合): sudo naranjos-peel integridad acepta"
+
+#: peel/naranjos-peel:865
+msgid "Integridad"
+msgstr "整合性"
+
+#: peel/naranjos-peel:889
+msgid "dispositivo USB"
+msgstr "USB デバイス"
+
+#: peel/naranjos-peel:895
+msgid "protegido: los dispositivos desconocidos no funcionan hasta que los permites"
+msgstr "保護中: 不明なデバイスは許可するまで動作しません"
+
+#: peel/naranjos-peel:896
+msgid "abierto: cualquier USB funciona al enchufarlo"
+msgstr "オープン: どの USB メモリーも接続するとすぐ動作します"
+
+#: peel/naranjos-peel:899
+msgid "bloqueado"
+msgstr "ブロック中"
+
+#: peel/naranjos-peel:903
+msgid "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permitirlos"
+msgstr "%s 台のデバイスをブロック中です。許可するには Super + Ctrl + U"
+
+#: peel/naranjos-peel:924
+msgid "Permitido"
+msgstr "許可しました"
+
+#: peel/naranjos-peel:927
+msgid "No encuentro ese dispositivo: %s (míralos con: naranjos-peel usb lista)"
+msgstr "デバイスが見つかりません: %s(確認: naranjos-peel usb lista)"
+
+#: peel/naranjos-peel:941
+msgid "Olvidado"
+msgstr "削除しました"
+
+#: peel/naranjos-peel:957
+msgid "USB protegido. Lo que estaba conectado queda permitido; lo nuevo habrá que permitirlo."
+msgstr "USB は保護中です。すでに接続されていたものは許可されたままで、新しいものは許可が必要です。"
+
+#: peel/naranjos-peel:961
+msgid "USB abierto: cualquier dispositivo funciona al enchufarlo"
+msgstr "USB はオープンです: どのデバイスも接続するとすぐ動作します"
+
+#: peel/naranjos-peel:970
+msgid "Dispositivos USB bloqueados"
+msgstr "ブロック中の USB デバイス"
+
+#: peel/naranjos-peel:971
+msgid "No hay ninguno bloqueado."
+msgstr "ブロック中のものはありません。"
+
+#: peel/naranjos-peel:973
+msgid "¡Ojo! Permite solo lo que acabas de enchufar tú. Un «teclado» que no esperabas puede ser un ataque."
+msgstr "注意! ご自身がたった今接続したものだけを許可してください。予期しない「キーボード」は攻撃かもしれません。"
+
+#: peel/naranjos-peel:974
+msgid "Número a permitir (t = todos, Enter = ninguno):"
+msgstr "許可する番号(t = すべて、Enter = なし):"
+
+#: peel/naranjos-peel:990
+msgid "estricto (los perfiles bloquean)"
+msgstr "厳格(プロファイルがブロック)"
+
+#: peel/naranjos-peel:991
+msgid "aprendiz (los perfiles solo avisan)"
+msgstr "学習(プロファイルは警告のみ)"
+
+#: peel/naranjos-peel:996
+msgid "apagado en el kernel"
+msgstr "カーネルで無効"
+
+#: peel/naranjos-peel:999
+msgid "activo en el kernel, pero faltan sus herramientas"
+msgstr "カーネルでは有効ですが、ツールがありません"
+
+#: peel/naranjos-peel:1006
+msgid "%s perfiles · modo %s"
+msgstr "%s 個のプロファイル · モード %s"
+
+#: peel/naranjos-peel:1008
+msgid "activo, pero sin perfiles cargados"
+msgstr "有効ですが、プロファイルが読み込まれていません"
+
+#: peel/naranjos-peel:1021
+msgid "No se pudieron cargar los perfiles"
+msgstr "プロファイルを読み込めません"
+
+#: peel/naranjos-peel:1036
+msgid "Algunos perfiles no se pudieron cargar (programas que NaranjOS no tiene):"
+msgstr "一部のプロファイルを読み込めませんでした(NaranjOS にないプログラム):"
+
+#: peel/naranjos-peel:1041
+msgid "Perfiles recargados"
+msgstr "プロファイルを再読み込みしました"
+
+#: peel/naranjos-peel:1051 peel/naranjos-peel:1063 peel/naranjos-peel:1065
+#: peel/naranjos-peel:1070
+msgid "microcódigo"
+msgstr "マイクロコード"
+
+#: peel/naranjos-peel:1063
+msgid "%s → %s al reiniciar"
+msgstr "再起動時に %s → %s"
+
+#: peel/naranjos-peel:1065
+msgid "%s, hay uno más nuevo pero falta el initramfs"
+msgstr "%s、新しいものがありますが initramfs がありません"
+
+#: peel/naranjos-peel:1105
+msgid "centro de seguridad de NaranjOS"
+msgstr "NaranjOS セキュリティセンター"
+
+#: peel/naranjos-peel:1108
+msgid "estado de todo (cortafuegos, DNS, WiFi, kernel…)"
+msgstr "すべての状態(ファイアウォール、DNS、WiFi、カーネル…)"
+
+#: peel/naranjos-peel:1109
+msgid "abre un puerto de entrada (tcp por defecto)"
+msgstr "受信ポートを開く(既定は tcp)"
+
+#: peel/naranjos-peel:1110
+msgid "lo vuelve a cerrar"
+msgstr "再び閉じる"
+
+#: peel/naranjos-peel:1111
+msgid "lo último que ha frenado el cortafuegos (hoy)"
+msgstr "ファイアウォールの直近のブロック(今日)"
+
+#: peel/naranjos-peel:1112
+msgid "estado de la VPN (y cómo conseguir una gratis)"
+msgstr "VPN の状態(と無料で入手する方法)"
+
+#: peel/naranjos-peel:1113
+msgid "importa un perfil de WireGuard (Proton VPN, etc.)"
+msgstr "WireGuard プロファイルをインポート(Proton VPN など)"
+
+#: peel/naranjos-peel:1114
+msgid "conecta (con kill switch)"
+msgstr "接続(キルスイッチ付き)"
+
+#: peel/naranjos-peel:1115
+msgid "desconecta"
+msgstr "切断"
+
+#: peel/naranjos-peel:1116
+msgid "perfiles guardados / borrar uno"
+msgstr "保存済みプロファイル / 1 つ削除"
+
+#: peel/naranjos-peel:1117
+msgid "conectar sola al encender"
+msgstr "起動時に自動接続"
+
+#: peel/naranjos-peel:1118
+msgid "estado del antivirus"
+msgstr "ウイルス対策の状態"
+
+#: peel/naranjos-peel:1119
+msgid "analiza (por defecto, tus descargas)"
+msgstr "スキャン(既定ではダウンロードフォルダー)"
+
+#: peel/naranjos-peel:1120
+msgid "pone al día las firmas"
+msgstr "シグネチャを更新"
+
+#: peel/naranjos-peel:1121
+msgid "vigilar las descargas (por defecto: sí)"
+msgstr "ダウンロードを監視(既定: はい)"
+
+#: peel/naranjos-peel:1122
+msgid "lo bloqueado (restaura <n> / vacia)"
+msgstr "ブロックされているもの(<n> を復元 / vacia)"
+
+#: peel/naranjos-peel:1123
+msgid "detector de rootkits: ¿algo del sistema ha cambiado?"
+msgstr "ルートキット検出: システムに何か変更がありましたか?"
+
+#: peel/naranjos-peel:1124
+msgid "comprobar ahora (tarda unos minutos)"
+msgstr "今すぐ確認(数分)"
+
+#: peel/naranjos-peel:1125
+msgid "dar por buenos los cambios que hiciste tú"
+msgstr "ご自身が行った変更を承認"
+
+#: peel/naranjos-peel:1126
+msgid "protección USB y dispositivos conectados"
+msgstr "USB 保護と接続済みデバイス"
+
+#: peel/naranjos-peel:1127
+msgid "permitir un USB bloqueado (Super + Ctrl + U)"
+msgstr "ブロックされた USB メモリーを許可(Super + Ctrl + U)"
+
+#: peel/naranjos-peel:1128
+msgid "dejar de permitir un USB"
+msgstr "USB メモリーの許可を取り消す"
+
+#: peel/naranjos-peel:1129
+msgid "bloquear lo desconocido o no"
+msgstr "不明なものをブロックするかどうか"
+
+#: peel/naranjos-peel:1130
+msgid "AppArmor: cada programa solo toca lo suyo"
+msgstr "AppArmor: 各プログラムは自分に関係するものにしか触れません"
+
+#: peel/naranjos-peel:1131
+msgid "que los perfiles solo avisen o que bloqueen"
+msgstr "プロファイルが警告のみか、ブロックするか"
+
+#: peel/naranjos-peel:1132
+msgid "lo que AppArmor ha frenado o frenaría (hoy)"
+msgstr "AppArmor がブロックした、またはブロックしたであろうもの(今日)"
+
+#: peel/naranjos-peel:1133
+msgid "DNS siempre cifrado (si la red lo bloquea, no hay DNS)"
+msgstr "DNS を常に暗号化(ネットワークが遮断すると DNS なし)"
+
+#: peel/naranjos-peel:1134
+msgid "cifrado cuando se puede (por defecto)"
+msgstr "可能な場合に暗号化(既定)"
+
+#: peel/naranjos-peel:1135
+msgid "ver impresoras/Chromecast por nombre (por defecto: no)"
+msgstr "プリンターや Chromecast を名前で見る(既定: いいえ)"
+
+#: peel/naranjos-peel:1136
+msgid "para WiFi de hotel/tren con página de acceso"
+msgstr "ログインページのあるホテルや電車の WiFi 用"
+
+#: peel/naranjos-peel:1137
+msgid "auditoría completa del sistema con Lynis"
+msgstr "Lynis による完全なシステム監査"
+
+#: peel/naranjos-peel:1140
+msgid "En el escritorio: Super + Ctrl + S, o clic en el escudo de la barra."
+msgstr "デスクトップでは: Super + Ctrl + S、またはバーの盾をクリック。"
+
+#: peel/naranjos-peel:1141
+msgid "VPN: Super + Ctrl + V, o clic derecho en el escudo."
+msgstr "VPN: Super + Ctrl + V、または盾を右クリック。"
+
+#: peel/naranjos-peel:1142
+msgid "Más información:"
+msgstr "詳細情報:"
+
+#: peel/naranjos-peel.install:4
+msgid "NaranjOS peel: preparando la seguridad…"
+msgstr "NaranjOS peel: セキュリティを準備しています…"
+
+#: peel/naranjos-peel.install:10
+msgid "cortafuegos activo"
+msgstr "ファイアウォール有効"
+
+#: peel/naranjos-peel.install:10
+msgid "no se pudo arrancar el cortafuegos: systemctl status nftables"
+msgstr "ファイアウォールを起動できません: systemctl status nftables"
+
+#: peel/naranjos-peel.install:12
+msgid "las reglas del cortafuegos no cargan (¿faltan módulos nf_tables en el kernel?)"
+msgstr "ファイアウォールのルールが読み込めません(カーネルに nf_tables モジュールがない?)"
+
+#: peel/naranjos-peel.install:19
+msgid "MAC aleatoria en la WiFi (se aplica al reiniciar)"
+msgstr "WiFi でランダム MAC(再起動時に適用)"
+
+#: peel/naranjos-peel.install:27
+msgid "/etc/resolv.conf ahora usa systemd-resolved (copia: /etc/resolv.conf.antes-de-peel)"
+msgstr "/etc/resolv.conf は systemd-resolved を使うようになりました(コピー: /etc/resolv.conf.antes-de-peel)"
+
+#: peel/naranjos-peel.install:30
+msgid "DNS cifrado (Quad9, DNS-over-TLS)"
+msgstr "DNS を暗号化(Quad9、DNS-over-TLS)"
+
+#: peel/naranjos-peel.install:32
+msgid "systemd-resolved no está activo: el DNS cifrado no funcionará"
+msgstr "systemd-resolved が有効ではありません: 暗号化 DNS は動作しません"
+
+#: peel/naranjos-peel.install:40
+msgid "AppArmor: perfiles cargados en modo aprendiz (solo avisan)"
+msgstr "AppArmor: プロファイルを学習モードで読み込みました(警告のみ)"
+
+#: peel/naranjos-peel.install:41
+msgid "protección USB: lo conectado ahora queda permitido; lo nuevo habrá que permitirlo (Super + Ctrl + U)"
+msgstr "USB 保護: 今接続されているものは許可されたままで、新しいものは許可が必要です(Super + Ctrl + U)"
+
+#: peel/naranjos-peel.install:42
+msgid "integridad: guardando las huellas del sistema en segundo plano"
+msgstr "整合性: システムのフィンガープリントをバックグラウンドで保存しています"
+
+#: peel/naranjos-peel.install:43
+msgid "antivirus: descargando las firmas en segundo plano (unos 200 MB la primera vez)"
+msgstr "ウイルス対策: シグネチャをバックグラウンドでダウンロードしています(初回は約 200 MB)"
+
+#: peel/naranjos-peel.install:44
+msgid "Mira el estado con: naranjos-peel"
+msgstr "状態は次で確認してください: naranjos-peel"
+
+#: peel/naranjos-usb:23
+msgid "NaranjOS peel: USB bloqueado"
+msgstr "NaranjOS peel: USB をブロックしました"
+
+#: peel/naranjos-usb:24
+msgid "si lo has enchufado tú, permítelo con Super + Ctrl + U"
+msgstr "ご自身で接続した場合は Super + Ctrl + U で許可してください"
+
+#: red/naranjos-red:51
+msgid "NetworkManager no está instalado"
+msgstr "NetworkManager がインストールされていません"
+
+#: red/naranjos-red:53
+msgid "WiFi guardadas traídas de iwd:"
+msgstr "iwd から引き継いだ保存済み WiFi:"
+
+#: red/naranjos-red:54
+msgid "Las WiFi de empresa (802.1X) hay que volver a añadirlas desde el panel de red."
+msgstr "企業向け WiFi(802.1X)はネットワークパネルから再度追加する必要があります。"
+
+#: red/naranjos-red:58
+msgid "NetworkManager no arranca"
+msgstr "NetworkManager が起動しません"
+
+#: red/naranjos-red:59
+msgid "Comprobando la conexión"
+msgstr "接続を確認しています"
+
+#: red/naranjos-red:61
+msgid "Red con NetworkManager: conectada"
+msgstr "NetworkManager によるネットワーク: 接続済み"
+
+#: red/naranjos-red:64
+msgid "Sin conexión en 40 s: vuelvo a iwd."
+msgstr "40 秒以内に接続できませんでした: iwd に戻します。"
+
+#: red/naranjos-red:73
+msgid "Red con iwd + systemd-networkd"
+msgstr "iwd + systemd-networkd によるネットワーク"
+
+#: red/naranjos-red:78
+msgid "La red la lleva:"
+msgstr "ネットワークの管理元:"
+
+#: temas/naranjos-tema:28
+msgid "Cada usuario elige su tema: ejecútalo sin sudo."
+msgstr "テーマはユーザーごとに選びます: sudo なしで実行してください。"
+
+#: temas/naranjos-tema:43
+msgid "temas"
+msgstr "テーマ"
+
+#: temas/naranjos-tema:65
+msgid "Estos ficheros tuyos no siguen el tema (los cambiaste):"
+msgstr "あなたの次のファイルはテーマに従っていません(変更されています):"
+
+#: temas/naranjos-tema:70
+msgid "Para ponerlos como los de NaranjOS (se guarda copia .anterior):"
+msgstr "NaranjOS のものに戻すには(.anterior のコピーは残ります):"
+
+#: temas/naranjos-tema:151
+msgid "Dime qué tema:"
+msgstr "どのテーマか指定してください:"
+
+#: temas/naranjos-tema:153 temas/naranjos-tema:195
+msgid "No existe el tema"
+msgstr "そのテーマは存在しません"
+
+#: temas/naranjos-tema:169
+msgid "Las terminales nuevas ya salen con el tema."
+msgstr "新しいターミナルはすでにテーマで表示されます。"
+
+#: temas/naranjos-tema:170
+msgid "Tema puesto:"
+msgstr "テーマを適用しました:"
+
+#: temas/naranjos-tema:180
+msgid "No encuentro fondos en"
+msgstr "壁紙が見つかりません:"
+
+#: temas/naranjos-tema:185
+msgid "Fondo:"
+msgstr "壁紙:"
+
+#: temas/naranjos-tema:208
+msgid "No encuentro VS Code ni VSCodium en tu usuario"
+msgstr "お使いのユーザーに VS Code と VSCodium が見つかりません"
+
+#: temas/naranjos-tema:214
+msgid "Mi tema"
+msgstr "マイテーマ"
+
+#: temas/naranjos-tema:216
+msgid "Ese nombre no vale"
+msgstr "その名前は無効です"
+
+#: temas/naranjos-tema:217
+msgid "Ya hay un tema de NaranjOS con ese nombre"
+msgstr "その名前の NaranjOS テーマがすでにあります"
+
+#: temas/naranjos-tema:219
+msgid "claro"
+msgstr "ライト"
+
+#: temas/naranjos-tema:220
+msgid "Tema creado:"
+msgstr "テーマを作成しました:"
+
+#: temas/naranjos-tema:221
+msgid "Retócalo a tu gusto: cambia los COLOR_… de «colores» y los demás ficheros de esa carpeta."
+msgstr "お好みに合わせて調整してください:「colores」の COLOR_… とそのフォルダー内の他のファイルを編集します。"
+
+#: temas/naranjos-tema:226
+msgid "No tienes un tema con ese nombre"
+msgstr "その名前のテーマはありません"
+
+#: temas/naranjos-tema:228
+msgid "Tema borrado"
+msgstr "テーマを削除しました"
+
+#: temas/naranjos-tema:261
+msgid "Todo sigue el tema."
+msgstr "すべてがテーマに従います。"
+
+#: zumo:24
+msgid "orden"
+msgstr "コマンド"
+
+#: zumo:24
+msgid "paquetes"
+msgstr "パッケージ"
+
+#: zumo:25
+msgid "Instalar y quitar"
+msgstr "インストールと削除"
+
+#: zumo:28
+msgid "Instala paquetes (y sus dependencias)"
+msgstr "パッケージ(と依存関係)をインストールします"
+
+#: zumo:29
+msgid "Desinstala paquetes y lo que ya no haga falta"
+msgstr "パッケージと不要になったものをアンインストールします"
+
+#: zumo:30
+msgid "Instala un fichero .pkg.tar.zst"
+msgstr ".pkg.tar.zst ファイルをインストールします"
+
+#: zumo:31
+msgid "Mantener el sistema al día"
+msgstr "システムを最新に保つ"
+
+#: zumo:32
+msgid "Actualiza todo el sistema"
+msgstr "システム全体を更新します"
+
+#: zumo:33
+msgid "Quita huérfanos y vacía la caché antigua"
+msgstr "孤立パッケージを削除し、古いキャッシュを空にします"
+
+#: zumo:34
+msgid "Consultar"
+msgstr "照会"
+
+#: zumo:35
+msgid "Busca en los repositorios"
+msgstr "リポジトリを検索します"
+
+#: zumo:36
+msgid "Información de un paquete"
+msgstr "パッケージの情報"
+
+#: zumo:37
+msgid "Paquetes instalados"
+msgstr "インストール済みパッケージ"
+
+#: zumo:38
+msgid "Ficheros que instaló un paquete"
+msgstr "パッケージがインストールしたファイル"
+
+#: zumo:39
+msgid "Qué paquete instaló un fichero"
+msgstr "ファイルをインストールしたパッケージ"
+
+#: zumo:40
+msgid "Dependencias que ya nadie usa"
+msgstr "誰も使っていない依存関係"
+
+#: zumo:41
+msgid "Licencia de un paquete"
+msgstr "パッケージのライセンス"
+
+#: zumo:42
+msgid "Baja su código fuente (receta, parches y original)"
+msgstr "ソースコード(レシピ、パッチ、オリジナル)をダウンロードします"
+
+#: zumo:43
+msgid "Para quien crea paquetes"
+msgstr "パッケージを作る人向け"
+
+#: zumo:45
+msgid "Construye, firma y añade al repositorio"
+msgstr "コンパイルし、署名してリポジトリに追加します"
+
+#: zumo:46
+msgid "(-i: además lo instala · -y: sin preguntar)."
+msgstr "(-i: インストールも行う · -y: 確認なし)。"
+
+#: zumo:47
+msgid "(-a: adopta lo que la base de LFS ya instaló suelto: lo sobrescribe)."
+msgstr "(-a: LFS ベースがすでにばらばらに入れたものを取り込みます: 上書きします)。"
+
+#: zumo:48
+msgid "Las recetas se buscan en ~/naranjos-recetas"
+msgstr "レシピは ~/naranjos-recetas から探します"
+
+#: zumo:50
+msgid "Versión de zumo y de pacman"
+msgstr "zumo と pacman のバージョン"
+
+#: zumo:51
+msgid "Esta ayuda"
+msgstr "このヘルプ"
+
+#: zumo:53
+msgid "Ejemplos:"
+msgstr "例:"
+
+#: zumo:54
+msgid "Cada orden tiene también su nombre en inglés (install, remove, update…)."
+msgstr "各コマンドには英語名もあります(install、remove、update…)。"
+
+#: zumo:59
+msgid "'exprime' se usa con tu usuario normal, no como root."
+msgstr "「exprime」は root ではなく通常のユーザーで使います。"
+
+#: zumo:69
+msgid "no encuentro la clave de firma de NaranjOS (gpg)"
+msgstr "NaranjOS の署名鍵が見つかりません(gpg)"
+
+#: zumo:82
+msgid "dime qué receta(s) exprimir. Ejemplo: zumo exprime wayland"
+msgstr "搾るレシピを指定してください。例: zumo exprime wayland"
+
+#: zumo:84
+msgid "Refrescando la lista de paquetes…"
+msgstr "パッケージ一覧を更新しています…"
+
+#: zumo:85
+msgid "pacman -Sy falló"
+msgstr "pacman -Sy が失敗しました"
+
+#: zumo:93
+msgid "makepkg no dijo qué paquetes generó"
+msgstr "makepkg は生成したパッケージを報告しませんでした"
+
+#: zumo:117
+msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
+msgstr "完了。GitHub に公開するには: naranjos-github.sh(Ubuntu から)"
+
+#: zumo:127
+msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"
+msgstr "スナップショットから起動しています: 更新した内容はシャットダウン時に失われます。先に: sudo fotos vuelve"
+
+#: zumo:128
+msgid "Has vuelto a una foto: reinicia antes de actualizar (lo que actualices ahora se perdería)"
+msgstr "スナップショットに戻りました: 更新する前に再起動してください(今更新する内容は失われます)"
+
+#: zumo:130
+msgid "Actualizando NaranjOS…"
+msgstr "NaranjOS を更新しています…"
+
+#: zumo:131
+msgid "No pude leer los repositorios"
+msgstr "リポジトリを読み取れません"
+
+#: zumo:132
+msgid "Todo al día."
+msgstr "すべて最新です。"
+
+#: zumo:134
+msgid "Haciendo una foto del sistema antes de actualizar…"
+msgstr "更新前にシステムスナップショットを作成しています…"
+
+#: zumo:136
+msgid "No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto"
+msgstr "スナップショットを作成できません。スナップショットなしで更新するには: zumo actualiza --sin-foto"
+
+#: zumo:204 zumo:206
+msgid "No hay huérfanos."
+msgstr "孤立パッケージはありません。"
+
+#: zumo:206
+msgid "Quitando huérfanos…"
+msgstr "孤立パッケージを削除しています…"
+
+#: zumo:207
+msgid "Vaciando la caché de versiones antiguas…"
+msgstr "古いバージョンのキャッシュを空にしています…"
+
+#: 7e
+msgid "NaranjOS en vivo"
+msgstr "NaranjOS ライブ"
+
+#: 7e
+msgid "Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS»."
+msgstr "安心して試せます: 何も保存されません。インストールするには: Super + スペース →「NaranjOS をインストール」。"
+
+#: 7e
+msgid "Instalar NaranjOS"
+msgstr "NaranjOS をインストール"
+
+#: 7e
+msgid "(todo lo que ha pasado está en /tmp/naranjos-instala.log)"
+msgstr "(起きたことはすべて /tmp/naranjos-instala.log にあります)"
+
+#: 7e
+msgid "naranjos-instala solo funciona en la sesión en vivo de la ISO de NaranjOS."
+msgstr "naranjos-instala は NaranjOS ISO のライブセッションでのみ動作します。"
+
+#: 7e
+msgid "Este equipo ha arrancado en modo BIOS (sin UEFI): NaranjOS necesita UEFI."
+msgstr "このコンピューターは BIOS モード(UEFI なし)で起動しました: NaranjOS には UEFI が必要です。"
+
+#: 7e
+msgid "Hace falta sudo sin contraseña (la sesión en vivo lo trae)."
+msgstr "パスワードなしの sudo が必要です(ライブセッションにはあります)。"
+
+#: 7e
+msgid "Número:"
+msgstr "番号:"
+
+#: 7e
+msgid "Otra vez:"
+msgstr "もう一度:"
+
+#: 7e
+msgid "No coinciden. Otra vez."
+msgstr "一致しません。もう一度。"
+
+#: 7e
+msgid "Mínimo 6 caracteres."
+msgstr "6 文字以上。"
+
+#: 7e
+msgid "Vamos a instalar NaranjOS en este equipo. Primero te pregunto todo;"
+msgstr "このコンピューターに NaranjOS をインストールします。まず最初にすべて質問します。"
+
+#: 7e
+msgid "no se toca ningún disco hasta el final, cuando escribas SI."
+msgstr "最後に SI と入力するまで、どのディスクにも触れません。"
+
+#: 7e
+msgid "1 · Teclado"
+msgstr "1 · キーボード"
+
+#: 7e
+msgid "Español (España)"
+msgstr "スペイン語(スペイン)"
+
+#: 7e
+msgid "Español (Latinoamérica)"
+msgstr "スペイン語(ラテンアメリカ)"
+
+#: 7e
+msgid "Inglés (EE. UU.)"
+msgstr "英語(アメリカ)"
+
+#: 7e
+msgid "Inglés (Reino Unido)"
+msgstr "英語(イギリス)"
+
+#: 7e
+msgid "Francés"
+msgstr "フランス語"
+
+#: 7e
+msgid "Alemán"
+msgstr "ドイツ語"
+
+#: 7e
+msgid "Italiano"
+msgstr "イタリア語"
+
+#: 7e
+msgid "Portugués (Portugal)"
+msgstr "ポルトガル語(ポルトガル)"
+
+#: 7e
+msgid "Portugués (Brasil)"
+msgstr "ポルトガル語(ブラジル)"
+
+#: 7e
+msgid "Teclado"
+msgstr "キーボード"
+
+#: 7e
+msgid "2 · Zona horaria"
+msgstr "2 · タイムゾーン"
+
+#: 7e
+msgid "Zona horaria"
+msgstr "タイムゾーン"
+
+#: 7e
+msgid "3 · Disco"
+msgstr "3 · ディスク"
+
+#: 7e
+msgid "vacío"
+msgstr "空"
+
+#: 7e
+msgid "disco"
+msgstr "ディスク"
+
+#: 7e
+msgid "con datos"
+msgstr "データあり"
+
+#: 7e
+msgid "No hay ningún disco de al menos %s GB (sin contar el USB/DVD de NaranjOS)."
+msgstr "%s GB 以上のディスクがありません(NaranjOS の USB メモリー/DVD は除く)。"
+
+#: 7e
+msgid "Disco donde instalar"
+msgstr "インストール先のディスク"
+
+#: 7e
+msgid "Algo de ese disco está en uso (montado). Desmóntalo y vuelve a empezar."
+msgstr "このディスクの一部が使用中(マウント済み)です。アンマウントしてやり直してください。"
+
+#: 7e
+msgid "Borrar TODO el disco e instalar NaranjOS"
+msgstr "ディスク全体を消去して NaranjOS をインストール"
+
+#: 7e
+msgid "Usar el espacio libre (%s GB) y dejar lo demás como está"
+msgstr "空き領域(%s GB)を使い、残りはそのままにする"
+
+#: 7e
+msgid "Cómo usar %s"
+msgstr "%s の使い方"
+
+#: 7e
+msgid "Disco entero: SE BORRARÁ TODO lo que hay en %s"
+msgstr "ディスク全体: %s 上のすべてが消去されます"
+
+#: 7e
+msgid "Espacio libre: %s GB (se usa la partición EFI que ya hay: %s)"
+msgstr "空き領域: %s GB(既存の EFI パーティションを使用します: %s)"
+
+#: 7e
+msgid "(para instalar junto a otro sistema hace falta un hueco libre de %s GB o más en un disco GPT con partición EFI;"
+msgstr "(別のシステムと併存させるには、EFI パーティションのある GPT ディスクに %s GB 以上の空き領域が必要です。"
+
+#: 7e
+msgid "hazlo antes desde ese sistema, p. ej. «Administración de discos» en Windows → Reducir volumen)"
+msgstr "先にそのシステムから行ってください。例: Windows の「ディスクの管理」→ ボリュームの縮小)"
+
+#: 7e
+msgid "4 · Tu usuario"
+msgstr "4 · ユーザー"
+
+#: 7e
+msgid "Tu nombre (p. ej. Ana García):"
+msgstr "お名前(例: 山田 花子):"
+
+#: 7e
+msgid "Nombre de usuario"
+msgstr "ユーザー名"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no sea root ni naranjos)."
+msgstr "小文字、数字、- と _ のみ、先頭は英字(root と naranjos は不可)。"
+
+#: 7e
+msgid "Contraseña de %s"
+msgstr "%s のパスワード"
+
+#: 7e
+msgid "Nombre del equipo"
+msgstr "コンピューター名"
+
+#: 7e
+msgid "Letras, números y guiones."
+msgstr "英数字とハイフン。"
+
+#: 7e
+msgid "5 · Cifrado del disco"
+msgstr "5 · ディスクの暗号化"
+
+#: 7e
+msgid "NaranjOS cifra el disco: sin la contraseña, nadie puede leer tus datos aunque se lleve el equipo."
+msgstr "NaranjOS はディスクを暗号化します: パスワードがなければ、コンピューターを持ち去られてもデータは誰にも読めません。"
+
+#: 7e
+msgid "Se pide al encender."
+msgstr "電源を入れたときに求められます。"
+
+#: 7e
+msgid "Si la olvidas, los datos se pierden para siempre."
+msgstr "忘れるとデータは永久に失われます。"
+
+#: 7e
+msgid "Contraseña del disco"
+msgstr "ディスクのパスワード"
+
+#: 7e
+msgid "La misma que la de %s"
+msgstr "%s と同じ"
+
+#: 7e
+msgid "Otra distinta"
+msgstr "別のもの"
+
+#: 7e
+msgid "6 · La hora (hay Windows)"
+msgstr "6 · 時刻(Windows があります)"
+
+#: 7e
+msgid "Windows guarda la hora del reloj del equipo en hora local; Linux, en UTC. Si no coinciden, al pasar"
+msgstr "Windows はコンピューターの時計をローカル時刻で保存し、Linux は UTC で保存します。一致していないと、"
+
+#: 7e
+msgid "de uno a otro la hora sale mal (1 o 2 horas)."
+msgstr "一方から他方へ切り替えたときに時刻が 1〜2 時間ずれます。"
+
+#: 7e
+msgid "Hora del reloj del equipo"
+msgstr "コンピューターの時計の時刻"
+
+#: 7e
+msgid "Hora local, como Windows (recomendado con Windows)"
+msgstr "Windows と同じローカル時刻(Windows がある場合に推奨)"
+
+#: 7e
+msgid "UTC (lo normal en Linux)"
+msgstr "UTC(Linux で最も一般的)"
+
+#: 7e
+msgid "Resumen"
+msgstr "概要"
+
+#: 7e
+msgid "Idioma:"
+msgstr "言語:"
+
+#: 7e
+msgid "Teclado:"
+msgstr "キーボード:"
+
+#: 7e
+msgid "Zona:"
+msgstr "ゾーン:"
+
+#: 7e
+msgid "reloj en hora local"
+msgstr "時計はローカル時刻"
+
+#: 7e
+msgid "Usuario:"
+msgstr "ユーザー:"
+
+#: 7e
+msgid "Equipo:"
+msgstr "コンピューター:"
+
+#: 7e
+msgid "Disco:"
+msgstr "ディスク:"
+
+#: 7e
+msgid "SE BORRA TODO EL DISCO %s"
+msgstr "ディスク %s 全体が消去されます"
+
+#: 7e
+msgid "y se crean: EFI 1 GB · /boot 1 GB · NaranjOS cifrado (el resto)"
+msgstr "作成するもの: EFI 1 GB · /boot 1 GB · 暗号化された NaranjOS(残り全部)"
+
+#: 7e
+msgid "En el espacio libre (%s GB): /boot 1 GB · NaranjOS cifrado (el resto). Lo demás no se toca."
+msgstr "空き領域(%s GB)内に: /boot 1 GB · 暗号化された NaranjOS(残り全部)。それ以外には触れません。"
+
+#: 7e
+msgid "El arranque se añade a la partición EFI que ya hay (%s), en EFI/naranjos (nada más)."
+msgstr "起動設定は既存の EFI パーティション(%s)の EFI/naranjos に追加されます(それ以外は何も変更しません)。"
+
+#: 7e
+msgid "activo → al reiniciar tendrás que registrar la clave de este equipo (te explico cómo)"
+msgstr "有効 → 再起動時に、このコンピューターの鍵を登録する必要があります(方法はご案内します)"
+
+#: 7e
+msgid "Escribe SI (en mayúsculas) para instalar:"
+msgstr "インストールするには SI(大文字)と入力してください:"
+
+#: 7e
+msgid "No se ha tocado nada."
+msgstr "何にも触れていません。"
+
+#: 7e
+msgid "Instalando"
+msgstr "インストール"
+
+#: 7e
+msgid "Creando las particiones…"
+msgstr "パーティションを作成しています…"
+
+#: 7e
+msgid "sfdisk no pudo crear las particiones"
+msgstr "sfdisk がパーティションを作成できませんでした"
+
+#: 7e
+msgid "Creando las particiones en el espacio libre…"
+msgstr "空き領域にパーティションを作成しています…"
+
+#: 7e
+msgid "No veo las particiones nuevas"
+msgstr "新しいパーティションが見えません"
+
+#: 7e
+msgid "Particiones:"
+msgstr "パーティション:"
+
+#: 7e
+msgid "Cifrando %s (LUKS2)…"
+msgstr "%s を暗号化しています(LUKS2)…"
+
+#: 7e
+msgid "Cifrado y Btrfs listos"
+msgstr "暗号化と Btrfs の準備ができました"
+
+#: 7e
+msgid "Copiando NaranjOS al disco (unos minutos)…"
+msgstr "NaranjOS をディスクにコピーしています(数分)…"
+
+#: 7e
+msgid "%s escritos en el disco (comprimidos)…"
+msgstr "%s をディスクに書き込みました(圧縮)…"
+
+#: 7e
+msgid "La copia falló"
+msgstr "コピーに失敗しました"
+
+#: 7e
+msgid "Sistema copiado"
+msgstr "システムをコピーしました"
+
+#: 7e
+msgid "Configurando el sistema nuevo…"
+msgstr "新しいシステムを設定しています…"
+
+#: 7e
+msgid "quitando lo de la sesión en vivo"
+msgstr "ライブセッション由来のものを削除"
+
+#: 7e
+msgid "llavero de pacman"
+msgstr "pacman のキーリング"
+
+#: 7e
+msgid "equipo, hora, idioma y teclado"
+msgstr "コンピューター、時刻、言語、キーボード"
+
+#: 7e
+msgid "usuario"
+msgstr "ユーザー"
+
+#: 7e
+msgid "clave MOK de este equipo"
+msgstr "このコンピューターの MOK 鍵"
+
+#: 7e
+msgid "kernel firmado"
+msgstr "署名済みカーネル"
+
+#: 7e
+msgid "arranque (GRUB firmado y menú)"
+msgstr "起動(署名済み GRUB とメニュー)"
+
+#: 7e
+msgid "entrada en el firmware"
+msgstr "ファームウェアのエントリー"
+
+#: 7e
+msgid "foto de fábrica"
+msgstr "工場出荷時スナップショット"
+
+#: 7e
+msgid "La configuración del sistema nuevo falló"
+msgstr "新しいシステムの設定に失敗しました"
+
+#: 7e
+msgid "Usuario %s, clave MOK de %s, kernel firmado, initramfs y arranque"
+msgstr "ユーザー %s、%s の MOK 鍵、署名済みカーネル、initramfs、起動"
+
+#: 7e
+msgid "¡NaranjOS está instalado!"
+msgstr "NaranjOS をインストールしました!"
+
+#: 7e
+msgid "1. Apaga, quita el USB/DVD de NaranjOS y enciende."
+msgstr "1. シャットダウンし、NaranjOS の USB メモリー/DVD を取り外してから、再び電源を入れてください。"
+
+#: 7e
+msgid "2. Al arrancar te pedirá la contraseña del disco y luego la de %s."
+msgstr "2. 起動時にディスクのパスワードが求められ、続いて %s のパスワードが求められます。"
+
+#: 7e
+msgid "Con Secure Boot, la primera vez saldrá una pantalla azul (MokManager):"
+msgstr "Secure Boot の場合、初回に青い画面(MokManager)が表示されます:"
+
+#: 7e
+msgid "«Verification failed» → Enter · «Press any key to perform MOK management» → pulsa una tecla YA (10 s)"
+msgstr "「Verification failed」→ Enter · 「Press any key to perform MOK management」→ すぐに何かキーを押す(10 秒)"
+
+#: 7e
+msgid "→ Enroll key from disk → la partición EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+msgstr "→ Enroll key from disk → EFI パーティション → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+
+#: 7e
+msgid "Si algún día quieres dejarlo como recién instalado: Super + Espacio → «Restablecer NaranjOS»."
+msgstr "インストール時の状態に戻したくなったら: Super + スペース →「NaranjOS をリセット」。"
+
+#: 7e
+msgid "Pulsa una tecla…"
+msgstr "何かキーを押してください…"
+
+#: 7e
+msgid "Restablecer NaranjOS"
+msgstr "NaranjOS をリセット"
+
+#: 7e
+msgid "Esto es para un NaranjOS instalado, no para la sesión en vivo."
+msgstr "これはインストール済みの NaranjOS 用です。ライブセッションでは使えません。"
+
+#: 7e
+msgid "Has arrancado una foto: arranca NaranjOS normal antes."
+msgstr "スナップショットを起動しています: 先に NaranjOS を通常どおり起動してください。"
+
+#: 7e
+msgid "Falta fotos (naranjos-fotos)"
+msgstr "fotos がありません(naranjos-fotos)"
+
+#: 7e
+msgid "No encuentro la foto «fábrica» (la hace el instalador al terminar). Sin ella no se puede restablecer."
+msgstr "「工場出荷時」スナップショットが見つかりません(インストーラーが最後に作成します)。これがないとリセットできません。"
+
+#: 7e
+msgid "restablecer"
+msgstr "リセット"
+
+#: 7e
+msgid "foto de fábrica:"
+msgstr "工場出荷時スナップショット:"
+
+#: 7e
+msgid "Restablecer el sistema"
+msgstr "システムをリセット"
+
+#: 7e
+msgid "NaranjOS como recién instalado."
+msgstr "インストール時の NaranjOS に戻します。"
+
+#: 7e
+msgid "Tus usuarios y archivos se quedan."
+msgstr "ユーザーとファイルは残ります。"
+
+#: 7e
+msgid "(programas instalados después, ajustes del sistema, Wi-Fi guardadas… vuelven a como estaban)"
+msgstr "(あとからインストールしたプログラム、システム設定、保存した WiFi… は元の状態に戻ります)"
+
+#: 7e
+msgid "Nuevo dueño"
+msgstr "新しい所有者"
+
+#: 7e
+msgid "se borra TODO lo tuyo"
+msgstr "あなたのものはすべて消去されます"
+
+#: 7e
+msgid "(usuarios, archivos, Wi-Fi, fotos del sistema)."
+msgstr "(ユーザー、ファイル、WiFi、システムスナップショット)。"
+
+#: 7e
+msgid "Para venderlo o regalarlo: al encender, la otra persona crea su usuario y su contraseña del disco."
+msgstr "売却や譲渡の場合: 電源を入れると、相手がユーザーとディスクのパスワードを作成します。"
+
+#: 7e
+msgid "Elige 1 o 2 (otra cosa para salir):"
+msgstr "1 か 2 を選んでください(それ以外で終了):"
+
+#: 7e
+msgid "Escribe SI para restablecer el sistema:"
+msgstr "システムをリセットするには SI と入力してください:"
+
+#: 7e
+msgid "No pude volver a la foto de fábrica"
+msgstr "工場出荷時スナップショットに戻せません"
+
+#: 7e
+msgid "Listo: al reiniciar, NaranjOS estará como recién instalado (tus archivos siguen ahí)."
+msgstr "完了: 再起動すると、NaranjOS はインストール時の状態になります(ファイルは残っています)。"
+
+#: 7e
+msgid "Se borrará TODO lo tuyo de este equipo"
+msgstr "あなたのものはすべてこのコンピューターから消去されます"
+
+#: 7e
+msgid "usuarios, archivos de /home, Wi-Fi, registros y fotos."
+msgstr "ユーザー、/home のファイル、WiFi、ログ、スナップショット。"
+
+#: 7e
+msgid "BORRAR TODO"
+msgstr "すべて消去"
+
+#: 7e
+msgid "Escribe %s para seguir:"
+msgstr "続行するには %s と入力してください:"
+
+#: 7e
+msgid "Ahora la contraseña del disco: primero la tuya de ahora; luego una temporal para el nuevo dueño"
+msgstr "次にディスクのパスワード: まず現在のもの、次に新しい所有者用の一時的なもの"
+
+#: 7e
+msgid "(dásela: la necesitará al encender y la cambiará por la suya)."
+msgstr "(相手に渡してください: 電源を入れるときに必要で、相手が自分のものに置き換えます)。"
+
+#: 7e
+msgid "No se cambió. ¿Otra vez? (s/n)"
+msgstr "変更されませんでした。もう一度? (s/n)"
+
+#: 7e
+msgid "Cancelado: no se ha borrado nada."
+msgstr "キャンセルしました: 何も消去していません。"
+
+#: 7e
+msgid "Contraseña temporal del disco puesta"
+msgstr "一時的なディスクのパスワードを設定しました"
+
+#: 7e
+msgid "Volviendo a la foto de fábrica…"
+msgstr "工場出荷時スナップショットに戻しています…"
+
+#: 7e
+msgid "No pude montar el Btrfs"
+msgstr "Btrfs をマウントできません"
+
+#: 7e
+msgid "No pude quitar los usuarios"
+msgstr "ユーザーを削除できません"
+
+#: 7e
+msgid "Sistema de fábrica, sin usuarios"
+msgstr "工場出荷時のシステム、ユーザーなし"
+
+#: 7e
+msgid "Borrando tus archivos, registros y fotos…"
+msgstr "ファイル、ログ、スナップショットを消去しています…"
+
+#: 7e
+msgid "Archivos, registros y fotos borrados (queda solo la de fábrica)"
+msgstr "ファイル、ログ、スナップショットを消去しました(工場出荷時のものだけが残ります)"
+
+#: 7e
+msgid "Listo."
+msgstr "完了。"
+
+#: 7e
+msgid "Apaga el equipo. Al encenderlo, el nuevo dueño:"
+msgstr "コンピューターをシャットダウンしてください。電源を入れると、新しい所有者は:"
+
+#: 7e
+msgid "1. escribe la contraseña temporal del disco que le des,"
+msgstr "1. あなたが渡した一時的なディスクのパスワードを入力し、"
+
+#: 7e
+msgid "2. y NaranjOS le da la bienvenida: teclado, hora, su usuario y su contraseña."
+msgstr "2. NaranjOS の歓迎画面で、キーボード、時刻、ユーザーとパスワードを設定します。"
+
+#: 7e
+msgid "¿Reiniciar ahora?"
+msgstr "今すぐ再起動しますか?"
+
+#: 7e
+msgid "¿Apagar ahora?"
+msgstr "今すぐシャットダウンしますか?"
+
+#: 7e
+msgid "Vale: se aplicará la próxima vez que enciendas el equipo."
+msgstr "了解しました: 次にコンピューターの電源を入れたときに適用されます。"
+
+#: 7e
+msgid "¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro preguntas y a estrenarlo."
+msgstr "NaranjOS へようこそ! このコンピューターは今からあなたのものです。4 つの質問に答えるだけで使い始められます。"
+
+#: 7e
+msgid "Otra (la escribo)"
+msgstr "その他(自分で入力します)"
+
+#: 7e
+msgid "Zona (p. ej. America/Caracas):"
+msgstr "ゾーン(例: America/Caracas):"
+
+#: 7e
+msgid "No la encuentro."
+msgstr "見つかりません。"
+
+#: 7e
+msgid "3 · Tu usuario"
+msgstr "3 · ユーザー"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no exista ya)."
+msgstr "小文字、数字、- と _ のみ、先頭は英字(まだ存在しないもの)。"
+
+#: 7e
+msgid "4 · Contraseña del disco"
+msgstr "4 · ディスクのパスワード"
+
+#: 7e
+msgid "El disco está cifrado. Pon tu propia contraseña: primero escribe la temporal que te dieron"
+msgstr "ディスクは暗号化されています。ご自身のパスワードを決めてください: まず渡された一時的なもの"
+
+#: 7e
+msgid "(la de al encender) y luego la tuya, dos veces."
+msgstr "(電源投入時のもの)を入力し、次にご自身のものを 2 回入力します。"
+
+#: 7e
+msgid "No se cambió: sigue valiendo la temporal (cámbiala luego con: sudo cryptsetup luksChangeKey %s)"
+msgstr "変更されませんでした: 一時的なものが引き続き有効です(あとで変更: sudo cryptsetup luksChangeKey %s)"
+
+#: 7e
+msgid "No se cambió. Otra vez."
+msgstr "変更されませんでした。もう一度。"
+
+#: 7e
+msgid "Contraseña del disco cambiada"
+msgstr "ディスクのパスワードを変更しました"
+
+#: 7e
+msgid "Preparando tu NaranjOS"
+msgstr "あなたの NaranjOS を準備しています"
+
+#: 7e
+msgid "No pude crear el usuario"
+msgstr "ユーザーを作成できません"
+
+#: 7e
+msgid "No pude rehacer el initramfs (el teclado del arranque sigue siendo el de antes)"
+msgstr "initramfs を作り直せません(起動時のキーボードは以前のままです)"
+
+#: 7e
+msgid "¡Listo, %s! Ahora entra con tu usuario: %s"
+msgstr "準備完了、%s さん! ご自身のユーザーでログインしてください: %s"
+
+#: 7e
+msgid "Instalando desde Flathub (gratis y sin cuenta)…"
+msgstr "Flathub からインストールしています(無料、アカウント不要)…"
+
+#: 7e
+msgid "gráficas"
+msgstr "グラフィックスカード"
+
+#: 7e
+msgid "virtual"
+msgstr "仮想"
+
+#: 7e
+msgid "controlador:"
+msgstr "ドライバー:"
+
+#: 7e
+msgid "Hay una NVIDIA sin su controlador: naranjos-graficos nvidia"
+msgstr "NVIDIA がありますがドライバーがありません: naranjos-graficos nvidia"
+
+#: 7e
+msgid "Este equipo no tiene gráfica NVIDIA."
+msgstr "このコンピューターには NVIDIA カードがありません。"
+
+#: 7e
+msgid "El controlador de NVIDIA ya está instalado."
+msgstr "NVIDIA ドライバーはすでにインストールされています。"
+
+#: 7e
+msgid "Se instalará el controlador de NVIDIA (unos 900 MB) desde el repositorio de NaranjOS."
+msgstr "NVIDIA ドライバーを NaranjOS のリポジトリからインストールします(約 900 MB)。"
+
+#: 7e
+msgid "No se pudo instalar (¿hay internet?)"
+msgstr "インストールできません(インターネットはありますか?)"
+
+#: 7e
+msgid "Listo: reinicia para usar la NVIDIA."
+msgstr "完了: NVIDIA を使うには再起動してください。"
+
+#: 7e
+msgid "Nombre:"
+msgstr "名前:"
+
+#: 7e
+msgid "Correo:"
+msgstr "メール:"
+
+#: 7e
+msgid "Tu nombre para git:"
+msgstr "git 用のお名前:"
+
+#: 7e
+msgid "Tu correo para git:"
+msgstr "git 用のメールアドレス:"
+
+#: 7e
+msgid "Listo. (Si no quieres que se vea tu correo de verdad, usa el «noreply» que te da GitHub o tu forja.)"
+msgstr "完了。(本当のメールアドレスを見せたくない場合は、GitHub やお使いのフォージが提供する「noreply」を使ってください。)"
+
+#: 7e
+msgid "Ventanas opacas"
+msgstr "不透明なウィンドウ"
+
+#: 7e
+msgid "Ventanas transparentes"
+msgstr "透明なウィンドウ"
+
+#: 7e
+msgid "Ventanas de cristal (desenfoque)"
+msgstr "ガラス(ぼかし)のウィンドウ"
+
+#: 7e
+msgid "Esquinas del tema"
+msgstr "テーマの角"
+
+#: 7e
+msgid "Esquinas rectas"
+msgstr "直角"
+
+#: 7e
+msgid "Esquinas redondas"
+msgstr "丸い角"
+
+#: 7e
+msgid "Con animaciones"
+msgstr "アニメーションあり"
+
+#: 7e
+msgid "Sin animaciones"
+msgstr "アニメーションなし"
+
+#: 7e
+msgid "Estilo"
+msgstr "スタイル"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "Flathub に接続できません: インターネットはありますか?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "インストールできません。詳細は %s"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "復元したシステムをマウントできません"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "/boot のカーネル、initramfs、起動設定をスナップショットに合わせて更新しました"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "スナップショットから /boot を作り直せません。詳細:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "起動してログインし、次を実行してください:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "休止状態"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "休止状態を準備しました"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "休止状態を削除しました"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "initramfs を作り直しました"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "ブートメニューを作り直しました"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "initramfs を作り直せません: sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "起動設定を作り直せません: sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "カーネルは休止状態に対応しています"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "このコンピューターではカーネルが休止状態を提供していません"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "このコンピューターではセキュアブートが休止状態(lockdown)をブロックしています"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s は Btrfs です"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s は Btrfs ではありません: ここでは準備できません"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s は Btrfs ではありません: Btrfs のインストールでのみ準備されます"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "休止状態ファイル: %s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "ファイルがメモリーより小さいです: メモリー使用量が多いと失敗する可能性があります"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "有効な休止状態ファイルがありません: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "起動設定は復帰に対応しています"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "起動設定に resume= がありません"
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "準備できていません: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "サイズは GB の数値で指定してください"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "空き容量が必要です: ファイルに %s GB、余裕として 2 GB の空き。現在は %s GB です"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "%s GB の休止状態ファイルを作成しています(数秒)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "休止状態ファイルを作成できません"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "休止状態ファイルを有効にできません"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "ファイルのディスク上の位置を計算できません"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "ファイルの UUID または位置を読み取れません"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "完了。テストするには: naranjos-hibernacion ahora  (電源を入れると元の状態に戻ります)。"
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "中国語(倉頡)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "中国語(注音)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "デスクトップ:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "モニターごとに別々、または共有のデスクトップ"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "航海する場所の風、うねり、潮汐"
+
+#: 7g
+msgid "Mar"
+msgstr "海"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "海: 風、波、潮汐"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "海: 場所を選ぶ"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "海: 1 ページのグラフ"
+
+#: 7g
+msgid "Lugar"
+msgstr "場所"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "場所の名前:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "緯度(例: 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "経度(例: -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "無効なデータです: 何も保存していません。"
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "保存しました: %s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "単位: %s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "次のように使います: naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "不明なコマンドです。次をお試しください: naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "BitLocker 付きの Windows"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "Windows のディスクが BitLocker で暗号化されています。NaranjOS はそれに触れません。"
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "コンピューターの起動設定を変更すると、Windows の初回起動時に回復キーを求められることがあります。"
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "続行する前に、そのキーを手元に用意してください:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "https://aka.ms/myrecoverykey(Microsoft アカウントで)か、保管してあるコピーにあります。"
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "キーを用意しました: 続行"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "キャンセル(何にも触れていません)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "登録されたモニターはまだありません: 複数のモニターで「別々」を有効にすると登録されます。"
+
+#: 7j
+msgid "conectado"
+msgstr "接続済み"
+
+#: 7j
+msgid "desenchufado"
+msgstr "取り外し済み"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "完了: モニターは接続した順番で再びデスクトップを分け合います。"
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "インストール所要時間: %s"

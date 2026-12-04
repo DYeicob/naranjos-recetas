@@ -1,0 +1,5174 @@
+# Português (Portugal) · NaranjOS
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NaranjOS 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/DYeicob/naranjos-recetas/issues\n"
+"PO-Revision-Date: 2026-12-04 20:00+0100\n"
+"Last-Translator: NaranjOS\n"
+"Language-Team: Português (Portugal)\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: adornos/naranjos-barras:12
+msgid "Falta el complemento hyprbars"
+msgstr "Falta o complemento hyprbars"
+
+#: adornos/naranjos-barras:14
+msgid "Barras de título"
+msgstr "Barras de título"
+
+#: adornos/naranjos-barras:14
+msgid "No se pudo cargar el complemento (¿se actualizó Hyprland? reinstala hyprland-plugins)"
+msgstr "Não foi possível carregar o complemento (o Hyprland foi atualizado? reinstale o hyprland-plugins)"
+
+#: adornos/naranjos-barras:17
+msgid "Barras de título en las ventanas flotantes"
+msgstr "Barras de título nas janelas flutuantes"
+
+#: adornos/naranjos-barras:18
+msgid "Sin barras de título"
+msgstr "Sem barras de título"
+
+#: adornos/naranjos-escritura:59 adornos/naranjos-escritura:62
+#: gajos/naranjos-velocidad:21
+msgid "Escritura"
+msgstr "Escrita"
+
+#: adornos/naranjos-escritura:59
+msgid "Actívala primero: naranjos-escritura activa"
+msgstr "Ative-a primeiro: naranjos-escritura activa"
+
+#: adornos/naranjos-escritura:61
+msgid "Mi teclado"
+msgstr "Meu teclado"
+
+#: adornos/naranjos-escritura:61
+msgid "Chino (pinyin)"
+msgstr "Chinês (pinyin)"
+
+#: adornos/naranjos-escritura:61
+msgid "Japonés (anthy)"
+msgstr "Japonês (anthy)"
+
+#: adornos/naranjos-escritura:61
+msgid "Coreano (hangul)"
+msgstr "Coreano (hangul)"
+
+#: adornos/naranjos-escritura:70
+msgid "Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión."
+msgstr "Escrita em chinês, japonês e coreano ativada (Ctrl + Espaço). Por completo, ao entrar novamente na sessão."
+
+#: adornos/naranjos-escritura:71
+msgid "Escritura CJK desactivada"
+msgstr "Escrita CJK desativada"
+
+#: adornos/naranjos-fondo-video:36 adornos/naranjos-fondo-video:94
+msgid "Fondo en movimiento"
+msgstr "Fundo animado"
+
+#: adornos/naranjos-fondo-video:36
+msgid "Preparando el vídeo del tema (unos segundos)…"
+msgstr "A preparar o vídeo do tema (alguns segundos)…"
+
+#: adornos/naranjos-fondo-video:71
+msgid "No encuentro el vídeo"
+msgstr "Não encontro o vídeo"
+
+#: adornos/naranjos-fondo-video:72
+msgid "No pude crear el vídeo del tema"
+msgstr "Não consegui criar o vídeo do tema"
+
+#: adornos/naranjos-fondo-video:73
+msgid "Fondo en movimiento activado"
+msgstr "Fundo animado ativado"
+
+#: adornos/naranjos-fondo-video:74
+msgid "Fondo normal"
+msgstr "Fundo normal"
+
+#: adornos/naranjos-fondo-video:87
+msgid "Animación al cambiar de tema: sí"
+msgstr "Animação ao trocar de tema: sim"
+
+#: adornos/naranjos-fondo-video:88
+msgid "Animación al cambiar de tema: no"
+msgstr "Animação ao trocar de tema: não"
+
+#: adornos/naranjos-fondo-video:94 adornos/naranjos-fondo-video:95
+msgid "no"
+msgstr "não"
+
+#: adornos/naranjos-fondo-video:95
+msgid "Animación al cambiar de tema"
+msgstr "Animação ao trocar de tema"
+
+#: adornos/naranjos-fondo-video:95
+msgid "sí"
+msgstr "sim"
+
+#: adornos/naranjos-sincroniza:14
+msgid "Syncthing activo. Su panel: naranjos-sincroniza (o el menú)"
+msgstr "Syncthing ativo. Seu painel: naranjos-sincroniza (ou o menu)"
+
+#: adornos/naranjos-sincroniza:15
+msgid "Para que los equipos de tu casa se vean directamente (más rápido):"
+msgstr "Para que os computadores da sua casa se vejam diretamente (mais rápido):"
+
+#: adornos/naranjos-sincroniza:16
+msgid "Syncthing parado"
+msgstr "Syncthing parado"
+
+#: adornos/naranjos-sincroniza:17
+msgid "Syncthing:"
+msgstr "Syncthing:"
+
+#: arranque/naranjos-arranque:38
+msgid "Arrancado en una foto: el arranque no se toca (los cambios se perderían). Para quedarte con ella: sudo fotos vuelve"
+msgstr "Iniciado num snapshot: a inicialização não é alterada (as mudanças seriam perdidas). Para ficar com ele: sudo fotos vuelve"
+
+#: arranque/naranjos-arranque:47 fotos/fotos:24 initramfs/naranjos-kernel:52
+#: initramfs/naranjos-kernel:76
+msgid "Hace falta root:"
+msgstr "É preciso ser root:"
+
+#: arranque/naranjos-arranque:57
+msgid "No encuentro la partición EFI"
+msgstr "Não encontro a partição EFI"
+
+#: arranque/naranjos-arranque:69
+msgid "No pude montar la partición EFI"
+msgstr "Não consegui montar a partição EFI"
+
+#: arranque/naranjos-arranque:98
+msgid "No sé identificar la partición de NaranjOS"
+msgstr "Não sei identificar a partição do NaranjOS"
+
+#: arranque/naranjos-arranque:131
+msgid "Fotos de NaranjOS (volver atras)"
+msgstr "Snapshots do NaranjOS (voltar atrás)"
+
+#: arranque/naranjos-arranque:135 fotos/fotos:115 fotos/fotos:184
+msgid "Foto"
+msgstr "Snapshot"
+
+#: arranque/naranjos-arranque:137
+msgid "Cargando la foto"
+msgstr "A carregar o snapshot"
+
+#: arranque/naranjos-arranque:182
+msgid "respaldo"
+msgstr "backup"
+
+#: arranque/naranjos-arranque:186
+msgid "Cargando NaranjOS..."
+msgstr "A carregar o NaranjOS..."
+
+#: arranque/naranjos-arranque:192
+msgid "modo texto"
+msgstr "modo texto"
+
+#: arranque/naranjos-arranque:220
+msgid "Ajustes del firmware (UEFI)"
+msgstr "Definições do firmware (UEFI)"
+
+#: arranque/naranjos-arranque:221 esc/naranjos-menu:144 esc/naranjos-sistema:5
+msgid "Reiniciar"
+msgstr "Reiniciar"
+
+#: arranque/naranjos-arranque:222 esc/naranjos-menu:145 esc/naranjos-noche:86
+#: esc/naranjos-sistema:5
+msgid "Apagar"
+msgstr "Desligar"
+
+#: arranque/naranjos-arranque:224 arranque/naranjos-arranque:365
+#: initramfs/naranjos-initramfs:284
+msgid "No hay ningún kernel en /boot"
+msgstr "Não há nenhum kernel em /boot"
+
+#: arranque/naranjos-arranque:225
+msgid "El menú generado tiene un error"
+msgstr "O menu gerado tnum erro"
+
+#: arranque/naranjos-arranque:231
+msgid "No hay /boot en"
+msgstr "Não há /boot em"
+
+#: arranque/naranjos-arranque:246
+msgid "Menú de arranque al día:"
+msgstr "Menu de inicialização atualizado:"
+
+#: arranque/naranjos-arranque:254
+msgid "GRUB no tiene el módulo"
+msgstr "O GRUB não tem o módulo"
+
+#: arranque/naranjos-arranque:271
+msgid "grub-mkimage falló"
+msgstr "grub-mkimage falhou"
+
+#: arranque/naranjos-arranque:272
+msgid "La imagen GRUB no lleva SBAT: el shim la rechazaría"
+msgstr "A imagem do GRUB não tem SBAT: o shim a rejeitaria"
+
+#: arranque/naranjos-arranque:273
+msgid "Falta la clave MOK en"
+msgstr "Falta a chave MOK em"
+
+#: arranque/naranjos-arranque:275
+msgid "No se pudo firmar GRUB"
+msgstr "Não foi possível assinar o GRUB"
+
+#: arranque/naranjos-arranque:276
+msgid "La firma de GRUB no se verifica"
+msgstr "A assinatura do GRUB não é verificada"
+
+#: arranque/naranjos-arranque:284
+msgid "Este equipo no ha arrancado en modo UEFI"
+msgstr "Este computador não iniciou em modo UEFI"
+
+#: arranque/naranjos-arranque:286
+msgid "Falta el shim:"
+msgstr "Falta o shim:"
+
+#: arranque/naranjos-arranque:294
+msgid "arranque propio"
+msgstr "inicialização própria"
+
+#: arranque/naranjos-arranque:295
+msgid "Partición EFI:"
+msgstr "Partição EFI:"
+
+#: arranque/naranjos-arranque:295
+msgid "solo se escribe en"
+msgstr "só se escreve em"
+
+#: arranque/naranjos-arranque:296
+msgid "Antes se guarda una copia de la EFI entera en"
+msgstr "Antes, é guardada uma cópia da EFI inteira em"
+
+#: arranque/naranjos-arranque:297 esc/naranjos-utiles:45 fotos/fotos:187
+#: peel/naranjos-peel:709
+msgid "Escribe SI para continuar:"
+msgstr "Escreva SI para continuar:"
+
+#: arranque/naranjos-arranque:298 esc/naranjos-complementos:47
+#: esc/naranjos-utiles:45 fotos/fotos:188 peel/naranjos-peel:710
+msgid "Cancelado."
+msgstr "Cancelado."
+
+#: arranque/naranjos-arranque:303
+msgid "No pude hacer la copia de la EFI"
+msgstr "Não consegui fazer a cópia da EFI"
+
+#: arranque/naranjos-arranque:304
+msgid "Copia de la EFI en"
+msgstr "Cópia da EFI em"
+
+#: arranque/naranjos-arranque:309
+msgid "No hay sitio en la partición EFI"
+msgstr "Não há espaço na partição EFI"
+
+#: arranque/naranjos-arranque:311
+msgid "Destino no permitido:"
+msgstr "Destino não permitido:"
+
+#: arranque/naranjos-arranque:320
+msgid "Lo copiado a la EFI no coincide"
+msgstr "O que foi copiado para a EFI não confere"
+
+#: arranque/naranjos-arranque:324
+msgid "Arranque de NaranjOS en"
+msgstr "Inicialização do NaranjOS em"
+
+#: arranque/naranjos-arranque:324 arranque/naranjos-arranque:351
+#: initramfs/naranjos-kernel:97
+msgid "firmado"
+msgstr "assinado"
+
+#: arranque/naranjos-arranque:324
+msgid "menú"
+msgstr "menu"
+
+#: arranque/naranjos-arranque:326
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
+msgstr "Próximo passo: criar a entrada no firmware e testá-la uma vez (a partir do Ubuntu, ou com efibootmgr)."
+
+#: arranque/naranjos-arranque:339
+msgid "arranque"
+msgstr "inicialização"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:107
+msgid "activo"
+msgstr "ativo"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:169
+msgid "apagado"
+msgstr "desativado"
+
+#: arranque/naranjos-arranque:342
+msgid "Modo BIOS (sin UEFI)"
+msgstr "Modo BIOS (sem UEFI)"
+
+#: arranque/naranjos-arranque:343
+msgid "Menú:"
+msgstr "Menu:"
+
+#: arranque/naranjos-arranque:343
+msgid "sin generar"
+msgstr "não gerado"
+
+#: arranque/naranjos-arranque:344
+msgid "Kernels:"
+msgstr "Kernels:"
+
+#: arranque/naranjos-arranque:345
+msgid "Raíz:"
+msgstr "Raiz:"
+
+#: arranque/naranjos-arranque:346 fotos/fotos:229
+msgid "Arrancado en la foto"
+msgstr "Iniciado no snapshot"
+
+#: arranque/naranjos-arranque:350 initramfs/naranjos-kernel:98
+msgid "firma sin comprobar"
+msgstr "assinatura não verificada"
+
+#: arranque/naranjos-arranque:351 initramfs/naranjos-kernel:97
+msgid "SIN firmar"
+msgstr "SEM assinatura"
+
+#: arranque/naranjos-arranque:353
+msgid "sin instalar"
+msgstr "não instalado"
+
+#: arranque/naranjos-arranque:355
+msgid "con sudo se ve también la partición EFI"
+msgstr "com sudo também se vê a partição EFI"
+
+#: arranque/naranjos-arranque:357
+msgid "Sin entrada NaranjOS en el firmware"
+msgstr "Sem entrada do NaranjOS no firmware"
+
+#: arranque/naranjos-arranque:362 gajos/naranjos-huella:20
+#: gajos/naranjos-huella:28 gajos/naranjos-ssh:23 red/naranjos-red:16
+msgid "Hace falta sudo:"
+msgstr "É preciso sudo:"
+
+#: arranque/naranjos-arranque:367
+msgid "ahora"
+msgstr "agora"
+
+#: arranque/naranjos-arranque:368
+msgid "Número del kernel por defecto:"
+msgstr "Número do kernel padrão:"
+
+#: arranque/naranjos-arranque:372
+msgid "No existe ese kernel:"
+msgstr "Esse kernel não existe:"
+
+#: arranque/naranjos-arranque:376
+msgid "Arrancará por defecto:"
+msgstr "Será iniciado por padrão:"
+
+#: arranque/naranjos-arranque.install:4
+msgid "NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):"
+msgstr "NaranjOS: para usar a inicialização própria (shim + GRUB assinados em EFI/naranjos):"
+
+#: ciber/naranjos-ciber:5
+msgid "kit de ciberseguridad"
+msgstr "kit de cibersegurança"
+
+#: ciber/naranjos-ciber:9
+msgid "descubrir equipos y puertos de una red"
+msgstr "descobrir computadores e portas de uma rede"
+
+#: ciber/naranjos-ciber:10
+msgid "capturar el tráfico de red en la terminal"
+msgstr "capturar o tráfego de rede no terminal"
+
+#: ciber/naranjos-ciber:11
+msgid "auditar contraseñas (John the Ripper)"
+msgstr "auditar palavras-passe (John the Ripper)"
+
+#: ciber/naranjos-ciber:12
+msgid "probar contraseñas contra servicios de red"
+msgstr "testar palavras-passe contra serviços de rede"
+
+#: ciber/naranjos-ciber:13
+msgid "auditar redes WiFi"
+msgstr "auditar redes WiFi"
+
+#: ciber/naranjos-ciber:14
+msgid "buscar rutas y subdominios web"
+msgstr "buscar rotas e subdomínios web"
+
+#: ciber/naranjos-ciber:15
+msgid "fuzzing web rápido"
+msgstr "fuzzing web rápido"
+
+#: ciber/naranjos-ciber:16
+msgid "detectar inyecciones SQL"
+msgstr "detectar injeções SQL"
+
+#: ciber/naranjos-ciber:18
+msgid "Wireshark (gráfico): naranjos-apps → Wireshark"
+msgstr "Wireshark (gráfico): naranjos-apps → Wireshark"
+
+#: ciber/naranjos-ciber:19
+msgid "Úsalo solo en sistemas tuyos o con autorización por escrito."
+msgstr "Use somente em sistemas seus ou com autorização por escrito."
+
+#: esc/naranjos:12
+msgid "el menú de NaranjOS"
+msgstr "o menu do NaranjOS"
+
+#: esc/naranjos:13
+msgid "tema, fondo, fuente, transparencia, esquinas, animaciones"
+msgstr "tema, fundo, fonte, transparência, cantos, animações"
+
+#: esc/naranjos:14
+msgid "temas de color (pon, modo, crea…)"
+msgstr "temas de cores (defina, modo, crie…)"
+
+#: esc/naranjos:15
+msgid "elegir fondo con vista previa"
+msgstr "escolher fundo com pré-visualização"
+
+#: esc/naranjos:16
+msgid "cambiar la fuente"
+msgstr "trocar a fonte"
+
+#: esc/naranjos:17
+msgid "pantallas, escala, texto, barra, duplicar"
+msgstr "ecrãs, escala, texto, barra, espelhar"
+
+#: esc/naranjos:18
+msgid "mosaico, desplazable o escritorio flotante"
+msgstr "em mosaico, rolável ou ambiente de trabalho flutuante"
+
+#: esc/naranjos:19
+msgid "el dock y las ventanas minimizadas"
+msgstr "o dock e as janelas minimizadas"
+
+#: esc/naranjos:20
+msgid "barras de título en las ventanas flotantes"
+msgstr "barras de título nas janelas flutuantes"
+
+#: esc/naranjos:21
+msgid "fondo en movimiento y animación al cambiar de tema"
+msgstr "fundo animado e animação ao trocar de tema"
+
+#: esc/naranjos:22
+msgid "escribir en chino, japonés y coreano"
+msgstr "escrever em chinês, japonês e coreano"
+
+#: esc/naranjos:23
+msgid "sincronizar carpetas entre tus equipos (Syncthing)"
+msgstr "sincronizar pastas entre seus computadores (Syncthing)"
+
+#: esc/naranjos:24
+msgid "contraseñas (KeePassXC)"
+msgstr "palavras-passe (KeePassXC)"
+
+#: esc/naranjos:25
+msgid "WiFi, ping, velocidad, DNS, compartir por QR"
+msgstr "WiFi, ping, velocidade, DNS, partilhar por QR"
+
+#: esc/naranjos:26
+msgid "dispositivos Bluetooth"
+msgstr "dispositivos Bluetooth"
+
+#: esc/naranjos:27
+msgid "salidas y entradas de sonido"
+msgstr "saídas e entradas de som"
+
+#: esc/naranjos:28
+msgid "perfil de energía con cargador y con batería"
+msgstr "perfil de energia com carregador e com bateria"
+
+#: esc/naranjos:29
+msgid "historial, no molestar, acciones"
+msgstr "histórico, não perturbe, ações"
+
+#: esc/naranjos:30
+msgid "capturas, grabaciones y texto de la pantalla"
+msgstr "capturas, gravações e texto do ecrã"
+
+#: esc/naranjos:31
+msgid "grabar la cámara o ponerla encima de una grabación"
+msgstr "gravar a câmara ou colocá-la sobre uma gravação"
+
+#: esc/naranjos:32
+msgid "leer un QR de la pantalla o compartir la WiFi"
+msgstr "ler um QR do ecrã ou partilhar o WiFi"
+
+#: esc/naranjos:33
+msgid "recortar un vídeo"
+msgstr "cortar um vídeo"
+
+#: esc/naranjos:34
+msgid "presentaciones desde un Markdown"
+msgstr "apresentações a partir de um Markdown"
+
+#: esc/naranjos:35
+msgid "dictar texto"
+msgstr "ditar texto"
+
+#: esc/naranjos:36 esc/naranjos-recuerda:57
+msgid "recordatorios"
+msgstr "lembretes"
+
+#: esc/naranjos:37
+msgid "reloj mundial"
+msgstr "relógio mundial"
+
+#: esc/naranjos:38
+msgid "el tiempo"
+msgstr "o clima"
+
+#: esc/naranjos:39
+msgid "aplicaciones recomendadas y juegos"
+msgstr "aplicações recomendados e jogos"
+
+#: esc/naranjos:40
+msgid "webs como aplicaciones"
+msgstr "sites como aplicações"
+
+#: esc/naranjos:41
+msgid "asistente de IA local (opcional, sin cuentas)"
+msgstr "assistente de IA local (opcional, sem contas)"
+
+#: esc/naranjos:42
+msgid "abrir programas de otro equipo por SSH"
+msgstr "abrir programas de outro computador por SSH"
+
+#: esc/naranjos:43
+msgid "servidor SSH y agente de claves"
+msgstr "servidor SSH e agente de chaves"
+
+#: esc/naranjos:44
+msgid "complementos (git)"
+msgstr "complementos (git)"
+
+#: esc/naranjos:45
+msgid "guardar y recuperar el tamaño de las ventanas"
+msgstr "guardar e recuperar o tamanho das janelas"
+
+#: esc/naranjos:46
+msgid "test de velocidad de la red o del disco"
+msgstr "teste de velocidade da rede ou do disco"
+
+#: esc/naranjos:47
+msgid "qué ocupa el disco"
+msgstr "o que ocupa o disco"
+
+#: esc/naranjos:48
+msgid "fotos del sistema para volver atrás"
+msgstr "snapshots do sistema para voltar atrás"
+
+#: esc/naranjos:49
+msgid "cortafuegos, AppArmor, antivirus, VPN, USB"
+msgstr "firewall, AppArmor, antivírus, VPN, USB"
+
+#: esc/naranjos:50
+msgid "huella dactilar (si hay lector)"
+msgstr "impressão digital (se houver leitor)"
+
+#: esc/naranjos:51
+msgid "kernel que arranca por defecto"
+msgstr "kernel que inicia por padrão"
+
+#: esc/naranjos:52
+msgid "traer lo último de NaranjOS"
+msgstr "trazer as novidades do NaranjOS"
+
+#: esc/naranjos:53
+msgid "los atajos de teclado"
+msgstr "os atalhos de teclado"
+
+#: esc/naranjos:54
+msgid "el manual"
+msgstr "o manual"
+
+#: esc/naranjos:55
+msgid "versión de NaranjOS y del sistema"
+msgstr "versão do NaranjOS e do sistema"
+
+#: esc/naranjos:59
+msgid "la orden única"
+msgstr "o comando único"
+
+#: esc/naranjos:62
+msgid "Con <Tab> se completan las órdenes y sus opciones."
+msgstr "Com <Tab> completam-se os comandos e suas opções."
+
+#: esc/naranjos:77
+msgid "Queda poco espacio en el disco:"
+msgstr "Resta pouco espaço no disco:"
+
+#: esc/naranjos:78
+msgid "Libera espacio antes de actualizar (naranjos disco)."
+msgstr "Libere espaço antes de atualizar (naranjos disco)."
+
+#: esc/naranjos:81
+msgid "No encuentro ~/naranjos-recetas"
+msgstr "Não encontro ~/naranjos-recetas"
+
+#: esc/naranjos:85
+msgid "Recetas al día."
+msgstr "Receitas atualizadas."
+
+#: esc/naranjos:86
+msgid "Para instalar lo último:"
+msgstr "Para instalar as novidades:"
+
+#: esc/naranjos:103
+msgid "No conozco la orden"
+msgstr "Não conheço o comando"
+
+#: esc/naranjos-actualizaciones:14
+msgid "Hay novedades de NaranjOS: clic para traerlas"
+msgstr "Há novidades do NaranjOS: clique para trazê-las"
+
+#: esc/naranjos-anchos:19
+msgid "Tamaños guardados"
+msgstr "Tamanhos guardados"
+
+#: esc/naranjos-anchos:19
+msgid "ventanas flotantes"
+msgstr "janelas flutuantes"
+
+#: esc/naranjos-apariencia:13 esc/naranjos-apariencia:80
+msgid "Apariencia"
+msgstr "Aparência"
+
+#: esc/naranjos-apariencia:57 esc/naranjos-menu:46 esc/naranjos-menu:47
+#: temas/naranjos-tema:169 temas/naranjos-tema:244
+msgid "Tema"
+msgstr "Tema"
+
+#: esc/naranjos-apariencia:65
+msgid "No encuentro fondos"
+msgstr "Não encontro planos de fundo"
+
+#: esc/naranjos-apariencia:66
+msgid "Fondo"
+msgstr "Fundo"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:82
+msgid "Tema (con vista previa)"
+msgstr "Tema (com pré-visualização)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:83
+msgid "Fondo (con vista previa)"
+msgstr "Fundo (com pré-visualização)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:84 esc/naranjos-menu:49
+msgid "Modo claro / oscuro"
+msgstr "Modo claro / escuro"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:85
+#: esc/naranjos-pantalla:98
+msgid "Fuente"
+msgstr "Fonte"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Tamaño del texto y pantallas"
+msgstr "Tamanho do texto e ecrãs"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Barra: posición y transparencia"
+msgstr "Barra: posição e transparência"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:87
+msgid "Ventanas: opacas"
+msgstr "Janelas: opacas"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:88
+msgid "Ventanas: transparentes"
+msgstr "Janelas: transparentes"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:89
+msgid "Ventanas: cristal"
+msgstr "Janelas: vidro"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:90
+msgid "Esquinas: las del tema"
+msgstr "Cantos: os do tema"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:91
+msgid "Esquinas: rectas"
+msgstr "Cantos: retos"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:92
+msgid "Esquinas: redondas"
+msgstr "Cantos: arredondados"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:93
+msgid "Animaciones: sí"
+msgstr "Animações: sim"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:94
+msgid "Animaciones: no"
+msgstr "Animações: não"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:95 esc/naranjos-menu:53
+msgid "Dock: mostrar / ocultar"
+msgstr "Dock: mostrar / ocultar"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:96 esc/naranjos-menu:54
+msgid "Dock: fijar una app"
+msgstr "Dock: fixar um aplicação"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:97 esc/naranjos-menu:55
+msgid "Dock: quitar una app"
+msgstr "Dock: remover um aplicação"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:98 esc/naranjos-menu:56
+msgid "Barras de título: sí / no"
+msgstr "Barras de título: sim / não"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:99 esc/naranjos-menu:57
+msgid "Fondo en movimiento: sí / no"
+msgstr "Fundo animado: sim / não"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:100 esc/naranjos-menu:58
+msgid "Animación al cambiar de tema: sí / no"
+msgstr "Animação ao trocar de tema: sim / não"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:101 esc/naranjos-menu:62
+msgid "Modo escritorio (flotante + dock)"
+msgstr "Modo ambiente de trabalho (flutuante + dock)"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:102 esc/naranjos-menu:63
+msgid "Modo mosaico"
+msgstr "Modo em mosaico"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:103
+msgid "Pantalla de bloqueo"
+msgstr "Ecrã de bloqueio"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:104 esc/naranjos-menu:51
+msgid "Crear mi tema…"
+msgstr "Criar meu tema…"
+
+#: esc/naranjos-apps:9
+msgid "notas en Markdown"
+msgstr "notas em Markdown"
+
+#: esc/naranjos-apps:10
+msgid "documentos, hojas de cálculo y presentaciones"
+msgstr "documentos, folhas de cálculo e apresentações"
+
+#: esc/naranjos-apps:11
+msgid "documentos compatibles con Microsoft Office"
+msgstr "documentos compatíveis com o Microsoft Office"
+
+#: esc/naranjos-apps:12
+msgid "rellenar y firmar PDF"
+msgstr "preencher e assinar PDF"
+
+#: esc/naranjos-apps:13
+msgid "editor de vídeo"
+msgstr "editor de vídeo"
+
+#: esc/naranjos-apps:14
+msgid "grabar y emitir en directo"
+msgstr "gravar e transmitir ao vivo"
+
+#: esc/naranjos-apps:15
+msgid "retocar fotos"
+msgstr "retocar fotos"
+
+#: esc/naranjos-apps:16
+msgid "dibujo vectorial"
+msgstr "desenho vetorial"
+
+#: esc/naranjos-apps:17
+msgid "pintura digital"
+msgstr "pintura digital"
+
+#: esc/naranjos-apps:18
+msgid "reproductor de vídeo"
+msgstr "reprodutor de vídeo"
+
+#: esc/naranjos-apps:19
+msgid "reproductor de vídeo ligero"
+msgstr "reprodutor de vídeo leve"
+
+#: esc/naranjos-apps:20
+msgid "Calculadora"
+msgstr "Calculadora"
+
+#: esc/naranjos-apps:20
+msgid "calculadora"
+msgstr "calculadora"
+
+#: esc/naranjos-apps:21
+msgid "pasar ficheros al móvil sin cables"
+msgstr "passar ficheiros para o telemóvel sem cabos"
+
+#: esc/naranjos-apps:22
+msgid "mensajería cifrada"
+msgstr "mensagens criptografadas"
+
+#: esc/naranjos-apps:23
+msgid "contraseñas: una base cifrada en tu disco, sin cuentas"
+msgstr "palavras-passe: um banco criptografado no seu disco, sem contas"
+
+#: esc/naranjos-apps:24
+msgid "escribir en Markdown sin distracciones"
+msgstr "escrever em Markdown sem distrações"
+
+#: esc/naranjos-apps:25
+msgid "Uso del disco"
+msgstr "Uso do disco"
+
+#: esc/naranjos-apps:25
+msgid "mapa de qué ocupa el disco"
+msgstr "mapa do que ocupa o disco"
+
+#: esc/naranjos-apps:26 esc/naranjos-camara:18 esc/naranjos-camara:20
+#: esc/naranjos-camara:21 esc/naranjos-camara:26 esc/naranjos-camara:33
+msgid "Cámara"
+msgstr "Câmara"
+
+#: esc/naranjos-apps:26
+msgid "fotos y vídeos con la cámara"
+msgstr "fotos e vídeos com a câmara"
+
+#: esc/naranjos-apps:27
+msgid "escritorio remoto (RDP, VNC, SSH)"
+msgstr "ambiente de trabalho remoto (RDP, VNC, SSH)"
+
+#: esc/naranjos-apps:28
+msgid "jugar en streaming desde otro PC (Sunshine)"
+msgstr "jogar por streaming a partir de outro PC (Sunshine)"
+
+#: esc/naranjos-apps:29
+msgid "consolas clásicas"
+msgstr "consoles clássicos"
+
+#: esc/naranjos-apps:30
+msgid "juegos de Battle.net y otros"
+msgstr "jogos da Battle.net e outros"
+
+#: esc/naranjos-apps:31
+msgid "juegos de Epic y GOG"
+msgstr "jogos da Epic e GOG"
+
+#: esc/naranjos-apps:32
+msgid "mensajería"
+msgstr "mensagens"
+
+#: esc/naranjos-apps:33
+msgid "chat y voz"
+msgstr "chat e voz"
+
+#: esc/naranjos-apps:34
+msgid "música"
+msgstr "música"
+
+#: esc/naranjos-apps:35
+msgid "juegos"
+msgstr "jogos"
+
+#: esc/naranjos-apps:36
+msgid "máquinas virtuales (también Windows)"
+msgstr "máquinas virtuais (também Windows)"
+
+#: esc/naranjos-apps:37
+msgid "editor de código"
+msgstr "editor de código"
+
+#: esc/naranjos-apps:38
+msgid "editor de código libre"
+msgstr "editor de código livre"
+
+#: esc/naranjos-apps:39
+msgid "analizar el tráfico de red"
+msgstr "analisar o tráfego de rede"
+
+#: esc/naranjos-apps:40
+msgid "navegador (lo usan las web apps)"
+msgstr "navegador (usado pelos web apps)"
+
+#: esc/naranjos-apps:54 esc/naranjos-menu:115
+msgid "Apps recomendadas"
+msgstr "Aplicações recomendados"
+
+#: esc/naranjos-apps:58 esc/naranjos-apps:60 esc/naranjos-menu:14
+#: esc/naranjos-qr:19 esc/naranjos-red-panel:8 esc/naranjos-tui:8
+#: esc/naranjos-tui:9 esc/naranjos-tui:10 idiomas/naranjos-idioma:124
+#: idiomas/naranjos-idioma:132
+msgid "Pulsa una tecla para cerrar…"
+msgstr "Prima uma tecla para fechar…"
+
+#: esc/naranjos-apps:60
+msgid "Instalada:"
+msgstr "Instalado:"
+
+#: esc/naranjos-atajos:5
+msgid "Atajos"
+msgstr "Atalhos"
+
+#: esc/naranjos-ayuda:5 esc/naranjos-menu:138
+msgid "Manual de NaranjOS"
+msgstr "Manual do NaranjOS"
+
+#: esc/naranjos-camara:18
+msgid "Grabación guardada en"
+msgstr "Gravação guardada em"
+
+#: esc/naranjos-camara:21
+msgid "camara"
+msgstr "camara"
+
+#: esc/naranjos-camara:26
+msgid "Grabando… (Super + Ctrl + M para parar)"
+msgstr "A gravar… (Super + Ctrl + M para parar)"
+
+#: esc/naranjos-camara:33
+msgid "Para la ventanita de la cámara instala «Cámara» desde las apps recomendadas (Super + Mayús + A)."
+msgstr "Para a janelinha da câmara, instale «Câmara» nos aplicações recomendados (Super + Shift + A)."
+
+#: esc/naranjos-captura:15 esc/naranjos-carpetas:11
+msgid "Imágenes"
+msgstr "Imagens"
+
+#: esc/naranjos-captura:16 esc/naranjos-menu:153
+msgid "Capturas"
+msgstr "Capturas"
+
+#: esc/naranjos-captura:17
+msgid "captura"
+msgstr "captura"
+
+#: esc/naranjos-captura:23
+msgid "Abrir"
+msgstr "Abrir"
+
+#: esc/naranjos-captura:23
+msgid "Editar"
+msgstr "Editar"
+
+#: esc/naranjos-captura:23
+msgid "Captura guardada"
+msgstr "Captura guardada"
+
+#: esc/naranjos-captura:24
+msgid "también está en el portapapeles"
+msgstr "também está na área de transferência"
+
+#: esc/naranjos-captura:33
+msgid "Grabación guardada"
+msgstr "Gravação guardada"
+
+#: esc/naranjos-captura:36
+msgid "Falta wf-recorder"
+msgstr "Falta o wf-recorder"
+
+#: esc/naranjos-captura:37 esc/naranjos-carpetas:12
+msgid "Vídeos"
+msgstr "Vídeos"
+
+#: esc/naranjos-captura:38
+msgid "Grabaciones"
+msgstr "Gravações"
+
+#: esc/naranjos-captura:39
+msgid "grabacion"
+msgstr "grabacion"
+
+#: esc/naranjos-captura:44
+msgid "Grabando la pantalla"
+msgstr "A gravar o ecrã"
+
+#: esc/naranjos-captura:44
+msgid "Para parar: la misma tecla otra vez (o el punto rojo de la barra)"
+msgstr "Para parar: a mesma tecla outra vez (ou o ponto vermelho da barra)"
+
+#: esc/naranjos-captura:51
+msgid "Falta tesseract"
+msgstr "Falta o tesseract"
+
+#: esc/naranjos-captura:58
+msgid "Texto copiado"
+msgstr "Texto copiado"
+
+#: esc/naranjos-captura:60
+msgid "No he encontrado texto en esa zona"
+msgstr "Não encontrei texto nessa área"
+
+#: esc/naranjos-captura:66
+msgid "Grabando la pantalla: clic para parar"
+msgstr "A gravar o ecrã: clique para parar"
+
+#: esc/naranjos-captura:75 esc/naranjos-disposicion:19 esc/naranjos-noche:111
+#: esc/naranjos-pantalla:76 esc/naranjos-portapapeles:54
+#: esc/naranjos-recuerda:87 esc/naranjos-tui:12 esc/naranjos-utiles:18
+#: esc/naranjos-utiles:25 esc/naranjos-utiles:30 esc/naranjos-utiles:34
+#: esc/naranjos-utiles:50 esc/naranjos-utiles:55 esc/naranjos-webapp:22
+#: idiomas/naranjos-idioma:100 peel/naranjos-peel:185 peel/naranjos-peel:194
+#: peel/naranjos-peel:234 peel/naranjos-peel:276 peel/naranjos-peel:325
+#: peel/naranjos-peel:499 peel/naranjos-peel:519 peel/naranjos-peel:544
+#: peel/naranjos-peel:676 peel/naranjos-peel:692 peel/naranjos-peel:728
+#: peel/naranjos-peel:869 peel/naranjos-peel:912 peel/naranjos-peel:933
+#: peel/naranjos-peel:962 peel/naranjos-peel:1016 peel/naranjos-peel:1042
+#: peel/naranjos-peel:1082 red/naranjos-red:77 temas/naranjos-tema:214 zumo:24
+msgid "Uso:"
+msgstr "Uso:"
+
+#: esc/naranjos-carpetas:11
+msgid "Descargas"
+msgstr "Downloads"
+
+#: esc/naranjos-carpetas:11
+msgid "Documentos"
+msgstr "Documentos"
+
+#: esc/naranjos-carpetas:12
+msgid "Música"
+msgstr "Música"
+
+#: esc/naranjos-complementos:30
+msgid "complementos"
+msgstr "complementos"
+
+#: esc/naranjos-complementos:35
+msgid "Ninguno. Añade uno con: naranjos-complementos instala <url-git>"
+msgstr "Nenhum. Adicione um com: naranjos-complementos instala <url-git>"
+
+#: esc/naranjos-complementos:40
+msgid "Dime la dirección git del complemento"
+msgstr "Indique o endereço git do complemento"
+
+#: esc/naranjos-complementos:42
+msgid "Ya tienes «%s»"
+msgstr "Já tem «%s»"
+
+#: esc/naranjos-complementos:43
+msgid "No pude bajarlo"
+msgstr "Não consegui baixá-lo"
+
+#: esc/naranjos-complementos:44
+msgid "Esto es lo que trae (revísalo: se ejecutará con tu usuario):"
+msgstr "Isto é o que ele traz (confira: será executado com o seu utilizador):"
+
+#: esc/naranjos-complementos:46
+msgid "Escribe SI para activarlo:"
+msgstr "Escreva SI para ativá-lo:"
+
+#: esc/naranjos-complementos:49
+msgid "Complemento activo:"
+msgstr "Complemento ativo:"
+
+#: esc/naranjos-complementos:53
+msgid "No tienes ese complemento"
+msgstr "Não tem esse complemento"
+
+#: esc/naranjos-complementos:55
+msgid "Complemento quitado:"
+msgstr "Complemento removido:"
+
+#: esc/naranjos-contrasenas:7
+msgid "Instalando KeePassXC (Flathub)…"
+msgstr "A instalar o KeePassXC (Flathub)…"
+
+#: esc/naranjos-contrasenas:10
+msgid "No pude instalarlo: mira naranjos-apps"
+msgstr "Não consegui instalá-lo: veja naranjos-apps"
+
+#: esc/naranjos-cuelgues:21
+msgid "Ver por qué"
+msgstr "Ver porquê"
+
+#: esc/naranjos-cuelgues:21
+msgid "No avisar más de este"
+msgstr "Não avisar mais sobre este"
+
+#: esc/naranjos-cuelgues:22
+msgid "Se ha cerrado de golpe"
+msgstr "Fechou de repente"
+
+#: esc/naranjos-cuelgues:22
+msgid "El programa ha fallado. NaranjOS ha guardado el informe."
+msgstr "O programa falhou. O NaranjOS guardou o relatório."
+
+#: esc/naranjos-despierto:11
+msgid "Despierto: no se bloquea ni se apaga la pantalla (clic para volver a lo normal)"
+msgstr "Acordado: o ecrã não bloqueia nem apaga (clique para voltar ao normal)"
+
+#: esc/naranjos-despierto:15
+msgid "Inactividad normal"
+msgstr "Inatividade normal"
+
+#: esc/naranjos-despierto:15
+msgid "Se vuelve a bloquear y apagar la pantalla cuando no lo uses"
+msgstr "O ecrã volta a bloquear e a apagar quando não o usar"
+
+#: esc/naranjos-despierto:17
+msgid "Mantener despierto"
+msgstr "Manter acordado"
+
+#: esc/naranjos-despierto:17
+msgid "Ni bloqueo ni pantalla apagada hasta que lo vuelvas a pulsar"
+msgstr "Nem bloqueio nem ecrã apagado até voltar a premir"
+
+#: esc/naranjos-dictado:14
+msgid "Escuchando: pulsa Super + Ctrl + D para terminar"
+msgstr "A ouvir: prima Super + Ctrl + D para terminar"
+
+#: esc/naranjos-dictado:21
+msgid "No se ha grabado nada"
+msgstr "Nada foi gravado"
+
+#: esc/naranjos-dictado:22
+msgid "Pasando la voz a texto…"
+msgstr "A transformar a voz em texto…"
+
+#: esc/naranjos-dictado:26
+msgid "No he entendido nada"
+msgstr "Não entendi nada"
+
+#: esc/naranjos-dictado:32
+msgid "Falta el dictado (whisper.cpp)"
+msgstr "Falta o ditado (whisper.cpp)"
+
+#: esc/naranjos-dictado:37
+msgid "Te escucho…"
+msgstr "Estou ouvindo…"
+
+#: esc/naranjos-dictado:37
+msgid "Habla y pulsa Super + Ctrl + D otra vez para terminar"
+msgstr "Fale e prima Super + Ctrl + D de novo para terminar"
+
+#: esc/naranjos-disposicion:9
+msgid "Mosaico"
+msgstr "Em mosaico"
+
+#: esc/naranjos-disposicion:9
+msgid "Desplazable"
+msgstr "Rolável"
+
+#: esc/naranjos-disposicion:9
+msgid "Flotante"
+msgstr "Flutuante"
+
+#: esc/naranjos-disposicion:11
+msgid "Disposición"
+msgstr "Disposição"
+
+#: esc/naranjos-disposicion:16 esc/naranjos-disposicion:18
+msgid "Modo escritorio"
+msgstr "Modo ambiente de trabalho"
+
+#: esc/naranjos-disposicion:16
+msgid "Ventanas flotantes y dock. Para volver: naranjos disposicion escritorio apaga"
+msgstr "Janelas flutuantes e dock. Para voltar: naranjos disposicion escritorio apaga"
+
+#: esc/naranjos-disposicion:18
+msgid "Desactivado: vuelve el mosaico"
+msgstr "Desativado: volta o em mosaico"
+
+#: esc/naranjos-dock:32
+msgid "Menú de NaranjOS"
+msgstr "Menu do NaranjOS"
+
+#: esc/naranjos-dock:32
+msgid "Clic: abrir · clic derecho: quitar del dock"
+msgstr "Clique: abrir · clique direito: remover do dock"
+
+#: esc/naranjos-dock:121
+msgid "Dock"
+msgstr "Dock"
+
+#: esc/naranjos-dock:121
+msgid "No encuentro la app"
+msgstr "Não encontro o aplicação"
+
+#: esc/naranjos-dock:151
+msgid "Fijar en el dock"
+msgstr "Fixar no dock"
+
+#: esc/naranjos-dock:161
+msgid "Quitar del dock"
+msgstr "Remover do dock"
+
+#: esc/naranjos-dock:175 esc/naranjos-dock:176
+msgid "Minimizadas"
+msgstr "Minimizadas"
+
+#: esc/naranjos-dock:176
+msgid "No hay ventanas minimizadas"
+msgstr "Não há janelas minimizadas"
+
+#: esc/naranjos-emoji:8
+msgid "Faltan los datos de emojis"
+msgstr "Faltam os dados de emojis"
+
+#: esc/naranjos-emoji:15
+msgid "Emoji"
+msgstr "Emoji"
+
+#: esc/naranjos-escritorio.install:4
+msgid "NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión"
+msgstr "NaranjOS: ambiente de trabalho instalado. Cada utilizador recebe a sua configuração ao iniciar sessão"
+
+#: esc/naranjos-escritorio.install:5
+msgid "(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda"
+msgstr "(ou agora mesmo com: naranjos-config-usuario). Manual: naranjos-ayuda"
+
+#: esc/naranjos-escritorio.install:19
+msgid "NaranjOS: escritorio de %s recargado"
+msgstr "NaranjOS: ambiente de trabalho de %s recarregado"
+
+#: esc/naranjos-escritorio.install:21
+msgid "NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R"
+msgstr "NaranjOS: não consegui recarregar o ambiente de trabalho de %s; faça-o com Super + Shift + R"
+
+#: esc/naranjos-ia:18
+msgid "Ya está instalado"
+msgstr "Já está instalado"
+
+#: esc/naranjos-ia:19
+msgid "Se descargará Ollama (unos 1-2 GB, con soporte para tu gráfica NVIDIA) en:"
+msgstr "Será descarregado o Ollama (cerca de 1-2 GB, com suporte à sua placa de vídeo NVIDIA) em:"
+
+#: esc/naranjos-ia:20 esc/naranjos-ia:47
+msgid "Escribe SI para seguir:"
+msgstr "Escreva SI para continuar:"
+
+#: esc/naranjos-ia:24 esc/naranjos-ia:51
+msgid "La descarga no coincide con su suma: no se instala"
+msgstr "O download não confere com a soma de verificação: não será instalado"
+
+#: esc/naranjos-ia:29 esc/naranjos-ia:49 esc/naranjos-ia:53
+msgid "No pude descargarlo"
+msgstr "Não consegui descarregar"
+
+#: esc/naranjos-ia:33
+msgid "Instalado. Ahora baja un modelo:"
+msgstr "Instalado. Agora descarregue um modelo:"
+
+#: esc/naranjos-ia:36 esc/naranjos-ia:81
+msgid "Primero: naranjos-ia instala"
+msgstr "Primeiro: naranjos-ia instala"
+
+#: esc/naranjos-ia:38
+msgid "equilibrado (8 GB de gráfica)"
+msgstr "equilibrado (8 GB de placa de vídeo)"
+
+#: esc/naranjos-ia:38
+msgid "rápido y ligero"
+msgstr "rápido e leve"
+
+#: esc/naranjos-ia:38
+msgid "bueno con imágenes"
+msgstr "bom com imagens"
+
+#: esc/naranjos-ia:38
+msgid "programar"
+msgstr "programar"
+
+#: esc/naranjos-ia:38
+msgid "Modelo"
+msgstr "Modelo"
+
+#: esc/naranjos-ia:44
+msgid "Primero: naranjos-ia instala (y un modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+msgstr "Primeiro: naranjos-ia instala (e um modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+
+#: esc/naranjos-ia:46
+msgid "Se descargará opencode"
+msgstr "Será descarregado o opencode"
+
+#: esc/naranjos-ia:46
+msgid "en:"
+msgstr "em:"
+
+#: esc/naranjos-ia:70
+msgid "Listo. En la carpeta de tu proyecto:"
+msgstr "Pronto. Na pasta do seu projeto:"
+
+#: esc/naranjos-ia:71
+msgid "opencode quitado (tu configuración sigue en ~/.config/opencode)"
+msgstr "opencode removido (sua configuração continua em ~/.config/opencode)"
+
+#: esc/naranjos-ia:72
+msgid "Primero: naranjos-ia agente instala"
+msgstr "Primeiro: naranjos-ia agente instala"
+
+#: esc/naranjos-ia:82
+msgid "Baja antes un modelo: naranjos-ia modelo"
+msgstr "Descarregue antes um modelo: naranjos-ia modelo"
+
+#: esc/naranjos-ia:85
+msgid "IA local instalada"
+msgstr "IA local instalada"
+
+#: esc/naranjos-ia:86
+msgid "No está instalada (es opcional): naranjos-ia instala"
+msgstr "Não está instalada (é opcional): naranjos-ia instala"
+
+#: esc/naranjos-ia:88
+msgid "Se borrarán Ollama y tus modelos. Escribe SI:"
+msgstr "O Ollama e seus modelos serão apagados. Escreva SI:"
+
+#: esc/naranjos-ia:90
+msgid "IA local quitada"
+msgstr "IA local removida"
+
+#: esc/naranjos-inicio:24
+msgid "Dime el usuario:"
+msgstr "Indique o utilizador:"
+
+#: esc/naranjos-inicio:25
+msgid "No encuentro"
+msgstr "Não encontro"
+
+#: esc/naranjos-inicio:28 esc/naranjos-inicio:33
+msgid "Inicio bonito para"
+msgstr "Ecrã de login bonita para"
+
+#: esc/naranjos-inicio:31 esc/naranjos-inicio:34
+msgid "Inicio clásico (elegir usuario en texto)"
+msgstr "Login clássico (escolher utilizador em texto)"
+
+#: esc/naranjos-llave:15
+msgid "Hazlo con tu usuario, sin sudo"
+msgstr "Faça com o seu utilizador, sem sudo"
+
+#: esc/naranjos-llave:16
+msgid "Falta pam-u2f"
+msgstr "Falta o pam-u2f"
+
+#: esc/naranjos-llave:19
+msgid "Toca la llave cuando parpadee…"
+msgstr "Toque na chave quando ela piscar…"
+
+#: esc/naranjos-llave:20 esc/naranjos-llave:21
+msgid "No pude leer la llave"
+msgstr "Não consegui ler a chave"
+
+#: esc/naranjos-llave:22
+msgid "Llave registrada. Para usarla: sudo naranjos-llave activa"
+msgstr "Chave registrada. Para usá-la: sudo naranjos-llave activa"
+
+#: esc/naranjos-llave:33
+msgid "La llave ya sirve para sudo y para desbloquear la pantalla"
+msgstr "A chave já serve para o sudo e para desbloquear o ecrã"
+
+#: esc/naranjos-llave:38
+msgid "Vuelve a pedirse solo la contraseña"
+msgstr "Volta a ser pedida somente a palavra-passe"
+
+#: esc/naranjos-llave:41
+msgid "llave de seguridad"
+msgstr "chave de segurança"
+
+#: esc/naranjos-llave:44
+msgid "llave registrada"
+msgstr "chave registrada"
+
+#: esc/naranjos-llave:44
+msgid "sin llave (naranjos-llave registra)"
+msgstr "sem chave (naranjos-llave registra)"
+
+#: esc/naranjos-llave:45
+msgid "activa en sudo y bloqueo"
+msgstr "ativa no sudo e no bloqueio"
+
+#: esc/naranjos-llave:45
+msgid "sin activar"
+msgstr "não ativada"
+
+#: esc/naranjos-menu:50
+msgid "Siguiente fondo"
+msgstr "Próximo fundo"
+
+#: esc/naranjos-menu:52
+msgid "Apariencia (todo)"
+msgstr "Aparência (tudo)"
+
+#: esc/naranjos-menu:59
+msgid "Escritura: chino, japonés, coreano"
+msgstr "Escrita: chinês, japonês, coreano"
+
+#: esc/naranjos-menu:60
+msgid "Contraseñas (KeePassXC)"
+msgstr "Palavras-passe (KeePassXC)"
+
+#: esc/naranjos-menu:61
+msgid "Sincronizar carpetas (Syncthing)"
+msgstr "Sincronizar pastas (Syncthing)"
+
+#: esc/naranjos-menu:64 esc/naranjos-noche:82 esc/naranjos-noche:88
+msgid "Luz nocturna"
+msgstr "Luz noturna"
+
+#: esc/naranjos-menu:65
+msgid "Mostrar / ocultar la barra"
+msgstr "Mostrar / ocultar a barra"
+
+#: esc/naranjos-menu:66
+msgid "Pantalla, texto y barra"
+msgstr "Ecrã, texto e barra"
+
+#: esc/naranjos-menu:67
+msgid "Temas en VS Code"
+msgstr "Temas no VS Code"
+
+#: esc/naranjos-menu:68
+msgid "Restablecer una configuración"
+msgstr "Restaurar uma configuração"
+
+#: esc/naranjos-menu:73 esc/naranjos-tui:7
+msgid "Sonido"
+msgstr "Som"
+
+#: esc/naranjos-menu:74
+msgid "Energía (cargador / batería)"
+msgstr "Energia (carregador / bateria)"
+
+#: esc/naranjos-menu:75
+msgid "Avisos: no molestar, historial"
+msgstr "Avisos: não perturbe, histórico"
+
+#: esc/naranjos-menu:76 esc/naranjos-reloj:19
+msgid "Reloj mundial"
+msgstr "Relógio mundial"
+
+#: esc/naranjos-menu:77
+msgid "Huella dactilar"
+msgstr "Impressão digital"
+
+#: esc/naranjos-menu:77
+msgid "Huella"
+msgstr "Digital"
+
+#: esc/naranjos-menu:78 esc/naranjos-tui:11 idiomas/naranjos-idioma:117
+#: idiomas/naranjos-idioma:124
+msgid "Idioma"
+msgstr "Idioma"
+
+#: esc/naranjos-menu:79
+msgid "El tiempo: elegir ciudad"
+msgstr "O clima: escolher cidade"
+
+#: esc/naranjos-menu:80
+msgid "Llave de seguridad (FIDO2)"
+msgstr "Chave de segurança (FIDO2)"
+
+#: esc/naranjos-menu:80
+msgid "Llave"
+msgstr "Chave"
+
+#: esc/naranjos-menu:81
+msgid "Mi configuración de Hyprland (avanzado)"
+msgstr "Minha configuração do Hyprland (avançado)"
+
+#: esc/naranjos-menu:84
+msgid "Estado de la seguridad"
+msgstr "Estado da segurança"
+
+#: esc/naranjos-menu:85
+msgid "VPN: conectar / desconectar"
+msgstr "VPN: conectar / desconectar"
+
+#: esc/naranjos-menu:86
+msgid "Permitir un USB bloqueado"
+msgstr "Permitir um USB bloqueado"
+
+#: esc/naranjos-menu:87
+msgid "Vaciar la cuarentena del antivirus"
+msgstr "Esvaziar a quarentena do antivírus"
+
+#: esc/naranjos-menu:87
+msgid "Cuarentena"
+msgstr "Quarentena"
+
+#: esc/naranjos-menu:90
+msgid "Tailscale (red entre tus equipos)"
+msgstr "Tailscale (rede entre seus computadores)"
+
+#: esc/naranjos-menu:91
+msgid "Inicio: bonito (bloqueado) / clásico"
+msgstr "Login: bonito (bloqueado) / clássico"
+
+#: esc/naranjos-menu:91
+msgid "Inicio"
+msgstr "Login"
+
+#: esc/naranjos-menu:92
+msgid "Actualizar NaranjOS"
+msgstr "Atualizar o NaranjOS"
+
+#: esc/naranjos-menu:92 esc/naranjos-menu:96
+msgid "Actualizar"
+msgstr "Atualizar"
+
+#: esc/naranjos-menu:93
+msgid "Fotos del sistema"
+msgstr "Snapshots do sistema"
+
+#: esc/naranjos-menu:93 esc/naranjos-menu:94
+msgid "Fotos"
+msgstr "Snapshots"
+
+#: esc/naranjos-menu:94
+msgid "Hacer una foto del sistema ahora"
+msgstr "Fazer um snapshot do sistema agora"
+
+#: esc/naranjos-menu:94
+msgid "desde el menú"
+msgstr "pelo menu"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar paquetes que sobran"
+msgstr "Limpar pacotes que sobram"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar"
+msgstr "Limpar"
+
+#: esc/naranjos-menu:96
+msgid "Traer lo último de NaranjOS"
+msgstr "Trazer as novidades do NaranjOS"
+
+#: esc/naranjos-menu:97
+msgid "Qué ocupa el disco"
+msgstr "O que ocupa o disco"
+
+#: esc/naranjos-menu:97
+msgid "Disco"
+msgstr "Disco"
+
+#: esc/naranjos-menu:98 gajos/naranjos-velocidad:20
+msgid "Velocidad del disco"
+msgstr "Velocidade do disco"
+
+#: esc/naranjos-menu:98 esc/naranjos-menu:99 esc/naranjos-red-panel:102
+msgid "Velocidad"
+msgstr "Velocidade"
+
+#: esc/naranjos-menu:99 gajos/naranjos-velocidad:11
+msgid "Velocidad de la red"
+msgstr "Velocidade da rede"
+
+#: esc/naranjos-menu:100
+msgid "Servidor SSH (solo con clave)"
+msgstr "Servidor SSH (somente com chave)"
+
+#: esc/naranjos-menu:101
+msgid "Agente de claves SSH"
+msgstr "Agente de chaves SSH"
+
+#: esc/naranjos-menu:102
+msgid "Programas de otro equipo (SSH)"
+msgstr "Programas de outro computador (SSH)"
+
+#: esc/naranjos-menu:103
+msgid "Kernel por defecto"
+msgstr "Kernel padrão"
+
+#: esc/naranjos-menu:104
+msgid "IA local (opcional, sin cuentas)"
+msgstr "IA local (opcional, sem contas)"
+
+#: esc/naranjos-menu:104
+msgid "IA local"
+msgstr "IA local"
+
+#: esc/naranjos-menu:105
+msgid "Agente de IA para programar (opencode, local)"
+msgstr "Agente de IA para programar (opencode, local)"
+
+#: esc/naranjos-menu:108 esc/naranjos-portapapeles:43
+#: esc/naranjos-portapapeles:44
+msgid "Portapapeles"
+msgstr "Área de transferência"
+
+#: esc/naranjos-menu:109
+msgid "Emojis"
+msgstr "Emojis"
+
+#: esc/naranjos-menu:110
+msgid "Dictar (voz a texto)"
+msgstr "Ditar (voz para texto)"
+
+#: esc/naranjos-menu:111
+msgid "Nuevo recordatorio"
+msgstr "Novo lembrete"
+
+#: esc/naranjos-menu:112
+msgid "Mis recordatorios"
+msgstr "Meus lembretes"
+
+#: esc/naranjos-menu:112
+msgid "Recordatorios"
+msgstr "Lembretes"
+
+#: esc/naranjos-menu:113
+msgid "Nueva web app"
+msgstr "Novo web app"
+
+#: esc/naranjos-menu:114
+msgid "Complementos"
+msgstr "Complementos"
+
+#: esc/naranjos-menu:116
+msgid "Juegos: Steam, RetroArch, Lutris, Heroic"
+msgstr "Jogos: Steam, RetroArch, Lutris, Heroic"
+
+#: esc/naranjos-menu:116
+msgid "Juegos"
+msgstr "Jogos"
+
+#: esc/naranjos-menu:117
+msgid "Webs de servicios (Microsoft 365, Slack…)"
+msgstr "Sites de serviços (Microsoft 365, Slack…)"
+
+#: esc/naranjos-menu:118
+msgid "Presentación desde un Markdown"
+msgstr "Apresentação a partir de um Markdown"
+
+#: esc/naranjos-menu:118
+msgid "Presentación"
+msgstr "Apresentação"
+
+#: esc/naranjos-menu:118
+msgid "Fichero .md:"
+msgstr "Ficheiro .md:"
+
+#: esc/naranjos-menu:119
+msgid "Recortar un vídeo"
+msgstr "Cortar um vídeo"
+
+#: esc/naranjos-menu:121
+msgid "Mantener despierto (sí / no)"
+msgstr "Manter acordado (sim / não)"
+
+#: esc/naranjos-menu:122
+msgid "Salvapantallas"
+msgstr "Protetor de ecrã"
+
+#: esc/naranjos-menu:123
+msgid "Contenedores (lazydocker)"
+msgstr "Contentores (lazydocker)"
+
+#: esc/naranjos-menu:124
+msgid "Git (lazygit)"
+msgstr "Git (lazygit)"
+
+#: esc/naranjos-menu:127
+msgid "Captura de una zona"
+msgstr "Captura de uma área"
+
+#: esc/naranjos-menu:128
+msgid "Captura de la pantalla"
+msgstr "Captura do ecrã"
+
+#: esc/naranjos-menu:129
+msgid "Grabar una zona (otra vez: parar)"
+msgstr "Gravar uma área (de novo: parar)"
+
+#: esc/naranjos-menu:130
+msgid "Grabar la pantalla (otra vez: parar)"
+msgstr "Gravar o ecrã (de novo: parar)"
+
+#: esc/naranjos-menu:131
+msgid "Copiar el texto de una zona"
+msgstr "Copiar o texto de uma área"
+
+#: esc/naranjos-menu:132
+msgid "Leer un QR de la pantalla"
+msgstr "Ler um QR do ecrã"
+
+#: esc/naranjos-menu:133
+msgid "Grabar la cámara (otra vez: parar)"
+msgstr "Gravar a câmara (de novo: parar)"
+
+#: esc/naranjos-menu:134
+msgid "La cámara encima de todo"
+msgstr "A câmara sobre tudo"
+
+#: esc/naranjos-menu:137
+msgid "Atajos de teclado"
+msgstr "Atalhos de teclado"
+
+#: esc/naranjos-menu:141 esc/naranjos-sistema:5
+msgid "Bloquear"
+msgstr "Bloquear"
+
+#: esc/naranjos-menu:142 esc/naranjos-sistema:5
+msgid "Cerrar sesión"
+msgstr "Terminar sessão"
+
+#: esc/naranjos-menu:143 esc/naranjos-sistema:5
+msgid "Suspender"
+msgstr "Suspender"
+
+#: esc/naranjos-menu:151
+msgid "Aplicaciones"
+msgstr "Aplicações"
+
+#: esc/naranjos-menu:151
+msgid "Utilidades"
+msgstr "Utilitários"
+
+#: esc/naranjos-menu:151
+msgid "Aspecto"
+msgstr "Aspecto"
+
+#: esc/naranjos-menu:152
+msgid "Ajustes"
+msgstr "Definições"
+
+#: esc/naranjos-menu:152 esc/naranjos-tui:8
+msgid "Seguridad"
+msgstr "Segurança"
+
+#: esc/naranjos-menu:153
+msgid "Sistema"
+msgstr "Sistema"
+
+#: esc/naranjos-menu:154
+msgid "Ayuda"
+msgstr "Ajuda"
+
+#: esc/naranjos-menu:154 gajos/naranjos-energia:42 gajos/naranjos-energia:44
+#: gajos/naranjos-energia:45
+msgid "Energía"
+msgstr "Energia"
+
+#: esc/naranjos-menu:160
+msgid "Nombre del tema"
+msgstr "Nome do tema"
+
+#: esc/naranjos-menu:161
+msgid "naranja"
+msgstr "laranja"
+
+#: esc/naranjos-menu:161
+msgid "violeta"
+msgstr "violeta"
+
+#: esc/naranjos-menu:161
+msgid "turquesa"
+msgstr "turquesa"
+
+#: esc/naranjos-menu:161
+msgid "frambuesa"
+msgstr "framboesa"
+
+#: esc/naranjos-menu:161
+msgid "pizarra"
+msgstr "ardósia"
+
+#: esc/naranjos-menu:162
+msgid "Color (o escribe uno, p. ej. 3d9bff)"
+msgstr "Cor (ou escreva uma, p. ex. 3d9bff)"
+
+#: esc/naranjos-menu:163 temas/naranjos-tema:218
+msgid "No pude crear el tema"
+msgstr "Não consegui criar o tema"
+
+#: esc/naranjos-menu:178
+msgid "Volver"
+msgstr "Voltar"
+
+#: esc/naranjos-navegador:7
+msgid "Firefox no está instalado"
+msgstr "O Firefox não está instalado"
+
+#: esc/naranjos-navegador:7
+msgid "En una terminal:"
+msgstr "Em um terminal:"
+
+#: esc/naranjos-noche:65
+msgid "automática"
+msgstr "automática"
+
+#: esc/naranjos-noche:66
+msgid "encendida"
+msgstr "ligada"
+
+#: esc/naranjos-noche:67 peel/naranjos-peel:584
+msgid "apagada"
+msgstr "desligada"
+
+#: esc/naranjos-noche:72
+msgid "luz nocturna"
+msgstr "luz noturna"
+
+#: esc/naranjos-noche:73
+msgid "Modo:"
+msgstr "Modo:"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz cálida"
+msgstr "Agora: luz quente"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz normal"
+msgstr "Agora: luz normal"
+
+#: esc/naranjos-noche:86 esc/naranjos-red-panel:66
+msgid "Automática"
+msgstr "Automática"
+
+#: esc/naranjos-noche:86
+msgid "Encender ahora"
+msgstr "Ligar agora"
+
+#: esc/naranjos-noche:87
+msgid "Más cálida"
+msgstr "Mais quente"
+
+#: esc/naranjos-noche:87
+msgid "Menos cálida"
+msgstr "Menos quente"
+
+#: esc/naranjos-noche:95 esc/naranjos-noche:101 esc/naranjos-noche:112
+msgid "Luz nocturna:"
+msgstr "Luz noturna:"
+
+#: esc/naranjos-noche:98
+msgid "Dime la temperatura en K, p. ej.:"
+msgstr "Indique a temperatura em K, p. ex.:"
+
+#: esc/naranjos-noche:120
+msgid "Orden desconocida. Mira:"
+msgstr "Comando desconhecido. Veja:"
+
+#: esc/naranjos-notificaciones:15
+msgid "Acción"
+msgstr "Ação"
+
+#: esc/naranjos-notificaciones:15
+msgid "Avisos"
+msgstr "Avisos"
+
+#: esc/naranjos-notificaciones:15
+msgid "Ningún aviso tiene acciones ahora"
+msgstr "Nenhum aviso tem ações agora"
+
+#: esc/naranjos-notificaciones:19
+msgid "No molestar"
+msgstr "Não perturbe"
+
+#: esc/naranjos-notificaciones:19
+msgid "Avisos activados"
+msgstr "Avisos ativados"
+
+#: esc/naranjos-notificaciones:23
+msgid "No molestar (clic para quitarlo)"
+msgstr "Não perturbe (clique para desativar)"
+
+#: esc/naranjos-notificaciones:24
+msgid "Avisos (clic: no molestar · clic derecho: historial)"
+msgstr "Avisos (clique: não perturbe · clique direito: histórico)"
+
+#: esc/naranjos-notificaciones:29
+msgid "Ver atajos"
+msgstr "Ver atalhos"
+
+#: esc/naranjos-notificaciones:29
+msgid "Novedades: dock, modo escritorio, paneles rápidos y la orden «naranjos». Pulsa para ver los atajos (Super + K)."
+msgstr "Novidades: dock, modo ambiente de trabalho, painéis rápidos e o comando «naranjos». Prima para ver os atalhos (Super + K)."
+
+#: esc/naranjos-osd:38
+msgid "Sin salida de sonido"
+msgstr "Sem saída de som"
+
+#: esc/naranjos-osd:40
+msgid "Silencio"
+msgstr "Silêncio"
+
+#: esc/naranjos-osd:48
+msgid "Micrófono silenciado"
+msgstr "Microfone silenciado"
+
+#: esc/naranjos-osd:49
+msgid "Micrófono activo"
+msgstr "Microfone ativo"
+
+#: esc/naranjos-pantalla:39
+msgid "Dime un número, p. ej.:"
+msgstr "Indique um número, p. ex.:"
+
+#: esc/naranjos-pantalla:41
+msgid "Entre 0.8 y 2"
+msgstr "Entre 0.8 e 2"
+
+#: esc/naranjos-pantalla:42
+msgid "Tamaño del texto:"
+msgstr "Tamanho do texto:"
+
+#: esc/naranjos-pantalla:43
+msgid "Las terminales y programas que abras a partir de ahora ya salen así."
+msgstr "Os terminais e programas que abrir a partir de agora já saem assim."
+
+#: esc/naranjos-pantalla:48
+msgid "Dime la fuente, p. ej.:"
+msgstr "Indique a fonte, p. ex.:"
+
+#: esc/naranjos-pantalla:48 fotos/fotos:181 temas/naranjos-tema:151
+#: temas/naranjos-tema:153
+msgid "mira:"
+msgstr "veja:"
+
+#: esc/naranjos-pantalla:49
+msgid "No tengo esa fuente instalada:"
+msgstr "Não tenho essa fonte instalada:"
+
+#: esc/naranjos-pantalla:52 esc/naranjos-pantalla:83
+msgid "Fuente:"
+msgstr "Fonte:"
+
+#: esc/naranjos-pantalla:59
+msgid "Dime la escala, p. ej.:"
+msgstr "Indique a escala, p. ex.:"
+
+#: esc/naranjos-pantalla:68
+msgid "Escala de"
+msgstr "Escala de"
+
+#: esc/naranjos-pantalla:75
+msgid "De 0 (opaca) a 90"
+msgstr "De 0 (opaca) a 90"
+
+#: esc/naranjos-pantalla:78
+msgid "Barra cambiada"
+msgstr "Barra alterada"
+
+#: esc/naranjos-pantalla:82
+msgid "pantalla"
+msgstr "ecrã"
+
+#: esc/naranjos-pantalla:83
+msgid "Texto:"
+msgstr "Texto:"
+
+#: esc/naranjos-pantalla:83
+msgid "Barra:"
+msgstr "Barra:"
+
+#: esc/naranjos-pantalla:83
+msgid "transparencia"
+msgstr "transparência"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto normal"
+msgstr "Texto normal"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto grande"
+msgstr "Texto grande"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto muy grande"
+msgstr "Texto muito grande"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto pequeño"
+msgstr "Texto pequeno"
+
+#: esc/naranjos-pantalla:91
+msgid "Escala de la pantalla"
+msgstr "Escala do ecrã"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra arriba"
+msgstr "Barra em cima"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra abajo"
+msgstr "Barra embaixo"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la izquierda"
+msgstr "Barra à esquerda"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la derecha"
+msgstr "Barra à direita"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra opaca"
+msgstr "Barra opaca"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra transparente"
+msgstr "Barra transparente"
+
+#: esc/naranjos-pantalla:92
+msgid "Cambiar la fuente"
+msgstr "Trocar a fonte"
+
+#: esc/naranjos-pantalla:92
+msgid "Pantalla"
+msgstr "Ecrã"
+
+#: esc/naranjos-pantalla:95
+msgid "Escala"
+msgstr "Escala"
+
+#: esc/naranjos-pantalla:104
+msgid "Pantallas separadas"
+msgstr "Ecrãs separados"
+
+#: esc/naranjos-pantalla:110
+msgid "Hace falta la pantalla del portátil y un monitor externo conectado"
+msgstr "É preciso o ecrã do portátil e um monitor externo conectado"
+
+#: esc/naranjos-pantalla:112
+msgid "Duplicando"
+msgstr "A espelhar"
+
+#: esc/naranjos-portapapeles:38
+msgid "Imagen"
+msgstr "Imagem"
+
+#: esc/naranjos-portapapeles:43
+msgid "Aún no has copiado nada"
+msgstr "Ainda não copiou nada"
+
+#: esc/naranjos-portapapeles:50
+msgid "Historial del portapapeles vaciado"
+msgstr "Histórico da área de transferência esvaziado"
+
+#: esc/naranjos-qr:14
+msgid "No encuentro ningún QR en esa zona"
+msgstr "Não encontro nenhum QR nessa área"
+
+#: esc/naranjos-qr:16
+msgid "Copiado al portapapeles:"
+msgstr "Copiado para a área de transferência:"
+
+#: esc/naranjos-qr:18
+msgid "WiFi por QR"
+msgstr "WiFi por QR"
+
+#: esc/naranjos-qr:19
+msgid "Hace falta NetworkManager (sudo naranjos-red usa networkmanager)"
+msgstr "É preciso o NetworkManager (sudo naranjos-red usa networkmanager)"
+
+#: esc/naranjos-recorta:13
+msgid "Vídeo"
+msgstr "Vídeo"
+
+#: esc/naranjos-recorta:15
+msgid "No encuentro el vídeo:"
+msgstr "Não encontro o vídeo:"
+
+#: esc/naranjos-recorta:17
+msgid "Desde (0:00)"
+msgstr "De (0:00)"
+
+#: esc/naranjos-recorta:18
+msgid "Hasta (vacío = el final;"
+msgstr "Até (vazio = o final;"
+
+#: esc/naranjos-recorta:19
+msgid "recorte"
+msgstr "corte"
+
+#: esc/naranjos-recorta:24
+msgid "Vídeo recortado"
+msgstr "Vídeo cortado"
+
+#: esc/naranjos-recorta:26
+msgid "No pude recortar el vídeo"
+msgstr "Não consegui cortar o vídeo"
+
+#: esc/naranjos-recuerda:11 esc/naranjos-recuerda:37 esc/naranjos-recuerda:47
+msgid "Recordatorio"
+msgstr "Lembrete"
+
+#: esc/naranjos-recuerda:34
+msgid "No entiendo cuándo. Ejemplos: «en 20m», «a las 18:30», «mañana 9:00»"
+msgstr "Não entendi quando. Exemplos: «em 20m», «às 18:30», «amanhã 9:00»"
+
+#: esc/naranjos-recuerda:39
+msgid "No pude crear el recordatorio"
+msgstr "Não consegui criar o lembrete"
+
+#: esc/naranjos-recuerda:41
+msgid "Recordatorio creado"
+msgstr "Lembrete criado"
+
+#: esc/naranjos-recuerda:62
+msgid "No tienes recordatorios pendientes"
+msgstr "Não tem lembretes pendentes"
+
+#: esc/naranjos-recuerda:67
+msgid "Dime el número (míralo con: naranjos-recuerda lista)"
+msgstr "Indique o número (veja com: naranjos-recuerda lista)"
+
+#: esc/naranjos-recuerda:69
+msgid "Recordatorio quitado"
+msgstr "Lembrete removido"
+
+#: esc/naranjos-recuerda:74
+msgid "Recordarme"
+msgstr "Lembrar-me"
+
+#: esc/naranjos-recuerda:76 esc/naranjos-recuerda:87
+msgid "en"
+msgstr "em"
+
+#: esc/naranjos-recuerda:76
+msgid "a las"
+msgstr "às"
+
+#: esc/naranjos-recuerda:76
+msgid "mañana"
+msgstr "amanhã"
+
+#: esc/naranjos-recuerda:77
+msgid "Cuándo"
+msgstr "Quando"
+
+#: esc/naranjos-recuerda:87
+msgid "texto"
+msgstr "texto"
+
+#: esc/naranjos-red-panel:21
+msgid "Portal"
+msgstr "Portal"
+
+#: esc/naranjos-red-panel:21
+msgid "Esta red pide iniciar sesión: pulsa para abrir la página"
+msgstr "Esta rede pede login: prima para abrir a página"
+
+#: esc/naranjos-red-panel:35 esc/naranjos-red-panel:43
+#: esc/naranjos-red-panel:45
+msgid "Conectado a"
+msgstr "Conectado a"
+
+#: esc/naranjos-red-panel:41
+msgid "Contraseña de"
+msgstr "Palavra-passe de"
+
+#: esc/naranjos-red-panel:43
+msgid "No pude conectar a"
+msgstr "Não consegui conectar a"
+
+#: esc/naranjos-red-panel:51 esc/naranjos-red-panel:73
+#: esc/naranjos-red-panel:98
+msgid "Red"
+msgstr "Rede"
+
+#: esc/naranjos-red-panel:51
+msgid "No hay ninguna conexión activa"
+msgstr "Não há nenhuma conexão ativa"
+
+#: esc/naranjos-red-panel:52
+msgid "Automático (el de la red)"
+msgstr "Automático (o da rede)"
+
+#: esc/naranjos-red-panel:66
+msgid "Banda WiFi"
+msgstr "Banda WiFi"
+
+#: esc/naranjos-red-panel:69
+msgid "Banda"
+msgstr "Banda"
+
+#: esc/naranjos-red-panel:78
+msgid "Tráfico de red"
+msgstr "Tráfego de rede"
+
+#: esc/naranjos-red-panel:88 esc/naranjos-red-panel:100
+msgid "Redes WiFi cercanas"
+msgstr "Redes WiFi próximas"
+
+#: esc/naranjos-red-panel:89 esc/naranjos-red-panel:101
+msgid "Estado"
+msgstr "Estado"
+
+#: esc/naranjos-red-panel:89
+msgid "sin conexión"
+msgstr "sem conexão"
+
+#: esc/naranjos-red-panel:90 esc/naranjos-red-panel:102
+msgid "Test de velocidad"
+msgstr "Teste de velocidade"
+
+#: esc/naranjos-red-panel:91
+msgid "Ping (Cloudflare)"
+msgstr "Ping (Cloudflare)"
+
+#: esc/naranjos-red-panel:92 esc/naranjos-red-panel:104
+msgid "Tráfico en directo"
+msgstr "Tráfego ao vivo"
+
+#: esc/naranjos-red-panel:93
+msgid "Servidor DNS"
+msgstr "Servidor DNS"
+
+#: esc/naranjos-red-panel:94
+msgid "Compartir esta WiFi por QR"
+msgstr "Partilhar este WiFi por QR"
+
+#: esc/naranjos-red-panel:95 esc/naranjos-red-panel:107
+msgid "Banda WiFi (2,4 / 5 GHz)"
+msgstr "Banda WiFi (2,4 / 5 GHz)"
+
+#: esc/naranjos-red-panel:96 esc/naranjos-red-panel:108
+msgid "Abrir el portal de inicio de sesión"
+msgstr "Abrir o portal de login"
+
+#: esc/naranjos-red-panel:97 esc/naranjos-red-panel:109
+msgid "Activar / desactivar la WiFi"
+msgstr "Ativar / desativar o WiFi"
+
+#: esc/naranjos-red-panel:98 esc/naranjos-red-panel:111
+msgid "Olvidar una red"
+msgstr "Esquecer uma rede"
+
+#: esc/naranjos-red-panel:112
+msgid "Olvidar"
+msgstr "Esquecer"
+
+#: esc/naranjos-red-panel:113
+msgid "Olvidada"
+msgstr "Esquecida"
+
+#: esc/naranjos-reloj:29
+msgid "Zona"
+msgstr "Fuso"
+
+#: esc/naranjos-reloj:31
+msgid "No conozco esa zona:"
+msgstr "Não conheço esse fuso:"
+
+#: esc/naranjos-reloj:32
+msgid "Nombre (p. ej. Nueva York)"
+msgstr "Nome (p. ex. Nova York)"
+
+#: esc/naranjos-reloj:33
+msgid "Contactos allí (opcional)"
+msgstr "Contatos lá (opcional)"
+
+#: esc/naranjos-reloj:37
+msgid "Quitar"
+msgstr "Remover"
+
+#: esc/naranjos-remoto:13
+msgid "Sesiones remotas abiertas"
+msgstr "Sessões remotas abertas"
+
+#: esc/naranjos-remoto:20
+msgid "Equipo (usuario@equipo)"
+msgstr "Computador (utilizador@computador)"
+
+#: esc/naranjos-remoto:23
+msgid "Programa"
+msgstr "Programa"
+
+#: esc/naranjos-restablece:24
+msgid "No conozco:"
+msgstr "Não conheço:"
+
+#: esc/naranjos-restablece:32 esc/naranjos-restablece:49
+msgid "Restablecido:"
+msgstr "Restaurado:"
+
+#: esc/naranjos-restablece:40
+msgid "restablecer configuración"
+msgstr "restaurar configuração"
+
+#: esc/naranjos-restablece:42
+msgid "todo lo anterior"
+msgstr "tudo o que foi dito acima"
+
+#: esc/naranjos-restablece:48
+msgid "Restablecer"
+msgstr "Restaurar"
+
+#: esc/naranjos-restablece:49
+msgid "Tu versión queda como copia .antes-…"
+msgstr "Sua versão fica como cópia .antes-…"
+
+#: esc/naranjos-tailscale:14
+msgid "Tailscale encendido"
+msgstr "Tailscale ligado"
+
+#: esc/naranjos-tailscale:16
+msgid "Tailscale apagado"
+msgstr "Tailscale desligado"
+
+#: esc/naranjos-tailscale:25
+msgid "Tailscale está apagado. Para encenderlo: naranjos-tailscale activa"
+msgstr "O Tailscale está desligado. Para ligá-lo: naranjos-tailscale activa"
+
+#: esc/naranjos-tiempo:20
+msgid "Dime la ciudad, p. ej.:"
+msgstr "Indique a cidade, p. ex.:"
+
+#: esc/naranjos-tiempo:22 esc/naranjos-tiempo:87
+msgid "Sin conexión con Open-Meteo"
+msgstr "Sem conexão com o Open-Meteo"
+
+#: esc/naranjos-tiempo:23 esc/naranjos-tiempo:85
+msgid "No encuentro esa ciudad"
+msgstr "Não encontro essa cidade"
+
+#: esc/naranjos-tiempo:47
+msgid "Despejado"
+msgstr "Céu limpo"
+
+#: esc/naranjos-tiempo:47
+msgid "Algunas nubes"
+msgstr "Algumas nuvens"
+
+#: esc/naranjos-tiempo:47
+msgid "Nublado"
+msgstr "Nublado"
+
+#: esc/naranjos-tiempo:47
+msgid "Niebla"
+msgstr "Neblina"
+
+#: esc/naranjos-tiempo:47
+msgid "Llovizna"
+msgstr "Garoa"
+
+#: esc/naranjos-tiempo:47
+msgid "Lluvia"
+msgstr "Chuva"
+
+#: esc/naranjos-tiempo:48
+msgid "Nieve"
+msgstr "Neve"
+
+#: esc/naranjos-tiempo:48
+msgid "Chubascos"
+msgstr "Pancadas de chuva"
+
+#: esc/naranjos-tiempo:48
+msgid "Tormenta"
+msgstr "Tempestade"
+
+#: esc/naranjos-tiempo:48
+msgid "Sensación"
+msgstr "Sensação"
+
+#: esc/naranjos-tiempo:48
+msgid "Viento"
+msgstr "Vento"
+
+#: esc/naranjos-tiempo:48
+msgid "Humedad"
+msgstr "Umidade"
+
+#: esc/naranjos-tiempo:48
+msgid "lluvia"
+msgstr "chuva"
+
+#: esc/naranjos-tiempo:80 esc/naranjos-tiempo:85
+msgid "Ciudad del tiempo:"
+msgstr "Cidade do clima:"
+
+#: esc/naranjos-tiempo:81
+msgid "El tiempo ya no sale en la barra"
+msgstr "O clima não aparece mais na barra"
+
+#: esc/naranjos-tiempo:84
+msgid "Ciudad del tiempo"
+msgstr "Cidade do clima"
+
+#: esc/naranjos-tiempo:86
+msgid "Primero elige ciudad:"
+msgstr "Primeiro escolha a cidade:"
+
+#: esc/naranjos-utiles:42
+msgid "No existe el disco"
+msgstr "O disco não existe"
+
+#: esc/naranjos-utiles:42
+msgid "míralo con: naranjos-utiles discos"
+msgstr "veja com: naranjos-utiles discos"
+
+#: esc/naranjos-utiles:43
+msgid "no es un USB: por seguridad, solo se borran USB"
+msgstr "não é um USB: por segurança, só USBs são apagados"
+
+#: esc/naranjos-utiles:44
+msgid "Se BORRARÁ todo lo que hay en:"
+msgstr "SERÁ APAGADO tudo o que há em:"
+
+#: esc/naranjos-utiles:52
+msgid "USB listo para arrancar"
+msgstr "USB pronto para iniciar"
+
+#: esc/naranjos-utiles:57
+msgid "Falta mkfs.exfat (exfatprogs)"
+msgstr "Falta o mkfs.exfat (exfatprogs)"
+
+#: esc/naranjos-utiles:59
+msgid "USB vacío y listo:"
+msgstr "USB vazio e pronto:"
+
+#: esc/naranjos-webapp:11 esc/naranjos-webapp:56
+msgid "Web apps"
+msgstr "Web apps"
+
+#: esc/naranjos-webapp:16
+msgid "Las web apps usan Chromium (Flatpak). Se instala ahora (unos 300 MB)."
+msgstr "Os web apps usam o Chromium (Flatpak). Ele é instalado agora (cerca de 300 MB)."
+
+#: esc/naranjos-webapp:17
+msgid "No pude instalar Chromium"
+msgstr "Não consegui instalar o Chromium"
+
+#: esc/naranjos-webapp:22
+msgid "Nombre"
+msgstr "Nome"
+
+#: esc/naranjos-webapp:31
+msgid "Web app de NaranjOS"
+msgstr "Web app do NaranjOS"
+
+#: esc/naranjos-webapp:39
+msgid "Web app creada:"
+msgstr "Web app criado:"
+
+#: esc/naranjos-webapp:43
+msgid "web apps"
+msgstr "web apps"
+
+#: esc/naranjos-webapp:48
+msgid "No existe esa web app"
+msgstr "Esse web app não existe"
+
+#: esc/naranjos-webapp:49
+msgid "Web app quitada"
+msgstr "Web app removido"
+
+#: esc/naranjos-webapp:53
+msgid "Nombre de la web app"
+msgstr "Nome do web app"
+
+#: esc/naranjos-webapp:54
+msgid "Dirección (https://…)"
+msgstr "Endereço (https://…)"
+
+#: esc/naranjos-webapp:63
+msgid "Servicio"
+msgstr "Serviço"
+
+#: fotos/fotos:47
+msgid "NaranjOS no está en Btrfs: las fotos se activan tras la migración (fase 6h2)"
+msgstr "O NaranjOS não está em Btrfs: os snapshots são ativados após a migração (fase 6h2)"
+
+#: fotos/fotos:62
+msgid "No pude montar la raíz del Btrfs"
+msgstr "Não consegui montar a raiz do Btrfs"
+
+#: fotos/fotos:64
+msgid "No encuentro el subvolumen"
+msgstr "Não encontro o subvolume"
+
+#: fotos/fotos:83 fotos/fotos:203
+msgid "No pude rehacer el menú de arranque"
+msgstr "Não consegui refazer o menu de inicialização"
+
+#: fotos/fotos:88
+msgid "No pude borrar la foto"
+msgstr "Não consegui apagar o snapshot"
+
+#: fotos/fotos:99
+msgid "foto manual"
+msgstr "snapshot manual"
+
+#: fotos/fotos:102
+msgid "Estás arrancado en una foto: lo que cambies se pierde al apagar. Primero: sudo fotos vuelve"
+msgstr "Está iniciado num snapshot: o que mudar se perde ao desligar. Primeiro: sudo fotos vuelve"
+
+#: fotos/fotos:103
+msgid "Has vuelto a una foto: reinicia antes de seguir (lo que cambies ahora se perdería)"
+msgstr "Voltou a um snapshot: reinicie antes de continuar (o que mudar agora se perderia)"
+
+#: fotos/fotos:106 fotos/fotos:165 fotos/fotos:191
+msgid "Hay otra operación de fotos en marcha"
+msgstr "Há outra operação de snapshots em andamento"
+
+#: fotos/fotos:110
+msgid "No pude hacer la foto"
+msgstr "Não consegui fazer o snapshot"
+
+#: fotos/fotos:122
+msgid "Borrada la foto automática más vieja:"
+msgstr "Snapshot automático mais antigo apagado:"
+
+#: fotos/fotos:150 fotos/fotos:224
+msgid "fotos del sistema"
+msgstr "snapshots do sistema"
+
+#: fotos/fotos:154
+msgid "arrancada ahora"
+msgstr "iniciado agora"
+
+#: fotos/fotos:158
+msgid "Aún no hay ninguna foto. Haz una con:"
+msgstr "Ainda não há nenhum snapshot. Faça um com:"
+
+#: fotos/fotos:158
+msgid "motivo"
+msgstr "motivo"
+
+#: fotos/fotos:163
+msgid "Dime qué foto borrar:"
+msgstr "Indique qual snapshot apagar:"
+
+#: fotos/fotos:168 fotos/fotos:181
+msgid "No existe la foto"
+msgstr "O snapshot não existe"
+
+#: fotos/fotos:169
+msgid "No se puede borrar la foto con la que has arrancado"
+msgstr "Não é possível apagar o snapshot com o qual iniciou"
+
+#: fotos/fotos:171
+msgid "Borrada la foto"
+msgstr "Snapshot apagado"
+
+#: fotos/fotos:183
+msgid "volver a una foto"
+msgstr "voltar a um snapshot"
+
+#: fotos/fotos:185
+msgid "El sistema (todo menos /home, /var/log, /srv y la caché de paquetes) volverá a como estaba entonces."
+msgstr "O sistema (tudo menos /home, /var/log, /srv e o cache de pacotes) voltará a como estava então."
+
+#: fotos/fotos:186
+msgid "Antes se guarda una foto del estado actual, por si quieres deshacerlo."
+msgstr "Antes, é guardado um snapshot do estado atual, caso queira desfazer."
+
+#: fotos/fotos:190
+msgid "antes de volver a la foto"
+msgstr "antes de voltar ao snapshot"
+
+#: fotos/fotos:193
+msgid "No pude copiar la foto"
+msgstr "Não consegui copiar o snapshot"
+
+#: fotos/fotos:195
+msgid "No pude apartar el sistema actual"
+msgstr "Não consegui separar o sistema atual"
+
+#: fotos/fotos:197
+msgid "No pude poner la foto en su sitio (no ha cambiado nada)"
+msgstr "Não consegui colocar o snapshot no lugar (nada mudou)"
+
+#: fotos/fotos:205
+msgid "Hecho: al reiniciar, NaranjOS será la foto"
+msgstr "Pronto: ao reiniciar, o NaranjOS será o snapshot"
+
+#: fotos/fotos:206
+msgid "Reinicia y elige la primera entrada («NaranjOS»)."
+msgstr "Reinicie e escolha a primeira entrada («NaranjOS»)."
+
+#: fotos/fotos:207
+msgid "El sistema de antes queda aparte y se borra solo en el siguiente arranque (tienes su foto)."
+msgstr "O sistema anterior fica à parte e é apagado sozinho na próxima inicialização (tem o snapshot dele)."
+
+#: fotos/fotos:218
+msgid "Borrado:"
+msgstr "Apagado:"
+
+#: fotos/fotos:218
+msgid "No pude borrar"
+msgstr "Não consegui apagar"
+
+#: fotos/fotos:227
+msgid "Activas: la raíz es Btrfs"
+msgstr "Ativos: a raiz é Btrfs"
+
+#: fotos/fotos:227
+msgid "se guardan"
+msgstr "são guardados"
+
+#: fotos/fotos:227
+msgid "automáticas"
+msgstr "automáticos"
+
+#: fotos/fotos:228
+msgid "Sin activar: NaranjOS aún no está en Btrfs (fase 6h2)"
+msgstr "Não ativados: o NaranjOS ainda não está em Btrfs (fase 6h2)"
+
+#: fotos/fotos:229
+msgid "lo que cambies se pierde al apagar."
+msgstr "o que mudar se perde ao desligar."
+
+#: fotos/fotos:230
+msgid "Para quedarte con ella:"
+msgstr "Para ficar com ele:"
+
+#: fotos/fotos:231
+msgid "Has vuelto a una foto: reinicia para entrar en ella."
+msgstr "Voltou a um snapshot: reinicie para entrar nele."
+
+#: fotos/fotos:239
+msgid "fotos del sistema de NaranjOS (vuelta atrás)"
+msgstr "snapshots do sistema do NaranjOS (voltar atrás)"
+
+#: fotos/fotos:240
+msgid "estado"
+msgstr "estado"
+
+#: fotos/fotos:241
+msgid "las fotos que hay"
+msgstr "os snapshots que existem"
+
+#: fotos/fotos:242
+msgid "hace una foto ahora"
+msgstr "faz um snapshot agora"
+
+#: fotos/fotos:243
+msgid "borra fotos"
+msgstr "apaga snapshots"
+
+#: fotos/fotos:244
+msgid "vuelve a la foto n (al reiniciar)"
+msgstr "volta ao snapshot n (ao reiniciar)"
+
+#: fotos/fotos:245
+msgid "zumo hace una foto sola antes de cada «zumo actualiza». Cada foto sale en el menú de arranque,"
+msgstr "o zumo faz um snapshot sozinho antes de cada «zumo actualiza». Cada snapshot aparece no menu de inicialização,"
+
+#: fotos/fotos:246
+msgid "en «Fotos de NaranjOS»: se arranca sin tocar nada, y si te convence, «fotos vuelve»."
+msgstr "em «Snapshots do NaranjOS»: inicia-se sem mexer em nada e, se gostar, «fotos vuelve»."
+
+#: gajos/naranjos-energia:29
+msgid "Tu equipo admite:"
+msgstr "Seu computador aceita:"
+
+#: gajos/naranjos-energia:31
+msgid "Guardado"
+msgstr "Guardado"
+
+#: gajos/naranjos-energia:35
+msgid "Perfil"
+msgstr "Perfil"
+
+#: gajos/naranjos-energia:35
+msgid "con cargador"
+msgstr "com carregador"
+
+#: gajos/naranjos-energia:35
+msgid "con batería"
+msgstr "com bateria"
+
+#: gajos/naranjos-energia:36
+msgid "Admite:"
+msgstr "Aceita:"
+
+#: gajos/naranjos-energia:36
+msgid "Cargador:"
+msgstr "Carregador:"
+
+#: gajos/naranjos-energia:36
+msgid "Batería:"
+msgstr "Bateria:"
+
+#: gajos/naranjos-energia:41 gajos/naranjos-energia:44
+msgid "Con cargador"
+msgstr "Com carregador"
+
+#: gajos/naranjos-energia:41
+msgid "Con batería"
+msgstr "Com bateria"
+
+#: gajos/naranjos-huella:16
+msgid "Falta fprintd"
+msgstr "Falta o fprintd"
+
+#: gajos/naranjos-huella:17 gajos/naranjos-huella:18 gajos/naranjos-huella:21
+msgid "Este equipo no tiene lector de huellas."
+msgstr "Este computador não tem leitor de impressão digital."
+
+#: gajos/naranjos-huella:26
+msgid "Huella activa (desbloqueo, sudo y permisos). La contraseña sigue funcionando."
+msgstr "Impressão digital ativa (desbloqueio, sudo e permissões). A palavra-passe continua funcionando."
+
+#: gajos/naranjos-huella:31
+msgid "Huella desactivada y huellas borradas"
+msgstr "Impressão digital desativada e digitais apagadas"
+
+#: gajos/naranjos-ssh:16
+msgid "Servidor"
+msgstr "Servidor"
+
+#: gajos/naranjos-ssh:17
+msgid "Agente"
+msgstr "Agente"
+
+#: gajos/naranjos-ssh:18
+msgid "Tus claves"
+msgstr "Suas chaves"
+
+#: gajos/naranjos-ssh:19
+msgid "No tienes clave. Crea una con:"
+msgstr "Não tem chave. Crie uma com:"
+
+#: gajos/naranjos-ssh:26
+msgid "Lánzalo con sudo desde tu usuario"
+msgstr "Execute com sudo a partir do seu utilizador"
+
+#: gajos/naranjos-ssh:28
+msgid "Primero añade la clave pública del otro equipo a ~/.ssh/authorized_keys (ssh-copy-id desde allí no funciona sin contraseña: cópiala a mano o con un USB)."
+msgstr "Primeiro adicione a chave pública do outro computador a ~/.ssh/authorized_keys (o ssh-copy-id de lá não funciona sem palavra-passe: copie à mão ou com um USB)."
+
+#: gajos/naranjos-ssh:33
+msgid "Servidor SSH activo: solo con clave, solo para"
+msgstr "Servidor SSH ativo: somente com chave, somente para"
+
+#: gajos/naranjos-ssh:37
+msgid "Servidor SSH apagado"
+msgstr "Servidor SSH desligado"
+
+#: gajos/naranjos-ssh:44
+msgid "Agente SSH activo (desde la próxima sesión, en todas las terminales)"
+msgstr "Agente SSH ativo (a partir da próxima sessão, em todos os terminais)"
+
+#: gajos/naranjos-ssh:45
+msgid "Agente SSH apagado"
+msgstr "Agente SSH desligado"
+
+#: gajos/naranjos-velocidad:13
+msgid "Latencia"
+msgstr "Latência"
+
+#: gajos/naranjos-velocidad:15
+msgid "Bajada"
+msgstr "Download"
+
+#: gajos/naranjos-velocidad:17
+msgid "Subida"
+msgstr "Upload"
+
+#: gajos/naranjos-velocidad:23
+msgid "Lectura"
+msgstr "Leitura"
+
+#: idiomas/naranjos-idioma:45
+msgid "Idioma de NaranjOS"
+msgstr "Idioma do NaranjOS"
+
+#: idiomas/naranjos-idioma:45
+msgid "(ahora: %s)"
+msgstr "(agora: %s)"
+
+#: idiomas/naranjos-idioma:51
+msgid "NaranjOS traducido; en los demás, los programas salen en ese idioma y lo de NaranjOS aún no"
+msgstr "NaranjOS traduzido; nos demais, os programas saem nesse idioma e o do NaranjOS ainda não"
+
+#: idiomas/naranjos-idioma:53
+msgid "cambia tu idioma"
+msgstr "muda o seu idioma"
+
+#: idiomas/naranjos-idioma:54
+msgid "cambia el del sistema (inicio de sesión y usuarios nuevos)"
+msgstr "muda o do sistema (ecrã de login e novos utilizadores)"
+
+#: idiomas/naranjos-idioma:55
+msgid "¿Falta tu idioma? Puedes traducir NaranjOS: /usr/share/doc/naranjos/traducir.md"
+msgstr "Falta o seu idioma? pode traduzir o NaranjOS: /usr/share/doc/naranjos/traducir.md"
+
+#: idiomas/naranjos-idioma:62
+msgid "glibc no tiene el idioma %s"
+msgstr "a glibc não tem o idioma %s"
+
+#: idiomas/naranjos-idioma:63
+msgid "Preparando %s (solo la primera vez)…"
+msgstr "A preparar %s (somente na primeira vez)…"
+
+#: idiomas/naranjos-idioma:64
+msgid "No se pudo preparar el idioma"
+msgstr "Não foi possível preparar o idioma"
+
+#: idiomas/naranjos-idioma:90
+msgid "Idioma desconocido: %s (mira la lista con: naranjos-idioma)"
+msgstr "Idioma desconhecido: %s (veja a lista com: naranjos-idioma)"
+
+#: idiomas/naranjos-idioma:91
+msgid "Hazlo como tu usuario, sin sudo (para todo el sistema: --sistema)"
+msgstr "Faça como o seu utilizador, sem sudo (para todo o sistema: --sistema)"
+
+#: idiomas/naranjos-idioma:104
+msgid "No se pudo cambiar el idioma del sistema"
+msgstr "Não foi possível mudar o idioma do sistema"
+
+#: idiomas/naranjos-idioma:108
+msgid "Idioma del sistema"
+msgstr "Idioma do sistema"
+
+#: idiomas/naranjos-idioma:130
+msgid "Escribe el código del idioma (Enter para salir):"
+msgstr "Escreva o código do idioma (Enter para sair):"
+
+#: initramfs/naranjos-initramfs:95
+msgid "Este kernel no tiene módulos: solo va el microcódigo"
+msgstr "Este kernel não tem módulos: só vai o microcódigo"
+
+#: initramfs/naranjos-initramfs:113
+msgid "depmod ha fallado"
+msgstr "o depmod falhou"
+
+#: initramfs/naranjos-initramfs:191
+msgid "No puedo leer %s (prueba con sudo)"
+msgstr "Não consigo ler %s (tente com sudo)"
+
+#: initramfs/naranjos-initramfs:214
+msgid "No existe /boot/vmlinuz-%s"
+msgstr "/boot/vmlinuz-%s não existe"
+
+#: initramfs/naranjos-initramfs:217
+msgid "Creando el initramfs del kernel %s…"
+msgstr "A criar o initramfs do kernel %s…"
+
+#: initramfs/naranjos-initramfs:231
+msgid "No se pudo crear el initramfs"
+msgstr "Não foi possível criar o initramfs"
+
+#: initramfs/naranjos-initramfs:235
+msgid "%s (%s, en %s s)"
+msgstr "%s (%s, em %s s)"
+
+#: initramfs/naranjos-initramfs:257
+msgid "sin initramfs"
+msgstr "sem initramfs"
+
+#: initramfs/naranjos-initramfs:261
+msgid "Microcódigo: %s · módulos extra: %s"
+msgstr "Microcódigo: %s · módulos extras: %s"
+
+#: initramfs/naranjos-initramfs:261 peel/naranjos-peel:56
+msgid "ninguno"
+msgstr "nenhum"
+
+#: initramfs/naranjos-initramfs:262
+msgid "Ajustes: %s"
+msgstr "Definições: %s"
+
+#: initramfs/naranjos-initramfs:266
+msgid "el initramfs de NaranjOS"
+msgstr "o initramfs do NaranjOS"
+
+#: initramfs/naranjos-initramfs:267
+msgid "estado de los initramfs"
+msgstr "estado dos initramfs"
+
+#: initramfs/naranjos-initramfs:268
+msgid "rehacer el de todos los kernels"
+msgstr "refazer o de todos os kernels"
+
+#: initramfs/naranjos-initramfs:269
+msgid "rehacer el de un kernel"
+msgstr "refazer o de um kernel"
+
+#: initramfs/naranjos-initramfs:270
+msgid "lista lo que hay dentro"
+msgstr "lista o que há dentro"
+
+#: initramfs/naranjos-initramfs:272
+msgid "Se rehace solo cuando zumo instala un kernel, módulos o microcódigo nuevos."
+msgstr "Só é refeito quando o zumo instala um kernel, módulos ou microcódigo novos."
+
+#: initramfs/naranjos-initramfs:273
+msgid "Ajustes (módulos extra, microcódigo):"
+msgstr "Definições (módulos extras, microcódigo):"
+
+#: initramfs/naranjos-kernel:40
+msgid "No se pudo firmar el kernel"
+msgstr "Não foi possível assinar o kernel"
+
+#: initramfs/naranjos-kernel:41
+msgid "La firma del kernel no se verifica"
+msgstr "A assinatura do kernel não é verificada"
+
+#: initramfs/naranjos-kernel:46
+msgid "Secure Boot está activo y no hay clave MOK en /etc/naranjos/mok: este kernel NO arrancará"
+msgstr "O Secure Boot está ativo e não há chave MOK em /etc/naranjos/mok: este kernel NÃO vai iniciar"
+
+#: initramfs/naranjos-kernel:66
+msgid "firmado para Secure Boot"
+msgstr "assinado para o Secure Boot"
+
+#: initramfs/naranjos-kernel:66
+msgid "sin firmar"
+msgstr "sem assinatura"
+
+#: initramfs/naranjos-kernel:71
+msgid "Kernel %s en /boot/vmlinuz-%s (%s)"
+msgstr "Kernel %s em /boot/vmlinuz-%s (%s)"
+
+#: initramfs/naranjos-kernel:84
+msgid "Quitado de /boot: %s"
+msgstr "Removido de /boot: %s"
+
+#: initramfs/naranjos-kernel:90
+msgid "en uso"
+msgstr "em uso"
+
+#: keyring/naranjos-keyring.install:6
+msgid "llavero de NaranjOS al día"
+msgstr "chaveiro do NaranjOS atualizado"
+
+#: keyring/naranjos-keyring.install:7
+msgid "no se pudo actualizar el llavero: sudo pacman-key --populate naranjos"
+msgstr "não foi possível atualizar o chaveiro: sudo pacman-key --populate naranjos"
+
+#: keyring/naranjos-keyring.install:9
+msgid "pacman aún no tiene llavero: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+msgstr "o pacman ainda não tem chaveiro: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+
+#: peel/naranjos-peel:37
+msgid "Las reglas tienen un error; no se ha cambiado nada"
+msgstr "As regras têm um erro; nada foi alterado"
+
+#: peel/naranjos-peel:38
+msgid "No se pudo recargar el cortafuegos"
+msgstr "Não foi possível recarregar o firewall"
+
+#: peel/naranjos-peel:47
+msgid "(la piel que protege la naranja)"
+msgstr "(a casca que protege a laranja)"
+
+#: peel/naranjos-peel:49
+msgid "Cortafuegos"
+msgstr "Firewall"
+
+#: peel/naranjos-peel:51 peel/naranjos-peel:53
+msgid "cortafuegos"
+msgstr "firewall"
+
+#: peel/naranjos-peel:51
+msgid "activo (entrante cerrado, saliente abierto)"
+msgstr "ativo (entrada fechada, saída aberta)"
+
+#: peel/naranjos-peel:53
+msgid "APAGADO"
+msgstr "DESLIGADO"
+
+#: peel/naranjos-peel:56
+msgid "puertos abiertos"
+msgstr "portas abertas"
+
+#: peel/naranjos-peel:61 peel/naranjos-peel:719
+msgid "Antivirus"
+msgstr "Antivírus"
+
+#: peel/naranjos-peel:64
+msgid "Integridad y USB"
+msgstr "Integridade e USB"
+
+#: peel/naranjos-peel:79
+msgid "apagada con el interruptor o la tecla del avión"
+msgstr "desligada com o interruptor ou a tecla de avião"
+
+#: peel/naranjos-peel:80
+msgid "en modo avión"
+msgstr "em modo avião"
+
+#: peel/naranjos-peel:83 peel/naranjos-peel:85
+msgid "MAC aleatoria"
+msgstr "MAC aleatório"
+
+#: peel/naranjos-peel:83
+msgid "sí (una distinta por cada red; se aplica al reiniciar iwd)"
+msgstr "sim (um diferente para cada rede; aplica-se ao reiniciar o iwd)"
+
+#: peel/naranjos-peel:85
+msgid "no configurada"
+msgstr "não configurado"
+
+#: peel/naranjos-peel:99 peel/naranjos-peel:102
+msgid "endurecimiento"
+msgstr "reforço de segurança"
+
+#: peel/naranjos-peel:99
+msgid "aplicado (%s/%s)"
+msgstr "aplicado (%s/%s)"
+
+#: peel/naranjos-peel:100
+msgid "(%s más solo se pueden comprobar con: sudo naranjos-peel)"
+msgstr "(mais %s só podem ser verificados com: sudo naranjos-peel)"
+
+#: peel/naranjos-peel:102
+msgid "%s/%s (reinicia para aplicarlo todo)"
+msgstr "%s/%s (reinicie para aplicar tudo)"
+
+#: peel/naranjos-peel:103
+msgid "faltan:"
+msgstr "faltam:"
+
+#: peel/naranjos-peel:108
+msgid "desactivado"
+msgstr "desativado"
+
+#: peel/naranjos-peel:109 peel/naranjos-peel:1051
+msgid "desconocido"
+msgstr "desconhecido"
+
+#: peel/naranjos-peel:114
+msgid "Auditoría"
+msgstr "Auditoria"
+
+#: peel/naranjos-peel:118
+msgid "última auditoría"
+msgstr "última auditoria"
+
+#: peel/naranjos-peel:118
+msgid "puntuación Lynis: %s/100"
+msgstr "pontuação Lynis: %s/100"
+
+#: peel/naranjos-peel:120
+msgid "Hay una auditoría hecha; para ver la puntuación: sudo naranjos-peel"
+msgstr "Há uma auditoria feita; para ver a pontuação: sudo naranjos-peel"
+
+#: peel/naranjos-peel:122
+msgid "Haz una con: naranjos-peel auditoria"
+msgstr "Faça uma com: naranjos-peel auditoria"
+
+#: peel/naranjos-peel:125
+msgid "Más: naranjos-peel ayuda"
+msgstr "Mais: naranjos-peel ayuda"
+
+#: peel/naranjos-peel:132
+msgid "Cortafuegos activo"
+msgstr "Firewall ativo"
+
+#: peel/naranjos-peel:133
+msgid "abiertos:"
+msgstr "abertas:"
+
+#: peel/naranjos-peel:135
+msgid "¡Cortafuegos APAGADO!"
+msgstr "Firewall DESLIGADO!"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "caída"
+msgstr "caída"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "Internet bloqueado por el kill switch"
+msgstr "Internet bloqueada pelo kill switch"
+
+#: peel/naranjos-peel:143 peel/naranjos-peel:316
+msgid "desconectada"
+msgstr "desconectada"
+
+#: peel/naranjos-peel:145 peel/naranjos-peel:206 peel/naranjos-peel:208
+msgid "DNS cifrado"
+msgstr "DNS criptografado"
+
+#: peel/naranjos-peel:146
+msgid "DNS sin cifrar"
+msgstr "DNS sem criptografia"
+
+#: peel/naranjos-peel:150
+msgid "Antivirus: firmas sin actualizar"
+msgstr "Antivírus: assinaturas desatualizadas"
+
+#: peel/naranjos-peel:151
+msgid "Antivirus: al día"
+msgstr "Antivírus: atualizado"
+
+#: peel/naranjos-peel:153
+msgid "Cuarentena: %s fichero(s)"
+msgstr "Quarentena: %s ficheiro(s)"
+
+#: peel/naranjos-peel:159
+msgid "Integridad: hay cosas que revisar"
+msgstr "Integridade: há coisas para revisar"
+
+#: peel/naranjos-peel:160
+msgid "Integridad: algo ha cambiado en el sistema"
+msgstr "Integridade: algo mudou no sistema"
+
+#: peel/naranjos-peel:161
+msgid "Integridad: sin cambios"
+msgstr "Integridade: sem mudanças"
+
+#: peel/naranjos-peel:166
+msgid "USB bloqueados: %s (Super + Ctrl + U)"
+msgstr "USBs bloqueados: %s (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:167
+msgid "USB: protegido"
+msgstr "USB: protegido"
+
+#: peel/naranjos-peel:170
+msgid "clic: centro de seguridad"
+msgstr "clique: central de segurança"
+
+#: peel/naranjos-peel:171
+msgid "clic derecho: conectar/desconectar la VPN"
+msgstr "clique direito: ligar/desligar a VPN"
+
+#: peel/naranjos-peel:179
+msgid "Puerto no válido: %s (ejemplo: 22/tcp)"
+msgstr "Porta inválida: %s (exemplo: 22/tcp)"
+
+#: peel/naranjos-peel:181
+msgid "Protocolo no válido: %s (tcp o udp)"
+msgstr "Protocolo inválido: %s (tcp ou udp)"
+
+#: peel/naranjos-peel:190
+msgid "Regla no válida; no se ha cambiado nada"
+msgstr "Regra inválida; nada foi alterado"
+
+#: peel/naranjos-peel:191
+msgid "Abierto:"
+msgstr "Aberta:"
+
+#: peel/naranjos-peel:198
+msgid "Cerrado:"
+msgstr "Fechada:"
+
+#: peel/naranjos-peel:204
+msgid "DNS del sistema"
+msgstr "DNS do sistema"
+
+#: peel/naranjos-peel:204
+msgid "/etc/resolv.conf no usa systemd-resolved (el DNS NO va cifrado)"
+msgstr "O /etc/resolv.conf não usa o systemd-resolved (o DNS NÃO vai criptografado)"
+
+#: peel/naranjos-peel:206
+msgid "estricto (solo DNS-over-TLS)"
+msgstr "estrito (somente DNS-over-TLS)"
+
+#: peel/naranjos-peel:208
+msgid "flexible (cifra siempre que la red lo permite)"
+msgstr "flexível (criptografa sempre que a rede permite)"
+
+#: peel/naranjos-peel:212
+msgid "servidores: %s"
+msgstr "servidores: %s"
+
+#: peel/naranjos-peel:214
+msgid "(systemd-resolved no dice que use DNS-over-TLS: puede ir sin cifrar)"
+msgstr "(o systemd-resolved não diz que usa DNS-over-TLS: pode ir sem criptografia)"
+
+#: peel/naranjos-peel:216 peel/naranjos-peel:218
+msgid "red local"
+msgstr "rede local"
+
+#: peel/naranjos-peel:216
+msgid "visible (LLMNR/mDNS encendidos)"
+msgstr "visível (LLMNR/mDNS ligados)"
+
+#: peel/naranjos-peel:218
+msgid "invisible (tu nombre de equipo no se anuncia)"
+msgstr "invisível (o nome do seu computador não é anunciado)"
+
+#: peel/naranjos-peel:230
+msgid "DNS estricto: si la red bloquea DNS-over-TLS no habrá DNS (vuelve con: naranjos-peel dns flexible)"
+msgstr "DNS estrito: se a rede bloquear o DNS-over-TLS, não haverá DNS (volta com: naranjos-peel dns flexible)"
+
+#: peel/naranjos-peel:233
+msgid "DNS flexible: cifrado siempre que la red lo permita"
+msgstr "DNS flexível: criptografado sempre que a rede permitir"
+
+#: peel/naranjos-peel:244
+msgid "No hay conexión de red"
+msgstr "Não há conexão de rede"
+
+#: peel/naranjos-peel:247
+msgid "Vuelve el DNS cifrado de NaranjOS en %s"
+msgstr "Volta o DNS criptografado do NaranjOS em %s"
+
+#: peel/naranjos-peel:250
+msgid "No encuentro el router de %s"
+msgstr "Não encontro o roteador de %s"
+
+#: peel/naranjos-peel:253
+msgid "Modo portal en %s: usa el DNS de la red (%s). Abre el navegador e inicia sesión."
+msgstr "Modo portal em %s: usa o DNS da rede (%s). Abra o navegador e faça login."
+
+#: peel/naranjos-peel:254
+msgid "Cuando termines:"
+msgstr "Quando terminar:"
+
+#: peel/naranjos-peel:258
+msgid "Falta lynis (zumo instala lynis)"
+msgstr "Falta o lynis (zumo instala lynis)"
+
+#: peel/naranjos-peel:261
+msgid "Informe completo:"
+msgstr "Relatório completo:"
+
+#: peel/naranjos-peel:271
+msgid "Red local visible: impresoras, Chromecast y equipos por nombre (vuelve con: naranjos-peel red-local no)"
+msgstr "Rede local visível: impressoras, Chromecast e computadores por nome (volta com: naranjos-peel red-local no)"
+
+#: peel/naranjos-peel:275
+msgid "Red local invisible: tu equipo no anuncia su nombre"
+msgstr "Rede local invisível: seu computador não anuncia o nome"
+
+#: peel/naranjos-peel:305 peel/naranjos-peel:492
+msgid "conectada"
+msgstr "conectada"
+
+#: peel/naranjos-peel:306
+msgid "kill switch activo: si el túnel se cae, no sale nada a Internet"
+msgstr "kill switch ativo: se o túnel cair, nada sai para a Internet"
+
+#: peel/naranjos-peel:310
+msgid "último contacto con el servidor: hace %s s"
+msgstr "último contato com o servidor: há %s s"
+
+#: peel/naranjos-peel:311
+msgid "todavía sin contacto con el servidor"
+msgstr "ainda sem contato com o servidor"
+
+#: peel/naranjos-peel:318 peel/naranjos-peel:495
+msgid "sin perfiles. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "sem perfis. Importe um com: naranjos-peel vpn importa <ficheiro.conf>"
+
+#: peel/naranjos-peel:329
+msgid "Nombre de perfil no válido"
+msgstr "Nome de perfil inválido"
+
+#: peel/naranjos-peel:357
+msgid "Este fichero no trae la clave: Proton la tapa con ***** si lo descargas más tarde desde la lista."
+msgstr "Este ficheiro não traz a chave: a Proton a oculta com ***** se descarregar mais tarde pela lista."
+
+#: peel/naranjos-peel:358
+msgid "Crea una configuración NUEVA y pulsa Download en la ventana que sale justo después de Create."
+msgstr "Crie uma configuração NOVA e clique em Download na janela que aparece logo depois de Create."
+
+#: peel/naranjos-peel:361
+msgid "El fichero no tiene una clave privada de WireGuard válida"
+msgstr "O ficheiro não tem uma chave privada do WireGuard válida"
+
+#: peel/naranjos-peel:362
+msgid "El fichero no tiene la clave pública del servidor"
+msgstr "O ficheiro não tem a chave pública do servidor"
+
+#: peel/naranjos-peel:363
+msgid "La clave precompartida no es válida"
+msgstr "A chave pré-partilhada não é válida"
+
+#: peel/naranjos-peel:364
+msgid "Faltan la dirección (Address) o el servidor (Endpoint)"
+msgstr "Faltam o endereço (Address) ou o servidor (Endpoint)"
+
+#: peel/naranjos-peel:365
+msgid "el fichero tiene varios servidores; NaranjOS usa el primero"
+msgstr "o ficheiro tem vários servidores; o NaranjOS usa o primeiro"
+
+#: peel/naranjos-peel:379
+msgid "Perfil «%s» importado. Conéctate con: naranjos-peel vpn conecta %s"
+msgstr "Perfil «%s» importado. Conecte-se com: naranjos-peel vpn conecta %s"
+
+#: peel/naranjos-peel:380
+msgid "Ya puedes borrar el fichero original: la clave queda guardada solo para root."
+msgstr "Já pode apagar o ficheiro original: a chave fica guardada somente para o root."
+
+#: peel/naranjos-peel:388
+msgid "No hay perfiles de VPN. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "Não há perfis de VPN. Importe um com: naranjos-peel vpn importa <ficheiro.conf>"
+
+#: peel/naranjos-peel:390 peel/naranjos-peel:502
+msgid "No existe el perfil «%s»"
+msgstr "O perfil «%s» não existe"
+
+#: peel/naranjos-peel:392
+msgid "El kernel no tiene WireGuard (módulo «wireguard»)"
+msgstr "O kernel não tem WireGuard (módulo «wireguard»)"
+
+#: peel/naranjos-peel:402
+msgid "No encuentro la dirección del servidor %s"
+msgstr "Não encontro o endereço do servidor %s"
+
+#: peel/naranjos-peel:446
+msgid "No se pudo poner el kill switch; no se ha conectado"
+msgstr "Não foi possível ativar o kill switch; não conectou"
+
+#: peel/naranjos-peel:451
+msgid "Conectando a «%s»…"
+msgstr "A conectar a «%s»…"
+
+#: peel/naranjos-peel:463
+msgid "VPN conectada: %s (kill switch activo)"
+msgstr "VPN conectada: %s (kill switch ativo)"
+
+#: peel/naranjos-peel:465
+msgid "el servidor aún no responde; Internet queda bloqueado hasta que conecte o desconectes"
+msgstr "o servidor ainda não responde; a Internet fica bloqueada até conectar ou desconectar"
+
+#: peel/naranjos-peel:482
+msgid "VPN desconectada (kill switch quitado)"
+msgstr "VPN desconectada (kill switch removido)"
+
+#: peel/naranjos-peel:508
+msgid "Perfil «%s» borrado"
+msgstr "Perfil «%s» apagado"
+
+#: peel/naranjos-peel:515
+msgid "La VPN se conectará sola al encender (con el último perfil usado)"
+msgstr "A VPN vai conectar sozinha ao ligar (com o último perfil usado)"
+
+#: peel/naranjos-peel:518
+msgid "La VPN ya no se conecta sola al encender"
+msgstr "A VPN não conecta mais sozinha ao ligar"
+
+#: peel/naranjos-peel:525
+msgid "VPN gratis con Proton VPN (0 €, sin tarjeta):"
+msgstr "VPN grátis com a Proton VPN (R$ 0, sem cartão):"
+
+#: peel/naranjos-peel:526
+msgid "Crea una cuenta gratuita en https://account.protonvpn.com"
+msgstr "Crie uma conta gratuita em https://account.protonvpn.com"
+
+#: peel/naranjos-peel:527
+msgid "Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create"
+msgstr "Downloads → WireGuard configuration → plataforma «GNU/Linux» → um servidor gratuito → Create"
+
+#: peel/naranjos-peel:528
+msgid "Descarga el fichero .conf y en una terminal:"
+msgstr "Descarregue o ficheiro .conf e, num terminal:"
+
+#: peel/naranjos-peel:530
+msgid "(o Super + Ctrl + V)"
+msgstr "(ou Super + Ctrl + V)"
+
+#: peel/naranjos-peel:571 peel/naranjos-peel:628
+msgid "antivirus"
+msgstr "antivírus"
+
+#: peel/naranjos-peel:571
+msgid "no instalado"
+msgstr "não instalado"
+
+#: peel/naranjos-peel:574 peel/naranjos-peel:578 peel/naranjos-peel:579
+msgid "firmas"
+msgstr "assinaturas"
+
+#: peel/naranjos-peel:574
+msgid "aún no descargadas"
+msgstr "ainda não descarregadas"
+
+#: peel/naranjos-peel:578 peel/naranjos-peel:1070
+msgid "al día (%s)"
+msgstr "atualizado (%s)"
+
+#: peel/naranjos-peel:579
+msgid "de hace %s días"
+msgstr "de %s dias atrás"
+
+#: peel/naranjos-peel:582 peel/naranjos-peel:584
+msgid "vigilancia"
+msgstr "vigilância"
+
+#: peel/naranjos-peel:582
+msgid "activa en"
+msgstr "ativa em"
+
+#: peel/naranjos-peel:588 peel/naranjos-peel:589 peel/naranjos-peel:620
+msgid "cuarentena"
+msgstr "quarentena"
+
+#: peel/naranjos-peel:588
+msgid "%s fichero(s)"
+msgstr "%s ficheiro(s)"
+
+#: peel/naranjos-peel:589
+msgid "vacía"
+msgstr "vazia"
+
+#: peel/naranjos-peel:590
+msgid "último análisis:"
+msgstr "última análise:"
+
+#: peel/naranjos-peel:610
+msgid "Falta el motor del antivirus (zumo instala clamav)"
+msgstr "Falta o motor do antivírus (zumo instala clamav)"
+
+#: peel/naranjos-peel:611
+msgid "Aún no hay firmas. Descárgalas con: naranjos-peel antivirus actualiza"
+msgstr "Ainda não há assinaturas. Descarregue com: naranjos-peel antivirus actualiza"
+
+#: peel/naranjos-peel:620 peel/naranjos-peel:623
+msgid "amenaza"
+msgstr "ameaça"
+
+#: peel/naranjos-peel:621
+msgid "NaranjOS peel: amenaza bloqueada"
+msgstr "NaranjOS peel: ameaça bloqueada"
+
+#: peel/naranjos-peel:621
+msgid "está en cuarentena"
+msgstr "está em quarentena"
+
+#: peel/naranjos-peel:623
+msgid "no se pudo mover a la cuarentena"
+msgstr "não foi possível mover para a quarentena"
+
+#: peel/naranjos-peel:624
+msgid "NaranjOS peel: amenaza encontrada"
+msgstr "NaranjOS peel: ameaça encontrada"
+
+#: peel/naranjos-peel:628
+msgid "algunos ficheros no se pudieron leer"
+msgstr "alguns ficheiros não puderam ser lidos"
+
+#: peel/naranjos-peel:633
+msgid "Analiza como tu usuario, sin sudo"
+msgstr "Analise como o seu utilizador, sem sudo"
+
+#: peel/naranjos-peel:636
+msgid "Analizando %s… (cargar las firmas tarda unos segundos)"
+msgstr "A analisar %s… (carregar as assinaturas leva alguns segundos)"
+
+#: peel/naranjos-peel:637
+msgid "Todo limpio"
+msgstr "Tudo limpo"
+
+#: peel/naranjos-peel:662
+msgid "Descargando las firmas del antivirus (la primera vez son unos 200 MB)…"
+msgstr "A descarregar as assinaturas do antivírus (na primeira vez são cerca de 200 MB)…"
+
+#: peel/naranjos-peel:663
+msgid "No se pudieron descargar las firmas (mira: journalctl -u naranjos-firmas)"
+msgstr "Não foi possível descarregar as assinaturas (veja: journalctl -u naranjos-firmas)"
+
+#: peel/naranjos-peel:664
+msgid "Firmas al día"
+msgstr "Assinaturas atualizadas"
+
+#: peel/naranjos-peel:673
+msgid "Vigilancia de descargas activada (y análisis semanal)"
+msgstr "Vigilância de downloads ativada (e análise semanal)"
+
+#: peel/naranjos-peel:675
+msgid "Vigilancia de descargas apagada"
+msgstr "Vigilância de downloads desligada"
+
+#: peel/naranjos-peel:687 peel/naranjos-peel:704
+msgid "La cuarentena está vacía"
+msgstr "A quarentena está vazia"
+
+#: peel/naranjos-peel:692
+msgid "míralo con: naranjos-peel antivirus cuarentena"
+msgstr "veja com: naranjos-peel antivirus cuarentena"
+
+#: peel/naranjos-peel:695
+msgid "No está en la cuarentena: %s"
+msgstr "Não está na quarentena: %s"
+
+#: peel/naranjos-peel:698
+msgid "No se pudo restaurar"
+msgstr "Não foi possível restaurar"
+
+#: peel/naranjos-peel:699
+msgid "restaurado"
+msgstr "restaurado"
+
+#: peel/naranjos-peel:699
+msgid "el antivirus lo consideraba peligroso: ábrelo solo si estás seguro"
+msgstr "o antivírus o considerava perigoso: abra somente se tiver certeza"
+
+#: peel/naranjos-peel:708
+msgid "Se borrarán %s fichero(s) de la cuarentena para siempre."
+msgstr "%s ficheiro(s) da quarentena serão apagados para sempre."
+
+#: peel/naranjos-peel:714
+msgid "Cuarentena vaciada (%s fichero(s) borrados)"
+msgstr "Quarentena esvaziada (%s ficheiro(s) apagados)"
+
+#: peel/naranjos-peel:763
+msgid "Guardando las huellas de la base del sistema (tarda un poco)…"
+msgstr "A guardar as impressões da base do sistema (demora um pouco)…"
+
+#: peel/naranjos-peel:768
+msgid "Huellas guardadas: %s ficheros de la base"
+msgstr "Impressões guardadas: %s ficheiros da base"
+
+#: peel/naranjos-peel:788
+msgid "zumo está instalando paquetes: la comprobación se hará más tarde"
+msgstr "O zumo está a instalar pacotes: a verificação será feita mais tarde"
+
+#: peel/naranjos-peel:797
+msgid "modificado (paquete)"
+msgstr "modificado (pacote)"
+
+#: peel/naranjos-peel:806
+msgid "desaparecido (base)"
+msgstr "desaparecido (base)"
+
+#: peel/naranjos-peel:807
+msgid "modificado (base)"
+msgstr "modificado (base)"
+
+#: peel/naranjos-peel:810
+msgid "programa nuevo sin paquete"
+msgstr "programa novo sem pacote"
+
+#: peel/naranjos-peel:813
+msgid "/etc/ld.so.preload no está vacío (carga código en todos los programas)"
+msgstr "/etc/ld.so.preload não está vazio (carrega código em todos os programas)"
+
+#: peel/naranjos-peel:815
+msgid "usuario con poderes de root"
+msgstr "utilizador com poderes de root"
+
+#: peel/naranjos-peel:818
+msgid "usuario sin contraseña"
+msgstr "utilizador sem palavra-passe"
+
+#: peel/naranjos-peel:821
+msgid "módulo del kernel sin fichero en el sistema"
+msgstr "módulo do kernel sem ficheiro no sistema"
+
+#: peel/naranjos-peel:823
+msgid "nuevo programa con permisos de root (SUID)"
+msgstr "novo programa com permissões de root (SUID)"
+
+#: peel/naranjos-peel:825
+msgid "ejecutable en una carpeta temporal"
+msgstr "executável em uma pasta temporária"
+
+#: peel/naranjos-peel:828
+msgid "tarjeta de red escuchando todo el tráfico (modo promiscuo)"
+msgstr "placa de rede escutando todo o tráfego (modo promíscuo)"
+
+#: peel/naranjos-peel:841
+msgid "NaranjOS peel: algo ha cambiado en el sistema"
+msgstr "NaranjOS peel: algo mudou no sistema"
+
+#: peel/naranjos-peel:842
+msgid "%s cosa(s) que revisar: sudo naranjos-peel integridad"
+msgstr "%s coisa(s) para revisar: sudo naranjos-peel integridad"
+
+#: peel/naranjos-peel:850
+msgid "Aún no se ha comprobado: sudo naranjos-peel integridad comprueba"
+msgstr "Ainda não foi verificado: sudo naranjos-peel integridad comprueba"
+
+#: peel/naranjos-peel:853 peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "integridad"
+msgstr "integridade"
+
+#: peel/naranjos-peel:853
+msgid "sin cambios"
+msgstr "sem mudanças"
+
+#: peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "cosa(s) que revisar"
+msgstr "coisa(s) para revisar"
+
+#: peel/naranjos-peel:859
+msgid "Si lo cambiaste tú (o un programa que instalaste a mano): sudo naranjos-peel integridad acepta"
+msgstr "Se foi quem mudou (ou um programa que instalou à mão): sudo naranjos-peel integridad acepta"
+
+#: peel/naranjos-peel:865
+msgid "Integridad"
+msgstr "Integridade"
+
+#: peel/naranjos-peel:889
+msgid "dispositivo USB"
+msgstr "dispositivo USB"
+
+#: peel/naranjos-peel:895
+msgid "protegido: los dispositivos desconocidos no funcionan hasta que los permites"
+msgstr "protegido: os dispositivos desconhecidos não funcionam até permiti-los"
+
+#: peel/naranjos-peel:896
+msgid "abierto: cualquier USB funciona al enchufarlo"
+msgstr "aberto: qualquer USB funciona ao ser conectado"
+
+#: peel/naranjos-peel:899
+msgid "bloqueado"
+msgstr "bloqueado"
+
+#: peel/naranjos-peel:903
+msgid "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permitirlos"
+msgstr "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permiti-los"
+
+#: peel/naranjos-peel:924
+msgid "Permitido"
+msgstr "Permitido"
+
+#: peel/naranjos-peel:927
+msgid "No encuentro ese dispositivo: %s (míralos con: naranjos-peel usb lista)"
+msgstr "Não encontro esse dispositivo: %s (veja com: naranjos-peel usb lista)"
+
+#: peel/naranjos-peel:941
+msgid "Olvidado"
+msgstr "Esquecido"
+
+#: peel/naranjos-peel:957
+msgid "USB protegido. Lo que estaba conectado queda permitido; lo nuevo habrá que permitirlo."
+msgstr "USB protegido. O que estava conectado fica permitido; o que for novo precisará ser permitido."
+
+#: peel/naranjos-peel:961
+msgid "USB abierto: cualquier dispositivo funciona al enchufarlo"
+msgstr "USB aberto: qualquer dispositivo funciona ao ser conectado"
+
+#: peel/naranjos-peel:970
+msgid "Dispositivos USB bloqueados"
+msgstr "Dispositivos USB bloqueados"
+
+#: peel/naranjos-peel:971
+msgid "No hay ninguno bloqueado."
+msgstr "Não há nenhum bloqueado."
+
+#: peel/naranjos-peel:973
+msgid "¡Ojo! Permite solo lo que acabas de enchufar tú. Un «teclado» que no esperabas puede ser un ataque."
+msgstr "Atenção! Permita somente o que acabou de conectar. Um «teclado» que não esperava pode ser um ataque."
+
+#: peel/naranjos-peel:974
+msgid "Número a permitir (t = todos, Enter = ninguno):"
+msgstr "Número a permitir (t = todos, Enter = nenhum):"
+
+#: peel/naranjos-peel:990
+msgid "estricto (los perfiles bloquean)"
+msgstr "estrito (os perfis bloqueiam)"
+
+#: peel/naranjos-peel:991
+msgid "aprendiz (los perfiles solo avisan)"
+msgstr "aprendiz (os perfis só avisam)"
+
+#: peel/naranjos-peel:996
+msgid "apagado en el kernel"
+msgstr "desligado no kernel"
+
+#: peel/naranjos-peel:999
+msgid "activo en el kernel, pero faltan sus herramientas"
+msgstr "ativo no kernel, mas faltam as ferramentas"
+
+#: peel/naranjos-peel:1006
+msgid "%s perfiles · modo %s"
+msgstr "%s perfis · modo %s"
+
+#: peel/naranjos-peel:1008
+msgid "activo, pero sin perfiles cargados"
+msgstr "ativo, mas sem perfis carregados"
+
+#: peel/naranjos-peel:1021
+msgid "No se pudieron cargar los perfiles"
+msgstr "Não foi possível carregar os perfis"
+
+#: peel/naranjos-peel:1036
+msgid "Algunos perfiles no se pudieron cargar (programas que NaranjOS no tiene):"
+msgstr "Alguns perfis não puderam ser carregados (programas que o NaranjOS não tem):"
+
+#: peel/naranjos-peel:1041
+msgid "Perfiles recargados"
+msgstr "Perfis recarregados"
+
+#: peel/naranjos-peel:1051 peel/naranjos-peel:1063 peel/naranjos-peel:1065
+#: peel/naranjos-peel:1070
+msgid "microcódigo"
+msgstr "microcódigo"
+
+#: peel/naranjos-peel:1063
+msgid "%s → %s al reiniciar"
+msgstr "%s → %s ao reiniciar"
+
+#: peel/naranjos-peel:1065
+msgid "%s, hay uno más nuevo pero falta el initramfs"
+msgstr "%s, há um mais novo mas falta o initramfs"
+
+#: peel/naranjos-peel:1105
+msgid "centro de seguridad de NaranjOS"
+msgstr "central de segurança do NaranjOS"
+
+#: peel/naranjos-peel:1108
+msgid "estado de todo (cortafuegos, DNS, WiFi, kernel…)"
+msgstr "estado de tudo (firewall, DNS, WiFi, kernel…)"
+
+#: peel/naranjos-peel:1109
+msgid "abre un puerto de entrada (tcp por defecto)"
+msgstr "abre uma porta de entrada (tcp por padrão)"
+
+#: peel/naranjos-peel:1110
+msgid "lo vuelve a cerrar"
+msgstr "fecha-a novamente"
+
+#: peel/naranjos-peel:1111
+msgid "lo último que ha frenado el cortafuegos (hoy)"
+msgstr "o último que o firewall barrou (hoje)"
+
+#: peel/naranjos-peel:1112
+msgid "estado de la VPN (y cómo conseguir una gratis)"
+msgstr "estado da VPN (e como conseguir uma grátis)"
+
+#: peel/naranjos-peel:1113
+msgid "importa un perfil de WireGuard (Proton VPN, etc.)"
+msgstr "importa um perfil do WireGuard (Proton VPN, etc.)"
+
+#: peel/naranjos-peel:1114
+msgid "conecta (con kill switch)"
+msgstr "conecta (com kill switch)"
+
+#: peel/naranjos-peel:1115
+msgid "desconecta"
+msgstr "desconecta"
+
+#: peel/naranjos-peel:1116
+msgid "perfiles guardados / borrar uno"
+msgstr "perfis guardados / apagar um"
+
+#: peel/naranjos-peel:1117
+msgid "conectar sola al encender"
+msgstr "conectar sozinha ao ligar"
+
+#: peel/naranjos-peel:1118
+msgid "estado del antivirus"
+msgstr "estado do antivírus"
+
+#: peel/naranjos-peel:1119
+msgid "analiza (por defecto, tus descargas)"
+msgstr "analisa (por padrão, seus downloads)"
+
+#: peel/naranjos-peel:1120
+msgid "pone al día las firmas"
+msgstr "atualiza as assinaturas"
+
+#: peel/naranjos-peel:1121
+msgid "vigilar las descargas (por defecto: sí)"
+msgstr "vigiar os downloads (por padrão: sim)"
+
+#: peel/naranjos-peel:1122
+msgid "lo bloqueado (restaura <n> / vacia)"
+msgstr "o que foi bloqueado (restaura <n> / vacia)"
+
+#: peel/naranjos-peel:1123
+msgid "detector de rootkits: ¿algo del sistema ha cambiado?"
+msgstr "detector de rootkits: algo do sistema mudou?"
+
+#: peel/naranjos-peel:1124
+msgid "comprobar ahora (tarda unos minutos)"
+msgstr "verificar agora (leva alguns minutos)"
+
+#: peel/naranjos-peel:1125
+msgid "dar por buenos los cambios que hiciste tú"
+msgstr "aceitar as mudanças que mesmo fez"
+
+#: peel/naranjos-peel:1126
+msgid "protección USB y dispositivos conectados"
+msgstr "proteção USB e dispositivos conectados"
+
+#: peel/naranjos-peel:1127
+msgid "permitir un USB bloqueado (Super + Ctrl + U)"
+msgstr "permitir um USB bloqueado (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:1128
+msgid "dejar de permitir un USB"
+msgstr "deixar de permitir um USB"
+
+#: peel/naranjos-peel:1129
+msgid "bloquear lo desconocido o no"
+msgstr "bloquear o desconhecido ou não"
+
+#: peel/naranjos-peel:1130
+msgid "AppArmor: cada programa solo toca lo suyo"
+msgstr "AppArmor: cada programa só mexe no que é seu"
+
+#: peel/naranjos-peel:1131
+msgid "que los perfiles solo avisen o que bloqueen"
+msgstr "que os perfis só avisem ou que bloqueiem"
+
+#: peel/naranjos-peel:1132
+msgid "lo que AppArmor ha frenado o frenaría (hoy)"
+msgstr "o que o AppArmor barrou ou barraria (hoje)"
+
+#: peel/naranjos-peel:1133
+msgid "DNS siempre cifrado (si la red lo bloquea, no hay DNS)"
+msgstr "DNS sempre criptografado (se a rede bloquear, não há DNS)"
+
+#: peel/naranjos-peel:1134
+msgid "cifrado cuando se puede (por defecto)"
+msgstr "criptografado quando possível (padrão)"
+
+#: peel/naranjos-peel:1135
+msgid "ver impresoras/Chromecast por nombre (por defecto: no)"
+msgstr "ver impressoras/Chromecast por nome (padrão: não)"
+
+#: peel/naranjos-peel:1136
+msgid "para WiFi de hotel/tren con página de acceso"
+msgstr "para WiFi de hotel/trem com página de acesso"
+
+#: peel/naranjos-peel:1137
+msgid "auditoría completa del sistema con Lynis"
+msgstr "auditoria completa do sistema com o Lynis"
+
+#: peel/naranjos-peel:1140
+msgid "En el escritorio: Super + Ctrl + S, o clic en el escudo de la barra."
+msgstr "No ambiente de trabalho: Super + Ctrl + S, ou clique no escudo da barra."
+
+#: peel/naranjos-peel:1141
+msgid "VPN: Super + Ctrl + V, o clic derecho en el escudo."
+msgstr "VPN: Super + Ctrl + V, ou clique direito no escudo."
+
+#: peel/naranjos-peel:1142
+msgid "Más información:"
+msgstr "Mais informações:"
+
+#: peel/naranjos-peel.install:4
+msgid "NaranjOS peel: preparando la seguridad…"
+msgstr "NaranjOS peel: preparando a segurança…"
+
+#: peel/naranjos-peel.install:10
+msgid "cortafuegos activo"
+msgstr "firewall ativo"
+
+#: peel/naranjos-peel.install:10
+msgid "no se pudo arrancar el cortafuegos: systemctl status nftables"
+msgstr "não foi possível iniciar o firewall: systemctl status nftables"
+
+#: peel/naranjos-peel.install:12
+msgid "las reglas del cortafuegos no cargan (¿faltan módulos nf_tables en el kernel?)"
+msgstr "as regras do firewall não carregam (faltam módulos nf_tables no kernel?)"
+
+#: peel/naranjos-peel.install:19
+msgid "MAC aleatoria en la WiFi (se aplica al reiniciar)"
+msgstr "MAC aleatório no WiFi (aplica-se ao reiniciar)"
+
+#: peel/naranjos-peel.install:27
+msgid "/etc/resolv.conf ahora usa systemd-resolved (copia: /etc/resolv.conf.antes-de-peel)"
+msgstr "/etc/resolv.conf agora usa o systemd-resolved (cópia: /etc/resolv.conf.antes-de-peel)"
+
+#: peel/naranjos-peel.install:30
+msgid "DNS cifrado (Quad9, DNS-over-TLS)"
+msgstr "DNS criptografado (Quad9, DNS-over-TLS)"
+
+#: peel/naranjos-peel.install:32
+msgid "systemd-resolved no está activo: el DNS cifrado no funcionará"
+msgstr "o systemd-resolved não está ativo: o DNS criptografado não vai funcionar"
+
+#: peel/naranjos-peel.install:40
+msgid "AppArmor: perfiles cargados en modo aprendiz (solo avisan)"
+msgstr "AppArmor: perfis carregados em modo aprendiz (só avisam)"
+
+#: peel/naranjos-peel.install:41
+msgid "protección USB: lo conectado ahora queda permitido; lo nuevo habrá que permitirlo (Super + Ctrl + U)"
+msgstr "proteção USB: o que está conectado agora fica permitido; o que for novo precisará ser permitido (Super + Ctrl + U)"
+
+#: peel/naranjos-peel.install:42
+msgid "integridad: guardando las huellas del sistema en segundo plano"
+msgstr "integridade: guardando as impressões do sistema em segundo plano"
+
+#: peel/naranjos-peel.install:43
+msgid "antivirus: descargando las firmas en segundo plano (unos 200 MB la primera vez)"
+msgstr "antivírus: a descarregar as assinaturas em segundo plano (cerca de 200 MB na primeira vez)"
+
+#: peel/naranjos-peel.install:44
+msgid "Mira el estado con: naranjos-peel"
+msgstr "Veja o estado com: naranjos-peel"
+
+#: peel/naranjos-usb:23
+msgid "NaranjOS peel: USB bloqueado"
+msgstr "NaranjOS peel: USB bloqueado"
+
+#: peel/naranjos-usb:24
+msgid "si lo has enchufado tú, permítelo con Super + Ctrl + U"
+msgstr "se foi quem conectou, permita com Super + Ctrl + U"
+
+#: red/naranjos-red:51
+msgid "NetworkManager no está instalado"
+msgstr "O NetworkManager não está instalado"
+
+#: red/naranjos-red:53
+msgid "WiFi guardadas traídas de iwd:"
+msgstr "WiFi guardados trazidos do iwd:"
+
+#: red/naranjos-red:54
+msgid "Las WiFi de empresa (802.1X) hay que volver a añadirlas desde el panel de red."
+msgstr "Os WiFi corporativos (802.1X) precisam ser adicionados de novo pelo painel de rede."
+
+#: red/naranjos-red:58
+msgid "NetworkManager no arranca"
+msgstr "O NetworkManager não inicia"
+
+#: red/naranjos-red:59
+msgid "Comprobando la conexión"
+msgstr "A verificar a conexão"
+
+#: red/naranjos-red:61
+msgid "Red con NetworkManager: conectada"
+msgstr "Rede com NetworkManager: conectada"
+
+#: red/naranjos-red:64
+msgid "Sin conexión en 40 s: vuelvo a iwd."
+msgstr "Sem conexão em 40 s: volto para o iwd."
+
+#: red/naranjos-red:73
+msgid "Red con iwd + systemd-networkd"
+msgstr "Rede com iwd + systemd-networkd"
+
+#: red/naranjos-red:78
+msgid "La red la lleva:"
+msgstr "A rede é gerida por:"
+
+#: temas/naranjos-tema:28
+msgid "Cada usuario elige su tema: ejecútalo sin sudo."
+msgstr "Cada utilizador escolhe seu tema: execute sem sudo."
+
+#: temas/naranjos-tema:43
+msgid "temas"
+msgstr "temas"
+
+#: temas/naranjos-tema:65
+msgid "Estos ficheros tuyos no siguen el tema (los cambiaste):"
+msgstr "Estes ficheiros seus não seguem o tema (alterou-os):"
+
+#: temas/naranjos-tema:70
+msgid "Para ponerlos como los de NaranjOS (se guarda copia .anterior):"
+msgstr "Para deixá-los como os do NaranjOS (é guardada uma cópia .anterior):"
+
+#: temas/naranjos-tema:151
+msgid "Dime qué tema:"
+msgstr "Indique qual tema:"
+
+#: temas/naranjos-tema:153 temas/naranjos-tema:195
+msgid "No existe el tema"
+msgstr "O tema não existe"
+
+#: temas/naranjos-tema:169
+msgid "Las terminales nuevas ya salen con el tema."
+msgstr "Os terminais novos já saem com o tema."
+
+#: temas/naranjos-tema:170
+msgid "Tema puesto:"
+msgstr "Tema aplicado:"
+
+#: temas/naranjos-tema:180
+msgid "No encuentro fondos en"
+msgstr "Não encontro planos de fundo em"
+
+#: temas/naranjos-tema:185
+msgid "Fondo:"
+msgstr "Fundo:"
+
+#: temas/naranjos-tema:208
+msgid "No encuentro VS Code ni VSCodium en tu usuario"
+msgstr "Não encontro o VS Code nem o VSCodium no seu utilizador"
+
+#: temas/naranjos-tema:214
+msgid "Mi tema"
+msgstr "Meu tema"
+
+#: temas/naranjos-tema:216
+msgid "Ese nombre no vale"
+msgstr "Esse nome não vale"
+
+#: temas/naranjos-tema:217
+msgid "Ya hay un tema de NaranjOS con ese nombre"
+msgstr "Já existe um tema do NaranjOS com esse nome"
+
+#: temas/naranjos-tema:219
+msgid "claro"
+msgstr "claro"
+
+#: temas/naranjos-tema:220
+msgid "Tema creado:"
+msgstr "Tema criado:"
+
+#: temas/naranjos-tema:221
+msgid "Retócalo a tu gusto: cambia los COLOR_… de «colores» y los demás ficheros de esa carpeta."
+msgstr "Ajuste-o ao seu gosto: mude os COLOR_… de «colores» e os demais ficheiros dessa pasta."
+
+#: temas/naranjos-tema:226
+msgid "No tienes un tema con ese nombre"
+msgstr "Não tnum tema com esse nome"
+
+#: temas/naranjos-tema:228
+msgid "Tema borrado"
+msgstr "Tema apagado"
+
+#: temas/naranjos-tema:261
+msgid "Todo sigue el tema."
+msgstr "Tudo segue o tema."
+
+#: zumo:24
+msgid "orden"
+msgstr "comando"
+
+#: zumo:24
+msgid "paquetes"
+msgstr "pacotes"
+
+#: zumo:25
+msgid "Instalar y quitar"
+msgstr "Instalar e remover"
+
+#: zumo:28
+msgid "Instala paquetes (y sus dependencias)"
+msgstr "Instala pacotes (e suas dependências)"
+
+#: zumo:29
+msgid "Desinstala paquetes y lo que ya no haga falta"
+msgstr "Desinstala pacotes e o que não for mais necessário"
+
+#: zumo:30
+msgid "Instala un fichero .pkg.tar.zst"
+msgstr "Instala um ficheiro .pkg.tar.zst"
+
+#: zumo:31
+msgid "Mantener el sistema al día"
+msgstr "Manter o sistema atualizado"
+
+#: zumo:32
+msgid "Actualiza todo el sistema"
+msgstr "Atualiza todo o sistema"
+
+#: zumo:33
+msgid "Quita huérfanos y vacía la caché antigua"
+msgstr "Remove órfãos e esvazia o cache antigo"
+
+#: zumo:34
+msgid "Consultar"
+msgstr "Consultar"
+
+#: zumo:35
+msgid "Busca en los repositorios"
+msgstr "Busca nos repositórios"
+
+#: zumo:36
+msgid "Información de un paquete"
+msgstr "Informações de um pacote"
+
+#: zumo:37
+msgid "Paquetes instalados"
+msgstr "Pacotes instalados"
+
+#: zumo:38
+msgid "Ficheros que instaló un paquete"
+msgstr "Ficheiros que um pacote instalou"
+
+#: zumo:39
+msgid "Qué paquete instaló un fichero"
+msgstr "Qual pacote instalou um ficheiro"
+
+#: zumo:40
+msgid "Dependencias que ya nadie usa"
+msgstr "Dependências que ninguém mais usa"
+
+#: zumo:41
+msgid "Licencia de un paquete"
+msgstr "Licença de um pacote"
+
+#: zumo:42
+msgid "Baja su código fuente (receta, parches y original)"
+msgstr "Descarrega o código-fonte (receita, patches e original)"
+
+#: zumo:43
+msgid "Para quien crea paquetes"
+msgstr "Para quem cria pacotes"
+
+#: zumo:45
+msgid "Construye, firma y añade al repositorio"
+msgstr "Compila, assina e adiciona ao repositório"
+
+#: zumo:46
+msgid "(-i: además lo instala · -y: sin preguntar)."
+msgstr "(-i: além disso, instala · -y: sem perguntar)."
+
+#: zumo:47
+msgid "(-a: adopta lo que la base de LFS ya instaló suelto: lo sobrescribe)."
+msgstr "(-a: adota o que a base do LFS já instalou solto: sobrescreve)."
+
+#: zumo:48
+msgid "Las recetas se buscan en ~/naranjos-recetas"
+msgstr "As receitas são buscadas em ~/naranjos-recetas"
+
+#: zumo:50
+msgid "Versión de zumo y de pacman"
+msgstr "Versão do zumo e do pacman"
+
+#: zumo:51
+msgid "Esta ayuda"
+msgstr "Esta ajuda"
+
+#: zumo:53
+msgid "Ejemplos:"
+msgstr "Exemplos:"
+
+#: zumo:54
+msgid "Cada orden tiene también su nombre en inglés (install, remove, update…)."
+msgstr "Cada comando também tem seu nome em inglês (install, remove, update…)."
+
+#: zumo:59
+msgid "'exprime' se usa con tu usuario normal, no como root."
+msgstr "'exprime' é usado com o seu utilizador normal, não como root."
+
+#: zumo:69
+msgid "no encuentro la clave de firma de NaranjOS (gpg)"
+msgstr "não encontro a chave de assinatura do NaranjOS (gpg)"
+
+#: zumo:82
+msgid "dime qué receta(s) exprimir. Ejemplo: zumo exprime wayland"
+msgstr "diga qual(is) receita(s) espremer. Exemplo: zumo exprime wayland"
+
+#: zumo:84
+msgid "Refrescando la lista de paquetes…"
+msgstr "A atualizar a lista de pacotes…"
+
+#: zumo:85
+msgid "pacman -Sy falló"
+msgstr "o pacman -Sy falhou"
+
+#: zumo:93
+msgid "makepkg no dijo qué paquetes generó"
+msgstr "o makepkg não disse quais pacotes gerou"
+
+#: zumo:117
+msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
+msgstr "Pronto. Para publicar no GitHub: naranjos-github.sh (a partir do Ubuntu)"
+
+#: zumo:127
+msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"
+msgstr "Está iniciado num snapshot: o que atualizar se perderia ao desligar. Primeiro: sudo fotos vuelve"
+
+#: zumo:128
+msgid "Has vuelto a una foto: reinicia antes de actualizar (lo que actualices ahora se perdería)"
+msgstr "Voltou a um snapshot: reinicie antes de atualizar (o que atualizar agora se perderia)"
+
+#: zumo:130
+msgid "Actualizando NaranjOS…"
+msgstr "A atualizar o NaranjOS…"
+
+#: zumo:131
+msgid "No pude leer los repositorios"
+msgstr "Não consegui ler os repositórios"
+
+#: zumo:132
+msgid "Todo al día."
+msgstr "Tudo atualizado."
+
+#: zumo:134
+msgid "Haciendo una foto del sistema antes de actualizar…"
+msgstr "A fazer um snapshot do sistema antes de atualizar…"
+
+#: zumo:136
+msgid "No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto"
+msgstr "Não foi possível fazer o snapshot. Para atualizar sem ele: zumo actualiza --sin-foto"
+
+#: zumo:204 zumo:206
+msgid "No hay huérfanos."
+msgstr "Não há órfãos."
+
+#: zumo:206
+msgid "Quitando huérfanos…"
+msgstr "A remover órfãos…"
+
+#: zumo:207
+msgid "Vaciando la caché de versiones antiguas…"
+msgstr "A esvaziar o cache de versões antigas…"
+
+#: 7e
+msgid "NaranjOS en vivo"
+msgstr "NaranjOS ao vivo"
+
+#: 7e
+msgid "Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS»."
+msgstr "Experimente sem medo: nada é guardado. Para instalá-lo: Super + Espaço → «Instalar NaranjOS»."
+
+#: 7e
+msgid "Instalar NaranjOS"
+msgstr "Instalar o NaranjOS"
+
+#: 7e
+msgid "(todo lo que ha pasado está en /tmp/naranjos-instala.log)"
+msgstr "(tudo o que aconteceu está em /tmp/naranjos-instala.log)"
+
+#: 7e
+msgid "naranjos-instala solo funciona en la sesión en vivo de la ISO de NaranjOS."
+msgstr "O naranjos-instala só funciona na sessão ao vivo da ISO do NaranjOS."
+
+#: 7e
+msgid "Este equipo ha arrancado en modo BIOS (sin UEFI): NaranjOS necesita UEFI."
+msgstr "Este computador iniciou em modo BIOS (sem UEFI): o NaranjOS precisa de UEFI."
+
+#: 7e
+msgid "Hace falta sudo sin contraseña (la sesión en vivo lo trae)."
+msgstr "É preciso sudo sem palavra-passe (a sessão ao vivo já traz)."
+
+#: 7e
+msgid "Número:"
+msgstr "Número:"
+
+#: 7e
+msgid "Otra vez:"
+msgstr "De novo:"
+
+#: 7e
+msgid "No coinciden. Otra vez."
+msgstr "Não conferem. De novo."
+
+#: 7e
+msgid "Mínimo 6 caracteres."
+msgstr "Mínimo de 6 caracteres."
+
+#: 7e
+msgid "Vamos a instalar NaranjOS en este equipo. Primero te pregunto todo;"
+msgstr "Vamos instalar o NaranjOS neste computador. Primeiro eu pergunto tudo;"
+
+#: 7e
+msgid "no se toca ningún disco hasta el final, cuando escribas SI."
+msgstr "nenhum disco é alterado até o final, quando digitar SI."
+
+#: 7e
+msgid "1 · Teclado"
+msgstr "1 · Teclado"
+
+#: 7e
+msgid "Español (España)"
+msgstr "Espanhol (Espanha)"
+
+#: 7e
+msgid "Español (Latinoamérica)"
+msgstr "Espanhol (América Latina)"
+
+#: 7e
+msgid "Inglés (EE. UU.)"
+msgstr "Inglês (EUA)"
+
+#: 7e
+msgid "Inglés (Reino Unido)"
+msgstr "Inglês (Reino Unido)"
+
+#: 7e
+msgid "Francés"
+msgstr "Francês"
+
+#: 7e
+msgid "Alemán"
+msgstr "Alemão"
+
+#: 7e
+msgid "Italiano"
+msgstr "Italiano"
+
+#: 7e
+msgid "Portugués (Portugal)"
+msgstr "Português (Portugal)"
+
+#: 7e
+msgid "Portugués (Brasil)"
+msgstr "Português (Brasil)"
+
+#: 7e
+msgid "Teclado"
+msgstr "Teclado"
+
+#: 7e
+msgid "2 · Zona horaria"
+msgstr "2 · Fuso horário"
+
+#: 7e
+msgid "Zona horaria"
+msgstr "Fuso horário"
+
+#: 7e
+msgid "3 · Disco"
+msgstr "3 · Disco"
+
+#: 7e
+msgid "vacío"
+msgstr "vazio"
+
+#: 7e
+msgid "disco"
+msgstr "disco"
+
+#: 7e
+msgid "con datos"
+msgstr "com dados"
+
+#: 7e
+msgid "No hay ningún disco de al menos %s GB (sin contar el USB/DVD de NaranjOS)."
+msgstr "Não há nenhum disco de pelo menos %s GB (sem contar o USB/DVD do NaranjOS)."
+
+#: 7e
+msgid "Disco donde instalar"
+msgstr "Disco onde instalar"
+
+#: 7e
+msgid "Algo de ese disco está en uso (montado). Desmóntalo y vuelve a empezar."
+msgstr "Algo desse disco está em uso (montado). Desmonte e comece de novo."
+
+#: 7e
+msgid "Borrar TODO el disco e instalar NaranjOS"
+msgstr "Apagar TODO o disco e instalar o NaranjOS"
+
+#: 7e
+msgid "Usar el espacio libre (%s GB) y dejar lo demás como está"
+msgstr "Usar o espaço livre (%s GB) e deixar o resto como está"
+
+#: 7e
+msgid "Cómo usar %s"
+msgstr "Como usar %s"
+
+#: 7e
+msgid "Disco entero: SE BORRARÁ TODO lo que hay en %s"
+msgstr "Disco inteiro: SERÁ APAGADO TUDO o que há em %s"
+
+#: 7e
+msgid "Espacio libre: %s GB (se usa la partición EFI que ya hay: %s)"
+msgstr "Espaço livre: %s GB (usa-se a partição EFI que já existe: %s)"
+
+#: 7e
+msgid "(para instalar junto a otro sistema hace falta un hueco libre de %s GB o más en un disco GPT con partición EFI;"
+msgstr "(para instalar junto com outro sistema é preciso um espaço livre de %s GB ou mais num disco GPT com partição EFI;"
+
+#: 7e
+msgid "hazlo antes desde ese sistema, p. ej. «Administración de discos» en Windows → Reducir volumen)"
+msgstr "faça isso antes a partir desse sistema, p. ex. «Gerenciamento de Disco» no Windows → Reduzir volume)"
+
+#: 7e
+msgid "4 · Tu usuario"
+msgstr "4 · Seu utilizador"
+
+#: 7e
+msgid "Tu nombre (p. ej. Ana García):"
+msgstr "Seu nome (p. ex. Ana Silva):"
+
+#: 7e
+msgid "Nombre de usuario"
+msgstr "Nome de utilizador"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no sea root ni naranjos)."
+msgstr "Somente minúsculas, números, - e _, começando por uma letra (e que não seja root nem naranjos)."
+
+#: 7e
+msgid "Contraseña de %s"
+msgstr "Palavra-passe de %s"
+
+#: 7e
+msgid "Nombre del equipo"
+msgstr "Nome do computador"
+
+#: 7e
+msgid "Letras, números y guiones."
+msgstr "Letras, números e hifens."
+
+#: 7e
+msgid "5 · Cifrado del disco"
+msgstr "5 · Criptografia do disco"
+
+#: 7e
+msgid "NaranjOS cifra el disco: sin la contraseña, nadie puede leer tus datos aunque se lleve el equipo."
+msgstr "O NaranjOS criptografa o disco: sem a palavra-passe, ninguém consegue ler seus dados mesmo que leve o computador."
+
+#: 7e
+msgid "Se pide al encender."
+msgstr "É pedida ao ligar."
+
+#: 7e
+msgid "Si la olvidas, los datos se pierden para siempre."
+msgstr "Se a esquecer, os dados se perdem para sempre."
+
+#: 7e
+msgid "Contraseña del disco"
+msgstr "Palavra-passe do disco"
+
+#: 7e
+msgid "La misma que la de %s"
+msgstr "A mesma de %s"
+
+#: 7e
+msgid "Otra distinta"
+msgstr "Outra diferente"
+
+#: 7e
+msgid "6 · La hora (hay Windows)"
+msgstr "6 · A hora (há Windows)"
+
+#: 7e
+msgid "Windows guarda la hora del reloj del equipo en hora local; Linux, en UTC. Si no coinciden, al pasar"
+msgstr "O Windows guarda a hora do relógio do computador em hora local; o Linux, em UTC. Se não coincidirem, ao passar"
+
+#: 7e
+msgid "de uno a otro la hora sale mal (1 o 2 horas)."
+msgstr "de um para o outro a hora fica errada (1 ou 2 horas)."
+
+#: 7e
+msgid "Hora del reloj del equipo"
+msgstr "Hora do relógio do computador"
+
+#: 7e
+msgid "Hora local, como Windows (recomendado con Windows)"
+msgstr "Hora local, como o Windows (recomendado com Windows)"
+
+#: 7e
+msgid "UTC (lo normal en Linux)"
+msgstr "UTC (o normal no Linux)"
+
+#: 7e
+msgid "Resumen"
+msgstr "Resumo"
+
+#: 7e
+msgid "Idioma:"
+msgstr "Idioma:"
+
+#: 7e
+msgid "Teclado:"
+msgstr "Teclado:"
+
+#: 7e
+msgid "Zona:"
+msgstr "Fuso:"
+
+#: 7e
+msgid "reloj en hora local"
+msgstr "relógio em hora local"
+
+#: 7e
+msgid "Usuario:"
+msgstr "Utilizador:"
+
+#: 7e
+msgid "Equipo:"
+msgstr "Computador:"
+
+#: 7e
+msgid "Disco:"
+msgstr "Disco:"
+
+#: 7e
+msgid "SE BORRA TODO EL DISCO %s"
+msgstr "SERÁ APAGADO TODO O DISCO %s"
+
+#: 7e
+msgid "y se crean: EFI 1 GB · /boot 1 GB · NaranjOS cifrado (el resto)"
+msgstr "e são criadas: EFI 1 GB · /boot 1 GB · NaranjOS criptografado (o resto)"
+
+#: 7e
+msgid "En el espacio libre (%s GB): /boot 1 GB · NaranjOS cifrado (el resto). Lo demás no se toca."
+msgstr "No espaço livre (%s GB): /boot 1 GB · NaranjOS criptografado (o resto). O resto não é alterado."
+
+#: 7e
+msgid "El arranque se añade a la partición EFI que ya hay (%s), en EFI/naranjos (nada más)."
+msgstr "A inicialização é adicionada à partição EFI que já existe (%s), em EFI/naranjos (nada mais)."
+
+#: 7e
+msgid "activo → al reiniciar tendrás que registrar la clave de este equipo (te explico cómo)"
+msgstr "ativo → ao reiniciar terá que registrar a chave deste computador (explico como)"
+
+#: 7e
+msgid "Escribe SI (en mayúsculas) para instalar:"
+msgstr "Escreva SI (em maiúsculas) para instalar:"
+
+#: 7e
+msgid "No se ha tocado nada."
+msgstr "Nada foi alterado."
+
+#: 7e
+msgid "Instalando"
+msgstr "A instalar"
+
+#: 7e
+msgid "Creando las particiones…"
+msgstr "A criar as partições…"
+
+#: 7e
+msgid "sfdisk no pudo crear las particiones"
+msgstr "o sfdisk não conseguiu criar as partições"
+
+#: 7e
+msgid "Creando las particiones en el espacio libre…"
+msgstr "A criar as partições no espaço livre…"
+
+#: 7e
+msgid "No veo las particiones nuevas"
+msgstr "Não vejo as partições novas"
+
+#: 7e
+msgid "Particiones:"
+msgstr "Partições:"
+
+#: 7e
+msgid "Cifrando %s (LUKS2)…"
+msgstr "A criptografar %s (LUKS2)…"
+
+#: 7e
+msgid "Cifrado y Btrfs listos"
+msgstr "Criptografia e Btrfs prontos"
+
+#: 7e
+msgid "Copiando NaranjOS al disco (unos minutos)…"
+msgstr "A copiar o NaranjOS para o disco (alguns minutos)…"
+
+#: 7e
+msgid "%s escritos en el disco (comprimidos)…"
+msgstr "%s escritos no disco (comprimidos)…"
+
+#: 7e
+msgid "La copia falló"
+msgstr "A cópia falhou"
+
+#: 7e
+msgid "Sistema copiado"
+msgstr "Sistema copiado"
+
+#: 7e
+msgid "Configurando el sistema nuevo…"
+msgstr "A configurar o sistema novo…"
+
+#: 7e
+msgid "quitando lo de la sesión en vivo"
+msgstr "A remover o que é da sessão ao vivo"
+
+#: 7e
+msgid "llavero de pacman"
+msgstr "chaveiro do pacman"
+
+#: 7e
+msgid "equipo, hora, idioma y teclado"
+msgstr "computador, hora, idioma e teclado"
+
+#: 7e
+msgid "usuario"
+msgstr "utilizador"
+
+#: 7e
+msgid "clave MOK de este equipo"
+msgstr "chave MOK deste computador"
+
+#: 7e
+msgid "kernel firmado"
+msgstr "kernel assinado"
+
+#: 7e
+msgid "arranque (GRUB firmado y menú)"
+msgstr "inicialização (GRUB assinado e menu)"
+
+#: 7e
+msgid "entrada en el firmware"
+msgstr "entrada no firmware"
+
+#: 7e
+msgid "foto de fábrica"
+msgstr "snapshot de fábrica"
+
+#: 7e
+msgid "La configuración del sistema nuevo falló"
+msgstr "A configuração do sistema novo falhou"
+
+#: 7e
+msgid "Usuario %s, clave MOK de %s, kernel firmado, initramfs y arranque"
+msgstr "Utilizador %s, chave MOK de %s, kernel assinado, initramfs e inicialização"
+
+#: 7e
+msgid "¡NaranjOS está instalado!"
+msgstr "O NaranjOS está instalado!"
+
+#: 7e
+msgid "1. Apaga, quita el USB/DVD de NaranjOS y enciende."
+msgstr "1. Desligue, retire o USB/DVD do NaranjOS e ligue."
+
+#: 7e
+msgid "2. Al arrancar te pedirá la contraseña del disco y luego la de %s."
+msgstr "2. Ao iniciar, será pedida a palavra-passe do disco e depois a de %s."
+
+#: 7e
+msgid "Con Secure Boot, la primera vez saldrá una pantalla azul (MokManager):"
+msgstr "Com Secure Boot, na primeira vez aparece um ecrã azul (MokManager):"
+
+#: 7e
+msgid "«Verification failed» → Enter · «Press any key to perform MOK management» → pulsa una tecla YA (10 s)"
+msgstr "«Verification failed» → Enter · «Press any key to perform MOK management» → prima uma tecla JÁ (10 s)"
+
+#: 7e
+msgid "→ Enroll key from disk → la partición EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+msgstr "→ Enroll key from disk → a partição EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+
+#: 7e
+msgid "Si algún día quieres dejarlo como recién instalado: Super + Espacio → «Restablecer NaranjOS»."
+msgstr "Se algum dia quiser deixá-lo como recém-instalado: Super + Espaço → «Restaurar o NaranjOS»."
+
+#: 7e
+msgid "Pulsa una tecla…"
+msgstr "Prima uma tecla…"
+
+#: 7e
+msgid "Restablecer NaranjOS"
+msgstr "Restaurar o NaranjOS"
+
+#: 7e
+msgid "Esto es para un NaranjOS instalado, no para la sesión en vivo."
+msgstr "Isto é para um NaranjOS instalado, não para a sessão ao vivo."
+
+#: 7e
+msgid "Has arrancado una foto: arranca NaranjOS normal antes."
+msgstr "Iniciou um snapshot: inicie o NaranjOS normal antes."
+
+#: 7e
+msgid "Falta fotos (naranjos-fotos)"
+msgstr "Falta o fotos (naranjos-fotos)"
+
+#: 7e
+msgid "No encuentro la foto «fábrica» (la hace el instalador al terminar). Sin ella no se puede restablecer."
+msgstr "Não encontro o snapshot «fábrica» (o instalador o faz ao terminar). Sem ele não é possível restaurar."
+
+#: 7e
+msgid "restablecer"
+msgstr "restaurar"
+
+#: 7e
+msgid "foto de fábrica:"
+msgstr "snapshot de fábrica:"
+
+#: 7e
+msgid "Restablecer el sistema"
+msgstr "Restaurar o sistema"
+
+#: 7e
+msgid "NaranjOS como recién instalado."
+msgstr "NaranjOS como recém-instalado."
+
+#: 7e
+msgid "Tus usuarios y archivos se quedan."
+msgstr "Seus utilizadores e ficheiros permanecem."
+
+#: 7e
+msgid "(programas instalados después, ajustes del sistema, Wi-Fi guardadas… vuelven a como estaban)"
+msgstr "(programas instalados depois, definições do sistema, WiFi guardados… voltam a como estavam)"
+
+#: 7e
+msgid "Nuevo dueño"
+msgstr "Novo dono"
+
+#: 7e
+msgid "se borra TODO lo tuyo"
+msgstr "APAGA-SE TUDO o que é seu"
+
+#: 7e
+msgid "(usuarios, archivos, Wi-Fi, fotos del sistema)."
+msgstr "(utilizadores, ficheiros, WiFi, snapshots do sistema)."
+
+#: 7e
+msgid "Para venderlo o regalarlo: al encender, la otra persona crea su usuario y su contraseña del disco."
+msgstr "Para vender ou presentear: ao ligar, a outra pessoa cria seu utilizador e sua palavra-passe do disco."
+
+#: 7e
+msgid "Elige 1 o 2 (otra cosa para salir):"
+msgstr "Escolha 1 ou 2 (qualquer outra coisa para sair):"
+
+#: 7e
+msgid "Escribe SI para restablecer el sistema:"
+msgstr "Escreva SI para restaurar o sistema:"
+
+#: 7e
+msgid "No pude volver a la foto de fábrica"
+msgstr "Não consegui voltar ao snapshot de fábrica"
+
+#: 7e
+msgid "Listo: al reiniciar, NaranjOS estará como recién instalado (tus archivos siguen ahí)."
+msgstr "Pronto: ao reiniciar, o NaranjOS estará como recém-instalado (seus ficheiros continuam lá)."
+
+#: 7e
+msgid "Se borrará TODO lo tuyo de este equipo"
+msgstr "Será apagado TUDO o que é seu neste computador"
+
+#: 7e
+msgid "usuarios, archivos de /home, Wi-Fi, registros y fotos."
+msgstr "utilizadores, ficheiros de /home, WiFi, registos e snapshots."
+
+#: 7e
+msgid "BORRAR TODO"
+msgstr "APAGAR TUDO"
+
+#: 7e
+msgid "Escribe %s para seguir:"
+msgstr "Escreva %s para continuar:"
+
+#: 7e
+msgid "Ahora la contraseña del disco: primero la tuya de ahora; luego una temporal para el nuevo dueño"
+msgstr "Agora a palavra-passe do disco: primeiro a sua atual; depois uma temporária para o novo dono"
+
+#: 7e
+msgid "(dásela: la necesitará al encender y la cambiará por la suya)."
+msgstr "(entregue a ele: será necessária ao ligar e ele a trocará pela dele)."
+
+#: 7e
+msgid "No se cambió. ¿Otra vez? (s/n)"
+msgstr "Não foi alterada. De novo? (s/n)"
+
+#: 7e
+msgid "Cancelado: no se ha borrado nada."
+msgstr "Cancelado: nada foi apagado."
+
+#: 7e
+msgid "Contraseña temporal del disco puesta"
+msgstr "Palavra-passe temporária do disco definida"
+
+#: 7e
+msgid "Volviendo a la foto de fábrica…"
+msgstr "A voltar ao snapshot de fábrica…"
+
+#: 7e
+msgid "No pude montar el Btrfs"
+msgstr "Não consegui montar o Btrfs"
+
+#: 7e
+msgid "No pude quitar los usuarios"
+msgstr "Não consegui remover os utilizadores"
+
+#: 7e
+msgid "Sistema de fábrica, sin usuarios"
+msgstr "Sistema de fábrica, sem utilizadores"
+
+#: 7e
+msgid "Borrando tus archivos, registros y fotos…"
+msgstr "A apagar seus ficheiros, registos e snapshots…"
+
+#: 7e
+msgid "Archivos, registros y fotos borrados (queda solo la de fábrica)"
+msgstr "Ficheiros, registos e snapshots apagados (resta só o de fábrica)"
+
+#: 7e
+msgid "Listo."
+msgstr "Pronto."
+
+#: 7e
+msgid "Apaga el equipo. Al encenderlo, el nuevo dueño:"
+msgstr "Desligue o computador. Ao ligá-lo, o novo dono:"
+
+#: 7e
+msgid "1. escribe la contraseña temporal del disco que le des,"
+msgstr "1. escreve a palavra-passe temporária do disco que lhe der,"
+
+#: 7e
+msgid "2. y NaranjOS le da la bienvenida: teclado, hora, su usuario y su contraseña."
+msgstr "2. e o NaranjOS lhe dá as boas-vindas: teclado, hora, seu utilizador e sua palavra-passe."
+
+#: 7e
+msgid "¿Reiniciar ahora?"
+msgstr "Reiniciar agora?"
+
+#: 7e
+msgid "¿Apagar ahora?"
+msgstr "Desligar agora?"
+
+#: 7e
+msgid "Vale: se aplicará la próxima vez que enciendas el equipo."
+msgstr "Certo: será aplicado na próxima vez que ligar o computador."
+
+#: 7e
+msgid "¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro preguntas y a estrenarlo."
+msgstr "Bem-vindo(a) ao NaranjOS! Este computador agora é seu. Quatro perguntas e pronto para estrear."
+
+#: 7e
+msgid "Otra (la escribo)"
+msgstr "Outro (eu digito)"
+
+#: 7e
+msgid "Zona (p. ej. America/Caracas):"
+msgstr "Fuso (p. ex. America/Caracas):"
+
+#: 7e
+msgid "No la encuentro."
+msgstr "Não encontro."
+
+#: 7e
+msgid "3 · Tu usuario"
+msgstr "3 · Seu utilizador"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no exista ya)."
+msgstr "Somente minúsculas, números, - e _, começando por uma letra (e que ainda não exista)."
+
+#: 7e
+msgid "4 · Contraseña del disco"
+msgstr "4 · Palavra-passe do disco"
+
+#: 7e
+msgid "El disco está cifrado. Pon tu propia contraseña: primero escribe la temporal que te dieron"
+msgstr "O disco está criptografado. Defina sua própria palavra-passe: primeiro escreva a temporária que lhe deram"
+
+#: 7e
+msgid "(la de al encender) y luego la tuya, dos veces."
+msgstr "(a de ao ligar) e depois a sua, duas vezes."
+
+#: 7e
+msgid "No se cambió: sigue valiendo la temporal (cámbiala luego con: sudo cryptsetup luksChangeKey %s)"
+msgstr "Não foi alterada: a temporária continua valendo (troque depois com: sudo cryptsetup luksChangeKey %s)"
+
+#: 7e
+msgid "No se cambió. Otra vez."
+msgstr "Não foi alterada. De novo."
+
+#: 7e
+msgid "Contraseña del disco cambiada"
+msgstr "Palavra-passe do disco alterada"
+
+#: 7e
+msgid "Preparando tu NaranjOS"
+msgstr "A preparar o seu NaranjOS"
+
+#: 7e
+msgid "No pude crear el usuario"
+msgstr "Não consegui criar o utilizador"
+
+#: 7e
+msgid "No pude rehacer el initramfs (el teclado del arranque sigue siendo el de antes)"
+msgstr "Não consegui refazer o initramfs (o teclado da inicialização continua sendo o de antes)"
+
+#: 7e
+msgid "¡Listo, %s! Ahora entra con tu usuario: %s"
+msgstr "Pronto, %s! Agora entre com o seu utilizador: %s"
+
+#: 7e
+msgid "Instalando desde Flathub (gratis y sin cuenta)…"
+msgstr "A instalar pelo Flathub (grátis e sem conta)…"
+
+#: 7e
+msgid "gráficas"
+msgstr "placas de vídeo"
+
+#: 7e
+msgid "virtual"
+msgstr "virtual"
+
+#: 7e
+msgid "controlador:"
+msgstr "driver:"
+
+#: 7e
+msgid "Hay una NVIDIA sin su controlador: naranjos-graficos nvidia"
+msgstr "Há uma NVIDIA sem o driver: naranjos-graficos nvidia"
+
+#: 7e
+msgid "Este equipo no tiene gráfica NVIDIA."
+msgstr "Este computador não tem placa de vídeo NVIDIA."
+
+#: 7e
+msgid "El controlador de NVIDIA ya está instalado."
+msgstr "O driver da NVIDIA já está instalado."
+
+#: 7e
+msgid "Se instalará el controlador de NVIDIA (unos 900 MB) desde el repositorio de NaranjOS."
+msgstr "Será instalado o driver da NVIDIA (cerca de 900 MB) a partir do repositório do NaranjOS."
+
+#: 7e
+msgid "No se pudo instalar (¿hay internet?)"
+msgstr "Não foi possível instalar (há internet?)"
+
+#: 7e
+msgid "Listo: reinicia para usar la NVIDIA."
+msgstr "Pronto: reinicie para usar a NVIDIA."
+
+#: 7e
+msgid "Nombre:"
+msgstr "Nome:"
+
+#: 7e
+msgid "Correo:"
+msgstr "E-mail:"
+
+#: 7e
+msgid "Tu nombre para git:"
+msgstr "Seu nome para o git:"
+
+#: 7e
+msgid "Tu correo para git:"
+msgstr "Seu e-mail para o git:"
+
+#: 7e
+msgid "Listo. (Si no quieres que se vea tu correo de verdad, usa el «noreply» que te da GitHub o tu forja.)"
+msgstr "Pronto. (Se não quiser que seu e-mail verdadeiro apareça, use o «noreply» que o GitHub ou a sua plataforma lhe dá.)"
+
+#: 7e
+msgid "Ventanas opacas"
+msgstr "Janelas opacas"
+
+#: 7e
+msgid "Ventanas transparentes"
+msgstr "Janelas transparentes"
+
+#: 7e
+msgid "Ventanas de cristal (desenfoque)"
+msgstr "Janelas de vidro (desfoque)"
+
+#: 7e
+msgid "Esquinas del tema"
+msgstr "Cantos do tema"
+
+#: 7e
+msgid "Esquinas rectas"
+msgstr "Cantos retos"
+
+#: 7e
+msgid "Esquinas redondas"
+msgstr "Cantos arredondados"
+
+#: 7e
+msgid "Con animaciones"
+msgstr "Com animações"
+
+#: 7e
+msgid "Sin animaciones"
+msgstr "Sem animações"
+
+#: 7e
+msgid "Estilo"
+msgstr "Estilo"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "Não consegui conectar ao Flathub: há internet?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "Não consegui instalar. Detalhes em %s"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "Não consegui montar o sistema restaurado"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "Kernel, initramfs e inicialização de /boot em dia com o snapshot"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "Não consegui refazer /boot a partir do snapshot. Detalhes em:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "Inicie, entre e execute:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "Hibernar"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "Hibernação preparada"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "Hibernação removida"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "initramfs refeito"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "menu de inicialização refeito"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "Não consegui refazer o initramfs: sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "Não consegui refazer a inicialização: sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "O kernel sabe hibernar"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "O kernel não oferece hibernação neste computador"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "A inicialização segura bloqueia a hibernação (lockdown) neste computador"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s é Btrfs"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s não é Btrfs: aqui não é possível preparar"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s não é Btrfs: só se prepara em instalações Btrfs"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "Ficheiro de hibernação: %s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "O ficheiro é menor que a memória: pode falhar com muita memória em uso"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "Não há ficheiro de hibernação ativo: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "A inicialização sabe retomar"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "Falta resume= na inicialização"
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "Não está pronto: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "O tamanho deve ser um número de GB"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "É preciso espaço: %s GB para o ficheiro e 2 GB livres de margem; há %s"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "A criar o ficheiro de hibernação de %s GB (alguns segundos)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "Não consegui criar o ficheiro de hibernação"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "Não consegui ativar o ficheiro de hibernação"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "Não consegui calcular onde o ficheiro está no disco"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "Não consegui ler o UUID ou a posição do ficheiro"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "Pronto. Para testar: naranjos-hibernacion ahora  (ao ligar, volta ao ponto onde estava)."
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "Chinês (cangjie)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "Chinês (zhuyin)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "Áreas de trabalho:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "áreas de trabalho separadas ou partilhadas entre monitores"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "vento, ondas e marés dos seus locais de navegação"
+
+#: 7g
+msgid "Mar"
+msgstr "Mar"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "Mar: vento, ondas e marés"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "Mar: escolher local"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "Mar: gráficos em uma página"
+
+#: 7g
+msgid "Lugar"
+msgstr "Local"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "Nome do local:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "Latitude (ex. 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "Longitude (ex. -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "Dados inválidos: não salvei nada."
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "Guardado: %s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "Unidades: %s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "Use: naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "Comando desconhecido. Tente: naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "Windows com BitLocker"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "Há um disco do Windows criptografado com BitLocker. O NaranjOS não mexe nele."
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "Ao mudar a inicialização do computador, o Windows pode pedir a chave de recuperação na primeira vez que iniciá-lo."
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "Antes de continuar, deixe essa chave à mão:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "está em https://aka.ms/myrecoverykey (com a sua conta Microsoft) ou na cópia que guardou."
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "Estou com a chave à mão: continuar"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "Cancelar (nada foi alterado)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "Ainda não há monitores guardados: são guardados ao ativar «separados» com vários monitores."
+
+#: 7j
+msgid "conectado"
+msgstr "conectado"
+
+#: 7j
+msgid "desenchufado"
+msgstr "desconectado"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "Pronto: os monitores vão dividir as áreas de trabalho de novo por ordem de conexão."
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "Tempo de instalação: %s"

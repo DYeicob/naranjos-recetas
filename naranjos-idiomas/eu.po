@@ -1,0 +1,5174 @@
+# Euskara · NaranjOS
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NaranjOS 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/DYeicob/naranjos-recetas/issues\n"
+"PO-Revision-Date: 2026-12-04 20:00+0100\n"
+"Last-Translator: NaranjOS\n"
+"Language-Team: Euskara\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: adornos/naranjos-barras:12
+msgid "Falta el complemento hyprbars"
+msgstr "hyprbars plugina falta da"
+
+#: adornos/naranjos-barras:14
+msgid "Barras de título"
+msgstr "Titulu-barrak"
+
+#: adornos/naranjos-barras:14
+msgid "No se pudo cargar el complemento (¿se actualizó Hyprland? reinstala hyprland-plugins)"
+msgstr "Ezin izan da plugina kargatu (Hyprland eguneratu da? berrinstalatu hyprland-plugins)"
+
+#: adornos/naranjos-barras:17
+msgid "Barras de título en las ventanas flotantes"
+msgstr "Titulu-barrak leiho flotatzaileetan"
+
+#: adornos/naranjos-barras:18
+msgid "Sin barras de título"
+msgstr "Titulu-barrarik gabe"
+
+#: adornos/naranjos-escritura:59 adornos/naranjos-escritura:62
+#: gajos/naranjos-velocidad:21
+msgid "Escritura"
+msgstr "Idazketa"
+
+#: adornos/naranjos-escritura:59
+msgid "Actívala primero: naranjos-escritura activa"
+msgstr "Aktibatu lehenik: naranjos-escritura activa"
+
+#: adornos/naranjos-escritura:61
+msgid "Mi teclado"
+msgstr "Nire teklatua"
+
+#: adornos/naranjos-escritura:61
+msgid "Chino (pinyin)"
+msgstr "Txinera (pinyin)"
+
+#: adornos/naranjos-escritura:61
+msgid "Japonés (anthy)"
+msgstr "Japoniera (anthy)"
+
+#: adornos/naranjos-escritura:61
+msgid "Coreano (hangul)"
+msgstr "Koreera (hangul)"
+
+#: adornos/naranjos-escritura:70
+msgid "Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión."
+msgstr "Txinera, japoniera eta koreera idaztea aktibatuta (Ctrl + Zuriunea). Erabat, saioan berriro sartzean."
+
+#: adornos/naranjos-escritura:71
+msgid "Escritura CJK desactivada"
+msgstr "CJK idazketa desaktibatuta"
+
+#: adornos/naranjos-fondo-video:36 adornos/naranjos-fondo-video:94
+msgid "Fondo en movimiento"
+msgstr "Atzeko planoa mugimenduan"
+
+#: adornos/naranjos-fondo-video:36
+msgid "Preparando el vídeo del tema (unos segundos)…"
+msgstr "Gaiaren bideoa prestatzen (segundo batzuk)…"
+
+#: adornos/naranjos-fondo-video:71
+msgid "No encuentro el vídeo"
+msgstr "Ez dut bideoa aurkitzen"
+
+#: adornos/naranjos-fondo-video:72
+msgid "No pude crear el vídeo del tema"
+msgstr "Ezin izan dut gaiaren bideoa sortu"
+
+#: adornos/naranjos-fondo-video:73
+msgid "Fondo en movimiento activado"
+msgstr "Atzeko planoa mugimenduan aktibatuta"
+
+#: adornos/naranjos-fondo-video:74
+msgid "Fondo normal"
+msgstr "Atzeko plano arrunta"
+
+#: adornos/naranjos-fondo-video:87
+msgid "Animación al cambiar de tema: sí"
+msgstr "Gaia aldatzean animazioa: bai"
+
+#: adornos/naranjos-fondo-video:88
+msgid "Animación al cambiar de tema: no"
+msgstr "Gaia aldatzean animazioa: ez"
+
+#: adornos/naranjos-fondo-video:94 adornos/naranjos-fondo-video:95
+msgid "no"
+msgstr "ez"
+
+#: adornos/naranjos-fondo-video:95
+msgid "Animación al cambiar de tema"
+msgstr "Gaia aldatzean animazioa"
+
+#: adornos/naranjos-fondo-video:95
+msgid "sí"
+msgstr "bai"
+
+#: adornos/naranjos-sincroniza:14
+msgid "Syncthing activo. Su panel: naranjos-sincroniza (o el menú)"
+msgstr "Syncthing aktibo. Bere panela: naranjos-sincroniza (edo menua)"
+
+#: adornos/naranjos-sincroniza:15
+msgid "Para que los equipos de tu casa se vean directamente (más rápido):"
+msgstr "Zure etxeko ekipoak zuzenean ikus daitezen (azkarrago):"
+
+#: adornos/naranjos-sincroniza:16
+msgid "Syncthing parado"
+msgstr "Syncthing geldituta"
+
+#: adornos/naranjos-sincroniza:17
+msgid "Syncthing:"
+msgstr "Syncthing:"
+
+#: arranque/naranjos-arranque:38
+msgid "Arrancado en una foto: el arranque no se toca (los cambios se perderían). Para quedarte con ella: sudo fotos vuelve"
+msgstr "Argazki batean abiatuta: abioa ez da ukitzen (aldaketak galduko lirateke). Argazkiarekin gelditzeko: sudo fotos vuelve"
+
+#: arranque/naranjos-arranque:47 fotos/fotos:24 initramfs/naranjos-kernel:52
+#: initramfs/naranjos-kernel:76
+msgid "Hace falta root:"
+msgstr "Root behar da:"
+
+#: arranque/naranjos-arranque:57
+msgid "No encuentro la partición EFI"
+msgstr "Ez dut EFI partizioa aurkitzen"
+
+#: arranque/naranjos-arranque:69
+msgid "No pude montar la partición EFI"
+msgstr "Ezin izan dut EFI partizioa muntatu"
+
+#: arranque/naranjos-arranque:98
+msgid "No sé identificar la partición de NaranjOS"
+msgstr "Ez dakit NaranjOSen partizioa zein den"
+
+#: arranque/naranjos-arranque:131
+msgid "Fotos de NaranjOS (volver atras)"
+msgstr "NaranjOSen argazkiak (atzera egiteko)"
+
+#: arranque/naranjos-arranque:135 fotos/fotos:115 fotos/fotos:184
+msgid "Foto"
+msgstr "Argazkia"
+
+#: arranque/naranjos-arranque:137
+msgid "Cargando la foto"
+msgstr "Argazkia kargatzen"
+
+#: arranque/naranjos-arranque:182
+msgid "respaldo"
+msgstr "babeskopia"
+
+#: arranque/naranjos-arranque:186
+msgid "Cargando NaranjOS..."
+msgstr "NaranjOS kargatzen..."
+
+#: arranque/naranjos-arranque:192
+msgid "modo texto"
+msgstr "testu modua"
+
+#: arranque/naranjos-arranque:220
+msgid "Ajustes del firmware (UEFI)"
+msgstr "Firmwarearen ezarpenak (UEFI)"
+
+#: arranque/naranjos-arranque:221 esc/naranjos-menu:144 esc/naranjos-sistema:5
+msgid "Reiniciar"
+msgstr "Berrabiarazi"
+
+#: arranque/naranjos-arranque:222 esc/naranjos-menu:145 esc/naranjos-noche:86
+#: esc/naranjos-sistema:5
+msgid "Apagar"
+msgstr "Itzali"
+
+#: arranque/naranjos-arranque:224 arranque/naranjos-arranque:365
+#: initramfs/naranjos-initramfs:284
+msgid "No hay ningún kernel en /boot"
+msgstr "Ez dago kernelik /boot-en"
+
+#: arranque/naranjos-arranque:225
+msgid "El menú generado tiene un error"
+msgstr "Sortutako menuak errore bat du"
+
+#: arranque/naranjos-arranque:231
+msgid "No hay /boot en"
+msgstr "Ez dago /boot hemen:"
+
+#: arranque/naranjos-arranque:246
+msgid "Menú de arranque al día:"
+msgstr "Abioko menua eguneratuta:"
+
+#: arranque/naranjos-arranque:254
+msgid "GRUB no tiene el módulo"
+msgstr "GRUBek ez du modulua"
+
+#: arranque/naranjos-arranque:271
+msgid "grub-mkimage falló"
+msgstr "grub-mkimage-k huts egin du"
+
+#: arranque/naranjos-arranque:272
+msgid "La imagen GRUB no lleva SBAT: el shim la rechazaría"
+msgstr "GRUB irudiak ez du SBAT: shimak baztertuko luke"
+
+#: arranque/naranjos-arranque:273
+msgid "Falta la clave MOK en"
+msgstr "MOK gakoa falta da hemen:"
+
+#: arranque/naranjos-arranque:275
+msgid "No se pudo firmar GRUB"
+msgstr "Ezin izan da GRUB sinatu"
+
+#: arranque/naranjos-arranque:276
+msgid "La firma de GRUB no se verifica"
+msgstr "GRUBen sinadura ez da egiaztatzen"
+
+#: arranque/naranjos-arranque:284
+msgid "Este equipo no ha arrancado en modo UEFI"
+msgstr "Ekipo hau ez da UEFI moduan abiatu"
+
+#: arranque/naranjos-arranque:286
+msgid "Falta el shim:"
+msgstr "Shim falta da:"
+
+#: arranque/naranjos-arranque:294
+msgid "arranque propio"
+msgstr "abio propioa"
+
+#: arranque/naranjos-arranque:295
+msgid "Partición EFI:"
+msgstr "EFI partizioa:"
+
+#: arranque/naranjos-arranque:295
+msgid "solo se escribe en"
+msgstr "hemen bakarrik idazten da:"
+
+#: arranque/naranjos-arranque:296
+msgid "Antes se guarda una copia de la EFI entera en"
+msgstr "Aurretik EFI osoaren kopia gordetzen da hemen:"
+
+#: arranque/naranjos-arranque:297 esc/naranjos-utiles:45 fotos/fotos:187
+#: peel/naranjos-peel:709
+msgid "Escribe SI para continuar:"
+msgstr "Idatzi SI jarraitzeko:"
+
+#: arranque/naranjos-arranque:298 esc/naranjos-complementos:47
+#: esc/naranjos-utiles:45 fotos/fotos:188 peel/naranjos-peel:710
+msgid "Cancelado."
+msgstr "Ezeztatuta."
+
+#: arranque/naranjos-arranque:303
+msgid "No pude hacer la copia de la EFI"
+msgstr "Ezin izan dut EFIren kopia egin"
+
+#: arranque/naranjos-arranque:304
+msgid "Copia de la EFI en"
+msgstr "EFIren kopia hemen:"
+
+#: arranque/naranjos-arranque:309
+msgid "No hay sitio en la partición EFI"
+msgstr "Ez dago lekurik EFI partizioan"
+
+#: arranque/naranjos-arranque:311
+msgid "Destino no permitido:"
+msgstr "Helmuga ez da onartzen:"
+
+#: arranque/naranjos-arranque:320
+msgid "Lo copiado a la EFI no coincide"
+msgstr "EFIra kopiatutakoa ez dator bat"
+
+#: arranque/naranjos-arranque:324
+msgid "Arranque de NaranjOS en"
+msgstr "NaranjOSen abioa hemen:"
+
+#: arranque/naranjos-arranque:324 arranque/naranjos-arranque:351
+#: initramfs/naranjos-kernel:97
+msgid "firmado"
+msgstr "sinatuta"
+
+#: arranque/naranjos-arranque:324
+msgid "menú"
+msgstr "menua"
+
+#: arranque/naranjos-arranque:326
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
+msgstr "Hurrengo urratsa: sarrera sortu firmwarean eta behin probatu (Ubuntutik, edo efibootmgr-ekin)."
+
+#: arranque/naranjos-arranque:339
+msgid "arranque"
+msgstr "abioa"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:107
+msgid "activo"
+msgstr "aktibo"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:169
+msgid "apagado"
+msgstr "itzalita"
+
+#: arranque/naranjos-arranque:342
+msgid "Modo BIOS (sin UEFI)"
+msgstr "BIOS modua (UEFI gabe)"
+
+#: arranque/naranjos-arranque:343
+msgid "Menú:"
+msgstr "Menua:"
+
+#: arranque/naranjos-arranque:343
+msgid "sin generar"
+msgstr "sortu gabe"
+
+#: arranque/naranjos-arranque:344
+msgid "Kernels:"
+msgstr "Kernelak:"
+
+#: arranque/naranjos-arranque:345
+msgid "Raíz:"
+msgstr "Erroa:"
+
+#: arranque/naranjos-arranque:346 fotos/fotos:229
+msgid "Arrancado en la foto"
+msgstr "Argazkian abiatuta"
+
+#: arranque/naranjos-arranque:350 initramfs/naranjos-kernel:98
+msgid "firma sin comprobar"
+msgstr "sinadura egiaztatu gabe"
+
+#: arranque/naranjos-arranque:351 initramfs/naranjos-kernel:97
+msgid "SIN firmar"
+msgstr "SINATU GABE"
+
+#: arranque/naranjos-arranque:353
+msgid "sin instalar"
+msgstr "instalatu gabe"
+
+#: arranque/naranjos-arranque:355
+msgid "con sudo se ve también la partición EFI"
+msgstr "sudorekin EFI partizioa ere ikusten da"
+
+#: arranque/naranjos-arranque:357
+msgid "Sin entrada NaranjOS en el firmware"
+msgstr "NaranjOSen sarrerarik ez firmwarean"
+
+#: arranque/naranjos-arranque:362 gajos/naranjos-huella:20
+#: gajos/naranjos-huella:28 gajos/naranjos-ssh:23 red/naranjos-red:16
+msgid "Hace falta sudo:"
+msgstr "Sudo behar da:"
+
+#: arranque/naranjos-arranque:367
+msgid "ahora"
+msgstr "orain"
+
+#: arranque/naranjos-arranque:368
+msgid "Número del kernel por defecto:"
+msgstr "Kernel lehenetsiaren zenbakia:"
+
+#: arranque/naranjos-arranque:372
+msgid "No existe ese kernel:"
+msgstr "Kernel hori ez dago:"
+
+#: arranque/naranjos-arranque:376
+msgid "Arrancará por defecto:"
+msgstr "Lehenespenez abiatuko da:"
+
+#: arranque/naranjos-arranque.install:4
+msgid "NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):"
+msgstr "NaranjOS: abio propioa erabiltzeko (shim + GRUB sinatuak EFI/naranjos-en):"
+
+#: ciber/naranjos-ciber:5
+msgid "kit de ciberseguridad"
+msgstr "zibersegurtasun kita"
+
+#: ciber/naranjos-ciber:9
+msgid "descubrir equipos y puertos de una red"
+msgstr "sare bateko ekipoak eta portuak aurkitu"
+
+#: ciber/naranjos-ciber:10
+msgid "capturar el tráfico de red en la terminal"
+msgstr "sareko trafikoa terminalean harrapatu"
+
+#: ciber/naranjos-ciber:11
+msgid "auditar contraseñas (John the Ripper)"
+msgstr "pasahitzak auditatu (John the Ripper)"
+
+#: ciber/naranjos-ciber:12
+msgid "probar contraseñas contra servicios de red"
+msgstr "pasahitzak sareko zerbitzuen aurka probatu"
+
+#: ciber/naranjos-ciber:13
+msgid "auditar redes WiFi"
+msgstr "WiFi sareak auditatu"
+
+#: ciber/naranjos-ciber:14
+msgid "buscar rutas y subdominios web"
+msgstr "web bideak eta azpidomeinuak bilatu"
+
+#: ciber/naranjos-ciber:15
+msgid "fuzzing web rápido"
+msgstr "web fuzzing azkarra"
+
+#: ciber/naranjos-ciber:16
+msgid "detectar inyecciones SQL"
+msgstr "SQL injekzioak detektatu"
+
+#: ciber/naranjos-ciber:18
+msgid "Wireshark (gráfico): naranjos-apps → Wireshark"
+msgstr "Wireshark (grafikoa): naranjos-apps → Wireshark"
+
+#: ciber/naranjos-ciber:19
+msgid "Úsalo solo en sistemas tuyos o con autorización por escrito."
+msgstr "Erabili zureak diren sistemetan edo idatzizko baimenarekin bakarrik."
+
+#: esc/naranjos:12
+msgid "el menú de NaranjOS"
+msgstr "NaranjOSen menua"
+
+#: esc/naranjos:13
+msgid "tema, fondo, fuente, transparencia, esquinas, animaciones"
+msgstr "gaia, atzeko planoa, letra-tipoa, gardentasuna, izkinak, animazioak"
+
+#: esc/naranjos:14
+msgid "temas de color (pon, modo, crea…)"
+msgstr "kolore-gaiak (ezarri, modua, sortu…)"
+
+#: esc/naranjos:15
+msgid "elegir fondo con vista previa"
+msgstr "atzeko planoa aukeratu aurrebistarekin"
+
+#: esc/naranjos:16
+msgid "cambiar la fuente"
+msgstr "letra-tipoa aldatu"
+
+#: esc/naranjos:17
+msgid "pantallas, escala, texto, barra, duplicar"
+msgstr "pantailak, eskala, testua, barra, bikoiztu"
+
+#: esc/naranjos:18
+msgid "mosaico, desplazable o escritorio flotante"
+msgstr "mosaikoa, korritzekoa edo mahaigain flotatzailea"
+
+#: esc/naranjos:19
+msgid "el dock y las ventanas minimizadas"
+msgstr "dock-a eta minimizatutako leihoak"
+
+#: esc/naranjos:20
+msgid "barras de título en las ventanas flotantes"
+msgstr "titulu-barrak leiho flotatzaileetan"
+
+#: esc/naranjos:21
+msgid "fondo en movimiento y animación al cambiar de tema"
+msgstr "atzeko planoa mugimenduan eta animazioa gaia aldatzean"
+
+#: esc/naranjos:22
+msgid "escribir en chino, japonés y coreano"
+msgstr "txineraz, japonieraz eta koreeraz idatzi"
+
+#: esc/naranjos:23
+msgid "sincronizar carpetas entre tus equipos (Syncthing)"
+msgstr "karpetak ekipoen artean sinkronizatu (Syncthing)"
+
+#: esc/naranjos:24
+msgid "contraseñas (KeePassXC)"
+msgstr "pasahitzak (KeePassXC)"
+
+#: esc/naranjos:25
+msgid "WiFi, ping, velocidad, DNS, compartir por QR"
+msgstr "WiFi, ping, abiadura, DNS, QR bidez partekatu"
+
+#: esc/naranjos:26
+msgid "dispositivos Bluetooth"
+msgstr "Bluetooth gailuak"
+
+#: esc/naranjos:27
+msgid "salidas y entradas de sonido"
+msgstr "soinu-irteerak eta -sarrerak"
+
+#: esc/naranjos:28
+msgid "perfil de energía con cargador y con batería"
+msgstr "energia-profila kargagailuarekin eta bateriarekin"
+
+#: esc/naranjos:29
+msgid "historial, no molestar, acciones"
+msgstr "historia, ez molestatu, ekintzak"
+
+#: esc/naranjos:30
+msgid "capturas, grabaciones y texto de la pantalla"
+msgstr "pantaila-argazkiak, grabaketak eta pantailako testua"
+
+#: esc/naranjos:31
+msgid "grabar la cámara o ponerla encima de una grabación"
+msgstr "kamera grabatu edo grabaketa baten gainean jarri"
+
+#: esc/naranjos:32
+msgid "leer un QR de la pantalla o compartir la WiFi"
+msgstr "pantailako QR bat irakurri edo WiFia partekatu"
+
+#: esc/naranjos:33
+msgid "recortar un vídeo"
+msgstr "bideo bat moztu"
+
+#: esc/naranjos:34
+msgid "presentaciones desde un Markdown"
+msgstr "aurkezpenak Markdown batetik"
+
+#: esc/naranjos:35
+msgid "dictar texto"
+msgstr "testua diktatu"
+
+#: esc/naranjos:36 esc/naranjos-recuerda:57
+msgid "recordatorios"
+msgstr "gogorarazpenak"
+
+#: esc/naranjos:37
+msgid "reloj mundial"
+msgstr "munduko erlojua"
+
+#: esc/naranjos:38
+msgid "el tiempo"
+msgstr "eguraldia"
+
+#: esc/naranjos:39
+msgid "aplicaciones recomendadas y juegos"
+msgstr "gomendatutako aplikazioak eta jokoak"
+
+#: esc/naranjos:40
+msgid "webs como aplicaciones"
+msgstr "webguneak aplikazio gisa"
+
+#: esc/naranjos:41
+msgid "asistente de IA local (opcional, sin cuentas)"
+msgstr "IA lokaleko laguntzailea (aukerakoa, konturik gabe)"
+
+#: esc/naranjos:42
+msgid "abrir programas de otro equipo por SSH"
+msgstr "beste ekipo bateko programak SSH bidez ireki"
+
+#: esc/naranjos:43
+msgid "servidor SSH y agente de claves"
+msgstr "SSH zerbitzaria eta gako-agentea"
+
+#: esc/naranjos:44
+msgid "complementos (git)"
+msgstr "pluginak (git)"
+
+#: esc/naranjos:45
+msgid "guardar y recuperar el tamaño de las ventanas"
+msgstr "leihoen tamaina gorde eta berreskuratu"
+
+#: esc/naranjos:46
+msgid "test de velocidad de la red o del disco"
+msgstr "sarearen edo diskoaren abiadura-proba"
+
+#: esc/naranjos:47
+msgid "qué ocupa el disco"
+msgstr "zerk betetzen duen diskoa"
+
+#: esc/naranjos:48
+msgid "fotos del sistema para volver atrás"
+msgstr "sistemaren argazkiak atzera egiteko"
+
+#: esc/naranjos:49
+msgid "cortafuegos, AppArmor, antivirus, VPN, USB"
+msgstr "suhesia, AppArmor, antibirusa, VPN, USB"
+
+#: esc/naranjos:50
+msgid "huella dactilar (si hay lector)"
+msgstr "hatz-marka (irakurgailua badago)"
+
+#: esc/naranjos:51
+msgid "kernel que arranca por defecto"
+msgstr "lehenespenez abiatzen den kernela"
+
+#: esc/naranjos:52
+msgid "traer lo último de NaranjOS"
+msgstr "NaranjOSen azkenengoa ekarri"
+
+#: esc/naranjos:53
+msgid "los atajos de teclado"
+msgstr "teklatuko lasterbideak"
+
+#: esc/naranjos:54
+msgid "el manual"
+msgstr "eskuliburua"
+
+#: esc/naranjos:55
+msgid "versión de NaranjOS y del sistema"
+msgstr "NaranjOSen eta sistemaren bertsioa"
+
+#: esc/naranjos:59
+msgid "la orden única"
+msgstr "agindu bakarra"
+
+#: esc/naranjos:62
+msgid "Con <Tab> se completan las órdenes y sus opciones."
+msgstr "<Tab>ekin aginduak eta haien aukerak osatzen dira."
+
+#: esc/naranjos:77
+msgid "Queda poco espacio en el disco:"
+msgstr "Toki gutxi gelditzen da diskoan:"
+
+#: esc/naranjos:78
+msgid "Libera espacio antes de actualizar (naranjos disco)."
+msgstr "Egin leku eguneratu aurretik (naranjos disco)."
+
+#: esc/naranjos:81
+msgid "No encuentro ~/naranjos-recetas"
+msgstr "Ez dut ~/naranjos-recetas aurkitzen"
+
+#: esc/naranjos:85
+msgid "Recetas al día."
+msgstr "Errezetak eguneratuta."
+
+#: esc/naranjos:86
+msgid "Para instalar lo último:"
+msgstr "Azkenengoa instalatzeko:"
+
+#: esc/naranjos:103
+msgid "No conozco la orden"
+msgstr "Ez dut agindua ezagutzen"
+
+#: esc/naranjos-actualizaciones:14
+msgid "Hay novedades de NaranjOS: clic para traerlas"
+msgstr "NaranjOSen berriak daude: egin klik ekartzeko"
+
+#: esc/naranjos-anchos:19
+msgid "Tamaños guardados"
+msgstr "Gordetako tamainak"
+
+#: esc/naranjos-anchos:19
+msgid "ventanas flotantes"
+msgstr "leiho flotatzaileak"
+
+#: esc/naranjos-apariencia:13 esc/naranjos-apariencia:80
+msgid "Apariencia"
+msgstr "Itxura"
+
+#: esc/naranjos-apariencia:57 esc/naranjos-menu:46 esc/naranjos-menu:47
+#: temas/naranjos-tema:169 temas/naranjos-tema:244
+msgid "Tema"
+msgstr "Gaia"
+
+#: esc/naranjos-apariencia:65
+msgid "No encuentro fondos"
+msgstr "Ez dut atzeko planorik aurkitzen"
+
+#: esc/naranjos-apariencia:66
+msgid "Fondo"
+msgstr "Atzeko planoa"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:82
+msgid "Tema (con vista previa)"
+msgstr "Gaia (aurrebistarekin)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:83
+msgid "Fondo (con vista previa)"
+msgstr "Atzeko planoa (aurrebistarekin)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:84 esc/naranjos-menu:49
+msgid "Modo claro / oscuro"
+msgstr "Modu argia / iluna"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:85
+#: esc/naranjos-pantalla:98
+msgid "Fuente"
+msgstr "Letra-tipoa"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Tamaño del texto y pantallas"
+msgstr "Testuaren tamaina eta pantailak"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Barra: posición y transparencia"
+msgstr "Barra: posizioa eta gardentasuna"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:87
+msgid "Ventanas: opacas"
+msgstr "Leihoak: opakoak"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:88
+msgid "Ventanas: transparentes"
+msgstr "Leihoak: gardenak"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:89
+msgid "Ventanas: cristal"
+msgstr "Leihoak: kristala"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:90
+msgid "Esquinas: las del tema"
+msgstr "Izkinak: gaiarenak"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:91
+msgid "Esquinas: rectas"
+msgstr "Izkinak: zuzenak"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:92
+msgid "Esquinas: redondas"
+msgstr "Izkinak: borobilduak"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:93
+msgid "Animaciones: sí"
+msgstr "Animazioak: bai"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:94
+msgid "Animaciones: no"
+msgstr "Animazioak: ez"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:95 esc/naranjos-menu:53
+msgid "Dock: mostrar / ocultar"
+msgstr "Dock-a: erakutsi / ezkutatu"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:96 esc/naranjos-menu:54
+msgid "Dock: fijar una app"
+msgstr "Dock-a: aplikazio bat finkatu"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:97 esc/naranjos-menu:55
+msgid "Dock: quitar una app"
+msgstr "Dock-a: aplikazio bat kendu"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:98 esc/naranjos-menu:56
+msgid "Barras de título: sí / no"
+msgstr "Titulu-barrak: bai / ez"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:99 esc/naranjos-menu:57
+msgid "Fondo en movimiento: sí / no"
+msgstr "Atzeko planoa mugimenduan: bai / ez"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:100 esc/naranjos-menu:58
+msgid "Animación al cambiar de tema: sí / no"
+msgstr "Animazioa gaia aldatzean: bai / ez"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:101 esc/naranjos-menu:62
+msgid "Modo escritorio (flotante + dock)"
+msgstr "Mahaigain modua (flotatzailea + dock-a)"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:102 esc/naranjos-menu:63
+msgid "Modo mosaico"
+msgstr "Mosaiko modua"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:103
+msgid "Pantalla de bloqueo"
+msgstr "Blokeo-pantaila"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:104 esc/naranjos-menu:51
+msgid "Crear mi tema…"
+msgstr "Nire gaia sortu…"
+
+#: esc/naranjos-apps:9
+msgid "notas en Markdown"
+msgstr "oharrak Markdown-en"
+
+#: esc/naranjos-apps:10
+msgid "documentos, hojas de cálculo y presentaciones"
+msgstr "dokumentuak, kalkulu-orriak eta aurkezpenak"
+
+#: esc/naranjos-apps:11
+msgid "documentos compatibles con Microsoft Office"
+msgstr "Microsoft Office-rekin bateragarriak diren dokumentuak"
+
+#: esc/naranjos-apps:12
+msgid "rellenar y firmar PDF"
+msgstr "PDFak bete eta sinatu"
+
+#: esc/naranjos-apps:13
+msgid "editor de vídeo"
+msgstr "bideo-editorea"
+
+#: esc/naranjos-apps:14
+msgid "grabar y emitir en directo"
+msgstr "zuzenean grabatu eta igorri"
+
+#: esc/naranjos-apps:15
+msgid "retocar fotos"
+msgstr "argazkiak ukitu"
+
+#: esc/naranjos-apps:16
+msgid "dibujo vectorial"
+msgstr "marrazki bektoriala"
+
+#: esc/naranjos-apps:17
+msgid "pintura digital"
+msgstr "pintura digitala"
+
+#: esc/naranjos-apps:18
+msgid "reproductor de vídeo"
+msgstr "bideo-erreproduzitzailea"
+
+#: esc/naranjos-apps:19
+msgid "reproductor de vídeo ligero"
+msgstr "bideo-erreproduzitzaile arina"
+
+#: esc/naranjos-apps:20
+msgid "Calculadora"
+msgstr "Kalkulagailua"
+
+#: esc/naranjos-apps:20
+msgid "calculadora"
+msgstr "kalkulagailua"
+
+#: esc/naranjos-apps:21
+msgid "pasar ficheros al móvil sin cables"
+msgstr "fitxategiak mugikorrera kablerik gabe pasa"
+
+#: esc/naranjos-apps:22
+msgid "mensajería cifrada"
+msgstr "mezularitza zifratua"
+
+#: esc/naranjos-apps:23
+msgid "contraseñas: una base cifrada en tu disco, sin cuentas"
+msgstr "pasahitzak: zure diskoko datu-base zifratu bat, konturik gabe"
+
+#: esc/naranjos-apps:24
+msgid "escribir en Markdown sin distracciones"
+msgstr "Markdown-en idatzi distrakziorik gabe"
+
+#: esc/naranjos-apps:25
+msgid "Uso del disco"
+msgstr "Diskoaren erabilera"
+
+#: esc/naranjos-apps:25
+msgid "mapa de qué ocupa el disco"
+msgstr "zerk betetzen duen diskoaren mapa"
+
+#: esc/naranjos-apps:26 esc/naranjos-camara:18 esc/naranjos-camara:20
+#: esc/naranjos-camara:21 esc/naranjos-camara:26 esc/naranjos-camara:33
+msgid "Cámara"
+msgstr "Kamera"
+
+#: esc/naranjos-apps:26
+msgid "fotos y vídeos con la cámara"
+msgstr "kameraz argazkiak eta bideoak"
+
+#: esc/naranjos-apps:27
+msgid "escritorio remoto (RDP, VNC, SSH)"
+msgstr "urruneko mahaigaina (RDP, VNC, SSH)"
+
+#: esc/naranjos-apps:28
+msgid "jugar en streaming desde otro PC (Sunshine)"
+msgstr "beste PC batetik streaming bidez jokatu (Sunshine)"
+
+#: esc/naranjos-apps:29
+msgid "consolas clásicas"
+msgstr "kontsola klasikoak"
+
+#: esc/naranjos-apps:30
+msgid "juegos de Battle.net y otros"
+msgstr "Battle.net-eko eta bestelako jokoak"
+
+#: esc/naranjos-apps:31
+msgid "juegos de Epic y GOG"
+msgstr "Epic eta GOGeko jokoak"
+
+#: esc/naranjos-apps:32
+msgid "mensajería"
+msgstr "mezularitza"
+
+#: esc/naranjos-apps:33
+msgid "chat y voz"
+msgstr "txata eta ahotsa"
+
+#: esc/naranjos-apps:34
+msgid "música"
+msgstr "musika"
+
+#: esc/naranjos-apps:35
+msgid "juegos"
+msgstr "jokoak"
+
+#: esc/naranjos-apps:36
+msgid "máquinas virtuales (también Windows)"
+msgstr "makina birtualak (Windows ere)"
+
+#: esc/naranjos-apps:37
+msgid "editor de código"
+msgstr "kode-editorea"
+
+#: esc/naranjos-apps:38
+msgid "editor de código libre"
+msgstr "kode-editore librea"
+
+#: esc/naranjos-apps:39
+msgid "analizar el tráfico de red"
+msgstr "sareko trafikoa aztertu"
+
+#: esc/naranjos-apps:40
+msgid "navegador (lo usan las web apps)"
+msgstr "nabigatzailea (web aplikazioek erabiltzen dute)"
+
+#: esc/naranjos-apps:54 esc/naranjos-menu:115
+msgid "Apps recomendadas"
+msgstr "Gomendatutako aplikazioak"
+
+#: esc/naranjos-apps:58 esc/naranjos-apps:60 esc/naranjos-menu:14
+#: esc/naranjos-qr:19 esc/naranjos-red-panel:8 esc/naranjos-tui:8
+#: esc/naranjos-tui:9 esc/naranjos-tui:10 idiomas/naranjos-idioma:124
+#: idiomas/naranjos-idioma:132
+msgid "Pulsa una tecla para cerrar…"
+msgstr "Sakatu tekla bat ixteko…"
+
+#: esc/naranjos-apps:60
+msgid "Instalada:"
+msgstr "Instalatuta:"
+
+#: esc/naranjos-atajos:5
+msgid "Atajos"
+msgstr "Lasterbideak"
+
+#: esc/naranjos-ayuda:5 esc/naranjos-menu:138
+msgid "Manual de NaranjOS"
+msgstr "NaranjOSen eskuliburua"
+
+#: esc/naranjos-camara:18
+msgid "Grabación guardada en"
+msgstr "Grabaketa hemen gorde da:"
+
+#: esc/naranjos-camara:21
+msgid "camara"
+msgstr "camara"
+
+#: esc/naranjos-camara:26
+msgid "Grabando… (Super + Ctrl + M para parar)"
+msgstr "Grabatzen… (Super + Ctrl + M gelditzeko)"
+
+#: esc/naranjos-camara:33
+msgid "Para la ventanita de la cámara instala «Cámara» desde las apps recomendadas (Super + Mayús + A)."
+msgstr "Kameraren leihotxorako, instalatu «Kamera» gomendatutako aplikazioetatik (Super + Maius + A)."
+
+#: esc/naranjos-captura:15 esc/naranjos-carpetas:11
+msgid "Imágenes"
+msgstr "Irudiak"
+
+#: esc/naranjos-captura:16 esc/naranjos-menu:153
+msgid "Capturas"
+msgstr "Pantaila-argazkiak"
+
+#: esc/naranjos-captura:17
+msgid "captura"
+msgstr "pantaila-argazkia"
+
+#: esc/naranjos-captura:23
+msgid "Abrir"
+msgstr "Ireki"
+
+#: esc/naranjos-captura:23
+msgid "Editar"
+msgstr "Editatu"
+
+#: esc/naranjos-captura:23
+msgid "Captura guardada"
+msgstr "Pantaila-argazkia gordeta"
+
+#: esc/naranjos-captura:24
+msgid "también está en el portapapeles"
+msgstr "arbelean ere badago"
+
+#: esc/naranjos-captura:33
+msgid "Grabación guardada"
+msgstr "Grabaketa gordeta"
+
+#: esc/naranjos-captura:36
+msgid "Falta wf-recorder"
+msgstr "wf-recorder falta da"
+
+#: esc/naranjos-captura:37 esc/naranjos-carpetas:12
+msgid "Vídeos"
+msgstr "Bideoak"
+
+#: esc/naranjos-captura:38
+msgid "Grabaciones"
+msgstr "Grabaketak"
+
+#: esc/naranjos-captura:39
+msgid "grabacion"
+msgstr "grabacion"
+
+#: esc/naranjos-captura:44
+msgid "Grabando la pantalla"
+msgstr "Pantaila grabatzen"
+
+#: esc/naranjos-captura:44
+msgid "Para parar: la misma tecla otra vez (o el punto rojo de la barra)"
+msgstr "Gelditzeko: tekla bera berriro (edo barrako puntu gorria)"
+
+#: esc/naranjos-captura:51
+msgid "Falta tesseract"
+msgstr "tesseract falta da"
+
+#: esc/naranjos-captura:58
+msgid "Texto copiado"
+msgstr "Testua kopiatuta"
+
+#: esc/naranjos-captura:60
+msgid "No he encontrado texto en esa zona"
+msgstr "Ez dut testurik aurkitu eremu horretan"
+
+#: esc/naranjos-captura:66
+msgid "Grabando la pantalla: clic para parar"
+msgstr "Pantaila grabatzen: egin klik gelditzeko"
+
+#: esc/naranjos-captura:75 esc/naranjos-disposicion:19 esc/naranjos-noche:111
+#: esc/naranjos-pantalla:76 esc/naranjos-portapapeles:54
+#: esc/naranjos-recuerda:87 esc/naranjos-tui:12 esc/naranjos-utiles:18
+#: esc/naranjos-utiles:25 esc/naranjos-utiles:30 esc/naranjos-utiles:34
+#: esc/naranjos-utiles:50 esc/naranjos-utiles:55 esc/naranjos-webapp:22
+#: idiomas/naranjos-idioma:100 peel/naranjos-peel:185 peel/naranjos-peel:194
+#: peel/naranjos-peel:234 peel/naranjos-peel:276 peel/naranjos-peel:325
+#: peel/naranjos-peel:499 peel/naranjos-peel:519 peel/naranjos-peel:544
+#: peel/naranjos-peel:676 peel/naranjos-peel:692 peel/naranjos-peel:728
+#: peel/naranjos-peel:869 peel/naranjos-peel:912 peel/naranjos-peel:933
+#: peel/naranjos-peel:962 peel/naranjos-peel:1016 peel/naranjos-peel:1042
+#: peel/naranjos-peel:1082 red/naranjos-red:77 temas/naranjos-tema:214 zumo:24
+msgid "Uso:"
+msgstr "Erabilera:"
+
+#: esc/naranjos-carpetas:11
+msgid "Descargas"
+msgstr "Deskargak"
+
+#: esc/naranjos-carpetas:11
+msgid "Documentos"
+msgstr "Dokumentuak"
+
+#: esc/naranjos-carpetas:12
+msgid "Música"
+msgstr "Musika"
+
+#: esc/naranjos-complementos:30
+msgid "complementos"
+msgstr "pluginak"
+
+#: esc/naranjos-complementos:35
+msgid "Ninguno. Añade uno con: naranjos-complementos instala <url-git>"
+msgstr "Bat ere ez. Gehitu bat honekin: naranjos-complementos instala <url-git>"
+
+#: esc/naranjos-complementos:40
+msgid "Dime la dirección git del complemento"
+msgstr "Esadazu pluginaren git helbidea"
+
+#: esc/naranjos-complementos:42
+msgid "Ya tienes «%s»"
+msgstr "Dagoeneko «%s» duzu"
+
+#: esc/naranjos-complementos:43
+msgid "No pude bajarlo"
+msgstr "Ezin izan dut jaitsi"
+
+#: esc/naranjos-complementos:44
+msgid "Esto es lo que trae (revísalo: se ejecutará con tu usuario):"
+msgstr "Hau da dakarrena (berrikusi: zure erabiltzailearekin exekutatuko da):"
+
+#: esc/naranjos-complementos:46
+msgid "Escribe SI para activarlo:"
+msgstr "Idatzi SI aktibatzeko:"
+
+#: esc/naranjos-complementos:49
+msgid "Complemento activo:"
+msgstr "Plugin aktiboa:"
+
+#: esc/naranjos-complementos:53
+msgid "No tienes ese complemento"
+msgstr "Ez duzu plugin hori"
+
+#: esc/naranjos-complementos:55
+msgid "Complemento quitado:"
+msgstr "Plugina kenduta:"
+
+#: esc/naranjos-contrasenas:7
+msgid "Instalando KeePassXC (Flathub)…"
+msgstr "KeePassXC instalatzen (Flathub)…"
+
+#: esc/naranjos-contrasenas:10
+msgid "No pude instalarlo: mira naranjos-apps"
+msgstr "Ezin izan dut instalatu: ikusi naranjos-apps"
+
+#: esc/naranjos-cuelgues:21
+msgid "Ver por qué"
+msgstr "Ikusi zergatik"
+
+#: esc/naranjos-cuelgues:21
+msgid "No avisar más de este"
+msgstr "Ez abisatu gehiago honi buruz"
+
+#: esc/naranjos-cuelgues:22
+msgid "Se ha cerrado de golpe"
+msgstr "Bat-batean itxi da"
+
+#: esc/naranjos-cuelgues:22
+msgid "El programa ha fallado. NaranjOS ha guardado el informe."
+msgstr "Programak huts egin du. NaranjOSek txostena gorde du."
+
+#: esc/naranjos-despierto:11
+msgid "Despierto: no se bloquea ni se apaga la pantalla (clic para volver a lo normal)"
+msgstr "Esna: pantaila ez da blokeatzen ez eta itzaltzen (egin klik normaltasunera itzultzeko)"
+
+#: esc/naranjos-despierto:15
+msgid "Inactividad normal"
+msgstr "Inaktibitate normala"
+
+#: esc/naranjos-despierto:15
+msgid "Se vuelve a bloquear y apagar la pantalla cuando no lo uses"
+msgstr "Pantaila berriz blokeatu eta itzaliko da erabiltzen ez duzunean"
+
+#: esc/naranjos-despierto:17
+msgid "Mantener despierto"
+msgstr "Esna mantendu"
+
+#: esc/naranjos-despierto:17
+msgid "Ni bloqueo ni pantalla apagada hasta que lo vuelvas a pulsar"
+msgstr "Ez blokeorik ez pantaila itzalirik berriz sakatu arte"
+
+#: esc/naranjos-dictado:14
+msgid "Escuchando: pulsa Super + Ctrl + D para terminar"
+msgstr "Entzuten: sakatu Super + Ctrl + D amaitzeko"
+
+#: esc/naranjos-dictado:21
+msgid "No se ha grabado nada"
+msgstr "Ez da ezer grabatu"
+
+#: esc/naranjos-dictado:22
+msgid "Pasando la voz a texto…"
+msgstr "Ahotsa testu bihurtzen…"
+
+#: esc/naranjos-dictado:26
+msgid "No he entendido nada"
+msgstr "Ez dut ezer ulertu"
+
+#: esc/naranjos-dictado:32
+msgid "Falta el dictado (whisper.cpp)"
+msgstr "Diktatua falta da (whisper.cpp)"
+
+#: esc/naranjos-dictado:37
+msgid "Te escucho…"
+msgstr "Entzuten zaitut…"
+
+#: esc/naranjos-dictado:37
+msgid "Habla y pulsa Super + Ctrl + D otra vez para terminar"
+msgstr "Hitz egin eta sakatu Super + Ctrl + D berriro amaitzeko"
+
+#: esc/naranjos-disposicion:9
+msgid "Mosaico"
+msgstr "Mosaikoa"
+
+#: esc/naranjos-disposicion:9
+msgid "Desplazable"
+msgstr "Korritzekoa"
+
+#: esc/naranjos-disposicion:9
+msgid "Flotante"
+msgstr "Flotatzailea"
+
+#: esc/naranjos-disposicion:11
+msgid "Disposición"
+msgstr "Antolaketa"
+
+#: esc/naranjos-disposicion:16 esc/naranjos-disposicion:18
+msgid "Modo escritorio"
+msgstr "Mahaigain modua"
+
+#: esc/naranjos-disposicion:16
+msgid "Ventanas flotantes y dock. Para volver: naranjos disposicion escritorio apaga"
+msgstr "Leiho flotatzaileak eta dock-a. Itzultzeko: naranjos disposicion escritorio apaga"
+
+#: esc/naranjos-disposicion:18
+msgid "Desactivado: vuelve el mosaico"
+msgstr "Desaktibatuta: mosaikoa itzultzen da"
+
+#: esc/naranjos-dock:32
+msgid "Menú de NaranjOS"
+msgstr "NaranjOSen menua"
+
+#: esc/naranjos-dock:32
+msgid "Clic: abrir · clic derecho: quitar del dock"
+msgstr "Klik: ireki · eskuineko klik: dock-etik kendu"
+
+#: esc/naranjos-dock:121
+msgid "Dock"
+msgstr "Dock-a"
+
+#: esc/naranjos-dock:121
+msgid "No encuentro la app"
+msgstr "Ez dut aplikazioa aurkitzen"
+
+#: esc/naranjos-dock:151
+msgid "Fijar en el dock"
+msgstr "Dock-ean finkatu"
+
+#: esc/naranjos-dock:161
+msgid "Quitar del dock"
+msgstr "Dock-etik kendu"
+
+#: esc/naranjos-dock:175 esc/naranjos-dock:176
+msgid "Minimizadas"
+msgstr "Minimizatuta"
+
+#: esc/naranjos-dock:176
+msgid "No hay ventanas minimizadas"
+msgstr "Ez dago minimizatutako leihorik"
+
+#: esc/naranjos-emoji:8
+msgid "Faltan los datos de emojis"
+msgstr "Emojien datuak falta dira"
+
+#: esc/naranjos-emoji:15
+msgid "Emoji"
+msgstr "Emojia"
+
+#: esc/naranjos-escritorio.install:4
+msgid "NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión"
+msgstr "NaranjOS: mahaigaina instalatuta. Erabiltzaile bakoitzak bere konfigurazioa jasotzen du saioa hastean"
+
+#: esc/naranjos-escritorio.install:5
+msgid "(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda"
+msgstr "(edo oraintxe bertan honekin: naranjos-config-usuario). Eskuliburua: naranjos-ayuda"
+
+#: esc/naranjos-escritorio.install:19
+msgid "NaranjOS: escritorio de %s recargado"
+msgstr "NaranjOS: %s(r)en mahaigaina birkargatuta"
+
+#: esc/naranjos-escritorio.install:21
+msgid "NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R"
+msgstr "NaranjOS: ezin izan dut %s(r)en mahaigaina birkargatu; egin zuk Super + Shift + R-rekin"
+
+#: esc/naranjos-ia:18
+msgid "Ya está instalado"
+msgstr "Instalatuta dago dagoeneko"
+
+#: esc/naranjos-ia:19
+msgid "Se descargará Ollama (unos 1-2 GB, con soporte para tu gráfica NVIDIA) en:"
+msgstr "Ollama jaitsiko da (1-2 GB inguru, zure NVIDIA grafikarako euskarriarekin) hemen:"
+
+#: esc/naranjos-ia:20 esc/naranjos-ia:47
+msgid "Escribe SI para seguir:"
+msgstr "Idatzi SI jarraitzeko:"
+
+#: esc/naranjos-ia:24 esc/naranjos-ia:51
+msgid "La descarga no coincide con su suma: no se instala"
+msgstr "Deskargak ez du bere batuketarekin bat egiten: ez da instalatuko"
+
+#: esc/naranjos-ia:29 esc/naranjos-ia:49 esc/naranjos-ia:53
+msgid "No pude descargarlo"
+msgstr "Ezin izan dut jaitsi"
+
+#: esc/naranjos-ia:33
+msgid "Instalado. Ahora baja un modelo:"
+msgstr "Instalatuta. Orain jaitsi eredu bat:"
+
+#: esc/naranjos-ia:36 esc/naranjos-ia:81
+msgid "Primero: naranjos-ia instala"
+msgstr "Lehenik: naranjos-ia instala"
+
+#: esc/naranjos-ia:38
+msgid "equilibrado (8 GB de gráfica)"
+msgstr "orekatua (8 GBko grafika)"
+
+#: esc/naranjos-ia:38
+msgid "rápido y ligero"
+msgstr "azkarra eta arina"
+
+#: esc/naranjos-ia:38
+msgid "bueno con imágenes"
+msgstr "irudiekin ona"
+
+#: esc/naranjos-ia:38
+msgid "programar"
+msgstr "programatzeko"
+
+#: esc/naranjos-ia:38
+msgid "Modelo"
+msgstr "Eredua"
+
+#: esc/naranjos-ia:44
+msgid "Primero: naranjos-ia instala (y un modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+msgstr "Lehenik: naranjos-ia instala (eta eredu bat: naranjos-ia modelo qwen2.5-coder:7b)"
+
+#: esc/naranjos-ia:46
+msgid "Se descargará opencode"
+msgstr "opencode jaitsiko da"
+
+#: esc/naranjos-ia:46
+msgid "en:"
+msgstr "hemen:"
+
+#: esc/naranjos-ia:70
+msgid "Listo. En la carpeta de tu proyecto:"
+msgstr "Prest. Zure proiektuaren karpetan:"
+
+#: esc/naranjos-ia:71
+msgid "opencode quitado (tu configuración sigue en ~/.config/opencode)"
+msgstr "opencode kenduta (zure konfigurazioak ~/.config/opencode-en jarraitzen du)"
+
+#: esc/naranjos-ia:72
+msgid "Primero: naranjos-ia agente instala"
+msgstr "Lehenik: naranjos-ia agente instala"
+
+#: esc/naranjos-ia:82
+msgid "Baja antes un modelo: naranjos-ia modelo"
+msgstr "Jaitsi lehenago eredu bat: naranjos-ia modelo"
+
+#: esc/naranjos-ia:85
+msgid "IA local instalada"
+msgstr "IA lokala instalatuta"
+
+#: esc/naranjos-ia:86
+msgid "No está instalada (es opcional): naranjos-ia instala"
+msgstr "Ez dago instalatuta (aukerakoa da): naranjos-ia instala"
+
+#: esc/naranjos-ia:88
+msgid "Se borrarán Ollama y tus modelos. Escribe SI:"
+msgstr "Ollama eta zure ereduak ezabatuko dira. Idatzi SI:"
+
+#: esc/naranjos-ia:90
+msgid "IA local quitada"
+msgstr "IA lokala kenduta"
+
+#: esc/naranjos-inicio:24
+msgid "Dime el usuario:"
+msgstr "Esadazu erabiltzailea:"
+
+#: esc/naranjos-inicio:25
+msgid "No encuentro"
+msgstr "Ez dut aurkitzen"
+
+#: esc/naranjos-inicio:28 esc/naranjos-inicio:33
+msgid "Inicio bonito para"
+msgstr "Saio-hasiera polita honentzat:"
+
+#: esc/naranjos-inicio:31 esc/naranjos-inicio:34
+msgid "Inicio clásico (elegir usuario en texto)"
+msgstr "Saio-hasiera klasikoa (erabiltzailea testuan aukeratu)"
+
+#: esc/naranjos-llave:15
+msgid "Hazlo con tu usuario, sin sudo"
+msgstr "Egin zure erabiltzailearekin, sudo gabe"
+
+#: esc/naranjos-llave:16
+msgid "Falta pam-u2f"
+msgstr "pam-u2f falta da"
+
+#: esc/naranjos-llave:19
+msgid "Toca la llave cuando parpadee…"
+msgstr "Ukitu gakoa keinuka dagoenean…"
+
+#: esc/naranjos-llave:20 esc/naranjos-llave:21
+msgid "No pude leer la llave"
+msgstr "Ezin izan dut gakoa irakurri"
+
+#: esc/naranjos-llave:22
+msgid "Llave registrada. Para usarla: sudo naranjos-llave activa"
+msgstr "Gakoa erregistratuta. Erabiltzeko: sudo naranjos-llave activa"
+
+#: esc/naranjos-llave:33
+msgid "La llave ya sirve para sudo y para desbloquear la pantalla"
+msgstr "Gakoak sudorako eta pantaila desblokeatzeko balio du dagoeneko"
+
+#: esc/naranjos-llave:38
+msgid "Vuelve a pedirse solo la contraseña"
+msgstr "Pasahitza bakarrik eskatzen da berriro"
+
+#: esc/naranjos-llave:41
+msgid "llave de seguridad"
+msgstr "segurtasun-gakoa"
+
+#: esc/naranjos-llave:44
+msgid "llave registrada"
+msgstr "gakoa erregistratuta"
+
+#: esc/naranjos-llave:44
+msgid "sin llave (naranjos-llave registra)"
+msgstr "gakorik gabe (naranjos-llave registra)"
+
+#: esc/naranjos-llave:45
+msgid "activa en sudo y bloqueo"
+msgstr "aktibo sudon eta blokeoan"
+
+#: esc/naranjos-llave:45
+msgid "sin activar"
+msgstr "aktibatu gabe"
+
+#: esc/naranjos-menu:50
+msgid "Siguiente fondo"
+msgstr "Hurrengo atzeko planoa"
+
+#: esc/naranjos-menu:52
+msgid "Apariencia (todo)"
+msgstr "Itxura (dena)"
+
+#: esc/naranjos-menu:59
+msgid "Escritura: chino, japonés, coreano"
+msgstr "Idazketa: txinera, japoniera, koreera"
+
+#: esc/naranjos-menu:60
+msgid "Contraseñas (KeePassXC)"
+msgstr "Pasahitzak (KeePassXC)"
+
+#: esc/naranjos-menu:61
+msgid "Sincronizar carpetas (Syncthing)"
+msgstr "Karpetak sinkronizatu (Syncthing)"
+
+#: esc/naranjos-menu:64 esc/naranjos-noche:82 esc/naranjos-noche:88
+msgid "Luz nocturna"
+msgstr "Gaueko argia"
+
+#: esc/naranjos-menu:65
+msgid "Mostrar / ocultar la barra"
+msgstr "Barra erakutsi / ezkutatu"
+
+#: esc/naranjos-menu:66
+msgid "Pantalla, texto y barra"
+msgstr "Pantaila, testua eta barra"
+
+#: esc/naranjos-menu:67
+msgid "Temas en VS Code"
+msgstr "Gaiak VS Code-n"
+
+#: esc/naranjos-menu:68
+msgid "Restablecer una configuración"
+msgstr "Konfigurazio bat berrezarri"
+
+#: esc/naranjos-menu:73 esc/naranjos-tui:7
+msgid "Sonido"
+msgstr "Soinua"
+
+#: esc/naranjos-menu:74
+msgid "Energía (cargador / batería)"
+msgstr "Energia (kargagailua / bateria)"
+
+#: esc/naranjos-menu:75
+msgid "Avisos: no molestar, historial"
+msgstr "Abisuak: ez molestatu, historia"
+
+#: esc/naranjos-menu:76 esc/naranjos-reloj:19
+msgid "Reloj mundial"
+msgstr "Munduko erlojua"
+
+#: esc/naranjos-menu:77
+msgid "Huella dactilar"
+msgstr "Hatz-marka"
+
+#: esc/naranjos-menu:77
+msgid "Huella"
+msgstr "Hatz-marka"
+
+#: esc/naranjos-menu:78 esc/naranjos-tui:11 idiomas/naranjos-idioma:117
+#: idiomas/naranjos-idioma:124
+msgid "Idioma"
+msgstr "Hizkuntza"
+
+#: esc/naranjos-menu:79
+msgid "El tiempo: elegir ciudad"
+msgstr "Eguraldia: hiria aukeratu"
+
+#: esc/naranjos-menu:80
+msgid "Llave de seguridad (FIDO2)"
+msgstr "Segurtasun-gakoa (FIDO2)"
+
+#: esc/naranjos-menu:80
+msgid "Llave"
+msgstr "Gakoa"
+
+#: esc/naranjos-menu:81
+msgid "Mi configuración de Hyprland (avanzado)"
+msgstr "Nire Hyprland konfigurazioa (aurreratua)"
+
+#: esc/naranjos-menu:84
+msgid "Estado de la seguridad"
+msgstr "Segurtasunaren egoera"
+
+#: esc/naranjos-menu:85
+msgid "VPN: conectar / desconectar"
+msgstr "VPN: konektatu / deskonektatu"
+
+#: esc/naranjos-menu:86
+msgid "Permitir un USB bloqueado"
+msgstr "Blokeatutako USB bat baimendu"
+
+#: esc/naranjos-menu:87
+msgid "Vaciar la cuarentena del antivirus"
+msgstr "Antibirusaren koarentena hustu"
+
+#: esc/naranjos-menu:87
+msgid "Cuarentena"
+msgstr "Koarentena"
+
+#: esc/naranjos-menu:90
+msgid "Tailscale (red entre tus equipos)"
+msgstr "Tailscale (zure ekipoen arteko sarea)"
+
+#: esc/naranjos-menu:91
+msgid "Inicio: bonito (bloqueado) / clásico"
+msgstr "Saio-hasiera: polita (blokeatua) / klasikoa"
+
+#: esc/naranjos-menu:91
+msgid "Inicio"
+msgstr "Saio-hasiera"
+
+#: esc/naranjos-menu:92
+msgid "Actualizar NaranjOS"
+msgstr "NaranjOS eguneratu"
+
+#: esc/naranjos-menu:92 esc/naranjos-menu:96
+msgid "Actualizar"
+msgstr "Eguneratu"
+
+#: esc/naranjos-menu:93
+msgid "Fotos del sistema"
+msgstr "Sistemaren argazkiak"
+
+#: esc/naranjos-menu:93 esc/naranjos-menu:94
+msgid "Fotos"
+msgstr "Argazkiak"
+
+#: esc/naranjos-menu:94
+msgid "Hacer una foto del sistema ahora"
+msgstr "Sistemaren argazki bat egin orain"
+
+#: esc/naranjos-menu:94
+msgid "desde el menú"
+msgstr "menutik"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar paquetes que sobran"
+msgstr "Soberan dauden paketeak garbitu"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar"
+msgstr "Garbitu"
+
+#: esc/naranjos-menu:96
+msgid "Traer lo último de NaranjOS"
+msgstr "NaranjOSen azkenengoa ekarri"
+
+#: esc/naranjos-menu:97
+msgid "Qué ocupa el disco"
+msgstr "Zerk betetzen duen diskoa"
+
+#: esc/naranjos-menu:97
+msgid "Disco"
+msgstr "Diskoa"
+
+#: esc/naranjos-menu:98 gajos/naranjos-velocidad:20
+msgid "Velocidad del disco"
+msgstr "Diskoaren abiadura"
+
+#: esc/naranjos-menu:98 esc/naranjos-menu:99 esc/naranjos-red-panel:102
+msgid "Velocidad"
+msgstr "Abiadura"
+
+#: esc/naranjos-menu:99 gajos/naranjos-velocidad:11
+msgid "Velocidad de la red"
+msgstr "Sarearen abiadura"
+
+#: esc/naranjos-menu:100
+msgid "Servidor SSH (solo con clave)"
+msgstr "SSH zerbitzaria (gakoarekin bakarrik)"
+
+#: esc/naranjos-menu:101
+msgid "Agente de claves SSH"
+msgstr "SSH gako-agentea"
+
+#: esc/naranjos-menu:102
+msgid "Programas de otro equipo (SSH)"
+msgstr "Beste ekipo bateko programak (SSH)"
+
+#: esc/naranjos-menu:103
+msgid "Kernel por defecto"
+msgstr "Kernel lehenetsia"
+
+#: esc/naranjos-menu:104
+msgid "IA local (opcional, sin cuentas)"
+msgstr "IA lokala (aukerakoa, konturik gabe)"
+
+#: esc/naranjos-menu:104
+msgid "IA local"
+msgstr "IA lokala"
+
+#: esc/naranjos-menu:105
+msgid "Agente de IA para programar (opencode, local)"
+msgstr "Programatzeko IA agentea (opencode, lokala)"
+
+#: esc/naranjos-menu:108 esc/naranjos-portapapeles:43
+#: esc/naranjos-portapapeles:44
+msgid "Portapapeles"
+msgstr "Arbela"
+
+#: esc/naranjos-menu:109
+msgid "Emojis"
+msgstr "Emojiak"
+
+#: esc/naranjos-menu:110
+msgid "Dictar (voz a texto)"
+msgstr "Diktatu (ahotsa testu)"
+
+#: esc/naranjos-menu:111
+msgid "Nuevo recordatorio"
+msgstr "Gogorarazpen berria"
+
+#: esc/naranjos-menu:112
+msgid "Mis recordatorios"
+msgstr "Nire gogorarazpenak"
+
+#: esc/naranjos-menu:112
+msgid "Recordatorios"
+msgstr "Gogorarazpenak"
+
+#: esc/naranjos-menu:113
+msgid "Nueva web app"
+msgstr "Web aplikazio berria"
+
+#: esc/naranjos-menu:114
+msgid "Complementos"
+msgstr "Pluginak"
+
+#: esc/naranjos-menu:116
+msgid "Juegos: Steam, RetroArch, Lutris, Heroic"
+msgstr "Jokoak: Steam, RetroArch, Lutris, Heroic"
+
+#: esc/naranjos-menu:116
+msgid "Juegos"
+msgstr "Jokoak"
+
+#: esc/naranjos-menu:117
+msgid "Webs de servicios (Microsoft 365, Slack…)"
+msgstr "Zerbitzuen webguneak (Microsoft 365, Slack…)"
+
+#: esc/naranjos-menu:118
+msgid "Presentación desde un Markdown"
+msgstr "Aurkezpena Markdown batetik"
+
+#: esc/naranjos-menu:118
+msgid "Presentación"
+msgstr "Aurkezpena"
+
+#: esc/naranjos-menu:118
+msgid "Fichero .md:"
+msgstr ".md fitxategia:"
+
+#: esc/naranjos-menu:119
+msgid "Recortar un vídeo"
+msgstr "Bideo bat moztu"
+
+#: esc/naranjos-menu:121
+msgid "Mantener despierto (sí / no)"
+msgstr "Esna mantendu (bai / ez)"
+
+#: esc/naranjos-menu:122
+msgid "Salvapantallas"
+msgstr "Pantaila-babeslea"
+
+#: esc/naranjos-menu:123
+msgid "Contenedores (lazydocker)"
+msgstr "Edukiontziak (lazydocker)"
+
+#: esc/naranjos-menu:124
+msgid "Git (lazygit)"
+msgstr "Git (lazygit)"
+
+#: esc/naranjos-menu:127
+msgid "Captura de una zona"
+msgstr "Eremu baten pantaila-argazkia"
+
+#: esc/naranjos-menu:128
+msgid "Captura de la pantalla"
+msgstr "Pantailaren pantaila-argazkia"
+
+#: esc/naranjos-menu:129
+msgid "Grabar una zona (otra vez: parar)"
+msgstr "Eremu bat grabatu (berriz: gelditu)"
+
+#: esc/naranjos-menu:130
+msgid "Grabar la pantalla (otra vez: parar)"
+msgstr "Pantaila grabatu (berriz: gelditu)"
+
+#: esc/naranjos-menu:131
+msgid "Copiar el texto de una zona"
+msgstr "Eremu baten testua kopiatu"
+
+#: esc/naranjos-menu:132
+msgid "Leer un QR de la pantalla"
+msgstr "Pantailako QR bat irakurri"
+
+#: esc/naranjos-menu:133
+msgid "Grabar la cámara (otra vez: parar)"
+msgstr "Kamera grabatu (berriz: gelditu)"
+
+#: esc/naranjos-menu:134
+msgid "La cámara encima de todo"
+msgstr "Kamera dena baino gainean"
+
+#: esc/naranjos-menu:137
+msgid "Atajos de teclado"
+msgstr "Teklatuko lasterbideak"
+
+#: esc/naranjos-menu:141 esc/naranjos-sistema:5
+msgid "Bloquear"
+msgstr "Blokeatu"
+
+#: esc/naranjos-menu:142 esc/naranjos-sistema:5
+msgid "Cerrar sesión"
+msgstr "Saioa itxi"
+
+#: esc/naranjos-menu:143 esc/naranjos-sistema:5
+msgid "Suspender"
+msgstr "Eseki"
+
+#: esc/naranjos-menu:151
+msgid "Aplicaciones"
+msgstr "Aplikazioak"
+
+#: esc/naranjos-menu:151
+msgid "Utilidades"
+msgstr "Utilitateak"
+
+#: esc/naranjos-menu:151
+msgid "Aspecto"
+msgstr "Itxura"
+
+#: esc/naranjos-menu:152
+msgid "Ajustes"
+msgstr "Ezarpenak"
+
+#: esc/naranjos-menu:152 esc/naranjos-tui:8
+msgid "Seguridad"
+msgstr "Segurtasuna"
+
+#: esc/naranjos-menu:153
+msgid "Sistema"
+msgstr "Sistema"
+
+#: esc/naranjos-menu:154
+msgid "Ayuda"
+msgstr "Laguntza"
+
+#: esc/naranjos-menu:154 gajos/naranjos-energia:42 gajos/naranjos-energia:44
+#: gajos/naranjos-energia:45
+msgid "Energía"
+msgstr "Energia"
+
+#: esc/naranjos-menu:160
+msgid "Nombre del tema"
+msgstr "Gaiaren izena"
+
+#: esc/naranjos-menu:161
+msgid "naranja"
+msgstr "laranja"
+
+#: esc/naranjos-menu:161
+msgid "violeta"
+msgstr "more"
+
+#: esc/naranjos-menu:161
+msgid "turquesa"
+msgstr "turkesa"
+
+#: esc/naranjos-menu:161
+msgid "frambuesa"
+msgstr "mugurdi-kolorea"
+
+#: esc/naranjos-menu:161
+msgid "pizarra"
+msgstr "arbela"
+
+#: esc/naranjos-menu:162
+msgid "Color (o escribe uno, p. ej. 3d9bff)"
+msgstr "Kolorea (edo idatzi bat, adib. 3d9bff)"
+
+#: esc/naranjos-menu:163 temas/naranjos-tema:218
+msgid "No pude crear el tema"
+msgstr "Ezin izan dut gaia sortu"
+
+#: esc/naranjos-menu:178
+msgid "Volver"
+msgstr "Itzuli"
+
+#: esc/naranjos-navegador:7
+msgid "Firefox no está instalado"
+msgstr "Firefox ez dago instalatuta"
+
+#: esc/naranjos-navegador:7
+msgid "En una terminal:"
+msgstr "Terminal batean:"
+
+#: esc/naranjos-noche:65
+msgid "automática"
+msgstr "automatikoa"
+
+#: esc/naranjos-noche:66
+msgid "encendida"
+msgstr "piztuta"
+
+#: esc/naranjos-noche:67 peel/naranjos-peel:584
+msgid "apagada"
+msgstr "itzalita"
+
+#: esc/naranjos-noche:72
+msgid "luz nocturna"
+msgstr "gaueko argia"
+
+#: esc/naranjos-noche:73
+msgid "Modo:"
+msgstr "Modua:"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz cálida"
+msgstr "Orain: argi beroa"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz normal"
+msgstr "Orain: argi normala"
+
+#: esc/naranjos-noche:86 esc/naranjos-red-panel:66
+msgid "Automática"
+msgstr "Automatikoa"
+
+#: esc/naranjos-noche:86
+msgid "Encender ahora"
+msgstr "Piztu orain"
+
+#: esc/naranjos-noche:87
+msgid "Más cálida"
+msgstr "Beroagoa"
+
+#: esc/naranjos-noche:87
+msgid "Menos cálida"
+msgstr "Hotzagoa"
+
+#: esc/naranjos-noche:95 esc/naranjos-noche:101 esc/naranjos-noche:112
+msgid "Luz nocturna:"
+msgstr "Gaueko argia:"
+
+#: esc/naranjos-noche:98
+msgid "Dime la temperatura en K, p. ej.:"
+msgstr "Esadazu tenperatura K-tan, adib.:"
+
+#: esc/naranjos-noche:120
+msgid "Orden desconocida. Mira:"
+msgstr "Agindu ezezaguna. Ikusi:"
+
+#: esc/naranjos-notificaciones:15
+msgid "Acción"
+msgstr "Ekintza"
+
+#: esc/naranjos-notificaciones:15
+msgid "Avisos"
+msgstr "Abisuak"
+
+#: esc/naranjos-notificaciones:15
+msgid "Ningún aviso tiene acciones ahora"
+msgstr "Ez dago abisurik ekintzekin orain"
+
+#: esc/naranjos-notificaciones:19
+msgid "No molestar"
+msgstr "Ez molestatu"
+
+#: esc/naranjos-notificaciones:19
+msgid "Avisos activados"
+msgstr "Abisuak aktibatuta"
+
+#: esc/naranjos-notificaciones:23
+msgid "No molestar (clic para quitarlo)"
+msgstr "Ez molestatu (egin klik kentzeko)"
+
+#: esc/naranjos-notificaciones:24
+msgid "Avisos (clic: no molestar · clic derecho: historial)"
+msgstr "Abisuak (klik: ez molestatu · eskuineko klik: historia)"
+
+#: esc/naranjos-notificaciones:29
+msgid "Ver atajos"
+msgstr "Lasterbideak ikusi"
+
+#: esc/naranjos-notificaciones:29
+msgid "Novedades: dock, modo escritorio, paneles rápidos y la orden «naranjos». Pulsa para ver los atajos (Super + K)."
+msgstr "Berriak: dock-a, mahaigain modua, panel azkarrak eta «naranjos» agindua. Sakatu lasterbideak ikusteko (Super + K)."
+
+#: esc/naranjos-osd:38
+msgid "Sin salida de sonido"
+msgstr "Soinu-irteerarik gabe"
+
+#: esc/naranjos-osd:40
+msgid "Silencio"
+msgstr "Isilik"
+
+#: esc/naranjos-osd:48
+msgid "Micrófono silenciado"
+msgstr "Mikrofonoa mutututa"
+
+#: esc/naranjos-osd:49
+msgid "Micrófono activo"
+msgstr "Mikrofonoa aktibo"
+
+#: esc/naranjos-pantalla:39
+msgid "Dime un número, p. ej.:"
+msgstr "Esadazu zenbaki bat, adib.:"
+
+#: esc/naranjos-pantalla:41
+msgid "Entre 0.8 y 2"
+msgstr "0.8 eta 2 artean"
+
+#: esc/naranjos-pantalla:42
+msgid "Tamaño del texto:"
+msgstr "Testuaren tamaina:"
+
+#: esc/naranjos-pantalla:43
+msgid "Las terminales y programas que abras a partir de ahora ya salen así."
+msgstr "Hemendik aurrera irekitzen dituzun terminalek eta programek horrela ateratzen dira."
+
+#: esc/naranjos-pantalla:48
+msgid "Dime la fuente, p. ej.:"
+msgstr "Esadazu letra-tipoa, adib.:"
+
+#: esc/naranjos-pantalla:48 fotos/fotos:181 temas/naranjos-tema:151
+#: temas/naranjos-tema:153
+msgid "mira:"
+msgstr "ikusi:"
+
+#: esc/naranjos-pantalla:49
+msgid "No tengo esa fuente instalada:"
+msgstr "Ez dut letra-tipo hori instalatuta:"
+
+#: esc/naranjos-pantalla:52 esc/naranjos-pantalla:83
+msgid "Fuente:"
+msgstr "Letra-tipoa:"
+
+#: esc/naranjos-pantalla:59
+msgid "Dime la escala, p. ej.:"
+msgstr "Esadazu eskala, adib.:"
+
+#: esc/naranjos-pantalla:68
+msgid "Escala de"
+msgstr "Eskala:"
+
+#: esc/naranjos-pantalla:75
+msgid "De 0 (opaca) a 90"
+msgstr "0 (opakoa) eta 90 artean"
+
+#: esc/naranjos-pantalla:78
+msgid "Barra cambiada"
+msgstr "Barra aldatuta"
+
+#: esc/naranjos-pantalla:82
+msgid "pantalla"
+msgstr "pantaila"
+
+#: esc/naranjos-pantalla:83
+msgid "Texto:"
+msgstr "Testua:"
+
+#: esc/naranjos-pantalla:83
+msgid "Barra:"
+msgstr "Barra:"
+
+#: esc/naranjos-pantalla:83
+msgid "transparencia"
+msgstr "gardentasuna"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto normal"
+msgstr "Testu normala"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto grande"
+msgstr "Testu handia"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto muy grande"
+msgstr "Testu oso handia"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto pequeño"
+msgstr "Testu txikia"
+
+#: esc/naranjos-pantalla:91
+msgid "Escala de la pantalla"
+msgstr "Pantailaren eskala"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra arriba"
+msgstr "Barra goian"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra abajo"
+msgstr "Barra behean"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la izquierda"
+msgstr "Barra ezkerrean"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la derecha"
+msgstr "Barra eskuinean"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra opaca"
+msgstr "Barra opakoa"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra transparente"
+msgstr "Barra gardena"
+
+#: esc/naranjos-pantalla:92
+msgid "Cambiar la fuente"
+msgstr "Letra-tipoa aldatu"
+
+#: esc/naranjos-pantalla:92
+msgid "Pantalla"
+msgstr "Pantaila"
+
+#: esc/naranjos-pantalla:95
+msgid "Escala"
+msgstr "Eskala"
+
+#: esc/naranjos-pantalla:104
+msgid "Pantallas separadas"
+msgstr "Pantaila bananduak"
+
+#: esc/naranjos-pantalla:110
+msgid "Hace falta la pantalla del portátil y un monitor externo conectado"
+msgstr "Ordenagailu eramangarriaren pantaila eta kanpoko monitore bat konektatuta behar dira"
+
+#: esc/naranjos-pantalla:112
+msgid "Duplicando"
+msgstr "Bikoizten"
+
+#: esc/naranjos-portapapeles:38
+msgid "Imagen"
+msgstr "Irudia"
+
+#: esc/naranjos-portapapeles:43
+msgid "Aún no has copiado nada"
+msgstr "Oraindik ez duzu ezer kopiatu"
+
+#: esc/naranjos-portapapeles:50
+msgid "Historial del portapapeles vaciado"
+msgstr "Arbelaren historia hustuta"
+
+#: esc/naranjos-qr:14
+msgid "No encuentro ningún QR en esa zona"
+msgstr "Ez dut QR-rik aurkitzen eremu horretan"
+
+#: esc/naranjos-qr:16
+msgid "Copiado al portapapeles:"
+msgstr "Arbelean kopiatuta:"
+
+#: esc/naranjos-qr:18
+msgid "WiFi por QR"
+msgstr "WiFia QR bidez"
+
+#: esc/naranjos-qr:19
+msgid "Hace falta NetworkManager (sudo naranjos-red usa networkmanager)"
+msgstr "NetworkManager behar da (sudo naranjos-red usa networkmanager)"
+
+#: esc/naranjos-recorta:13
+msgid "Vídeo"
+msgstr "Bideoa"
+
+#: esc/naranjos-recorta:15
+msgid "No encuentro el vídeo:"
+msgstr "Ez dut bideoa aurkitzen:"
+
+#: esc/naranjos-recorta:17
+msgid "Desde (0:00)"
+msgstr "Hemendik (0:00)"
+
+#: esc/naranjos-recorta:18
+msgid "Hasta (vacío = el final;"
+msgstr "Honaino (hutsik = amaiera;"
+
+#: esc/naranjos-recorta:19
+msgid "recorte"
+msgstr "mozketa"
+
+#: esc/naranjos-recorta:24
+msgid "Vídeo recortado"
+msgstr "Bideoa moztuta"
+
+#: esc/naranjos-recorta:26
+msgid "No pude recortar el vídeo"
+msgstr "Ezin izan dut bideoa moztu"
+
+#: esc/naranjos-recuerda:11 esc/naranjos-recuerda:37 esc/naranjos-recuerda:47
+msgid "Recordatorio"
+msgstr "Gogorarazpena"
+
+#: esc/naranjos-recuerda:34
+msgid "No entiendo cuándo. Ejemplos: «en 20m», «a las 18:30», «mañana 9:00»"
+msgstr "Ez dut ulertzen noiz. Adibideak: «en 20m», «a las 18:30», «mañana 9:00»"
+
+#: esc/naranjos-recuerda:39
+msgid "No pude crear el recordatorio"
+msgstr "Ezin izan dut gogorarazpena sortu"
+
+#: esc/naranjos-recuerda:41
+msgid "Recordatorio creado"
+msgstr "Gogorarazpena sortuta"
+
+#: esc/naranjos-recuerda:62
+msgid "No tienes recordatorios pendientes"
+msgstr "Ez duzu gogorarazpen zain daukanik"
+
+#: esc/naranjos-recuerda:67
+msgid "Dime el número (míralo con: naranjos-recuerda lista)"
+msgstr "Esadazu zenbakia (ikusi honekin: naranjos-recuerda lista)"
+
+#: esc/naranjos-recuerda:69
+msgid "Recordatorio quitado"
+msgstr "Gogorarazpena kenduta"
+
+#: esc/naranjos-recuerda:74
+msgid "Recordarme"
+msgstr "Gogorarazi iezaidazu"
+
+#: esc/naranjos-recuerda:76 esc/naranjos-recuerda:87
+msgid "en"
+msgstr "en"
+
+#: esc/naranjos-recuerda:76
+msgid "a las"
+msgstr "a las"
+
+#: esc/naranjos-recuerda:76
+msgid "mañana"
+msgstr "mañana"
+
+#: esc/naranjos-recuerda:77
+msgid "Cuándo"
+msgstr "Noiz"
+
+#: esc/naranjos-recuerda:87
+msgid "texto"
+msgstr "testua"
+
+#: esc/naranjos-red-panel:21
+msgid "Portal"
+msgstr "Atea"
+
+#: esc/naranjos-red-panel:21
+msgid "Esta red pide iniciar sesión: pulsa para abrir la página"
+msgstr "Sare honek saioa hastea eskatzen du: sakatu orria irekitzeko"
+
+#: esc/naranjos-red-panel:35 esc/naranjos-red-panel:43
+#: esc/naranjos-red-panel:45
+msgid "Conectado a"
+msgstr "Konektatuta hona:"
+
+#: esc/naranjos-red-panel:41
+msgid "Contraseña de"
+msgstr "Pasahitza:"
+
+#: esc/naranjos-red-panel:43
+msgid "No pude conectar a"
+msgstr "Ezin izan dut konektatu hona:"
+
+#: esc/naranjos-red-panel:51 esc/naranjos-red-panel:73
+#: esc/naranjos-red-panel:98
+msgid "Red"
+msgstr "Sarea"
+
+#: esc/naranjos-red-panel:51
+msgid "No hay ninguna conexión activa"
+msgstr "Ez dago konexio aktiborik"
+
+#: esc/naranjos-red-panel:52
+msgid "Automático (el de la red)"
+msgstr "Automatikoa (sarearena)"
+
+#: esc/naranjos-red-panel:66
+msgid "Banda WiFi"
+msgstr "WiFi banda"
+
+#: esc/naranjos-red-panel:69
+msgid "Banda"
+msgstr "Banda"
+
+#: esc/naranjos-red-panel:78
+msgid "Tráfico de red"
+msgstr "Sareko trafikoa"
+
+#: esc/naranjos-red-panel:88 esc/naranjos-red-panel:100
+msgid "Redes WiFi cercanas"
+msgstr "Inguruko WiFi sareak"
+
+#: esc/naranjos-red-panel:89 esc/naranjos-red-panel:101
+msgid "Estado"
+msgstr "Egoera"
+
+#: esc/naranjos-red-panel:89
+msgid "sin conexión"
+msgstr "konexiorik gabe"
+
+#: esc/naranjos-red-panel:90 esc/naranjos-red-panel:102
+msgid "Test de velocidad"
+msgstr "Abiadura-proba"
+
+#: esc/naranjos-red-panel:91
+msgid "Ping (Cloudflare)"
+msgstr "Ping (Cloudflare)"
+
+#: esc/naranjos-red-panel:92 esc/naranjos-red-panel:104
+msgid "Tráfico en directo"
+msgstr "Trafikoa zuzenean"
+
+#: esc/naranjos-red-panel:93
+msgid "Servidor DNS"
+msgstr "DNS zerbitzaria"
+
+#: esc/naranjos-red-panel:94
+msgid "Compartir esta WiFi por QR"
+msgstr "WiFi hau QR bidez partekatu"
+
+#: esc/naranjos-red-panel:95 esc/naranjos-red-panel:107
+msgid "Banda WiFi (2,4 / 5 GHz)"
+msgstr "WiFi banda (2,4 / 5 GHz)"
+
+#: esc/naranjos-red-panel:96 esc/naranjos-red-panel:108
+msgid "Abrir el portal de inicio de sesión"
+msgstr "Saio-hasierako ataria ireki"
+
+#: esc/naranjos-red-panel:97 esc/naranjos-red-panel:109
+msgid "Activar / desactivar la WiFi"
+msgstr "WiFia aktibatu / desaktibatu"
+
+#: esc/naranjos-red-panel:98 esc/naranjos-red-panel:111
+msgid "Olvidar una red"
+msgstr "Sare bat ahaztu"
+
+#: esc/naranjos-red-panel:112
+msgid "Olvidar"
+msgstr "Ahaztu"
+
+#: esc/naranjos-red-panel:113
+msgid "Olvidada"
+msgstr "Ahaztuta"
+
+#: esc/naranjos-reloj:29
+msgid "Zona"
+msgstr "Eremua"
+
+#: esc/naranjos-reloj:31
+msgid "No conozco esa zona:"
+msgstr "Ez dut eremu hori ezagutzen:"
+
+#: esc/naranjos-reloj:32
+msgid "Nombre (p. ej. Nueva York)"
+msgstr "Izena (adib. New York)"
+
+#: esc/naranjos-reloj:33
+msgid "Contactos allí (opcional)"
+msgstr "Hango kontaktuak (aukerakoa)"
+
+#: esc/naranjos-reloj:37
+msgid "Quitar"
+msgstr "Kendu"
+
+#: esc/naranjos-remoto:13
+msgid "Sesiones remotas abiertas"
+msgstr "Urruneko saio irekiak"
+
+#: esc/naranjos-remoto:20
+msgid "Equipo (usuario@equipo)"
+msgstr "Ekipoa (erabiltzailea@ekipoa)"
+
+#: esc/naranjos-remoto:23
+msgid "Programa"
+msgstr "Programa"
+
+#: esc/naranjos-restablece:24
+msgid "No conozco:"
+msgstr "Ez dut ezagutzen:"
+
+#: esc/naranjos-restablece:32 esc/naranjos-restablece:49
+msgid "Restablecido:"
+msgstr "Berrezarrita:"
+
+#: esc/naranjos-restablece:40
+msgid "restablecer configuración"
+msgstr "konfigurazioa berrezarri"
+
+#: esc/naranjos-restablece:42
+msgid "todo lo anterior"
+msgstr "aurreko guztia"
+
+#: esc/naranjos-restablece:48
+msgid "Restablecer"
+msgstr "Berrezarri"
+
+#: esc/naranjos-restablece:49
+msgid "Tu versión queda como copia .antes-…"
+msgstr "Zure bertsioa .antes-… kopia gisa geratzen da"
+
+#: esc/naranjos-tailscale:14
+msgid "Tailscale encendido"
+msgstr "Tailscale piztuta"
+
+#: esc/naranjos-tailscale:16
+msgid "Tailscale apagado"
+msgstr "Tailscale itzalita"
+
+#: esc/naranjos-tailscale:25
+msgid "Tailscale está apagado. Para encenderlo: naranjos-tailscale activa"
+msgstr "Tailscale itzalita dago. Pizteko: naranjos-tailscale activa"
+
+#: esc/naranjos-tiempo:20
+msgid "Dime la ciudad, p. ej.:"
+msgstr "Esadazu hiria, adib.:"
+
+#: esc/naranjos-tiempo:22 esc/naranjos-tiempo:87
+msgid "Sin conexión con Open-Meteo"
+msgstr "Open-Meteo-rekin konexiorik gabe"
+
+#: esc/naranjos-tiempo:23 esc/naranjos-tiempo:85
+msgid "No encuentro esa ciudad"
+msgstr "Ez dut hiri hori aurkitzen"
+
+#: esc/naranjos-tiempo:47
+msgid "Despejado"
+msgstr "Zeru garbia"
+
+#: esc/naranjos-tiempo:47
+msgid "Algunas nubes"
+msgstr "Hodei batzuk"
+
+#: esc/naranjos-tiempo:47
+msgid "Nublado"
+msgstr "Hodeitsua"
+
+#: esc/naranjos-tiempo:47
+msgid "Niebla"
+msgstr "Lausotasuna"
+
+#: esc/naranjos-tiempo:47
+msgid "Llovizna"
+msgstr "Zirimiria"
+
+#: esc/naranjos-tiempo:47
+msgid "Lluvia"
+msgstr "Euria"
+
+#: esc/naranjos-tiempo:48
+msgid "Nieve"
+msgstr "Elurra"
+
+#: esc/naranjos-tiempo:48
+msgid "Chubascos"
+msgstr "Zaparradak"
+
+#: esc/naranjos-tiempo:48
+msgid "Tormenta"
+msgstr "Ekaitza"
+
+#: esc/naranjos-tiempo:48
+msgid "Sensación"
+msgstr "Sentsazioa"
+
+#: esc/naranjos-tiempo:48
+msgid "Viento"
+msgstr "Haizea"
+
+#: esc/naranjos-tiempo:48
+msgid "Humedad"
+msgstr "Hezetasuna"
+
+#: esc/naranjos-tiempo:48
+msgid "lluvia"
+msgstr "euria"
+
+#: esc/naranjos-tiempo:80 esc/naranjos-tiempo:85
+msgid "Ciudad del tiempo:"
+msgstr "Eguraldiaren hiria:"
+
+#: esc/naranjos-tiempo:81
+msgid "El tiempo ya no sale en la barra"
+msgstr "Eguraldia ez da barran ateratzen jada"
+
+#: esc/naranjos-tiempo:84
+msgid "Ciudad del tiempo"
+msgstr "Eguraldiaren hiria"
+
+#: esc/naranjos-tiempo:86
+msgid "Primero elige ciudad:"
+msgstr "Lehenik aukeratu hiria:"
+
+#: esc/naranjos-utiles:42
+msgid "No existe el disco"
+msgstr "Ez dago diskorik"
+
+#: esc/naranjos-utiles:42
+msgid "míralo con: naranjos-utiles discos"
+msgstr "ikusi honekin: naranjos-utiles discos"
+
+#: esc/naranjos-utiles:43
+msgid "no es un USB: por seguridad, solo se borran USB"
+msgstr "ez da USB bat: segurtasunagatik, USBak bakarrik ezabatzen dira"
+
+#: esc/naranjos-utiles:44
+msgid "Se BORRARÁ todo lo que hay en:"
+msgstr "Hemengo EZ GUZTIA EZABATUKO da:"
+
+#: esc/naranjos-utiles:52
+msgid "USB listo para arrancar"
+msgstr "USB abiatzeko prest"
+
+#: esc/naranjos-utiles:57
+msgid "Falta mkfs.exfat (exfatprogs)"
+msgstr "mkfs.exfat falta da (exfatprogs)"
+
+#: esc/naranjos-utiles:59
+msgid "USB vacío y listo:"
+msgstr "USB hutsik eta prest:"
+
+#: esc/naranjos-webapp:11 esc/naranjos-webapp:56
+msgid "Web apps"
+msgstr "Web aplikazioak"
+
+#: esc/naranjos-webapp:16
+msgid "Las web apps usan Chromium (Flatpak). Se instala ahora (unos 300 MB)."
+msgstr "Web aplikazioek Chromium erabiltzen dute (Flatpak). Orain instalatzen da (300 MB inguru)."
+
+#: esc/naranjos-webapp:17
+msgid "No pude instalar Chromium"
+msgstr "Ezin izan dut Chromium instalatu"
+
+#: esc/naranjos-webapp:22
+msgid "Nombre"
+msgstr "Izena"
+
+#: esc/naranjos-webapp:31
+msgid "Web app de NaranjOS"
+msgstr "NaranjOSen web aplikazioa"
+
+#: esc/naranjos-webapp:39
+msgid "Web app creada:"
+msgstr "Web aplikazioa sortuta:"
+
+#: esc/naranjos-webapp:43
+msgid "web apps"
+msgstr "web aplikazioak"
+
+#: esc/naranjos-webapp:48
+msgid "No existe esa web app"
+msgstr "Web aplikazio hori ez dago"
+
+#: esc/naranjos-webapp:49
+msgid "Web app quitada"
+msgstr "Web aplikazioa kenduta"
+
+#: esc/naranjos-webapp:53
+msgid "Nombre de la web app"
+msgstr "Web aplikazioaren izena"
+
+#: esc/naranjos-webapp:54
+msgid "Dirección (https://…)"
+msgstr "Helbidea (https://…)"
+
+#: esc/naranjos-webapp:63
+msgid "Servicio"
+msgstr "Zerbitzua"
+
+#: fotos/fotos:47
+msgid "NaranjOS no está en Btrfs: las fotos se activan tras la migración (fase 6h2)"
+msgstr "NaranjOS ez dago Btrfs-n: argazkiak migrazioaren ondoren aktibatzen dira (6h2 fasea)"
+
+#: fotos/fotos:62
+msgid "No pude montar la raíz del Btrfs"
+msgstr "Ezin izan dut Btrfs-ren erroa muntatu"
+
+#: fotos/fotos:64
+msgid "No encuentro el subvolumen"
+msgstr "Ez dut azpibolumena aurkitzen"
+
+#: fotos/fotos:83 fotos/fotos:203
+msgid "No pude rehacer el menú de arranque"
+msgstr "Ezin izan dut abioko menua berregin"
+
+#: fotos/fotos:88
+msgid "No pude borrar la foto"
+msgstr "Ezin izan dut argazkia ezabatu"
+
+#: fotos/fotos:99
+msgid "foto manual"
+msgstr "eskuzko argazkia"
+
+#: fotos/fotos:102
+msgid "Estás arrancado en una foto: lo que cambies se pierde al apagar. Primero: sudo fotos vuelve"
+msgstr "Argazki batean abiatuta zaude: aldatzen duzuna galtzen da itzaltzean. Lehenik: sudo fotos vuelve"
+
+#: fotos/fotos:103
+msgid "Has vuelto a una foto: reinicia antes de seguir (lo que cambies ahora se perdería)"
+msgstr "Argazki batera itzuli zara: berrabiarazi jarraitu aurretik (orain aldatzen duzuna galduko litzateke)"
+
+#: fotos/fotos:106 fotos/fotos:165 fotos/fotos:191
+msgid "Hay otra operación de fotos en marcha"
+msgstr "Argazki-eragiketa beste bat martxan dago"
+
+#: fotos/fotos:110
+msgid "No pude hacer la foto"
+msgstr "Ezin izan dut argazkia egin"
+
+#: fotos/fotos:122
+msgid "Borrada la foto automática más vieja:"
+msgstr "Argazki automatiko zaharrena ezabatuta:"
+
+#: fotos/fotos:150 fotos/fotos:224
+msgid "fotos del sistema"
+msgstr "sistemaren argazkiak"
+
+#: fotos/fotos:154
+msgid "arrancada ahora"
+msgstr "orain abiatuta"
+
+#: fotos/fotos:158
+msgid "Aún no hay ninguna foto. Haz una con:"
+msgstr "Oraindik ez dago argazkirik. Egin bat honekin:"
+
+#: fotos/fotos:158
+msgid "motivo"
+msgstr "arrazoia"
+
+#: fotos/fotos:163
+msgid "Dime qué foto borrar:"
+msgstr "Esadazu zein argazki ezabatu:"
+
+#: fotos/fotos:168 fotos/fotos:181
+msgid "No existe la foto"
+msgstr "Argazkia ez dago"
+
+#: fotos/fotos:169
+msgid "No se puede borrar la foto con la que has arrancado"
+msgstr "Ezin da abiatu zaren argazkia ezabatu"
+
+#: fotos/fotos:171
+msgid "Borrada la foto"
+msgstr "Argazkia ezabatuta"
+
+#: fotos/fotos:183
+msgid "volver a una foto"
+msgstr "argazki batera itzuli"
+
+#: fotos/fotos:185
+msgid "El sistema (todo menos /home, /var/log, /srv y la caché de paquetes) volverá a como estaba entonces."
+msgstr "Sistema (dena /home, /var/log, /srv eta paketeen cachea izan ezik) orduan zegoen bezala geratuko da."
+
+#: fotos/fotos:186
+msgid "Antes se guarda una foto del estado actual, por si quieres deshacerlo."
+msgstr "Aurretik oraingo egoeraren argazki bat gordetzen da, desegin nahi baduzu."
+
+#: fotos/fotos:190
+msgid "antes de volver a la foto"
+msgstr "argazkira itzuli aurretik"
+
+#: fotos/fotos:193
+msgid "No pude copiar la foto"
+msgstr "Ezin izan dut argazkia kopiatu"
+
+#: fotos/fotos:195
+msgid "No pude apartar el sistema actual"
+msgstr "Ezin izan dut oraingo sistema alde batera utzi"
+
+#: fotos/fotos:197
+msgid "No pude poner la foto en su sitio (no ha cambiado nada)"
+msgstr "Ezin izan dut argazkia bere lekuan jarri (ez da ezer aldatu)"
+
+#: fotos/fotos:205
+msgid "Hecho: al reiniciar, NaranjOS será la foto"
+msgstr "Eginda: berrabiaraztean, NaranjOS argazkia izango da"
+
+#: fotos/fotos:206
+msgid "Reinicia y elige la primera entrada («NaranjOS»)."
+msgstr "Berrabiarazi eta aukeratu lehen sarrera («NaranjOS»)."
+
+#: fotos/fotos:207
+msgid "El sistema de antes queda aparte y se borra solo en el siguiente arranque (tienes su foto)."
+msgstr "Lehengo sistema alde batera geratzen da eta hurrengo abioan bere kabuz ezabatzen da (bere argazkia daukazu)."
+
+#: fotos/fotos:218
+msgid "Borrado:"
+msgstr "Ezabatuta:"
+
+#: fotos/fotos:218
+msgid "No pude borrar"
+msgstr "Ezin izan dut ezabatu"
+
+#: fotos/fotos:227
+msgid "Activas: la raíz es Btrfs"
+msgstr "Aktiboak: erroa Btrfs da"
+
+#: fotos/fotos:227
+msgid "se guardan"
+msgstr "gordetzen dira"
+
+#: fotos/fotos:227
+msgid "automáticas"
+msgstr "automatikoak"
+
+#: fotos/fotos:228
+msgid "Sin activar: NaranjOS aún no está en Btrfs (fase 6h2)"
+msgstr "Aktibatu gabe: NaranjOS ez dago oraindik Btrfs-n (6h2 fasea)"
+
+#: fotos/fotos:229
+msgid "lo que cambies se pierde al apagar."
+msgstr "aldatzen duzuna galtzen da itzaltzean."
+
+#: fotos/fotos:230
+msgid "Para quedarte con ella:"
+msgstr "Argazkiarekin gelditzeko:"
+
+#: fotos/fotos:231
+msgid "Has vuelto a una foto: reinicia para entrar en ella."
+msgstr "Argazki batera itzuli zara: berrabiarazi bertan sartzeko."
+
+#: fotos/fotos:239
+msgid "fotos del sistema de NaranjOS (vuelta atrás)"
+msgstr "NaranjOSen sistemaren argazkiak (atzera egitea)"
+
+#: fotos/fotos:240
+msgid "estado"
+msgstr "egoera"
+
+#: fotos/fotos:241
+msgid "las fotos que hay"
+msgstr "dauden argazkiak"
+
+#: fotos/fotos:242
+msgid "hace una foto ahora"
+msgstr "argazki bat egiten du orain"
+
+#: fotos/fotos:243
+msgid "borra fotos"
+msgstr "argazkiak ezabatzen ditu"
+
+#: fotos/fotos:244
+msgid "vuelve a la foto n (al reiniciar)"
+msgstr "n argazkira itzultzen da (berrabiaraztean)"
+
+#: fotos/fotos:245
+msgid "zumo hace una foto sola antes de cada «zumo actualiza». Cada foto sale en el menú de arranque,"
+msgstr "zumok argazki bat egiten du bere kabuz «zumo actualiza» bakoitzaren aurretik. Argazki bakoitza abioko menuan ateratzen da,"
+
+#: fotos/fotos:246
+msgid "en «Fotos de NaranjOS»: se arranca sin tocar nada, y si te convence, «fotos vuelve»."
+msgstr "«NaranjOSen argazkiak» atalean: ezer ukitu gabe abiatzen da, eta gustatzen bazaizu, «fotos vuelve»."
+
+#: gajos/naranjos-energia:29
+msgid "Tu equipo admite:"
+msgstr "Zure ekipoak onartzen du:"
+
+#: gajos/naranjos-energia:31
+msgid "Guardado"
+msgstr "Gordeta"
+
+#: gajos/naranjos-energia:35
+msgid "Perfil"
+msgstr "Profila"
+
+#: gajos/naranjos-energia:35
+msgid "con cargador"
+msgstr "kargagailuarekin"
+
+#: gajos/naranjos-energia:35
+msgid "con batería"
+msgstr "bateriarekin"
+
+#: gajos/naranjos-energia:36
+msgid "Admite:"
+msgstr "Onartzen du:"
+
+#: gajos/naranjos-energia:36
+msgid "Cargador:"
+msgstr "Kargagailua:"
+
+#: gajos/naranjos-energia:36
+msgid "Batería:"
+msgstr "Bateria:"
+
+#: gajos/naranjos-energia:41 gajos/naranjos-energia:44
+msgid "Con cargador"
+msgstr "Kargagailuarekin"
+
+#: gajos/naranjos-energia:41
+msgid "Con batería"
+msgstr "Bateriarekin"
+
+#: gajos/naranjos-huella:16
+msgid "Falta fprintd"
+msgstr "fprintd falta da"
+
+#: gajos/naranjos-huella:17 gajos/naranjos-huella:18 gajos/naranjos-huella:21
+msgid "Este equipo no tiene lector de huellas."
+msgstr "Ekipo honek ez du hatz-marka irakurgailurik."
+
+#: gajos/naranjos-huella:26
+msgid "Huella activa (desbloqueo, sudo y permisos). La contraseña sigue funcionando."
+msgstr "Hatz-marka aktibo (desblokeoa, sudo eta baimenak). Pasahitzak funtzionatzen jarraitzen du."
+
+#: gajos/naranjos-huella:31
+msgid "Huella desactivada y huellas borradas"
+msgstr "Hatz-marka desaktibatuta eta hatz-markak ezabatuta"
+
+#: gajos/naranjos-ssh:16
+msgid "Servidor"
+msgstr "Zerbitzaria"
+
+#: gajos/naranjos-ssh:17
+msgid "Agente"
+msgstr "Agentea"
+
+#: gajos/naranjos-ssh:18
+msgid "Tus claves"
+msgstr "Zure gakoak"
+
+#: gajos/naranjos-ssh:19
+msgid "No tienes clave. Crea una con:"
+msgstr "Ez duzu gakorik. Sortu bat honekin:"
+
+#: gajos/naranjos-ssh:26
+msgid "Lánzalo con sudo desde tu usuario"
+msgstr "Exekutatu sudorekin zure erabiltzailetik"
+
+#: gajos/naranjos-ssh:28
+msgid "Primero añade la clave pública del otro equipo a ~/.ssh/authorized_keys (ssh-copy-id desde allí no funciona sin contraseña: cópiala a mano o con un USB)."
+msgstr "Lehenik gehitu beste ekipoaren gako publikoa ~/.ssh/authorized_keys-era (handik ssh-copy-id ez dabil pasahitzik gabe: kopiatu eskuz edo USB batekin)."
+
+#: gajos/naranjos-ssh:33
+msgid "Servidor SSH activo: solo con clave, solo para"
+msgstr "SSH zerbitzaria aktibo: gakoarekin bakarrik, hauentzat bakarrik:"
+
+#: gajos/naranjos-ssh:37
+msgid "Servidor SSH apagado"
+msgstr "SSH zerbitzaria itzalita"
+
+#: gajos/naranjos-ssh:44
+msgid "Agente SSH activo (desde la próxima sesión, en todas las terminales)"
+msgstr "SSH agentea aktibo (hurrengo saiotik, terminal guztietan)"
+
+#: gajos/naranjos-ssh:45
+msgid "Agente SSH apagado"
+msgstr "SSH agentea itzalita"
+
+#: gajos/naranjos-velocidad:13
+msgid "Latencia"
+msgstr "Latentzia"
+
+#: gajos/naranjos-velocidad:15
+msgid "Bajada"
+msgstr "Jaitsiera"
+
+#: gajos/naranjos-velocidad:17
+msgid "Subida"
+msgstr "Igoera"
+
+#: gajos/naranjos-velocidad:23
+msgid "Lectura"
+msgstr "Irakurketa"
+
+#: idiomas/naranjos-idioma:45
+msgid "Idioma de NaranjOS"
+msgstr "NaranjOSen hizkuntza"
+
+#: idiomas/naranjos-idioma:45
+msgid "(ahora: %s)"
+msgstr "(orain: %s)"
+
+#: idiomas/naranjos-idioma:51
+msgid "NaranjOS traducido; en los demás, los programas salen en ese idioma y lo de NaranjOS aún no"
+msgstr "NaranjOS itzulita; besteetan, programak hizkuntza horretan ateratzen dira eta NaranjOSena oraindik ez"
+
+#: idiomas/naranjos-idioma:53
+msgid "cambia tu idioma"
+msgstr "zure hizkuntza aldatzen du"
+
+#: idiomas/naranjos-idioma:54
+msgid "cambia el del sistema (inicio de sesión y usuarios nuevos)"
+msgstr "sistemarena aldatzen du (saio-hasiera eta erabiltzaile berriak)"
+
+#: idiomas/naranjos-idioma:55
+msgid "¿Falta tu idioma? Puedes traducir NaranjOS: /usr/share/doc/naranjos/traducir.md"
+msgstr "Zure hizkuntza falta da? NaranjOS itzul dezakezu: /usr/share/doc/naranjos/traducir.md"
+
+#: idiomas/naranjos-idioma:62
+msgid "glibc no tiene el idioma %s"
+msgstr "glibc-k ez du %s hizkuntza"
+
+#: idiomas/naranjos-idioma:63
+msgid "Preparando %s (solo la primera vez)…"
+msgstr "%s prestatzen (lehen aldian bakarrik)…"
+
+#: idiomas/naranjos-idioma:64
+msgid "No se pudo preparar el idioma"
+msgstr "Ezin izan da hizkuntza prestatu"
+
+#: idiomas/naranjos-idioma:90
+msgid "Idioma desconocido: %s (mira la lista con: naranjos-idioma)"
+msgstr "Hizkuntza ezezaguna: %s (ikusi zerrenda honekin: naranjos-idioma)"
+
+#: idiomas/naranjos-idioma:91
+msgid "Hazlo como tu usuario, sin sudo (para todo el sistema: --sistema)"
+msgstr "Egin zure erabiltzaile gisa, sudo gabe (sistema osorako: --sistema)"
+
+#: idiomas/naranjos-idioma:104
+msgid "No se pudo cambiar el idioma del sistema"
+msgstr "Ezin izan da sistemaren hizkuntza aldatu"
+
+#: idiomas/naranjos-idioma:108
+msgid "Idioma del sistema"
+msgstr "Sistemaren hizkuntza"
+
+#: idiomas/naranjos-idioma:130
+msgid "Escribe el código del idioma (Enter para salir):"
+msgstr "Idatzi hizkuntzaren kodea (Enter irteteko):"
+
+#: initramfs/naranjos-initramfs:95
+msgid "Este kernel no tiene módulos: solo va el microcódigo"
+msgstr "Kernel honek ez du modulurik: mikrokodea bakarrik doa"
+
+#: initramfs/naranjos-initramfs:113
+msgid "depmod ha fallado"
+msgstr "depmod-ek huts egin du"
+
+#: initramfs/naranjos-initramfs:191
+msgid "No puedo leer %s (prueba con sudo)"
+msgstr "Ezin dut %s irakurri (saiatu sudorekin)"
+
+#: initramfs/naranjos-initramfs:214
+msgid "No existe /boot/vmlinuz-%s"
+msgstr "/boot/vmlinuz-%s ez dago"
+
+#: initramfs/naranjos-initramfs:217
+msgid "Creando el initramfs del kernel %s…"
+msgstr "%s kernelaren initramfs sortzen…"
+
+#: initramfs/naranjos-initramfs:231
+msgid "No se pudo crear el initramfs"
+msgstr "Ezin izan da initramfs sortu"
+
+#: initramfs/naranjos-initramfs:235
+msgid "%s (%s, en %s s)"
+msgstr "%s (%s, %s s-tan)"
+
+#: initramfs/naranjos-initramfs:257
+msgid "sin initramfs"
+msgstr "initramfs gabe"
+
+#: initramfs/naranjos-initramfs:261
+msgid "Microcódigo: %s · módulos extra: %s"
+msgstr "Mikrokodea: %s · modulu gehigarriak: %s"
+
+#: initramfs/naranjos-initramfs:261 peel/naranjos-peel:56
+msgid "ninguno"
+msgstr "bat ere ez"
+
+#: initramfs/naranjos-initramfs:262
+msgid "Ajustes: %s"
+msgstr "Ezarpenak: %s"
+
+#: initramfs/naranjos-initramfs:266
+msgid "el initramfs de NaranjOS"
+msgstr "NaranjOSen initramfs"
+
+#: initramfs/naranjos-initramfs:267
+msgid "estado de los initramfs"
+msgstr "initramfs-en egoera"
+
+#: initramfs/naranjos-initramfs:268
+msgid "rehacer el de todos los kernels"
+msgstr "kernel guztien initramfs berregin"
+
+#: initramfs/naranjos-initramfs:269
+msgid "rehacer el de un kernel"
+msgstr "kernel baten initramfs berregin"
+
+#: initramfs/naranjos-initramfs:270
+msgid "lista lo que hay dentro"
+msgstr "barruan dagoena zerrendatzen du"
+
+#: initramfs/naranjos-initramfs:272
+msgid "Se rehace solo cuando zumo instala un kernel, módulos o microcódigo nuevos."
+msgstr "zumok kernel, modulu edo mikrokode berri bat instalatzen duenean bakarrik berregiten da."
+
+#: initramfs/naranjos-initramfs:273
+msgid "Ajustes (módulos extra, microcódigo):"
+msgstr "Ezarpenak (modulu gehigarriak, mikrokodea):"
+
+#: initramfs/naranjos-kernel:40
+msgid "No se pudo firmar el kernel"
+msgstr "Ezin izan da kernela sinatu"
+
+#: initramfs/naranjos-kernel:41
+msgid "La firma del kernel no se verifica"
+msgstr "Kernelaren sinadura ez da egiaztatzen"
+
+#: initramfs/naranjos-kernel:46
+msgid "Secure Boot está activo y no hay clave MOK en /etc/naranjos/mok: este kernel NO arrancará"
+msgstr "Secure Boot aktibo dago eta ez dago MOK gakorik /etc/naranjos/mok-en: kernel honek EZ du abiatuko"
+
+#: initramfs/naranjos-kernel:66
+msgid "firmado para Secure Boot"
+msgstr "Secure Boot-erako sinatuta"
+
+#: initramfs/naranjos-kernel:66
+msgid "sin firmar"
+msgstr "sinatu gabe"
+
+#: initramfs/naranjos-kernel:71
+msgid "Kernel %s en /boot/vmlinuz-%s (%s)"
+msgstr "%s kernela /boot/vmlinuz-%s-n (%s)"
+
+#: initramfs/naranjos-kernel:84
+msgid "Quitado de /boot: %s"
+msgstr "/boot-etik kenduta: %s"
+
+#: initramfs/naranjos-kernel:90
+msgid "en uso"
+msgstr "erabileran"
+
+#: keyring/naranjos-keyring.install:6
+msgid "llavero de NaranjOS al día"
+msgstr "NaranjOSen gako-sorta eguneratuta"
+
+#: keyring/naranjos-keyring.install:7
+msgid "no se pudo actualizar el llavero: sudo pacman-key --populate naranjos"
+msgstr "ezin izan da gako-sorta eguneratu: sudo pacman-key --populate naranjos"
+
+#: keyring/naranjos-keyring.install:9
+msgid "pacman aún no tiene llavero: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+msgstr "pacman-ek ez du oraindik gako-sortarik: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+
+#: peel/naranjos-peel:37
+msgid "Las reglas tienen un error; no se ha cambiado nada"
+msgstr "Arauek errore bat dute; ez da ezer aldatu"
+
+#: peel/naranjos-peel:38
+msgid "No se pudo recargar el cortafuegos"
+msgstr "Ezin izan da suhesia birkargatu"
+
+#: peel/naranjos-peel:47
+msgid "(la piel que protege la naranja)"
+msgstr "(laranja babesten duen azala)"
+
+#: peel/naranjos-peel:49
+msgid "Cortafuegos"
+msgstr "Suhesia"
+
+#: peel/naranjos-peel:51 peel/naranjos-peel:53
+msgid "cortafuegos"
+msgstr "suhesia"
+
+#: peel/naranjos-peel:51
+msgid "activo (entrante cerrado, saliente abierto)"
+msgstr "aktibo (sarrera itxita, irteera irekita)"
+
+#: peel/naranjos-peel:53
+msgid "APAGADO"
+msgstr "ITZALITA"
+
+#: peel/naranjos-peel:56
+msgid "puertos abiertos"
+msgstr "portu irekiak"
+
+#: peel/naranjos-peel:61 peel/naranjos-peel:719
+msgid "Antivirus"
+msgstr "Antibirusa"
+
+#: peel/naranjos-peel:64
+msgid "Integridad y USB"
+msgstr "Osotasuna eta USB"
+
+#: peel/naranjos-peel:79
+msgid "apagada con el interruptor o la tecla del avión"
+msgstr "etengailuarekin edo hegazkin-teklarekin itzalita"
+
+#: peel/naranjos-peel:80
+msgid "en modo avión"
+msgstr "hegazkin moduan"
+
+#: peel/naranjos-peel:83 peel/naranjos-peel:85
+msgid "MAC aleatoria"
+msgstr "MAC ausazkoa"
+
+#: peel/naranjos-peel:83
+msgid "sí (una distinta por cada red; se aplica al reiniciar iwd)"
+msgstr "bai (bat desberdina sare bakoitzeko; iwd berrabiaraztean aplikatzen da)"
+
+#: peel/naranjos-peel:85
+msgid "no configurada"
+msgstr "konfiguratu gabe"
+
+#: peel/naranjos-peel:99 peel/naranjos-peel:102
+msgid "endurecimiento"
+msgstr "gotortzea"
+
+#: peel/naranjos-peel:99
+msgid "aplicado (%s/%s)"
+msgstr "aplikatuta (%s/%s)"
+
+#: peel/naranjos-peel:100
+msgid "(%s más solo se pueden comprobar con: sudo naranjos-peel)"
+msgstr "(beste %s honekin bakarrik egiazta daitezke: sudo naranjos-peel)"
+
+#: peel/naranjos-peel:102
+msgid "%s/%s (reinicia para aplicarlo todo)"
+msgstr "%s/%s (berrabiarazi dena aplikatzeko)"
+
+#: peel/naranjos-peel:103
+msgid "faltan:"
+msgstr "falta dira:"
+
+#: peel/naranjos-peel:108
+msgid "desactivado"
+msgstr "desaktibatuta"
+
+#: peel/naranjos-peel:109 peel/naranjos-peel:1051
+msgid "desconocido"
+msgstr "ezezaguna"
+
+#: peel/naranjos-peel:114
+msgid "Auditoría"
+msgstr "Auditoria"
+
+#: peel/naranjos-peel:118
+msgid "última auditoría"
+msgstr "azken auditoria"
+
+#: peel/naranjos-peel:118
+msgid "puntuación Lynis: %s/100"
+msgstr "Lynis puntuazioa: %s/100"
+
+#: peel/naranjos-peel:120
+msgid "Hay una auditoría hecha; para ver la puntuación: sudo naranjos-peel"
+msgstr "Auditoria bat eginda dago; puntuazioa ikusteko: sudo naranjos-peel"
+
+#: peel/naranjos-peel:122
+msgid "Haz una con: naranjos-peel auditoria"
+msgstr "Egin bat honekin: naranjos-peel auditoria"
+
+#: peel/naranjos-peel:125
+msgid "Más: naranjos-peel ayuda"
+msgstr "Gehiago: naranjos-peel ayuda"
+
+#: peel/naranjos-peel:132
+msgid "Cortafuegos activo"
+msgstr "Suhesia aktibo"
+
+#: peel/naranjos-peel:133
+msgid "abiertos:"
+msgstr "irekiak:"
+
+#: peel/naranjos-peel:135
+msgid "¡Cortafuegos APAGADO!"
+msgstr "Suhesia ITZALITA!"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "caída"
+msgstr "eroria"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "Internet bloqueado por el kill switch"
+msgstr "Internet kill switch-ak blokeatuta"
+
+#: peel/naranjos-peel:143 peel/naranjos-peel:316
+msgid "desconectada"
+msgstr "deskonektatuta"
+
+#: peel/naranjos-peel:145 peel/naranjos-peel:206 peel/naranjos-peel:208
+msgid "DNS cifrado"
+msgstr "DNS zifratua"
+
+#: peel/naranjos-peel:146
+msgid "DNS sin cifrar"
+msgstr "DNS zifratu gabea"
+
+#: peel/naranjos-peel:150
+msgid "Antivirus: firmas sin actualizar"
+msgstr "Antibirusa: sinadurak eguneratu gabe"
+
+#: peel/naranjos-peel:151
+msgid "Antivirus: al día"
+msgstr "Antibirusa: eguneratuta"
+
+#: peel/naranjos-peel:153
+msgid "Cuarentena: %s fichero(s)"
+msgstr "Koarentena: %s fitxategi"
+
+#: peel/naranjos-peel:159
+msgid "Integridad: hay cosas que revisar"
+msgstr "Osotasuna: berrikusteko gauzak daude"
+
+#: peel/naranjos-peel:160
+msgid "Integridad: algo ha cambiado en el sistema"
+msgstr "Osotasuna: zerbait aldatu da sisteman"
+
+#: peel/naranjos-peel:161
+msgid "Integridad: sin cambios"
+msgstr "Osotasuna: aldaketarik gabe"
+
+#: peel/naranjos-peel:166
+msgid "USB bloqueados: %s (Super + Ctrl + U)"
+msgstr "USB blokeatuak: %s (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:167
+msgid "USB: protegido"
+msgstr "USB: babestuta"
+
+#: peel/naranjos-peel:170
+msgid "clic: centro de seguridad"
+msgstr "klik: segurtasun-zentroa"
+
+#: peel/naranjos-peel:171
+msgid "clic derecho: conectar/desconectar la VPN"
+msgstr "eskuineko klik: VPNa konektatu/deskonektatu"
+
+#: peel/naranjos-peel:179
+msgid "Puerto no válido: %s (ejemplo: 22/tcp)"
+msgstr "Portu baliogabea: %s (adibidea: 22/tcp)"
+
+#: peel/naranjos-peel:181
+msgid "Protocolo no válido: %s (tcp o udp)"
+msgstr "Protokolo baliogabea: %s (tcp edo udp)"
+
+#: peel/naranjos-peel:190
+msgid "Regla no válida; no se ha cambiado nada"
+msgstr "Arau baliogabea; ez da ezer aldatu"
+
+#: peel/naranjos-peel:191
+msgid "Abierto:"
+msgstr "Irekita:"
+
+#: peel/naranjos-peel:198
+msgid "Cerrado:"
+msgstr "Itxita:"
+
+#: peel/naranjos-peel:204
+msgid "DNS del sistema"
+msgstr "Sistemaren DNSa"
+
+#: peel/naranjos-peel:204
+msgid "/etc/resolv.conf no usa systemd-resolved (el DNS NO va cifrado)"
+msgstr "/etc/resolv.conf-ek ez du systemd-resolved erabiltzen (DNSa EZ doa zifratuta)"
+
+#: peel/naranjos-peel:206
+msgid "estricto (solo DNS-over-TLS)"
+msgstr "zorrotza (DNS-over-TLS bakarrik)"
+
+#: peel/naranjos-peel:208
+msgid "flexible (cifra siempre que la red lo permite)"
+msgstr "malgua (zifratzen du sareak uzten duen bakoitzean)"
+
+#: peel/naranjos-peel:212
+msgid "servidores: %s"
+msgstr "zerbitzariak: %s"
+
+#: peel/naranjos-peel:214
+msgid "(systemd-resolved no dice que use DNS-over-TLS: puede ir sin cifrar)"
+msgstr "(systemd-resolved-ek ez du esaten DNS-over-TLS erabiltzen duenik: zifratu gabe joan daiteke)"
+
+#: peel/naranjos-peel:216 peel/naranjos-peel:218
+msgid "red local"
+msgstr "sare lokala"
+
+#: peel/naranjos-peel:216
+msgid "visible (LLMNR/mDNS encendidos)"
+msgstr "ikusgai (LLMNR/mDNS piztuta)"
+
+#: peel/naranjos-peel:218
+msgid "invisible (tu nombre de equipo no se anuncia)"
+msgstr "ikusezin (zure ekipoaren izena ez da iragartzen)"
+
+#: peel/naranjos-peel:230
+msgid "DNS estricto: si la red bloquea DNS-over-TLS no habrá DNS (vuelve con: naranjos-peel dns flexible)"
+msgstr "DNS zorrotza: sareak DNS-over-TLS blokeatzen badu ez da DNSrik egongo (itzultzeko: naranjos-peel dns flexible)"
+
+#: peel/naranjos-peel:233
+msgid "DNS flexible: cifrado siempre que la red lo permita"
+msgstr "DNS malgua: zifratuta sareak uzten duen bakoitzean"
+
+#: peel/naranjos-peel:244
+msgid "No hay conexión de red"
+msgstr "Ez dago sare-konexiorik"
+
+#: peel/naranjos-peel:247
+msgid "Vuelve el DNS cifrado de NaranjOS en %s"
+msgstr "NaranjOSen DNS zifratua itzultzen da %s-n"
+
+#: peel/naranjos-peel:250
+msgid "No encuentro el router de %s"
+msgstr "Ez dut %s(r)en routerra aurkitzen"
+
+#: peel/naranjos-peel:253
+msgid "Modo portal en %s: usa el DNS de la red (%s). Abre el navegador e inicia sesión."
+msgstr "Ataria modua %s-n: sarearen DNSa erabiltzen du (%s). Ireki nabigatzailea eta hasi saioa."
+
+#: peel/naranjos-peel:254
+msgid "Cuando termines:"
+msgstr "Amaitzen duzunean:"
+
+#: peel/naranjos-peel:258
+msgid "Falta lynis (zumo instala lynis)"
+msgstr "lynis falta da (zumo instala lynis)"
+
+#: peel/naranjos-peel:261
+msgid "Informe completo:"
+msgstr "Txosten osoa:"
+
+#: peel/naranjos-peel:271
+msgid "Red local visible: impresoras, Chromecast y equipos por nombre (vuelve con: naranjos-peel red-local no)"
+msgstr "Sare lokala ikusgai: inprimagailuak, Chromecast eta ekipoak izenez (itzultzeko: naranjos-peel red-local no)"
+
+#: peel/naranjos-peel:275
+msgid "Red local invisible: tu equipo no anuncia su nombre"
+msgstr "Sare lokala ikusezin: zure ekipoak ez du bere izena iragartzen"
+
+#: peel/naranjos-peel:305 peel/naranjos-peel:492
+msgid "conectada"
+msgstr "konektatuta"
+
+#: peel/naranjos-peel:306
+msgid "kill switch activo: si el túnel se cae, no sale nada a Internet"
+msgstr "kill switch aktibo: tunela erortzen bada, ez da ezer irteten Internetera"
+
+#: peel/naranjos-peel:310
+msgid "último contacto con el servidor: hace %s s"
+msgstr "zerbitzariarekin azken kontaktua: duela %s s"
+
+#: peel/naranjos-peel:311
+msgid "todavía sin contacto con el servidor"
+msgstr "zerbitzariarekin oraindik kontakturik gabe"
+
+#: peel/naranjos-peel:318 peel/naranjos-peel:495
+msgid "sin perfiles. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "profilik gabe. Inportatu bat honekin: naranjos-peel vpn importa <fitxategia.conf>"
+
+#: peel/naranjos-peel:329
+msgid "Nombre de perfil no válido"
+msgstr "Profil-izen baliogabea"
+
+#: peel/naranjos-peel:357
+msgid "Este fichero no trae la clave: Proton la tapa con ***** si lo descargas más tarde desde la lista."
+msgstr "Fitxategi honek ez dakar gakoa: Protonek ***** jartzen du gero zerrendatik jaisten baduzu."
+
+#: peel/naranjos-peel:358
+msgid "Crea una configuración NUEVA y pulsa Download en la ventana que sale justo después de Create."
+msgstr "Sortu konfigurazio BERRI bat eta sakatu Download Create-ren ondoren ateratzen den leihoan."
+
+#: peel/naranjos-peel:361
+msgid "El fichero no tiene una clave privada de WireGuard válida"
+msgstr "Fitxategiak ez du WireGuard gako pribatu baliodunik"
+
+#: peel/naranjos-peel:362
+msgid "El fichero no tiene la clave pública del servidor"
+msgstr "Fitxategiak ez du zerbitzariaren gako publikoa"
+
+#: peel/naranjos-peel:363
+msgid "La clave precompartida no es válida"
+msgstr "Aurrez partekatutako gakoa ez da baliozkoa"
+
+#: peel/naranjos-peel:364
+msgid "Faltan la dirección (Address) o el servidor (Endpoint)"
+msgstr "Helbidea (Address) edo zerbitzaria (Endpoint) falta dira"
+
+#: peel/naranjos-peel:365
+msgid "el fichero tiene varios servidores; NaranjOS usa el primero"
+msgstr "fitxategiak zerbitzari ugari ditu; NaranjOSek lehena erabiltzen du"
+
+#: peel/naranjos-peel:379
+msgid "Perfil «%s» importado. Conéctate con: naranjos-peel vpn conecta %s"
+msgstr "«%s» profila inportatuta. Konektatu honekin: naranjos-peel vpn conecta %s"
+
+#: peel/naranjos-peel:380
+msgid "Ya puedes borrar el fichero original: la clave queda guardada solo para root."
+msgstr "Jatorrizko fitxategia ezaba dezakezu jada: gakoa root-entzat bakarrik gordeta geratzen da."
+
+#: peel/naranjos-peel:388
+msgid "No hay perfiles de VPN. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "Ez dago VPN profilik. Inportatu bat honekin: naranjos-peel vpn importa <fitxategia.conf>"
+
+#: peel/naranjos-peel:390 peel/naranjos-peel:502
+msgid "No existe el perfil «%s»"
+msgstr "«%s» profila ez dago"
+
+#: peel/naranjos-peel:392
+msgid "El kernel no tiene WireGuard (módulo «wireguard»)"
+msgstr "Kernelak ez du WireGuard («wireguard» modulua)"
+
+#: peel/naranjos-peel:402
+msgid "No encuentro la dirección del servidor %s"
+msgstr "Ez dut %s zerbitzariaren helbidea aurkitzen"
+
+#: peel/naranjos-peel:446
+msgid "No se pudo poner el kill switch; no se ha conectado"
+msgstr "Ezin izan da kill switch jarri; ez da konektatu"
+
+#: peel/naranjos-peel:451
+msgid "Conectando a «%s»…"
+msgstr "«%s»(e)ra konektatzen…"
+
+#: peel/naranjos-peel:463
+msgid "VPN conectada: %s (kill switch activo)"
+msgstr "VPN konektatuta: %s (kill switch aktibo)"
+
+#: peel/naranjos-peel:465
+msgid "el servidor aún no responde; Internet queda bloqueado hasta que conecte o desconectes"
+msgstr "zerbitzariak ez du oraindik erantzuten; Internet blokeatuta geratzen da konektatu arte edo deskonektatzen duzun arte"
+
+#: peel/naranjos-peel:482
+msgid "VPN desconectada (kill switch quitado)"
+msgstr "VPN deskonektatuta (kill switch kenduta)"
+
+#: peel/naranjos-peel:508
+msgid "Perfil «%s» borrado"
+msgstr "«%s» profila ezabatuta"
+
+#: peel/naranjos-peel:515
+msgid "La VPN se conectará sola al encender (con el último perfil usado)"
+msgstr "VPNa bere kabuz konektatuko da pizterakoan (erabilitako azken profilarekin)"
+
+#: peel/naranjos-peel:518
+msgid "La VPN ya no se conecta sola al encender"
+msgstr "VPNa ez da jada bere kabuz konektatzen pizterakoan"
+
+#: peel/naranjos-peel:525
+msgid "VPN gratis con Proton VPN (0 €, sin tarjeta):"
+msgstr "VPN doakoa Proton VPNrekin (0 €, txartelik gabe):"
+
+#: peel/naranjos-peel:526
+msgid "Crea una cuenta gratuita en https://account.protonvpn.com"
+msgstr "Sortu kontu doako bat hemen: https://account.protonvpn.com"
+
+#: peel/naranjos-peel:527
+msgid "Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create"
+msgstr "Downloads → WireGuard configuration → «GNU/Linux» plataforma → doako zerbitzari bat → Create"
+
+#: peel/naranjos-peel:528
+msgid "Descarga el fichero .conf y en una terminal:"
+msgstr "Jaitsi .conf fitxategia eta terminal batean:"
+
+#: peel/naranjos-peel:530
+msgid "(o Super + Ctrl + V)"
+msgstr "(edo Super + Ctrl + V)"
+
+#: peel/naranjos-peel:571 peel/naranjos-peel:628
+msgid "antivirus"
+msgstr "antibirusa"
+
+#: peel/naranjos-peel:571
+msgid "no instalado"
+msgstr "instalatu gabe"
+
+#: peel/naranjos-peel:574 peel/naranjos-peel:578 peel/naranjos-peel:579
+msgid "firmas"
+msgstr "sinadurak"
+
+#: peel/naranjos-peel:574
+msgid "aún no descargadas"
+msgstr "oraindik jaitsi gabe"
+
+#: peel/naranjos-peel:578 peel/naranjos-peel:1070
+msgid "al día (%s)"
+msgstr "eguneratuta (%s)"
+
+#: peel/naranjos-peel:579
+msgid "de hace %s días"
+msgstr "duela %s egunekoak"
+
+#: peel/naranjos-peel:582 peel/naranjos-peel:584
+msgid "vigilancia"
+msgstr "zaintza"
+
+#: peel/naranjos-peel:582
+msgid "activa en"
+msgstr "aktibo hemen:"
+
+#: peel/naranjos-peel:588 peel/naranjos-peel:589 peel/naranjos-peel:620
+msgid "cuarentena"
+msgstr "koarentena"
+
+#: peel/naranjos-peel:588
+msgid "%s fichero(s)"
+msgstr "%s fitxategi"
+
+#: peel/naranjos-peel:589
+msgid "vacía"
+msgstr "hutsik"
+
+#: peel/naranjos-peel:590
+msgid "último análisis:"
+msgstr "azken azterketa:"
+
+#: peel/naranjos-peel:610
+msgid "Falta el motor del antivirus (zumo instala clamav)"
+msgstr "Antibirusaren motorra falta da (zumo instala clamav)"
+
+#: peel/naranjos-peel:611
+msgid "Aún no hay firmas. Descárgalas con: naranjos-peel antivirus actualiza"
+msgstr "Oraindik ez dago sinadurarik. Jaitsi honekin: naranjos-peel antivirus actualiza"
+
+#: peel/naranjos-peel:620 peel/naranjos-peel:623
+msgid "amenaza"
+msgstr "mehatxua"
+
+#: peel/naranjos-peel:621
+msgid "NaranjOS peel: amenaza bloqueada"
+msgstr "NaranjOS peel: mehatxua blokeatuta"
+
+#: peel/naranjos-peel:621
+msgid "está en cuarentena"
+msgstr "koarentenan dago"
+
+#: peel/naranjos-peel:623
+msgid "no se pudo mover a la cuarentena"
+msgstr "ezin izan da koarentenara mugitu"
+
+#: peel/naranjos-peel:624
+msgid "NaranjOS peel: amenaza encontrada"
+msgstr "NaranjOS peel: mehatxua aurkituta"
+
+#: peel/naranjos-peel:628
+msgid "algunos ficheros no se pudieron leer"
+msgstr "fitxategi batzuk ezin izan dira irakurri"
+
+#: peel/naranjos-peel:633
+msgid "Analiza como tu usuario, sin sudo"
+msgstr "Aztertu zure erabiltzaile gisa, sudo gabe"
+
+#: peel/naranjos-peel:636
+msgid "Analizando %s… (cargar las firmas tarda unos segundos)"
+msgstr "%s aztertzen… (sinadurak kargatzeak segundo batzuk behar ditu)"
+
+#: peel/naranjos-peel:637
+msgid "Todo limpio"
+msgstr "Dena garbi"
+
+#: peel/naranjos-peel:662
+msgid "Descargando las firmas del antivirus (la primera vez son unos 200 MB)…"
+msgstr "Antibirusaren sinadurak jaisten (lehen aldian 200 MB inguru dira)…"
+
+#: peel/naranjos-peel:663
+msgid "No se pudieron descargar las firmas (mira: journalctl -u naranjos-firmas)"
+msgstr "Ezin izan dira sinadurak jaitsi (ikusi: journalctl -u naranjos-firmas)"
+
+#: peel/naranjos-peel:664
+msgid "Firmas al día"
+msgstr "Sinadurak eguneratuta"
+
+#: peel/naranjos-peel:673
+msgid "Vigilancia de descargas activada (y análisis semanal)"
+msgstr "Deskargen zaintza aktibatuta (eta asteroko azterketa)"
+
+#: peel/naranjos-peel:675
+msgid "Vigilancia de descargas apagada"
+msgstr "Deskargen zaintza itzalita"
+
+#: peel/naranjos-peel:687 peel/naranjos-peel:704
+msgid "La cuarentena está vacía"
+msgstr "Koarentena hutsik dago"
+
+#: peel/naranjos-peel:692
+msgid "míralo con: naranjos-peel antivirus cuarentena"
+msgstr "ikusi honekin: naranjos-peel antivirus cuarentena"
+
+#: peel/naranjos-peel:695
+msgid "No está en la cuarentena: %s"
+msgstr "Ez dago koarentenan: %s"
+
+#: peel/naranjos-peel:698
+msgid "No se pudo restaurar"
+msgstr "Ezin izan da leheneratu"
+
+#: peel/naranjos-peel:699
+msgid "restaurado"
+msgstr "leheneratuta"
+
+#: peel/naranjos-peel:699
+msgid "el antivirus lo consideraba peligroso: ábrelo solo si estás seguro"
+msgstr "antibirusak arriskutsutzat jotzen zuen: ireki ziur bazaude bakarrik"
+
+#: peel/naranjos-peel:708
+msgid "Se borrarán %s fichero(s) de la cuarentena para siempre."
+msgstr "%s fitxategi koarentenatik betiko ezabatuko dira."
+
+#: peel/naranjos-peel:714
+msgid "Cuarentena vaciada (%s fichero(s) borrados)"
+msgstr "Koarentena hustuta (%s fitxategi ezabatuta)"
+
+#: peel/naranjos-peel:763
+msgid "Guardando las huellas de la base del sistema (tarda un poco)…"
+msgstr "Sistemaren oinarriaren hatz-markak gordetzen (pixka bat irauten du)…"
+
+#: peel/naranjos-peel:768
+msgid "Huellas guardadas: %s ficheros de la base"
+msgstr "Hatz-markak gordeta: oinarriko %s fitxategi"
+
+#: peel/naranjos-peel:788
+msgid "zumo está instalando paquetes: la comprobación se hará más tarde"
+msgstr "zumo paketeak instalatzen ari da: egiaztapena geroago egingo da"
+
+#: peel/naranjos-peel:797
+msgid "modificado (paquete)"
+msgstr "aldatuta (paketea)"
+
+#: peel/naranjos-peel:806
+msgid "desaparecido (base)"
+msgstr "desagertuta (oinarria)"
+
+#: peel/naranjos-peel:807
+msgid "modificado (base)"
+msgstr "aldatuta (oinarria)"
+
+#: peel/naranjos-peel:810
+msgid "programa nuevo sin paquete"
+msgstr "programa berria paketerik gabe"
+
+#: peel/naranjos-peel:813
+msgid "/etc/ld.so.preload no está vacío (carga código en todos los programas)"
+msgstr "/etc/ld.so.preload ez dago hutsik (kodea kargatzen du programa guztietan)"
+
+#: peel/naranjos-peel:815
+msgid "usuario con poderes de root"
+msgstr "root botereak dituen erabiltzailea"
+
+#: peel/naranjos-peel:818
+msgid "usuario sin contraseña"
+msgstr "pasahitzik gabeko erabiltzailea"
+
+#: peel/naranjos-peel:821
+msgid "módulo del kernel sin fichero en el sistema"
+msgstr "sisteman fitxategirik ez duen kernel modulua"
+
+#: peel/naranjos-peel:823
+msgid "nuevo programa con permisos de root (SUID)"
+msgstr "root baimenak dituen programa berria (SUID)"
+
+#: peel/naranjos-peel:825
+msgid "ejecutable en una carpeta temporal"
+msgstr "karpeta behin-behineko batean exekutagarria"
+
+#: peel/naranjos-peel:828
+msgid "tarjeta de red escuchando todo el tráfico (modo promiscuo)"
+msgstr "sare-txartela trafiko guztia entzuten (modu promiskuoa)"
+
+#: peel/naranjos-peel:841
+msgid "NaranjOS peel: algo ha cambiado en el sistema"
+msgstr "NaranjOS peel: zerbait aldatu da sisteman"
+
+#: peel/naranjos-peel:842
+msgid "%s cosa(s) que revisar: sudo naranjos-peel integridad"
+msgstr "%s gauza berrikusteko: sudo naranjos-peel integridad"
+
+#: peel/naranjos-peel:850
+msgid "Aún no se ha comprobado: sudo naranjos-peel integridad comprueba"
+msgstr "Oraindik ez da egiaztatu: sudo naranjos-peel integridad comprueba"
+
+#: peel/naranjos-peel:853 peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "integridad"
+msgstr "osotasuna"
+
+#: peel/naranjos-peel:853
+msgid "sin cambios"
+msgstr "aldaketarik gabe"
+
+#: peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "cosa(s) que revisar"
+msgstr "gauza berrikusteko"
+
+#: peel/naranjos-peel:859
+msgid "Si lo cambiaste tú (o un programa que instalaste a mano): sudo naranjos-peel integridad acepta"
+msgstr "Zuk aldatu bazenuen (edo eskuz instalatutako programa batek): sudo naranjos-peel integridad acepta"
+
+#: peel/naranjos-peel:865
+msgid "Integridad"
+msgstr "Osotasuna"
+
+#: peel/naranjos-peel:889
+msgid "dispositivo USB"
+msgstr "USB gailua"
+
+#: peel/naranjos-peel:895
+msgid "protegido: los dispositivos desconocidos no funcionan hasta que los permites"
+msgstr "babestuta: gailu ezezagunek ez dute funtzionatzen baimendu arte"
+
+#: peel/naranjos-peel:896
+msgid "abierto: cualquier USB funciona al enchufarlo"
+msgstr "irekita: edozein USBk funtzionatzen du konektatzean"
+
+#: peel/naranjos-peel:899
+msgid "bloqueado"
+msgstr "blokeatuta"
+
+#: peel/naranjos-peel:903
+msgid "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permitirlos"
+msgstr "%s gailu blokeatuta. Super + Ctrl + U baimentzeko"
+
+#: peel/naranjos-peel:924
+msgid "Permitido"
+msgstr "Baimenduta"
+
+#: peel/naranjos-peel:927
+msgid "No encuentro ese dispositivo: %s (míralos con: naranjos-peel usb lista)"
+msgstr "Ez dut gailu hori aurkitzen: %s (ikusi honekin: naranjos-peel usb lista)"
+
+#: peel/naranjos-peel:941
+msgid "Olvidado"
+msgstr "Ahaztuta"
+
+#: peel/naranjos-peel:957
+msgid "USB protegido. Lo que estaba conectado queda permitido; lo nuevo habrá que permitirlo."
+msgstr "USB babestuta. Konektatuta zegoena baimenduta geratzen da; berria baimendu beharko da."
+
+#: peel/naranjos-peel:961
+msgid "USB abierto: cualquier dispositivo funciona al enchufarlo"
+msgstr "USB irekita: edozein gailuk funtzionatzen du konektatzean"
+
+#: peel/naranjos-peel:970
+msgid "Dispositivos USB bloqueados"
+msgstr "USB gailu blokeatuak"
+
+#: peel/naranjos-peel:971
+msgid "No hay ninguno bloqueado."
+msgstr "Ez dago blokeaturik."
+
+#: peel/naranjos-peel:973
+msgid "¡Ojo! Permite solo lo que acabas de enchufar tú. Un «teclado» que no esperabas puede ser un ataque."
+msgstr "Kontuz! Baimendu zuk orain konektatu duzuna bakarrik. Espero ez zenuen «teklatu» bat eraso bat izan daiteke."
+
+#: peel/naranjos-peel:974
+msgid "Número a permitir (t = todos, Enter = ninguno):"
+msgstr "Baimentzeko zenbakia (t = guztiak, Enter = bat ere ez):"
+
+#: peel/naranjos-peel:990
+msgid "estricto (los perfiles bloquean)"
+msgstr "zorrotza (profilek blokeatzen dute)"
+
+#: peel/naranjos-peel:991
+msgid "aprendiz (los perfiles solo avisan)"
+msgstr "ikaslea (profilek abisatu bakarrik egiten dute)"
+
+#: peel/naranjos-peel:996
+msgid "apagado en el kernel"
+msgstr "kernelean itzalita"
+
+#: peel/naranjos-peel:999
+msgid "activo en el kernel, pero faltan sus herramientas"
+msgstr "kernelean aktibo, baina bere tresnak falta dira"
+
+#: peel/naranjos-peel:1006
+msgid "%s perfiles · modo %s"
+msgstr "%s profil · %s modua"
+
+#: peel/naranjos-peel:1008
+msgid "activo, pero sin perfiles cargados"
+msgstr "aktibo, baina profilik kargatu gabe"
+
+#: peel/naranjos-peel:1021
+msgid "No se pudieron cargar los perfiles"
+msgstr "Ezin izan dira profilak kargatu"
+
+#: peel/naranjos-peel:1036
+msgid "Algunos perfiles no se pudieron cargar (programas que NaranjOS no tiene):"
+msgstr "Profil batzuk ezin izan dira kargatu (NaranjOSek ez dituen programak):"
+
+#: peel/naranjos-peel:1041
+msgid "Perfiles recargados"
+msgstr "Profilak birkargatuta"
+
+#: peel/naranjos-peel:1051 peel/naranjos-peel:1063 peel/naranjos-peel:1065
+#: peel/naranjos-peel:1070
+msgid "microcódigo"
+msgstr "mikrokodea"
+
+#: peel/naranjos-peel:1063
+msgid "%s → %s al reiniciar"
+msgstr "%s → %s berrabiaraztean"
+
+#: peel/naranjos-peel:1065
+msgid "%s, hay uno más nuevo pero falta el initramfs"
+msgstr "%s, berriago bat dago baina initramfs falta da"
+
+#: peel/naranjos-peel:1105
+msgid "centro de seguridad de NaranjOS"
+msgstr "NaranjOSen segurtasun-zentroa"
+
+#: peel/naranjos-peel:1108
+msgid "estado de todo (cortafuegos, DNS, WiFi, kernel…)"
+msgstr "dena nolakoa den (suhesia, DNS, WiFi, kernela…)"
+
+#: peel/naranjos-peel:1109
+msgid "abre un puerto de entrada (tcp por defecto)"
+msgstr "sarrerako portu bat irekitzen du (tcp lehenespenez)"
+
+#: peel/naranjos-peel:1110
+msgid "lo vuelve a cerrar"
+msgstr "berriz ixten du"
+
+#: peel/naranjos-peel:1111
+msgid "lo último que ha frenado el cortafuegos (hoy)"
+msgstr "suhesiak azkenekoz gelditu duena (gaur)"
+
+#: peel/naranjos-peel:1112
+msgid "estado de la VPN (y cómo conseguir una gratis)"
+msgstr "VPNaren egoera (eta doakoa nola lortu)"
+
+#: peel/naranjos-peel:1113
+msgid "importa un perfil de WireGuard (Proton VPN, etc.)"
+msgstr "WireGuard profil bat inportatzen du (Proton VPN, etab.)"
+
+#: peel/naranjos-peel:1114
+msgid "conecta (con kill switch)"
+msgstr "konektatu (kill switch-ekin)"
+
+#: peel/naranjos-peel:1115
+msgid "desconecta"
+msgstr "deskonektatu"
+
+#: peel/naranjos-peel:1116
+msgid "perfiles guardados / borrar uno"
+msgstr "gordetako profilak / bat ezabatu"
+
+#: peel/naranjos-peel:1117
+msgid "conectar sola al encender"
+msgstr "pizterakoan bere kabuz konektatu"
+
+#: peel/naranjos-peel:1118
+msgid "estado del antivirus"
+msgstr "antibirusaren egoera"
+
+#: peel/naranjos-peel:1119
+msgid "analiza (por defecto, tus descargas)"
+msgstr "aztertu (lehenespenez, zure deskargak)"
+
+#: peel/naranjos-peel:1120
+msgid "pone al día las firmas"
+msgstr "sinadurak eguneratzen ditu"
+
+#: peel/naranjos-peel:1121
+msgid "vigilar las descargas (por defecto: sí)"
+msgstr "deskargak zaindu (lehenespenez: bai)"
+
+#: peel/naranjos-peel:1122
+msgid "lo bloqueado (restaura <n> / vacia)"
+msgstr "blokeatutakoa (leheneratu <n> / vacia)"
+
+#: peel/naranjos-peel:1123
+msgid "detector de rootkits: ¿algo del sistema ha cambiado?"
+msgstr "rootkit detektagailua: sistemako zerbait aldatu al da?"
+
+#: peel/naranjos-peel:1124
+msgid "comprobar ahora (tarda unos minutos)"
+msgstr "egiaztatu orain (minutu batzuk irauten du)"
+
+#: peel/naranjos-peel:1125
+msgid "dar por buenos los cambios que hiciste tú"
+msgstr "zuk egindako aldaketak onartu"
+
+#: peel/naranjos-peel:1126
+msgid "protección USB y dispositivos conectados"
+msgstr "USB babesa eta konektatutako gailuak"
+
+#: peel/naranjos-peel:1127
+msgid "permitir un USB bloqueado (Super + Ctrl + U)"
+msgstr "blokeatutako USB bat baimendu (Super + Ctrl + U)"
+
+#: peel/naranjos-peel:1128
+msgid "dejar de permitir un USB"
+msgstr "USB bat baimentzeari utzi"
+
+#: peel/naranjos-peel:1129
+msgid "bloquear lo desconocido o no"
+msgstr "ezezaguna blokeatu ala ez"
+
+#: peel/naranjos-peel:1130
+msgid "AppArmor: cada programa solo toca lo suyo"
+msgstr "AppArmor: programa bakoitzak bereari bakarrik eusten dio"
+
+#: peel/naranjos-peel:1131
+msgid "que los perfiles solo avisen o que bloqueen"
+msgstr "profilek abisatu bakarrik egin dezaten edo blokea dezaten"
+
+#: peel/naranjos-peel:1132
+msgid "lo que AppArmor ha frenado o frenaría (hoy)"
+msgstr "AppArmor-ek gelditu duena edo geldituko lukeena (gaur)"
+
+#: peel/naranjos-peel:1133
+msgid "DNS siempre cifrado (si la red lo bloquea, no hay DNS)"
+msgstr "DNS beti zifratua (sareak blokeatzen badu, ez dago DNSrik)"
+
+#: peel/naranjos-peel:1134
+msgid "cifrado cuando se puede (por defecto)"
+msgstr "zifratua ahal denean (lehenetsia)"
+
+#: peel/naranjos-peel:1135
+msgid "ver impresoras/Chromecast por nombre (por defecto: no)"
+msgstr "inprimagailuak/Chromecast izenez ikusi (lehenetsia: ez)"
+
+#: peel/naranjos-peel:1136
+msgid "para WiFi de hotel/tren con página de acceso"
+msgstr "sarbide-orria duten hoteleko/trenetako WiFirako"
+
+#: peel/naranjos-peel:1137
+msgid "auditoría completa del sistema con Lynis"
+msgstr "sistemaren auditoria osoa Lynisekin"
+
+#: peel/naranjos-peel:1140
+msgid "En el escritorio: Super + Ctrl + S, o clic en el escudo de la barra."
+msgstr "Mahaigainean: Super + Ctrl + S, edo egin klik barrako ezkutuan."
+
+#: peel/naranjos-peel:1141
+msgid "VPN: Super + Ctrl + V, o clic derecho en el escudo."
+msgstr "VPN: Super + Ctrl + V, edo eskuineko klik ezkutuan."
+
+#: peel/naranjos-peel:1142
+msgid "Más información:"
+msgstr "Informazio gehiago:"
+
+#: peel/naranjos-peel.install:4
+msgid "NaranjOS peel: preparando la seguridad…"
+msgstr "NaranjOS peel: segurtasuna prestatzen…"
+
+#: peel/naranjos-peel.install:10
+msgid "cortafuegos activo"
+msgstr "suhesia aktibo"
+
+#: peel/naranjos-peel.install:10
+msgid "no se pudo arrancar el cortafuegos: systemctl status nftables"
+msgstr "ezin izan da suhesia abiarazi: systemctl status nftables"
+
+#: peel/naranjos-peel.install:12
+msgid "las reglas del cortafuegos no cargan (¿faltan módulos nf_tables en el kernel?)"
+msgstr "suhesiaren arauak ez dira kargatzen (nf_tables moduluak falta dira kernelean?)"
+
+#: peel/naranjos-peel.install:19
+msgid "MAC aleatoria en la WiFi (se aplica al reiniciar)"
+msgstr "MAC ausazkoa WiFian (berrabiaraztean aplikatzen da)"
+
+#: peel/naranjos-peel.install:27
+msgid "/etc/resolv.conf ahora usa systemd-resolved (copia: /etc/resolv.conf.antes-de-peel)"
+msgstr "/etc/resolv.conf-ek orain systemd-resolved erabiltzen du (kopia: /etc/resolv.conf.antes-de-peel)"
+
+#: peel/naranjos-peel.install:30
+msgid "DNS cifrado (Quad9, DNS-over-TLS)"
+msgstr "DNS zifratua (Quad9, DNS-over-TLS)"
+
+#: peel/naranjos-peel.install:32
+msgid "systemd-resolved no está activo: el DNS cifrado no funcionará"
+msgstr "systemd-resolved ez dago aktibo: DNS zifratuak ez du funtzionatuko"
+
+#: peel/naranjos-peel.install:40
+msgid "AppArmor: perfiles cargados en modo aprendiz (solo avisan)"
+msgstr "AppArmor: profilak ikasle moduan kargatuta (abisatu bakarrik)"
+
+#: peel/naranjos-peel.install:41
+msgid "protección USB: lo conectado ahora queda permitido; lo nuevo habrá que permitirlo (Super + Ctrl + U)"
+msgstr "USB babesa: orain konektatuta dagoena baimenduta geratzen da; berria baimendu beharko da (Super + Ctrl + U)"
+
+#: peel/naranjos-peel.install:42
+msgid "integridad: guardando las huellas del sistema en segundo plano"
+msgstr "osotasuna: sistemaren hatz-markak atzeko planoan gordetzen"
+
+#: peel/naranjos-peel.install:43
+msgid "antivirus: descargando las firmas en segundo plano (unos 200 MB la primera vez)"
+msgstr "antibirusa: sinadurak atzeko planoan jaisten (200 MB inguru lehen aldian)"
+
+#: peel/naranjos-peel.install:44
+msgid "Mira el estado con: naranjos-peel"
+msgstr "Ikusi egoera honekin: naranjos-peel"
+
+#: peel/naranjos-usb:23
+msgid "NaranjOS peel: USB bloqueado"
+msgstr "NaranjOS peel: USB blokeatuta"
+
+#: peel/naranjos-usb:24
+msgid "si lo has enchufado tú, permítelo con Super + Ctrl + U"
+msgstr "zuk konektatu baduzu, baimendu Super + Ctrl + U-rekin"
+
+#: red/naranjos-red:51
+msgid "NetworkManager no está instalado"
+msgstr "NetworkManager ez dago instalatuta"
+
+#: red/naranjos-red:53
+msgid "WiFi guardadas traídas de iwd:"
+msgstr "iwd-tik ekarritako WiFi gordeak:"
+
+#: red/naranjos-red:54
+msgid "Las WiFi de empresa (802.1X) hay que volver a añadirlas desde el panel de red."
+msgstr "Enpresako WiFiak (802.1X) berriz gehitu behar dira sare-paneletik."
+
+#: red/naranjos-red:58
+msgid "NetworkManager no arranca"
+msgstr "NetworkManager ez da abiarazten"
+
+#: red/naranjos-red:59
+msgid "Comprobando la conexión"
+msgstr "Konexioa egiaztatzen"
+
+#: red/naranjos-red:61
+msgid "Red con NetworkManager: conectada"
+msgstr "Sarea NetworkManager-ekin: konektatuta"
+
+#: red/naranjos-red:64
+msgid "Sin conexión en 40 s: vuelvo a iwd."
+msgstr "40 s-tan konexiorik gabe: iwd-ra itzultzen naiz."
+
+#: red/naranjos-red:73
+msgid "Red con iwd + systemd-networkd"
+msgstr "Sarea iwd + systemd-networkd-rekin"
+
+#: red/naranjos-red:78
+msgid "La red la lleva:"
+msgstr "Sarea daramana:"
+
+#: temas/naranjos-tema:28
+msgid "Cada usuario elige su tema: ejecútalo sin sudo."
+msgstr "Erabiltzaile bakoitzak bere gaia aukeratzen du: exekutatu sudo gabe."
+
+#: temas/naranjos-tema:43
+msgid "temas"
+msgstr "gaiak"
+
+#: temas/naranjos-tema:65
+msgid "Estos ficheros tuyos no siguen el tema (los cambiaste):"
+msgstr "Zure fitxategi hauek ez dute gaia jarraitzen (aldatu dituzu):"
+
+#: temas/naranjos-tema:70
+msgid "Para ponerlos como los de NaranjOS (se guarda copia .anterior):"
+msgstr "NaranjOSen modukoak jartzeko (.anterior kopia gordetzen da):"
+
+#: temas/naranjos-tema:151
+msgid "Dime qué tema:"
+msgstr "Esadazu zein gai:"
+
+#: temas/naranjos-tema:153 temas/naranjos-tema:195
+msgid "No existe el tema"
+msgstr "Gaia ez dago"
+
+#: temas/naranjos-tema:169
+msgid "Las terminales nuevas ya salen con el tema."
+msgstr "Terminal berriak gaiarekin ateratzen dira jada."
+
+#: temas/naranjos-tema:170
+msgid "Tema puesto:"
+msgstr "Gaia jarrita:"
+
+#: temas/naranjos-tema:180
+msgid "No encuentro fondos en"
+msgstr "Ez dut atzeko planorik aurkitzen hemen:"
+
+#: temas/naranjos-tema:185
+msgid "Fondo:"
+msgstr "Atzeko planoa:"
+
+#: temas/naranjos-tema:208
+msgid "No encuentro VS Code ni VSCodium en tu usuario"
+msgstr "Ez dut VS Code ez VSCodium aurkitzen zure erabiltzailean"
+
+#: temas/naranjos-tema:214
+msgid "Mi tema"
+msgstr "Nire gaia"
+
+#: temas/naranjos-tema:216
+msgid "Ese nombre no vale"
+msgstr "Izen horrek ez du balio"
+
+#: temas/naranjos-tema:217
+msgid "Ya hay un tema de NaranjOS con ese nombre"
+msgstr "Badago NaranjOSen gai bat izen horrekin"
+
+#: temas/naranjos-tema:219
+msgid "claro"
+msgstr "argia"
+
+#: temas/naranjos-tema:220
+msgid "Tema creado:"
+msgstr "Gaia sortuta:"
+
+#: temas/naranjos-tema:221
+msgid "Retócalo a tu gusto: cambia los COLOR_… de «colores» y los demás ficheros de esa carpeta."
+msgstr "Doitu zure gustura: aldatu «colores»-eko COLOR_… eta karpeta horretako gainerako fitxategiak."
+
+#: temas/naranjos-tema:226
+msgid "No tienes un tema con ese nombre"
+msgstr "Ez duzu izen hori duen gairik"
+
+#: temas/naranjos-tema:228
+msgid "Tema borrado"
+msgstr "Gaia ezabatuta"
+
+#: temas/naranjos-tema:261
+msgid "Todo sigue el tema."
+msgstr "Dena gaiari jarraitzen zaio."
+
+#: zumo:24
+msgid "orden"
+msgstr "agindua"
+
+#: zumo:24
+msgid "paquetes"
+msgstr "paketeak"
+
+#: zumo:25
+msgid "Instalar y quitar"
+msgstr "Instalatu eta kendu"
+
+#: zumo:28
+msgid "Instala paquetes (y sus dependencias)"
+msgstr "Paketeak instalatzen ditu (eta haien mendekotasunak)"
+
+#: zumo:29
+msgid "Desinstala paquetes y lo que ya no haga falta"
+msgstr "Paketeak eta jada behar ez dena desinstalatzen du"
+
+#: zumo:30
+msgid "Instala un fichero .pkg.tar.zst"
+msgstr ".pkg.tar.zst fitxategi bat instalatzen du"
+
+#: zumo:31
+msgid "Mantener el sistema al día"
+msgstr "Sistema eguneratuta mantendu"
+
+#: zumo:32
+msgid "Actualiza todo el sistema"
+msgstr "Sistema osoa eguneratzen du"
+
+#: zumo:33
+msgid "Quita huérfanos y vacía la caché antigua"
+msgstr "Umezurtzak kentzen ditu eta cache zaharra hustuten du"
+
+#: zumo:34
+msgid "Consultar"
+msgstr "Kontsultatu"
+
+#: zumo:35
+msgid "Busca en los repositorios"
+msgstr "Biltegietan bilatzen du"
+
+#: zumo:36
+msgid "Información de un paquete"
+msgstr "Pakete baten informazioa"
+
+#: zumo:37
+msgid "Paquetes instalados"
+msgstr "Instalatutako paketeak"
+
+#: zumo:38
+msgid "Ficheros que instaló un paquete"
+msgstr "Pakete batek instalatutako fitxategiak"
+
+#: zumo:39
+msgid "Qué paquete instaló un fichero"
+msgstr "Zein paketek instalatu zuen fitxategi bat"
+
+#: zumo:40
+msgid "Dependencias que ya nadie usa"
+msgstr "Inork erabiltzen ez dituen mendekotasunak"
+
+#: zumo:41
+msgid "Licencia de un paquete"
+msgstr "Pakete baten lizentzia"
+
+#: zumo:42
+msgid "Baja su código fuente (receta, parches y original)"
+msgstr "Bere iturburu-kodea jaisten du (errezeta, adabakiak eta jatorrizkoa)"
+
+#: zumo:43
+msgid "Para quien crea paquetes"
+msgstr "Paketeak sortzen dituztenentzat"
+
+#: zumo:45
+msgid "Construye, firma y añade al repositorio"
+msgstr "Konpilatu, sinatu eta biltegira gehitzen du"
+
+#: zumo:46
+msgid "(-i: además lo instala · -y: sin preguntar)."
+msgstr "(-i: gainera instalatzen du · -y: galdetu gabe)."
+
+#: zumo:47
+msgid "(-a: adopta lo que la base de LFS ya instaló suelto: lo sobrescribe)."
+msgstr "(-a: LFSren oinarriak dagoeneko solte instalatu duena hartzen du: gainidatzi egiten du)."
+
+#: zumo:48
+msgid "Las recetas se buscan en ~/naranjos-recetas"
+msgstr "Errezetak ~/naranjos-recetas-en bilatzen dira"
+
+#: zumo:50
+msgid "Versión de zumo y de pacman"
+msgstr "zumo eta pacman-en bertsioa"
+
+#: zumo:51
+msgid "Esta ayuda"
+msgstr "Laguntza hau"
+
+#: zumo:53
+msgid "Ejemplos:"
+msgstr "Adibideak:"
+
+#: zumo:54
+msgid "Cada orden tiene también su nombre en inglés (install, remove, update…)."
+msgstr "Agindu bakoitzak bere izena ere du ingelesez (install, remove, update…)."
+
+#: zumo:59
+msgid "'exprime' se usa con tu usuario normal, no como root."
+msgstr "'exprime' zure erabiltzaile arruntarekin erabiltzen da, ez root gisa."
+
+#: zumo:69
+msgid "no encuentro la clave de firma de NaranjOS (gpg)"
+msgstr "ez dut NaranjOSen sinadura-gakoa aurkitzen (gpg)"
+
+#: zumo:82
+msgid "dime qué receta(s) exprimir. Ejemplo: zumo exprime wayland"
+msgstr "esadazu zein errezeta zapaldu. Adibidea: zumo exprime wayland"
+
+#: zumo:84
+msgid "Refrescando la lista de paquetes…"
+msgstr "Pakete-zerrenda freskatzen…"
+
+#: zumo:85
+msgid "pacman -Sy falló"
+msgstr "pacman -Sy-k huts egin du"
+
+#: zumo:93
+msgid "makepkg no dijo qué paquetes generó"
+msgstr "makepkg-ek ez du esan zein pakete sortu dituen"
+
+#: zumo:117
+msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
+msgstr "Prest. GitHubera argitaratzeko: naranjos-github.sh (Ubuntutik)"
+
+#: zumo:127
+msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"
+msgstr "Argazki batean abiatuta zaude: eguneratzen duzuna galduko litzateke itzaltzean. Lehenik: sudo fotos vuelve"
+
+#: zumo:128
+msgid "Has vuelto a una foto: reinicia antes de actualizar (lo que actualices ahora se perdería)"
+msgstr "Argazki batera itzuli zara: berrabiarazi eguneratu aurretik (orain eguneratzen duzuna galduko litzateke)"
+
+#: zumo:130
+msgid "Actualizando NaranjOS…"
+msgstr "NaranjOS eguneratzen…"
+
+#: zumo:131
+msgid "No pude leer los repositorios"
+msgstr "Ezin izan ditut biltegiak irakurri"
+
+#: zumo:132
+msgid "Todo al día."
+msgstr "Dena eguneratuta."
+
+#: zumo:134
+msgid "Haciendo una foto del sistema antes de actualizar…"
+msgstr "Sistemaren argazkia egiten eguneratu aurretik…"
+
+#: zumo:136
+msgid "No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto"
+msgstr "Ezin izan da argazkia egin. Hori gabe eguneratzeko: zumo actualiza --sin-foto"
+
+#: zumo:204 zumo:206
+msgid "No hay huérfanos."
+msgstr "Ez dago umezurtzik."
+
+#: zumo:206
+msgid "Quitando huérfanos…"
+msgstr "Umezurtzak kentzen…"
+
+#: zumo:207
+msgid "Vaciando la caché de versiones antiguas…"
+msgstr "Bertsio zaharren cachea hustutzen…"
+
+#: 7e
+msgid "NaranjOS en vivo"
+msgstr "NaranjOS zuzenean"
+
+#: 7e
+msgid "Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS»."
+msgstr "Probatu beldurrik gabe: ez da ezer gordetzen. Instalatzeko: Super + Zuriunea → «NaranjOS instalatu»."
+
+#: 7e
+msgid "Instalar NaranjOS"
+msgstr "NaranjOS instalatu"
+
+#: 7e
+msgid "(todo lo que ha pasado está en /tmp/naranjos-instala.log)"
+msgstr "(gertatu den guztia /tmp/naranjos-instala.log-en dago)"
+
+#: 7e
+msgid "naranjos-instala solo funciona en la sesión en vivo de la ISO de NaranjOS."
+msgstr "naranjos-instala NaranjOSen ISOaren zuzeneko saioan bakarrik dabil."
+
+#: 7e
+msgid "Este equipo ha arrancado en modo BIOS (sin UEFI): NaranjOS necesita UEFI."
+msgstr "Ekipo hau BIOS moduan abiatu da (UEFI gabe): NaranjOSek UEFI behar du."
+
+#: 7e
+msgid "Hace falta sudo sin contraseña (la sesión en vivo lo trae)."
+msgstr "Sudo pasahitzik gabe behar da (zuzeneko saioak badakar)."
+
+#: 7e
+msgid "Número:"
+msgstr "Zenbakia:"
+
+#: 7e
+msgid "Otra vez:"
+msgstr "Berriro:"
+
+#: 7e
+msgid "No coinciden. Otra vez."
+msgstr "Ez datoz bat. Berriro."
+
+#: 7e
+msgid "Mínimo 6 caracteres."
+msgstr "Gutxienez 6 karaktere."
+
+#: 7e
+msgid "Vamos a instalar NaranjOS en este equipo. Primero te pregunto todo;"
+msgstr "NaranjOS ekipo honetan instalatuko dugu. Lehenik dena galdetzen dizut;"
+
+#: 7e
+msgid "no se toca ningún disco hasta el final, cuando escribas SI."
+msgstr "ez da diskorik ukitzen amaierara arte, SI idazten duzunean."
+
+#: 7e
+msgid "1 · Teclado"
+msgstr "1 · Teklatua"
+
+#: 7e
+msgid "Español (España)"
+msgstr "Gaztelania (Espainia)"
+
+#: 7e
+msgid "Español (Latinoamérica)"
+msgstr "Gaztelania (Latinoamerika)"
+
+#: 7e
+msgid "Inglés (EE. UU.)"
+msgstr "Ingelesa (AEB)"
+
+#: 7e
+msgid "Inglés (Reino Unido)"
+msgstr "Ingelesa (Erresuma Batua)"
+
+#: 7e
+msgid "Francés"
+msgstr "Frantsesa"
+
+#: 7e
+msgid "Alemán"
+msgstr "Alemana"
+
+#: 7e
+msgid "Italiano"
+msgstr "Italiera"
+
+#: 7e
+msgid "Portugués (Portugal)"
+msgstr "Portugesa (Portugal)"
+
+#: 7e
+msgid "Portugués (Brasil)"
+msgstr "Portugesa (Brasil)"
+
+#: 7e
+msgid "Teclado"
+msgstr "Teklatua"
+
+#: 7e
+msgid "2 · Zona horaria"
+msgstr "2 · Ordu-eremua"
+
+#: 7e
+msgid "Zona horaria"
+msgstr "Ordu-eremua"
+
+#: 7e
+msgid "3 · Disco"
+msgstr "3 · Diskoa"
+
+#: 7e
+msgid "vacío"
+msgstr "hutsik"
+
+#: 7e
+msgid "disco"
+msgstr "diskoa"
+
+#: 7e
+msgid "con datos"
+msgstr "datuekin"
+
+#: 7e
+msgid "No hay ningún disco de al menos %s GB (sin contar el USB/DVD de NaranjOS)."
+msgstr "Ez dago %s GB gutxienez dituen diskorik (NaranjOSen USB/DVDa kontatu gabe)."
+
+#: 7e
+msgid "Disco donde instalar"
+msgstr "Instalatzeko diskoa"
+
+#: 7e
+msgid "Algo de ese disco está en uso (montado). Desmóntalo y vuelve a empezar."
+msgstr "Disko horretako zerbait erabileran dago (muntatuta). Desmuntatu eta hasi berriro."
+
+#: 7e
+msgid "Borrar TODO el disco e instalar NaranjOS"
+msgstr "DISKO OSOA ezabatu eta NaranjOS instalatu"
+
+#: 7e
+msgid "Usar el espacio libre (%s GB) y dejar lo demás como está"
+msgstr "Leku librea erabili (%s GB) eta gainerakoa dagoen bezala utzi"
+
+#: 7e
+msgid "Cómo usar %s"
+msgstr "%s nola erabili"
+
+#: 7e
+msgid "Disco entero: SE BORRARÁ TODO lo que hay en %s"
+msgstr "Disko osoa: %s-n dagoen EZ GUZTIA EZABATUKO da"
+
+#: 7e
+msgid "Espacio libre: %s GB (se usa la partición EFI que ya hay: %s)"
+msgstr "Leku librea: %s GB (dagoen EFI partizioa erabiltzen da: %s)"
+
+#: 7e
+msgid "(para instalar junto a otro sistema hace falta un hueco libre de %s GB o más en un disco GPT con partición EFI;"
+msgstr "(beste sistema baten ondoan instalatzeko, %s GB edo gehiagoko leku librea behar da EFI partizioa duen GPT disko batean;"
+
+#: 7e
+msgid "hazlo antes desde ese sistema, p. ej. «Administración de discos» en Windows → Reducir volumen)"
+msgstr "egin hori aurretik sistema horretatik, adib. Windows-eko «Disko-kudeaketa» → Bolumena txikitu)"
+
+#: 7e
+msgid "4 · Tu usuario"
+msgstr "4 · Zure erabiltzailea"
+
+#: 7e
+msgid "Tu nombre (p. ej. Ana García):"
+msgstr "Zure izena (adib. Ane Etxeberria):"
+
+#: 7e
+msgid "Nombre de usuario"
+msgstr "Erabiltzaile-izena"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no sea root ni naranjos)."
+msgstr "Minuskulak, zenbakiak, - eta _ bakarrik, letra batekin hasita (eta root edo naranjos ez izan)."
+
+#: 7e
+msgid "Contraseña de %s"
+msgstr "%s(r)en pasahitza"
+
+#: 7e
+msgid "Nombre del equipo"
+msgstr "Ekipoaren izena"
+
+#: 7e
+msgid "Letras, números y guiones."
+msgstr "Letrak, zenbakiak eta gidoiak."
+
+#: 7e
+msgid "5 · Cifrado del disco"
+msgstr "5 · Diskoaren zifratzea"
+
+#: 7e
+msgid "NaranjOS cifra el disco: sin la contraseña, nadie puede leer tus datos aunque se lleve el equipo."
+msgstr "NaranjOSek diskoa zifratzen du: pasahitzik gabe, inork ezin ditu zure datuak irakurri ekipoa eraman arren."
+
+#: 7e
+msgid "Se pide al encender."
+msgstr "Pizterakoan eskatzen da."
+
+#: 7e
+msgid "Si la olvidas, los datos se pierden para siempre."
+msgstr "Ahazten baduzu, datuak betiko galtzen dira."
+
+#: 7e
+msgid "Contraseña del disco"
+msgstr "Diskoaren pasahitza"
+
+#: 7e
+msgid "La misma que la de %s"
+msgstr "%s(r)ena bera"
+
+#: 7e
+msgid "Otra distinta"
+msgstr "Beste bat, desberdina"
+
+#: 7e
+msgid "6 · La hora (hay Windows)"
+msgstr "6 · Ordua (Windows dago)"
+
+#: 7e
+msgid "Windows guarda la hora del reloj del equipo en hora local; Linux, en UTC. Si no coinciden, al pasar"
+msgstr "Windows-ek ekipoaren erlojuaren ordua ordu lokalean gordetzen du; Linux-ek, UTCn. Bat ez badatoz, batetik bestera pasatzean"
+
+#: 7e
+msgid "de uno a otro la hora sale mal (1 o 2 horas)."
+msgstr "ordua gaizki ateratzen da (ordu 1 edo 2)."
+
+#: 7e
+msgid "Hora del reloj del equipo"
+msgstr "Ekipoaren erlojuaren ordua"
+
+#: 7e
+msgid "Hora local, como Windows (recomendado con Windows)"
+msgstr "Ordu lokala, Windows bezala (Windows-ekin gomendatua)"
+
+#: 7e
+msgid "UTC (lo normal en Linux)"
+msgstr "UTC (Linux-en normala)"
+
+#: 7e
+msgid "Resumen"
+msgstr "Laburpena"
+
+#: 7e
+msgid "Idioma:"
+msgstr "Hizkuntza:"
+
+#: 7e
+msgid "Teclado:"
+msgstr "Teklatua:"
+
+#: 7e
+msgid "Zona:"
+msgstr "Eremua:"
+
+#: 7e
+msgid "reloj en hora local"
+msgstr "erlojua ordu lokalean"
+
+#: 7e
+msgid "Usuario:"
+msgstr "Erabiltzailea:"
+
+#: 7e
+msgid "Equipo:"
+msgstr "Ekipoa:"
+
+#: 7e
+msgid "Disco:"
+msgstr "Diskoa:"
+
+#: 7e
+msgid "SE BORRA TODO EL DISCO %s"
+msgstr "DISKO OSOA EZABATZEN DA %s"
+
+#: 7e
+msgid "y se crean: EFI 1 GB · /boot 1 GB · NaranjOS cifrado (el resto)"
+msgstr "eta sortzen dira: EFI 1 GB · /boot 1 GB · NaranjOS zifratua (gainerakoa)"
+
+#: 7e
+msgid "En el espacio libre (%s GB): /boot 1 GB · NaranjOS cifrado (el resto). Lo demás no se toca."
+msgstr "Leku libre horretan (%s GB): /boot 1 GB · NaranjOS zifratua (gainerakoa). Gainerakoa ez da ukitzen."
+
+#: 7e
+msgid "El arranque se añade a la partición EFI que ya hay (%s), en EFI/naranjos (nada más)."
+msgstr "Abioa dagoen EFI partizioari gehitzen zaio (%s), EFI/naranjos-en (besterik ez)."
+
+#: 7e
+msgid "activo → al reiniciar tendrás que registrar la clave de este equipo (te explico cómo)"
+msgstr "aktibo → berrabiaraztean ekipo honen gakoa erregistratu beharko duzu (nola egin azalduko dizut)"
+
+#: 7e
+msgid "Escribe SI (en mayúsculas) para instalar:"
+msgstr "Idatzi SI (maiuskulaz) instalatzeko:"
+
+#: 7e
+msgid "No se ha tocado nada."
+msgstr "Ez da ezer ukitu."
+
+#: 7e
+msgid "Instalando"
+msgstr "Instalatzen"
+
+#: 7e
+msgid "Creando las particiones…"
+msgstr "Partizioak sortzen…"
+
+#: 7e
+msgid "sfdisk no pudo crear las particiones"
+msgstr "sfdisk-ek ezin izan ditu partizioak sortu"
+
+#: 7e
+msgid "Creando las particiones en el espacio libre…"
+msgstr "Partizioak leku libre horretan sortzen…"
+
+#: 7e
+msgid "No veo las particiones nuevas"
+msgstr "Ez ditut partizio berriak ikusten"
+
+#: 7e
+msgid "Particiones:"
+msgstr "Partizioak:"
+
+#: 7e
+msgid "Cifrando %s (LUKS2)…"
+msgstr "%s zifratzen (LUKS2)…"
+
+#: 7e
+msgid "Cifrado y Btrfs listos"
+msgstr "Zifratzea eta Btrfs prest"
+
+#: 7e
+msgid "Copiando NaranjOS al disco (unos minutos)…"
+msgstr "NaranjOS diskora kopiatzen (minutu batzuk)…"
+
+#: 7e
+msgid "%s escritos en el disco (comprimidos)…"
+msgstr "%s diskoan idatzita (konprimituta)…"
+
+#: 7e
+msgid "La copia falló"
+msgstr "Kopiak huts egin du"
+
+#: 7e
+msgid "Sistema copiado"
+msgstr "Sistema kopiatuta"
+
+#: 7e
+msgid "Configurando el sistema nuevo…"
+msgstr "Sistema berria konfiguratzen…"
+
+#: 7e
+msgid "quitando lo de la sesión en vivo"
+msgstr "zuzeneko saiokoa kentzen"
+
+#: 7e
+msgid "llavero de pacman"
+msgstr "pacman-en gako-sorta"
+
+#: 7e
+msgid "equipo, hora, idioma y teclado"
+msgstr "ekipoa, ordua, hizkuntza eta teklatua"
+
+#: 7e
+msgid "usuario"
+msgstr "erabiltzailea"
+
+#: 7e
+msgid "clave MOK de este equipo"
+msgstr "ekipo honen MOK gakoa"
+
+#: 7e
+msgid "kernel firmado"
+msgstr "kernela sinatuta"
+
+#: 7e
+msgid "arranque (GRUB firmado y menú)"
+msgstr "abioa (GRUB sinatua eta menua)"
+
+#: 7e
+msgid "entrada en el firmware"
+msgstr "sarrera firmwarean"
+
+#: 7e
+msgid "foto de fábrica"
+msgstr "fabrikako argazkia"
+
+#: 7e
+msgid "La configuración del sistema nuevo falló"
+msgstr "Sistema berriaren konfigurazioak huts egin du"
+
+#: 7e
+msgid "Usuario %s, clave MOK de %s, kernel firmado, initramfs y arranque"
+msgstr "%s erabiltzailea, %s(r)en MOK gakoa, kernela sinatuta, initramfs eta abioa"
+
+#: 7e
+msgid "¡NaranjOS está instalado!"
+msgstr "NaranjOS instalatuta dago!"
+
+#: 7e
+msgid "1. Apaga, quita el USB/DVD de NaranjOS y enciende."
+msgstr "1. Itzali, kendu NaranjOSen USB/DVDa eta piztu."
+
+#: 7e
+msgid "2. Al arrancar te pedirá la contraseña del disco y luego la de %s."
+msgstr "2. Abiatzean diskoaren pasahitza eskatuko dizu eta gero %s(r)ena."
+
+#: 7e
+msgid "Con Secure Boot, la primera vez saldrá una pantalla azul (MokManager):"
+msgstr "Secure Boot-ekin, lehen aldian pantaila urdin bat aterako da (MokManager):"
+
+#: 7e
+msgid "«Verification failed» → Enter · «Press any key to perform MOK management» → pulsa una tecla YA (10 s)"
+msgstr "«Verification failed» → Enter · «Press any key to perform MOK management» → sakatu tekla bat ORAIN (10 s)"
+
+#: 7e
+msgid "→ Enroll key from disk → la partición EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+msgstr "→ Enroll key from disk → EFI partizioa → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+
+#: 7e
+msgid "Si algún día quieres dejarlo como recién instalado: Super + Espacio → «Restablecer NaranjOS»."
+msgstr "Egunen batean berriki instalatuta bezala utzi nahi baduzu: Super + Zuriunea → «NaranjOS berrezarri»."
+
+#: 7e
+msgid "Pulsa una tecla…"
+msgstr "Sakatu tekla bat…"
+
+#: 7e
+msgid "Restablecer NaranjOS"
+msgstr "NaranjOS berrezarri"
+
+#: 7e
+msgid "Esto es para un NaranjOS instalado, no para la sesión en vivo."
+msgstr "Hau instalatutako NaranjOS baterako da, ez zuzeneko saiorako."
+
+#: 7e
+msgid "Has arrancado una foto: arranca NaranjOS normal antes."
+msgstr "Argazki bat abiatu duzu: abiatu NaranjOS normala lehenago."
+
+#: 7e
+msgid "Falta fotos (naranjos-fotos)"
+msgstr "fotos falta da (naranjos-fotos)"
+
+#: 7e
+msgid "No encuentro la foto «fábrica» (la hace el instalador al terminar). Sin ella no se puede restablecer."
+msgstr "Ez dut «fabrika» argazkia aurkitzen (instalatzaileak egiten du amaitzean). Hori gabe ezin da berrezarri."
+
+#: 7e
+msgid "restablecer"
+msgstr "berrezarri"
+
+#: 7e
+msgid "foto de fábrica:"
+msgstr "fabrikako argazkia:"
+
+#: 7e
+msgid "Restablecer el sistema"
+msgstr "Sistema berrezarri"
+
+#: 7e
+msgid "NaranjOS como recién instalado."
+msgstr "NaranjOS berriki instalatuta bezala."
+
+#: 7e
+msgid "Tus usuarios y archivos se quedan."
+msgstr "Zure erabiltzaileak eta fitxategiak gelditzen dira."
+
+#: 7e
+msgid "(programas instalados después, ajustes del sistema, Wi-Fi guardadas… vuelven a como estaban)"
+msgstr "(gero instalatutako programak, sistemaren ezarpenak, gordetako WiFiak… lehen zeuden bezala geratzen dira)"
+
+#: 7e
+msgid "Nuevo dueño"
+msgstr "Jabe berria"
+
+#: 7e
+msgid "se borra TODO lo tuyo"
+msgstr "zureko GUZTIA ezabatzen da"
+
+#: 7e
+msgid "(usuarios, archivos, Wi-Fi, fotos del sistema)."
+msgstr "(erabiltzaileak, fitxategiak, WiFiak, sistemaren argazkiak)."
+
+#: 7e
+msgid "Para venderlo o regalarlo: al encender, la otra persona crea su usuario y su contraseña del disco."
+msgstr "Saltzeko edo oparitzeko: pizterakoan, beste pertsonak bere erabiltzailea eta diskoaren pasahitza sortzen ditu."
+
+#: 7e
+msgid "Elige 1 o 2 (otra cosa para salir):"
+msgstr "Aukeratu 1 edo 2 (beste edozer irteteko):"
+
+#: 7e
+msgid "Escribe SI para restablecer el sistema:"
+msgstr "Idatzi SI sistema berrezartzeko:"
+
+#: 7e
+msgid "No pude volver a la foto de fábrica"
+msgstr "Ezin izan dut fabrikako argazkira itzuli"
+
+#: 7e
+msgid "Listo: al reiniciar, NaranjOS estará como recién instalado (tus archivos siguen ahí)."
+msgstr "Prest: berrabiaraztean, NaranjOS berriki instalatuta bezala egongo da (zure fitxategiak hor jarraitzen dute)."
+
+#: 7e
+msgid "Se borrará TODO lo tuyo de este equipo"
+msgstr "Ekipo honetako zureko GUZTIA ezabatuko da"
+
+#: 7e
+msgid "usuarios, archivos de /home, Wi-Fi, registros y fotos."
+msgstr "erabiltzaileak, /home-eko fitxategiak, WiFiak, erregistroak eta argazkiak."
+
+#: 7e
+msgid "BORRAR TODO"
+msgstr "EZABATU GUZTIA"
+
+#: 7e
+msgid "Escribe %s para seguir:"
+msgstr "Idatzi %s jarraitzeko:"
+
+#: 7e
+msgid "Ahora la contraseña del disco: primero la tuya de ahora; luego una temporal para el nuevo dueño"
+msgstr "Orain diskoaren pasahitza: lehenik zure oraingoa; gero aldi baterako bat jabe berriarentzat"
+
+#: 7e
+msgid "(dásela: la necesitará al encender y la cambiará por la suya)."
+msgstr "(eman iezaiozu: pizterakoan beharko du eta bereagatik aldatuko du)."
+
+#: 7e
+msgid "No se cambió. ¿Otra vez? (s/n)"
+msgstr "Ez da aldatu. Berriro? (s/n)"
+
+#: 7e
+msgid "Cancelado: no se ha borrado nada."
+msgstr "Ezeztatuta: ez da ezer ezabatu."
+
+#: 7e
+msgid "Contraseña temporal del disco puesta"
+msgstr "Diskoaren aldi baterako pasahitza ezarrita"
+
+#: 7e
+msgid "Volviendo a la foto de fábrica…"
+msgstr "Fabrikako argazkira itzultzen…"
+
+#: 7e
+msgid "No pude montar el Btrfs"
+msgstr "Ezin izan dut Btrfs muntatu"
+
+#: 7e
+msgid "No pude quitar los usuarios"
+msgstr "Ezin izan ditut erabiltzaileak kendu"
+
+#: 7e
+msgid "Sistema de fábrica, sin usuarios"
+msgstr "Fabrikako sistema, erabiltzailerik gabe"
+
+#: 7e
+msgid "Borrando tus archivos, registros y fotos…"
+msgstr "Zure fitxategiak, erregistroak eta argazkiak ezabatzen…"
+
+#: 7e
+msgid "Archivos, registros y fotos borrados (queda solo la de fábrica)"
+msgstr "Fitxategiak, erregistroak eta argazkiak ezabatuta (fabrikakoa bakarrik gelditzen da)"
+
+#: 7e
+msgid "Listo."
+msgstr "Prest."
+
+#: 7e
+msgid "Apaga el equipo. Al encenderlo, el nuevo dueño:"
+msgstr "Itzali ekipoa. Pizten duenean, jabe berriak:"
+
+#: 7e
+msgid "1. escribe la contraseña temporal del disco que le des,"
+msgstr "1. eman diozun diskoaren aldi baterako pasahitza idazten du,"
+
+#: 7e
+msgid "2. y NaranjOS le da la bienvenida: teclado, hora, su usuario y su contraseña."
+msgstr "2. eta NaranjOSek ongietorria egiten dio: teklatua, ordua, bere erabiltzailea eta bere pasahitza."
+
+#: 7e
+msgid "¿Reiniciar ahora?"
+msgstr "Berrabiarazi orain?"
+
+#: 7e
+msgid "¿Apagar ahora?"
+msgstr "Itzali orain?"
+
+#: 7e
+msgid "Vale: se aplicará la próxima vez que enciendas el equipo."
+msgstr "Ados: ekipoa hurrengoan pizten duzunean aplikatuko da."
+
+#: 7e
+msgid "¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro preguntas y a estrenarlo."
+msgstr "Ongi etorri NaranjOSera! Ekipo hau zurea da orain. Lau galdera eta estreinatzera."
+
+#: 7e
+msgid "Otra (la escribo)"
+msgstr "Beste bat (nik idazten dut)"
+
+#: 7e
+msgid "Zona (p. ej. America/Caracas):"
+msgstr "Eremua (adib. America/Caracas):"
+
+#: 7e
+msgid "No la encuentro."
+msgstr "Ez dut aurkitzen."
+
+#: 7e
+msgid "3 · Tu usuario"
+msgstr "3 · Zure erabiltzailea"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no exista ya)."
+msgstr "Minuskulak, zenbakiak, - eta _ bakarrik, letra batekin hasita (eta lehendik ez egon)."
+
+#: 7e
+msgid "4 · Contraseña del disco"
+msgstr "4 · Diskoaren pasahitza"
+
+#: 7e
+msgid "El disco está cifrado. Pon tu propia contraseña: primero escribe la temporal que te dieron"
+msgstr "Diskoa zifratuta dago. Jarri zure pasahitza: lehenik idatzi eman dizuten aldi baterakoa"
+
+#: 7e
+msgid "(la de al encender) y luego la tuya, dos veces."
+msgstr "(pizterakoan eskatzen dena) eta gero zurea, bi aldiz."
+
+#: 7e
+msgid "No se cambió: sigue valiendo la temporal (cámbiala luego con: sudo cryptsetup luksChangeKey %s)"
+msgstr "Ez da aldatu: aldi baterakoak balio du oraindik (aldatu gero honekin: sudo cryptsetup luksChangeKey %s)"
+
+#: 7e
+msgid "No se cambió. Otra vez."
+msgstr "Ez da aldatu. Berriro."
+
+#: 7e
+msgid "Contraseña del disco cambiada"
+msgstr "Diskoaren pasahitza aldatuta"
+
+#: 7e
+msgid "Preparando tu NaranjOS"
+msgstr "Zure NaranjOS prestatzen"
+
+#: 7e
+msgid "No pude crear el usuario"
+msgstr "Ezin izan dut erabiltzailea sortu"
+
+#: 7e
+msgid "No pude rehacer el initramfs (el teclado del arranque sigue siendo el de antes)"
+msgstr "Ezin izan dut initramfs berregin (abioko teklatua lehengoa izaten jarraitzen du)"
+
+#: 7e
+msgid "¡Listo, %s! Ahora entra con tu usuario: %s"
+msgstr "Prest, %s! Orain sartu zure erabiltzailearekin: %s"
+
+#: 7e
+msgid "Instalando desde Flathub (gratis y sin cuenta)…"
+msgstr "Flathub-etik instalatzen (doan eta konturik gabe)…"
+
+#: 7e
+msgid "gráficas"
+msgstr "grafikak"
+
+#: 7e
+msgid "virtual"
+msgstr "birtuala"
+
+#: 7e
+msgid "controlador:"
+msgstr "kontrolatzailea:"
+
+#: 7e
+msgid "Hay una NVIDIA sin su controlador: naranjos-graficos nvidia"
+msgstr "NVIDIA bat dago bere kontrolatzailerik gabe: naranjos-graficos nvidia"
+
+#: 7e
+msgid "Este equipo no tiene gráfica NVIDIA."
+msgstr "Ekipo honek ez du NVIDIA grafikarik."
+
+#: 7e
+msgid "El controlador de NVIDIA ya está instalado."
+msgstr "NVIDIAren kontrolatzailea instalatuta dago jada."
+
+#: 7e
+msgid "Se instalará el controlador de NVIDIA (unos 900 MB) desde el repositorio de NaranjOS."
+msgstr "NVIDIAren kontrolatzailea instalatuko da (900 MB inguru) NaranjOSen biltegitik."
+
+#: 7e
+msgid "No se pudo instalar (¿hay internet?)"
+msgstr "Ezin izan da instalatu (internet badago?)"
+
+#: 7e
+msgid "Listo: reinicia para usar la NVIDIA."
+msgstr "Prest: berrabiarazi NVIDIA erabiltzeko."
+
+#: 7e
+msgid "Nombre:"
+msgstr "Izena:"
+
+#: 7e
+msgid "Correo:"
+msgstr "Posta:"
+
+#: 7e
+msgid "Tu nombre para git:"
+msgstr "Zure izena git-erako:"
+
+#: 7e
+msgid "Tu correo para git:"
+msgstr "Zure posta git-erako:"
+
+#: 7e
+msgid "Listo. (Si no quieres que se vea tu correo de verdad, usa el «noreply» que te da GitHub o tu forja.)"
+msgstr "Prest. (Zure benetako posta ikus dadin nahi ez baduzu, erabili GitHubek edo zure forjak ematen dizun «noreply»-a.)"
+
+#: 7e
+msgid "Ventanas opacas"
+msgstr "Leiho opakoak"
+
+#: 7e
+msgid "Ventanas transparentes"
+msgstr "Leiho gardenak"
+
+#: 7e
+msgid "Ventanas de cristal (desenfoque)"
+msgstr "Kristalezko leihoak (lausotzea)"
+
+#: 7e
+msgid "Esquinas del tema"
+msgstr "Gaiaren izkinak"
+
+#: 7e
+msgid "Esquinas rectas"
+msgstr "Izkina zuzenak"
+
+#: 7e
+msgid "Esquinas redondas"
+msgstr "Izkina borobilduak"
+
+#: 7e
+msgid "Con animaciones"
+msgstr "Animazioekin"
+
+#: 7e
+msgid "Sin animaciones"
+msgstr "Animaziorik gabe"
+
+#: 7e
+msgid "Estilo"
+msgstr "Estiloa"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "Ezin izan dut Flathub-ekin konektatu: internet badago?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "Ezin izan dut instalatu. Xehetasuna %s-n"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "Ezin izan dut leheneratutako sistema muntatu"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "Kernela, initramfs eta /boot-eko abioa argazkiarekin eguneratuta"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "Ezin izan dut /boot argazkitik berregin. Xehetasuna hemen:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "Abiatu, sartu eta exekutatu:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "Hibernatu"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "Hibernazioa prest"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "Hibernazioa kenduta"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "initramfs berrerregina"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "abioko menua berrerregina"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "Ezin izan dut initramfs berregin: sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "Ezin izan dut abioa berregin: sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "Kernelak hibernatzen daki"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "Kernelak ez du hibernatzerik eskaintzen ekipo honetan"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "Abio seguruak hibernazioa blokeatzen du (lockdown) ekipo honetan"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s Btrfs da"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s ez da Btrfs: hemen ezin da prestatu"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s ez da Btrfs: Btrfs instalazioetan bakarrik prestatzen da"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "Hibernazio-fitxategia: %s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "Fitxategia memoria baino txikiagoa da: huts egin dezake memoria asko erabileran dagoenean"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "Ez dago hibernazio-fitxategi aktiborik: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "Abioak badaki berrekiten"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "resume= falta da abioan"
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "Ez dago prest: sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "Tamainak GB zenbaki bat izan behar du"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "Lekua behar da: %s GB fitxategirako eta 2 GB libre marjinarako; %s dago"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "%s GBko hibernazio-fitxategia sortzen (segundo batzuk)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "Ezin izan dut hibernazio-fitxategia sortu"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "Ezin izan dut hibernazio-fitxategia aktibatu"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "Ezin izan dut kalkulatu fitxategia non dagoen diskoan"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "Ezin izan dut fitxategiaren UUID edo posizioa irakurri"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "Eginda. Probatzeko: naranjos-hibernacion ahora  (pizterakoan, zeunden tokira itzultzen zara)."
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "Txinera (cangjie)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "Txinera (zhuyin)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "Mahaigainak:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "mahaigain bananduak edo monitoreen artean partekatuak"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "zure nabigazio-lekuetako haizea, olatuak eta mareak"
+
+#: 7g
+msgid "Mar"
+msgstr "Itsasoa"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "Itsasoa: haizea, olatuak eta mareak"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "Itsasoa: lekua aukeratu"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "Itsasoa: grafikak orri batean"
+
+#: 7g
+msgid "Lugar"
+msgstr "Lekua"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "Lekuaren izena:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "Latitudea (adib. 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "Longitudea (adib. -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "Datu baliogabeak: ez dut ezer gorde."
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "Gordeta: %s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "Unitateak: %s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "Erabili: naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "Agindu ezezaguna. Probatu: naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "Windows BitLocker-ekin"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "BitLocker-ekin zifratutako Windows disko bat dago. NaranjOSek ez du ukitzen."
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "Ekipoaren abioa aldatzean, Windows-ek berreskuratze-gakoa eskatu diezazuke lehen aldiz abiarazten duzunean."
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "Jarraitu aurretik, izan gako hori eskura:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "https://aka.ms/myrecoverykey helbidean dago (zure Microsoft kontuarekin) edo gorde zenuen kopian."
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "Gakoa eskura dut: jarraitu"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "Ezeztatu (ez da ezer ukitu)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "Oraindik ez dago monitore gordeta: «bananduak» aktibatzean gordetzen dira, monitore ugarirekin."
+
+#: 7j
+msgid "conectado"
+msgstr "konektatuta"
+
+#: 7j
+msgid "desenchufado"
+msgstr "deskonektatuta"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "Eginda: monitoreek mahaigainak berriro banatuko dituzte konexio-ordenaren arabera."
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "Instalazio-denbora: %s"

@@ -1,0 +1,5174 @@
+# 中文 · NaranjOS
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NaranjOS 0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/DYeicob/naranjos-recetas/issues\n"
+"PO-Revision-Date: 2026-12-04 20:00+0100\n"
+"Last-Translator: NaranjOS\n"
+"Language-Team: 中文\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: adornos/naranjos-barras:12
+msgid "Falta el complemento hyprbars"
+msgstr "未找到 hyprbars 插件"
+
+#: adornos/naranjos-barras:14
+msgid "Barras de título"
+msgstr "标题栏"
+
+#: adornos/naranjos-barras:14
+msgid "No se pudo cargar el complemento (¿se actualizó Hyprland? reinstala hyprland-plugins)"
+msgstr "无法加载插件(Hyprland 是否已更新?请重新安装 hyprland-plugins)"
+
+#: adornos/naranjos-barras:17
+msgid "Barras de título en las ventanas flotantes"
+msgstr "浮动窗口的标题栏"
+
+#: adornos/naranjos-barras:18
+msgid "Sin barras de título"
+msgstr "无标题栏"
+
+#: adornos/naranjos-escritura:59 adornos/naranjos-escritura:62
+#: gajos/naranjos-velocidad:21
+msgid "Escritura"
+msgstr "输入"
+
+#: adornos/naranjos-escritura:59
+msgid "Actívala primero: naranjos-escritura activa"
+msgstr "请先启用:naranjos-escritura activa"
+
+#: adornos/naranjos-escritura:61
+msgid "Mi teclado"
+msgstr "我的键盘"
+
+#: adornos/naranjos-escritura:61
+msgid "Chino (pinyin)"
+msgstr "中文(拼音)"
+
+#: adornos/naranjos-escritura:61
+msgid "Japonés (anthy)"
+msgstr "日语(anthy)"
+
+#: adornos/naranjos-escritura:61
+msgid "Coreano (hangul)"
+msgstr "韩语(谚文)"
+
+#: adornos/naranjos-escritura:70
+msgid "Escritura en chino, japonés y coreano activada (Ctrl + Espacio). Del todo, al volver a entrar en la sesión."
+msgstr "已启用中文、日语和韩语输入(Ctrl + 空格)。下次登录后完全生效。"
+
+#: adornos/naranjos-escritura:71
+msgid "Escritura CJK desactivada"
+msgstr "已停用 CJK 输入"
+
+#: adornos/naranjos-fondo-video:36 adornos/naranjos-fondo-video:94
+msgid "Fondo en movimiento"
+msgstr "动态壁纸"
+
+#: adornos/naranjos-fondo-video:36
+msgid "Preparando el vídeo del tema (unos segundos)…"
+msgstr "正在准备主题视频(几秒钟)…"
+
+#: adornos/naranjos-fondo-video:71
+msgid "No encuentro el vídeo"
+msgstr "未找到视频"
+
+#: adornos/naranjos-fondo-video:72
+msgid "No pude crear el vídeo del tema"
+msgstr "无法创建主题视频"
+
+#: adornos/naranjos-fondo-video:73
+msgid "Fondo en movimiento activado"
+msgstr "已启用动态壁纸"
+
+#: adornos/naranjos-fondo-video:74
+msgid "Fondo normal"
+msgstr "普通壁纸"
+
+#: adornos/naranjos-fondo-video:87
+msgid "Animación al cambiar de tema: sí"
+msgstr "切换主题时的动画:开"
+
+#: adornos/naranjos-fondo-video:88
+msgid "Animación al cambiar de tema: no"
+msgstr "切换主题时的动画:关"
+
+#: adornos/naranjos-fondo-video:94 adornos/naranjos-fondo-video:95
+msgid "no"
+msgstr "关"
+
+#: adornos/naranjos-fondo-video:95
+msgid "Animación al cambiar de tema"
+msgstr "切换主题时的动画"
+
+#: adornos/naranjos-fondo-video:95
+msgid "sí"
+msgstr "开"
+
+#: adornos/naranjos-sincroniza:14
+msgid "Syncthing activo. Su panel: naranjos-sincroniza (o el menú)"
+msgstr "Syncthing 正在运行。其面板:naranjos-sincroniza(或菜单)"
+
+#: adornos/naranjos-sincroniza:15
+msgid "Para que los equipos de tu casa se vean directamente (más rápido):"
+msgstr "让您家中的设备彼此直接发现(更快):"
+
+#: adornos/naranjos-sincroniza:16
+msgid "Syncthing parado"
+msgstr "Syncthing 已停止"
+
+#: adornos/naranjos-sincroniza:17
+msgid "Syncthing:"
+msgstr "Syncthing:"
+
+#: arranque/naranjos-arranque:38
+msgid "Arrancado en una foto: el arranque no se toca (los cambios se perderían). Para quedarte con ella: sudo fotos vuelve"
+msgstr "当前从快照启动:不会修改启动项(所做更改将丢失)。要保留它:sudo fotos vuelve"
+
+#: arranque/naranjos-arranque:47 fotos/fotos:24 initramfs/naranjos-kernel:52
+#: initramfs/naranjos-kernel:76
+msgid "Hace falta root:"
+msgstr "需要 root 权限:"
+
+#: arranque/naranjos-arranque:57
+msgid "No encuentro la partición EFI"
+msgstr "未找到 EFI 分区"
+
+#: arranque/naranjos-arranque:69
+msgid "No pude montar la partición EFI"
+msgstr "无法挂载 EFI 分区"
+
+#: arranque/naranjos-arranque:98
+msgid "No sé identificar la partición de NaranjOS"
+msgstr "我无法识别 NaranjOS 的分区"
+
+#: arranque/naranjos-arranque:131
+msgid "Fotos de NaranjOS (volver atras)"
+msgstr "NaranjOS 快照(回退)"
+
+#: arranque/naranjos-arranque:135 fotos/fotos:115 fotos/fotos:184
+msgid "Foto"
+msgstr "快照"
+
+#: arranque/naranjos-arranque:137
+msgid "Cargando la foto"
+msgstr "正在加载快照"
+
+#: arranque/naranjos-arranque:182
+msgid "respaldo"
+msgstr "备份"
+
+#: arranque/naranjos-arranque:186
+msgid "Cargando NaranjOS..."
+msgstr "正在加载 NaranjOS..."
+
+#: arranque/naranjos-arranque:192
+msgid "modo texto"
+msgstr "文本模式"
+
+#: arranque/naranjos-arranque:220
+msgid "Ajustes del firmware (UEFI)"
+msgstr "固件设置(UEFI)"
+
+#: arranque/naranjos-arranque:221 esc/naranjos-menu:144 esc/naranjos-sistema:5
+msgid "Reiniciar"
+msgstr "重启"
+
+#: arranque/naranjos-arranque:222 esc/naranjos-menu:145 esc/naranjos-noche:86
+#: esc/naranjos-sistema:5
+msgid "Apagar"
+msgstr "关机"
+
+#: arranque/naranjos-arranque:224 arranque/naranjos-arranque:365
+#: initramfs/naranjos-initramfs:284
+msgid "No hay ningún kernel en /boot"
+msgstr "/boot 中没有内核"
+
+#: arranque/naranjos-arranque:225
+msgid "El menú generado tiene un error"
+msgstr "生成的菜单包含错误"
+
+#: arranque/naranjos-arranque:231
+msgid "No hay /boot en"
+msgstr "没有 /boot,位于"
+
+#: arranque/naranjos-arranque:246
+msgid "Menú de arranque al día:"
+msgstr "启动菜单已更新:"
+
+#: arranque/naranjos-arranque:254
+msgid "GRUB no tiene el módulo"
+msgstr "GRUB 没有该模块"
+
+#: arranque/naranjos-arranque:271
+msgid "grub-mkimage falló"
+msgstr "grub-mkimage 失败"
+
+#: arranque/naranjos-arranque:272
+msgid "La imagen GRUB no lleva SBAT: el shim la rechazaría"
+msgstr "GRUB 镜像没有 SBAT:shim 会拒绝它"
+
+#: arranque/naranjos-arranque:273
+msgid "Falta la clave MOK en"
+msgstr "缺少 MOK 密钥,位于"
+
+#: arranque/naranjos-arranque:275
+msgid "No se pudo firmar GRUB"
+msgstr "无法为 GRUB 签名"
+
+#: arranque/naranjos-arranque:276
+msgid "La firma de GRUB no se verifica"
+msgstr "GRUB 的签名未通过验证"
+
+#: arranque/naranjos-arranque:284
+msgid "Este equipo no ha arrancado en modo UEFI"
+msgstr "这台计算机不是以 UEFI 模式启动的"
+
+#: arranque/naranjos-arranque:286
+msgid "Falta el shim:"
+msgstr "缺少 shim:"
+
+#: arranque/naranjos-arranque:294
+msgid "arranque propio"
+msgstr "干净启动"
+
+#: arranque/naranjos-arranque:295
+msgid "Partición EFI:"
+msgstr "EFI 分区:"
+
+#: arranque/naranjos-arranque:295
+msgid "solo se escribe en"
+msgstr "只写入"
+
+#: arranque/naranjos-arranque:296
+msgid "Antes se guarda una copia de la EFI entera en"
+msgstr "在此之前,会把整个 EFI 的副本保存到"
+
+#: arranque/naranjos-arranque:297 esc/naranjos-utiles:45 fotos/fotos:187
+#: peel/naranjos-peel:709
+msgid "Escribe SI para continuar:"
+msgstr "输入 SI 继续:"
+
+#: arranque/naranjos-arranque:298 esc/naranjos-complementos:47
+#: esc/naranjos-utiles:45 fotos/fotos:188 peel/naranjos-peel:710
+msgid "Cancelado."
+msgstr "已取消。"
+
+#: arranque/naranjos-arranque:303
+msgid "No pude hacer la copia de la EFI"
+msgstr "无法备份 EFI"
+
+#: arranque/naranjos-arranque:304
+msgid "Copia de la EFI en"
+msgstr "EFI 备份到"
+
+#: arranque/naranjos-arranque:309
+msgid "No hay sitio en la partición EFI"
+msgstr "EFI 分区没有空间了"
+
+#: arranque/naranjos-arranque:311
+msgid "Destino no permitido:"
+msgstr "不允许的目标位置:"
+
+#: arranque/naranjos-arranque:320
+msgid "Lo copiado a la EFI no coincide"
+msgstr "复制到 EFI 的内容不一致"
+
+#: arranque/naranjos-arranque:324
+msgid "Arranque de NaranjOS en"
+msgstr "NaranjOS 的启动位于"
+
+#: arranque/naranjos-arranque:324 arranque/naranjos-arranque:351
+#: initramfs/naranjos-kernel:97
+msgid "firmado"
+msgstr "已签名"
+
+#: arranque/naranjos-arranque:324
+msgid "menú"
+msgstr "菜单"
+
+#: arranque/naranjos-arranque:326
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
+msgstr "下一步:在固件中创建启动项并试一次(在 Ubuntu 中,或用 efibootmgr)。"
+
+#: arranque/naranjos-arranque:339
+msgid "arranque"
+msgstr "启动"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:107
+msgid "activo"
+msgstr "已启用"
+
+#: arranque/naranjos-arranque:341 peel/naranjos-peel:169
+msgid "apagado"
+msgstr "已停用"
+
+#: arranque/naranjos-arranque:342
+msgid "Modo BIOS (sin UEFI)"
+msgstr "BIOS 模式(无 UEFI)"
+
+#: arranque/naranjos-arranque:343
+msgid "Menú:"
+msgstr "菜单:"
+
+#: arranque/naranjos-arranque:343
+msgid "sin generar"
+msgstr "未生成"
+
+#: arranque/naranjos-arranque:344
+msgid "Kernels:"
+msgstr "内核:"
+
+#: arranque/naranjos-arranque:345
+msgid "Raíz:"
+msgstr "根分区:"
+
+#: arranque/naranjos-arranque:346 fotos/fotos:229
+msgid "Arrancado en la foto"
+msgstr "从快照启动"
+
+#: arranque/naranjos-arranque:350 initramfs/naranjos-kernel:98
+msgid "firma sin comprobar"
+msgstr "签名未验证"
+
+#: arranque/naranjos-arranque:351 initramfs/naranjos-kernel:97
+msgid "SIN firmar"
+msgstr "未签名"
+
+#: arranque/naranjos-arranque:353
+msgid "sin instalar"
+msgstr "未安装"
+
+#: arranque/naranjos-arranque:355
+msgid "con sudo se ve también la partición EFI"
+msgstr "使用 sudo 还能看到 EFI 分区"
+
+#: arranque/naranjos-arranque:357
+msgid "Sin entrada NaranjOS en el firmware"
+msgstr "固件中没有 NaranjOS 启动项"
+
+#: arranque/naranjos-arranque:362 gajos/naranjos-huella:20
+#: gajos/naranjos-huella:28 gajos/naranjos-ssh:23 red/naranjos-red:16
+msgid "Hace falta sudo:"
+msgstr "需要 sudo:"
+
+#: arranque/naranjos-arranque:367
+msgid "ahora"
+msgstr "现在"
+
+#: arranque/naranjos-arranque:368
+msgid "Número del kernel por defecto:"
+msgstr "默认内核编号:"
+
+#: arranque/naranjos-arranque:372
+msgid "No existe ese kernel:"
+msgstr "该内核不存在:"
+
+#: arranque/naranjos-arranque:376
+msgid "Arrancará por defecto:"
+msgstr "默认将启动:"
+
+#: arranque/naranjos-arranque.install:4
+msgid "NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):"
+msgstr "NaranjOS:要使用干净启动(EFI/naranjos 中已签名的 shim + GRUB):"
+
+#: ciber/naranjos-ciber:5
+msgid "kit de ciberseguridad"
+msgstr "网络安全工具包"
+
+#: ciber/naranjos-ciber:9
+msgid "descubrir equipos y puertos de una red"
+msgstr "发现网络中的主机和端口"
+
+#: ciber/naranjos-ciber:10
+msgid "capturar el tráfico de red en la terminal"
+msgstr "在终端中捕获网络流量"
+
+#: ciber/naranjos-ciber:11
+msgid "auditar contraseñas (John the Ripper)"
+msgstr "审计密码(John the Ripper)"
+
+#: ciber/naranjos-ciber:12
+msgid "probar contraseñas contra servicios de red"
+msgstr "对网络服务测试密码"
+
+#: ciber/naranjos-ciber:13
+msgid "auditar redes WiFi"
+msgstr "审计 WiFi 网络"
+
+#: ciber/naranjos-ciber:14
+msgid "buscar rutas y subdominios web"
+msgstr "查找网站路径和子域名"
+
+#: ciber/naranjos-ciber:15
+msgid "fuzzing web rápido"
+msgstr "快速网站模糊测试"
+
+#: ciber/naranjos-ciber:16
+msgid "detectar inyecciones SQL"
+msgstr "检测 SQL 注入"
+
+#: ciber/naranjos-ciber:18
+msgid "Wireshark (gráfico): naranjos-apps → Wireshark"
+msgstr "Wireshark(图形界面):naranjos-apps → Wireshark"
+
+#: ciber/naranjos-ciber:19
+msgid "Úsalo solo en sistemas tuyos o con autorización por escrito."
+msgstr "仅限在您自己的系统上或获得书面授权后使用。"
+
+#: esc/naranjos:12
+msgid "el menú de NaranjOS"
+msgstr "NaranjOS 菜单"
+
+#: esc/naranjos:13
+msgid "tema, fondo, fuente, transparencia, esquinas, animaciones"
+msgstr "主题、壁纸、字体、透明度、圆角、动画"
+
+#: esc/naranjos:14
+msgid "temas de color (pon, modo, crea…)"
+msgstr "颜色主题(设置、模式、创建…)"
+
+#: esc/naranjos:15
+msgid "elegir fondo con vista previa"
+msgstr "带预览地选择壁纸"
+
+#: esc/naranjos:16
+msgid "cambiar la fuente"
+msgstr "更换字体"
+
+#: esc/naranjos:17
+msgid "pantallas, escala, texto, barra, duplicar"
+msgstr "屏幕、缩放、文字、状态栏、复制屏幕"
+
+#: esc/naranjos:18
+msgid "mosaico, desplazable o escritorio flotante"
+msgstr "平铺、滚动或浮动桌面"
+
+#: esc/naranjos:19
+msgid "el dock y las ventanas minimizadas"
+msgstr "程序坞和已最小化的窗口"
+
+#: esc/naranjos:20
+msgid "barras de título en las ventanas flotantes"
+msgstr "浮动窗口的标题栏"
+
+#: esc/naranjos:21
+msgid "fondo en movimiento y animación al cambiar de tema"
+msgstr "动态壁纸和切换主题时的动画"
+
+#: esc/naranjos:22
+msgid "escribir en chino, japonés y coreano"
+msgstr "输入中文、日语和韩语"
+
+#: esc/naranjos:23
+msgid "sincronizar carpetas entre tus equipos (Syncthing)"
+msgstr "在您的设备之间同步文件夹(Syncthing)"
+
+#: esc/naranjos:24
+msgid "contraseñas (KeePassXC)"
+msgstr "密码(KeePassXC)"
+
+#: esc/naranjos:25
+msgid "WiFi, ping, velocidad, DNS, compartir por QR"
+msgstr "WiFi、ping、速度、DNS、通过二维码分享"
+
+#: esc/naranjos:26
+msgid "dispositivos Bluetooth"
+msgstr "蓝牙设备"
+
+#: esc/naranjos:27
+msgid "salidas y entradas de sonido"
+msgstr "音频输出与输入"
+
+#: esc/naranjos:28
+msgid "perfil de energía con cargador y con batería"
+msgstr "接通电源与使用电池时的能耗模式"
+
+#: esc/naranjos:29
+msgid "historial, no molestar, acciones"
+msgstr "历史记录、勿扰、操作"
+
+#: esc/naranjos:30
+msgid "capturas, grabaciones y texto de la pantalla"
+msgstr "屏幕截图、录屏和屏幕文字"
+
+#: esc/naranjos:31
+msgid "grabar la cámara o ponerla encima de una grabación"
+msgstr "录制摄像头,或将其叠加到录像上"
+
+#: esc/naranjos:32
+msgid "leer un QR de la pantalla o compartir la WiFi"
+msgstr "读取屏幕上的二维码,或分享 WiFi"
+
+#: esc/naranjos:33
+msgid "recortar un vídeo"
+msgstr "剪辑视频"
+
+#: esc/naranjos:34
+msgid "presentaciones desde un Markdown"
+msgstr "用 Markdown 制作演示文稿"
+
+#: esc/naranjos:35
+msgid "dictar texto"
+msgstr "语音输入"
+
+#: esc/naranjos:36 esc/naranjos-recuerda:57
+msgid "recordatorios"
+msgstr "提醒"
+
+#: esc/naranjos:37
+msgid "reloj mundial"
+msgstr "世界时钟"
+
+#: esc/naranjos:38
+msgid "el tiempo"
+msgstr "天气"
+
+#: esc/naranjos:39
+msgid "aplicaciones recomendadas y juegos"
+msgstr "推荐应用和游戏"
+
+#: esc/naranjos:40
+msgid "webs como aplicaciones"
+msgstr "把网站当作应用使用"
+
+#: esc/naranjos:41
+msgid "asistente de IA local (opcional, sin cuentas)"
+msgstr "本地 AI 助手(可选,无需账号)"
+
+#: esc/naranjos:42
+msgid "abrir programas de otro equipo por SSH"
+msgstr "通过 SSH 打开另一台计算机上的程序"
+
+#: esc/naranjos:43
+msgid "servidor SSH y agente de claves"
+msgstr "SSH 服务器和密钥代理"
+
+#: esc/naranjos:44
+msgid "complementos (git)"
+msgstr "插件(git)"
+
+#: esc/naranjos:45
+msgid "guardar y recuperar el tamaño de las ventanas"
+msgstr "保存和恢复窗口大小"
+
+#: esc/naranjos:46
+msgid "test de velocidad de la red o del disco"
+msgstr "网络或磁盘速度测试"
+
+#: esc/naranjos:47
+msgid "qué ocupa el disco"
+msgstr "磁盘被什么占用"
+
+#: esc/naranjos:48
+msgid "fotos del sistema para volver atrás"
+msgstr "可用于回退的系统快照"
+
+#: esc/naranjos:49
+msgid "cortafuegos, AppArmor, antivirus, VPN, USB"
+msgstr "防火墙、AppArmor、杀毒、VPN、USB"
+
+#: esc/naranjos:50
+msgid "huella dactilar (si hay lector)"
+msgstr "指纹(如有读取器)"
+
+#: esc/naranjos:51
+msgid "kernel que arranca por defecto"
+msgstr "默认启动的内核"
+
+#: esc/naranjos:52
+msgid "traer lo último de NaranjOS"
+msgstr "获取 NaranjOS 的新内容"
+
+#: esc/naranjos:53
+msgid "los atajos de teclado"
+msgstr "键盘快捷键"
+
+#: esc/naranjos:54
+msgid "el manual"
+msgstr "手册"
+
+#: esc/naranjos:55
+msgid "versión de NaranjOS y del sistema"
+msgstr "NaranjOS 和系统的版本"
+
+#: esc/naranjos:59
+msgid "la orden única"
+msgstr "统一命令"
+
+#: esc/naranjos:62
+msgid "Con <Tab> se completan las órdenes y sus opciones."
+msgstr "按 <Tab> 可补全命令及其选项。"
+
+#: esc/naranjos:77
+msgid "Queda poco espacio en el disco:"
+msgstr "磁盘剩余空间不多:"
+
+#: esc/naranjos:78
+msgid "Libera espacio antes de actualizar (naranjos disco)."
+msgstr "更新前请先释放空间(naranjos disco)。"
+
+#: esc/naranjos:81
+msgid "No encuentro ~/naranjos-recetas"
+msgstr "未找到 ~/naranjos-recetas"
+
+#: esc/naranjos:85
+msgid "Recetas al día."
+msgstr "配方已是最新。"
+
+#: esc/naranjos:86
+msgid "Para instalar lo último:"
+msgstr "要安装新内容:"
+
+#: esc/naranjos:103
+msgid "No conozco la orden"
+msgstr "我不认识该命令"
+
+#: esc/naranjos-actualizaciones:14
+msgid "Hay novedades de NaranjOS: clic para traerlas"
+msgstr "NaranjOS 有新内容:点击获取"
+
+#: esc/naranjos-anchos:19
+msgid "Tamaños guardados"
+msgstr "已保存大小"
+
+#: esc/naranjos-anchos:19
+msgid "ventanas flotantes"
+msgstr "浮动窗口"
+
+#: esc/naranjos-apariencia:13 esc/naranjos-apariencia:80
+msgid "Apariencia"
+msgstr "外观"
+
+#: esc/naranjos-apariencia:57 esc/naranjos-menu:46 esc/naranjos-menu:47
+#: temas/naranjos-tema:169 temas/naranjos-tema:244
+msgid "Tema"
+msgstr "主题"
+
+#: esc/naranjos-apariencia:65
+msgid "No encuentro fondos"
+msgstr "未找到壁纸"
+
+#: esc/naranjos-apariencia:66
+msgid "Fondo"
+msgstr "壁纸"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:82
+msgid "Tema (con vista previa)"
+msgstr "主题(带预览)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:83
+msgid "Fondo (con vista previa)"
+msgstr "壁纸(带预览)"
+
+#: esc/naranjos-apariencia:73 esc/naranjos-apariencia:84 esc/naranjos-menu:49
+msgid "Modo claro / oscuro"
+msgstr "浅色 / 深色模式"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:85
+#: esc/naranjos-pantalla:98
+msgid "Fuente"
+msgstr "字体"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Tamaño del texto y pantallas"
+msgstr "文字大小和屏幕"
+
+#: esc/naranjos-apariencia:74 esc/naranjos-apariencia:86
+msgid "Barra: posición y transparencia"
+msgstr "状态栏:位置和透明度"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:87
+msgid "Ventanas: opacas"
+msgstr "窗口:不透明"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:88
+msgid "Ventanas: transparentes"
+msgstr "窗口:透明"
+
+#: esc/naranjos-apariencia:75 esc/naranjos-apariencia:89
+msgid "Ventanas: cristal"
+msgstr "窗口:玻璃"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:90
+msgid "Esquinas: las del tema"
+msgstr "圆角:跟随主题"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:91
+msgid "Esquinas: rectas"
+msgstr "圆角:直角"
+
+#: esc/naranjos-apariencia:76 esc/naranjos-apariencia:92
+msgid "Esquinas: redondas"
+msgstr "圆角:圆润"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:93
+msgid "Animaciones: sí"
+msgstr "动画:开"
+
+#: esc/naranjos-apariencia:77 esc/naranjos-apariencia:94
+msgid "Animaciones: no"
+msgstr "动画:关"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:95 esc/naranjos-menu:53
+msgid "Dock: mostrar / ocultar"
+msgstr "程序坞:显示 / 隐藏"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:96 esc/naranjos-menu:54
+msgid "Dock: fijar una app"
+msgstr "程序坞:固定应用"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:97 esc/naranjos-menu:55
+msgid "Dock: quitar una app"
+msgstr "程序坞:移除应用"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:98 esc/naranjos-menu:56
+msgid "Barras de título: sí / no"
+msgstr "标题栏:开 / 关"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:99 esc/naranjos-menu:57
+msgid "Fondo en movimiento: sí / no"
+msgstr "动态壁纸:开 / 关"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:100 esc/naranjos-menu:58
+msgid "Animación al cambiar de tema: sí / no"
+msgstr "切换主题时的动画:开 / 关"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:101 esc/naranjos-menu:62
+msgid "Modo escritorio (flotante + dock)"
+msgstr "桌面模式(浮动 + 程序坞)"
+
+#: esc/naranjos-apariencia:78 esc/naranjos-apariencia:102 esc/naranjos-menu:63
+msgid "Modo mosaico"
+msgstr "平铺模式"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:103
+msgid "Pantalla de bloqueo"
+msgstr "锁屏"
+
+#: esc/naranjos-apariencia:79 esc/naranjos-apariencia:104 esc/naranjos-menu:51
+msgid "Crear mi tema…"
+msgstr "创建我的主题…"
+
+#: esc/naranjos-apps:9
+msgid "notas en Markdown"
+msgstr "Markdown 笔记"
+
+#: esc/naranjos-apps:10
+msgid "documentos, hojas de cálculo y presentaciones"
+msgstr "文档、电子表格和演示文稿"
+
+#: esc/naranjos-apps:11
+msgid "documentos compatibles con Microsoft Office"
+msgstr "兼容 Microsoft Office 的文档"
+
+#: esc/naranjos-apps:12
+msgid "rellenar y firmar PDF"
+msgstr "填写并签署 PDF"
+
+#: esc/naranjos-apps:13
+msgid "editor de vídeo"
+msgstr "视频编辑器"
+
+#: esc/naranjos-apps:14
+msgid "grabar y emitir en directo"
+msgstr "录制与直播"
+
+#: esc/naranjos-apps:15
+msgid "retocar fotos"
+msgstr "修饰照片"
+
+#: esc/naranjos-apps:16
+msgid "dibujo vectorial"
+msgstr "矢量绘图"
+
+#: esc/naranjos-apps:17
+msgid "pintura digital"
+msgstr "数字绘画"
+
+#: esc/naranjos-apps:18
+msgid "reproductor de vídeo"
+msgstr "视频播放器"
+
+#: esc/naranjos-apps:19
+msgid "reproductor de vídeo ligero"
+msgstr "轻量视频播放器"
+
+#: esc/naranjos-apps:20
+msgid "Calculadora"
+msgstr "计算器"
+
+#: esc/naranjos-apps:20
+msgid "calculadora"
+msgstr "计算器"
+
+#: esc/naranjos-apps:21
+msgid "pasar ficheros al móvil sin cables"
+msgstr "无需数据线向手机发送文件"
+
+#: esc/naranjos-apps:22
+msgid "mensajería cifrada"
+msgstr "加密消息"
+
+#: esc/naranjos-apps:23
+msgid "contraseñas: una base cifrada en tu disco, sin cuentas"
+msgstr "密码:磁盘上的加密数据库,无需账号"
+
+#: esc/naranjos-apps:24
+msgid "escribir en Markdown sin distracciones"
+msgstr "用 Markdown 专心写作"
+
+#: esc/naranjos-apps:25
+msgid "Uso del disco"
+msgstr "磁盘使用情况"
+
+#: esc/naranjos-apps:25
+msgid "mapa de qué ocupa el disco"
+msgstr "磁盘占用情况图"
+
+#: esc/naranjos-apps:26 esc/naranjos-camara:18 esc/naranjos-camara:20
+#: esc/naranjos-camara:21 esc/naranjos-camara:26 esc/naranjos-camara:33
+msgid "Cámara"
+msgstr "摄像头"
+
+#: esc/naranjos-apps:26
+msgid "fotos y vídeos con la cámara"
+msgstr "用摄像头拍照和录像"
+
+#: esc/naranjos-apps:27
+msgid "escritorio remoto (RDP, VNC, SSH)"
+msgstr "远程桌面(RDP、VNC、SSH)"
+
+#: esc/naranjos-apps:28
+msgid "jugar en streaming desde otro PC (Sunshine)"
+msgstr "从另一台电脑串流玩游戏(Sunshine)"
+
+#: esc/naranjos-apps:29
+msgid "consolas clásicas"
+msgstr "经典游戏机"
+
+#: esc/naranjos-apps:30
+msgid "juegos de Battle.net y otros"
+msgstr "Battle.net 等游戏"
+
+#: esc/naranjos-apps:31
+msgid "juegos de Epic y GOG"
+msgstr "Epic 和 GOG 游戏"
+
+#: esc/naranjos-apps:32
+msgid "mensajería"
+msgstr "消息"
+
+#: esc/naranjos-apps:33
+msgid "chat y voz"
+msgstr "聊天与语音"
+
+#: esc/naranjos-apps:34
+msgid "música"
+msgstr "音乐"
+
+#: esc/naranjos-apps:35
+msgid "juegos"
+msgstr "游戏"
+
+#: esc/naranjos-apps:36
+msgid "máquinas virtuales (también Windows)"
+msgstr "虚拟机(也可运行 Windows)"
+
+#: esc/naranjos-apps:37
+msgid "editor de código"
+msgstr "代码编辑器"
+
+#: esc/naranjos-apps:38
+msgid "editor de código libre"
+msgstr "自由的代码编辑器"
+
+#: esc/naranjos-apps:39
+msgid "analizar el tráfico de red"
+msgstr "分析网络流量"
+
+#: esc/naranjos-apps:40
+msgid "navegador (lo usan las web apps)"
+msgstr "浏览器(网页应用使用)"
+
+#: esc/naranjos-apps:54 esc/naranjos-menu:115
+msgid "Apps recomendadas"
+msgstr "推荐应用"
+
+#: esc/naranjos-apps:58 esc/naranjos-apps:60 esc/naranjos-menu:14
+#: esc/naranjos-qr:19 esc/naranjos-red-panel:8 esc/naranjos-tui:8
+#: esc/naranjos-tui:9 esc/naranjos-tui:10 idiomas/naranjos-idioma:124
+#: idiomas/naranjos-idioma:132
+msgid "Pulsa una tecla para cerrar…"
+msgstr "按任意键关闭…"
+
+#: esc/naranjos-apps:60
+msgid "Instalada:"
+msgstr "已安装:"
+
+#: esc/naranjos-atajos:5
+msgid "Atajos"
+msgstr "快捷键"
+
+#: esc/naranjos-ayuda:5 esc/naranjos-menu:138
+msgid "Manual de NaranjOS"
+msgstr "NaranjOS 手册"
+
+#: esc/naranjos-camara:18
+msgid "Grabación guardada en"
+msgstr "录像已保存到"
+
+#: esc/naranjos-camara:21
+msgid "camara"
+msgstr "camara"
+
+#: esc/naranjos-camara:26
+msgid "Grabando… (Super + Ctrl + M para parar)"
+msgstr "正在录制…(按 Super + Ctrl + M 停止)"
+
+#: esc/naranjos-camara:33
+msgid "Para la ventanita de la cámara instala «Cámara» desde las apps recomendadas (Super + Mayús + A)."
+msgstr "如需摄像头小窗口,请从推荐应用中安装“摄像头”(Super + Shift + A)。"
+
+#: esc/naranjos-captura:15 esc/naranjos-carpetas:11
+msgid "Imágenes"
+msgstr "图片"
+
+#: esc/naranjos-captura:16 esc/naranjos-menu:153
+msgid "Capturas"
+msgstr "屏幕截图"
+
+#: esc/naranjos-captura:17
+msgid "captura"
+msgstr "captura"
+
+#: esc/naranjos-captura:23
+msgid "Abrir"
+msgstr "打开"
+
+#: esc/naranjos-captura:23
+msgid "Editar"
+msgstr "编辑"
+
+#: esc/naranjos-captura:23
+msgid "Captura guardada"
+msgstr "屏幕截图已保存"
+
+#: esc/naranjos-captura:24
+msgid "también está en el portapapeles"
+msgstr "也已复制到剪贴板"
+
+#: esc/naranjos-captura:33
+msgid "Grabación guardada"
+msgstr "录像已保存"
+
+#: esc/naranjos-captura:36
+msgid "Falta wf-recorder"
+msgstr "缺少 wf-recorder"
+
+#: esc/naranjos-captura:37 esc/naranjos-carpetas:12
+msgid "Vídeos"
+msgstr "视频"
+
+#: esc/naranjos-captura:38
+msgid "Grabaciones"
+msgstr "录像"
+
+#: esc/naranjos-captura:39
+msgid "grabacion"
+msgstr "grabacion"
+
+#: esc/naranjos-captura:44
+msgid "Grabando la pantalla"
+msgstr "屏幕录制"
+
+#: esc/naranjos-captura:44
+msgid "Para parar: la misma tecla otra vez (o el punto rojo de la barra)"
+msgstr "停止:再按一次同一个键(或点击状态栏的红点)"
+
+#: esc/naranjos-captura:51
+msgid "Falta tesseract"
+msgstr "缺少 tesseract"
+
+#: esc/naranjos-captura:58
+msgid "Texto copiado"
+msgstr "文字已复制"
+
+#: esc/naranjos-captura:60
+msgid "No he encontrado texto en esa zona"
+msgstr "该区域未找到文字"
+
+#: esc/naranjos-captura:66
+msgid "Grabando la pantalla: clic para parar"
+msgstr "屏幕录制:点击停止"
+
+#: esc/naranjos-captura:75 esc/naranjos-disposicion:19 esc/naranjos-noche:111
+#: esc/naranjos-pantalla:76 esc/naranjos-portapapeles:54
+#: esc/naranjos-recuerda:87 esc/naranjos-tui:12 esc/naranjos-utiles:18
+#: esc/naranjos-utiles:25 esc/naranjos-utiles:30 esc/naranjos-utiles:34
+#: esc/naranjos-utiles:50 esc/naranjos-utiles:55 esc/naranjos-webapp:22
+#: idiomas/naranjos-idioma:100 peel/naranjos-peel:185 peel/naranjos-peel:194
+#: peel/naranjos-peel:234 peel/naranjos-peel:276 peel/naranjos-peel:325
+#: peel/naranjos-peel:499 peel/naranjos-peel:519 peel/naranjos-peel:544
+#: peel/naranjos-peel:676 peel/naranjos-peel:692 peel/naranjos-peel:728
+#: peel/naranjos-peel:869 peel/naranjos-peel:912 peel/naranjos-peel:933
+#: peel/naranjos-peel:962 peel/naranjos-peel:1016 peel/naranjos-peel:1042
+#: peel/naranjos-peel:1082 red/naranjos-red:77 temas/naranjos-tema:214 zumo:24
+msgid "Uso:"
+msgstr "用法:"
+
+#: esc/naranjos-carpetas:11
+msgid "Descargas"
+msgstr "下载"
+
+#: esc/naranjos-carpetas:11
+msgid "Documentos"
+msgstr "文档"
+
+#: esc/naranjos-carpetas:12
+msgid "Música"
+msgstr "音乐"
+
+#: esc/naranjos-complementos:30
+msgid "complementos"
+msgstr "插件"
+
+#: esc/naranjos-complementos:35
+msgid "Ninguno. Añade uno con: naranjos-complementos instala <url-git>"
+msgstr "没有。用以下命令添加:naranjos-complementos instala <git 地址>"
+
+#: esc/naranjos-complementos:40
+msgid "Dime la dirección git del complemento"
+msgstr "请输入插件的 git 地址"
+
+#: esc/naranjos-complementos:42
+msgid "Ya tienes «%s»"
+msgstr "您已经有“%s”"
+
+#: esc/naranjos-complementos:43
+msgid "No pude bajarlo"
+msgstr "无法下载"
+
+#: esc/naranjos-complementos:44
+msgid "Esto es lo que trae (revísalo: se ejecutará con tu usuario):"
+msgstr "其内容如下(请检查:它将以您的用户身份运行):"
+
+#: esc/naranjos-complementos:46
+msgid "Escribe SI para activarlo:"
+msgstr "输入 SI 以启用它:"
+
+#: esc/naranjos-complementos:49
+msgid "Complemento activo:"
+msgstr "插件已启用:"
+
+#: esc/naranjos-complementos:53
+msgid "No tienes ese complemento"
+msgstr "您没有该插件"
+
+#: esc/naranjos-complementos:55
+msgid "Complemento quitado:"
+msgstr "插件已移除:"
+
+#: esc/naranjos-contrasenas:7
+msgid "Instalando KeePassXC (Flathub)…"
+msgstr "正在安装 KeePassXC(Flathub)…"
+
+#: esc/naranjos-contrasenas:10
+msgid "No pude instalarlo: mira naranjos-apps"
+msgstr "无法安装:请查看 naranjos-apps"
+
+#: esc/naranjos-cuelgues:21
+msgid "Ver por qué"
+msgstr "查看原因"
+
+#: esc/naranjos-cuelgues:21
+msgid "No avisar más de este"
+msgstr "不再针对此项提醒"
+
+#: esc/naranjos-cuelgues:22
+msgid "Se ha cerrado de golpe"
+msgstr "意外关闭"
+
+#: esc/naranjos-cuelgues:22
+msgid "El programa ha fallado. NaranjOS ha guardado el informe."
+msgstr "程序崩溃了。NaranjOS 已保存报告。"
+
+#: esc/naranjos-despierto:11
+msgid "Despierto: no se bloquea ni se apaga la pantalla (clic para volver a lo normal)"
+msgstr "保持唤醒:屏幕不会锁定或关闭(点击恢复正常)"
+
+#: esc/naranjos-despierto:15
+msgid "Inactividad normal"
+msgstr "正常空闲"
+
+#: esc/naranjos-despierto:15
+msgid "Se vuelve a bloquear y apagar la pantalla cuando no lo uses"
+msgstr "不使用时,屏幕会再次锁定并关闭"
+
+#: esc/naranjos-despierto:17
+msgid "Mantener despierto"
+msgstr "保持唤醒"
+
+#: esc/naranjos-despierto:17
+msgid "Ni bloqueo ni pantalla apagada hasta que lo vuelvas a pulsar"
+msgstr "在您再次按下之前,不锁定也不关闭屏幕"
+
+#: esc/naranjos-dictado:14
+msgid "Escuchando: pulsa Super + Ctrl + D para terminar"
+msgstr "正在聆听:按 Super + Ctrl + D 结束"
+
+#: esc/naranjos-dictado:21
+msgid "No se ha grabado nada"
+msgstr "没有录到任何内容"
+
+#: esc/naranjos-dictado:22
+msgid "Pasando la voz a texto…"
+msgstr "正在把语音转换为文字…"
+
+#: esc/naranjos-dictado:26
+msgid "No he entendido nada"
+msgstr "我没听懂"
+
+#: esc/naranjos-dictado:32
+msgid "Falta el dictado (whisper.cpp)"
+msgstr "缺少语音输入(whisper.cpp)"
+
+#: esc/naranjos-dictado:37
+msgid "Te escucho…"
+msgstr "我在听…"
+
+#: esc/naranjos-dictado:37
+msgid "Habla y pulsa Super + Ctrl + D otra vez para terminar"
+msgstr "请说话,然后再按一次 Super + Ctrl + D 结束"
+
+#: esc/naranjos-disposicion:9
+msgid "Mosaico"
+msgstr "平铺"
+
+#: esc/naranjos-disposicion:9
+msgid "Desplazable"
+msgstr "滚动"
+
+#: esc/naranjos-disposicion:9
+msgid "Flotante"
+msgstr "浮动"
+
+#: esc/naranjos-disposicion:11
+msgid "Disposición"
+msgstr "布局"
+
+#: esc/naranjos-disposicion:16 esc/naranjos-disposicion:18
+msgid "Modo escritorio"
+msgstr "桌面模式"
+
+#: esc/naranjos-disposicion:16
+msgid "Ventanas flotantes y dock. Para volver: naranjos disposicion escritorio apaga"
+msgstr "浮动窗口和程序坞。要恢复:naranjos disposicion escritorio apaga"
+
+#: esc/naranjos-disposicion:18
+msgid "Desactivado: vuelve el mosaico"
+msgstr "已停用:恢复平铺"
+
+#: esc/naranjos-dock:32
+msgid "Menú de NaranjOS"
+msgstr "NaranjOS 菜单"
+
+#: esc/naranjos-dock:32
+msgid "Clic: abrir · clic derecho: quitar del dock"
+msgstr "点击:打开 · 右键:从程序坞移除"
+
+#: esc/naranjos-dock:121
+msgid "Dock"
+msgstr "程序坞"
+
+#: esc/naranjos-dock:121
+msgid "No encuentro la app"
+msgstr "未找到应用"
+
+#: esc/naranjos-dock:151
+msgid "Fijar en el dock"
+msgstr "固定到程序坞"
+
+#: esc/naranjos-dock:161
+msgid "Quitar del dock"
+msgstr "从程序坞移除"
+
+#: esc/naranjos-dock:175 esc/naranjos-dock:176
+msgid "Minimizadas"
+msgstr "已最小化"
+
+#: esc/naranjos-dock:176
+msgid "No hay ventanas minimizadas"
+msgstr "没有已最小化的窗口"
+
+#: esc/naranjos-emoji:8
+msgid "Faltan los datos de emojis"
+msgstr "缺少表情符号数据"
+
+#: esc/naranjos-emoji:15
+msgid "Emoji"
+msgstr "表情符号"
+
+#: esc/naranjos-escritorio.install:4
+msgid "NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión"
+msgstr "NaranjOS:桌面已安装。每位用户在登录时获得自己的配置"
+
+#: esc/naranjos-escritorio.install:5
+msgid "(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda"
+msgstr "(或立即执行:naranjos-config-usuario)。手册:naranjos-ayuda"
+
+#: esc/naranjos-escritorio.install:19
+msgid "NaranjOS: escritorio de %s recargado"
+msgstr "NaranjOS:已重新加载 %s 的桌面"
+
+#: esc/naranjos-escritorio.install:21
+msgid "NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R"
+msgstr "NaranjOS:无法重新加载 %s 的桌面;请按 Super + Shift + R 手动操作"
+
+#: esc/naranjos-ia:18
+msgid "Ya está instalado"
+msgstr "已安装"
+
+#: esc/naranjos-ia:19
+msgid "Se descargará Ollama (unos 1-2 GB, con soporte para tu gráfica NVIDIA) en:"
+msgstr "将下载 Ollama(约 1–2 GB,支持您的 NVIDIA 显卡)到:"
+
+#: esc/naranjos-ia:20 esc/naranjos-ia:47
+msgid "Escribe SI para seguir:"
+msgstr "输入 SI 继续:"
+
+#: esc/naranjos-ia:24 esc/naranjos-ia:51
+msgid "La descarga no coincide con su suma: no se instala"
+msgstr "下载内容与其校验和不符:未安装"
+
+#: esc/naranjos-ia:29 esc/naranjos-ia:49 esc/naranjos-ia:53
+msgid "No pude descargarlo"
+msgstr "无法下载"
+
+#: esc/naranjos-ia:33
+msgid "Instalado. Ahora baja un modelo:"
+msgstr "已安装。现在请下载一个模型:"
+
+#: esc/naranjos-ia:36 esc/naranjos-ia:81
+msgid "Primero: naranjos-ia instala"
+msgstr "请先:naranjos-ia instala"
+
+#: esc/naranjos-ia:38
+msgid "equilibrado (8 GB de gráfica)"
+msgstr "均衡(8 GB 显存)"
+
+#: esc/naranjos-ia:38
+msgid "rápido y ligero"
+msgstr "快速轻量"
+
+#: esc/naranjos-ia:38
+msgid "bueno con imágenes"
+msgstr "擅长处理图像"
+
+#: esc/naranjos-ia:38
+msgid "programar"
+msgstr "编程"
+
+#: esc/naranjos-ia:38
+msgid "Modelo"
+msgstr "模型"
+
+#: esc/naranjos-ia:44
+msgid "Primero: naranjos-ia instala (y un modelo: naranjos-ia modelo qwen2.5-coder:7b)"
+msgstr "请先:naranjos-ia instala(再选模型:naranjos-ia modelo qwen2.5-coder:7b)"
+
+#: esc/naranjos-ia:46
+msgid "Se descargará opencode"
+msgstr "将下载 opencode"
+
+#: esc/naranjos-ia:46
+msgid "en:"
+msgstr "到:"
+
+#: esc/naranjos-ia:70
+msgid "Listo. En la carpeta de tu proyecto:"
+msgstr "完成。在您的项目文件夹中:"
+
+#: esc/naranjos-ia:71
+msgid "opencode quitado (tu configuración sigue en ~/.config/opencode)"
+msgstr "已移除 opencode(您的配置仍保留在 ~/.config/opencode)"
+
+#: esc/naranjos-ia:72
+msgid "Primero: naranjos-ia agente instala"
+msgstr "请先:naranjos-ia agente instala"
+
+#: esc/naranjos-ia:82
+msgid "Baja antes un modelo: naranjos-ia modelo"
+msgstr "请先下载模型:naranjos-ia modelo"
+
+#: esc/naranjos-ia:85
+msgid "IA local instalada"
+msgstr "已安装本地 AI"
+
+#: esc/naranjos-ia:86
+msgid "No está instalada (es opcional): naranjos-ia instala"
+msgstr "未安装(可选):naranjos-ia instala"
+
+#: esc/naranjos-ia:88
+msgid "Se borrarán Ollama y tus modelos. Escribe SI:"
+msgstr "将删除 Ollama 和您的模型。请输入 SI:"
+
+#: esc/naranjos-ia:90
+msgid "IA local quitada"
+msgstr "已移除本地 AI"
+
+#: esc/naranjos-inicio:24
+msgid "Dime el usuario:"
+msgstr "请指定用户:"
+
+#: esc/naranjos-inicio:25
+msgid "No encuentro"
+msgstr "未找到"
+
+#: esc/naranjos-inicio:28 esc/naranjos-inicio:33
+msgid "Inicio bonito para"
+msgstr "图形登录,适用于"
+
+#: esc/naranjos-inicio:31 esc/naranjos-inicio:34
+msgid "Inicio clásico (elegir usuario en texto)"
+msgstr "传统登录(以文本选择用户)"
+
+#: esc/naranjos-llave:15
+msgid "Hazlo con tu usuario, sin sudo"
+msgstr "请以您自己的用户身份执行,不要用 sudo"
+
+#: esc/naranjos-llave:16
+msgid "Falta pam-u2f"
+msgstr "缺少 pam-u2f"
+
+#: esc/naranjos-llave:19
+msgid "Toca la llave cuando parpadee…"
+msgstr "密钥闪烁时请触摸它…"
+
+#: esc/naranjos-llave:20 esc/naranjos-llave:21
+msgid "No pude leer la llave"
+msgstr "无法读取密钥"
+
+#: esc/naranjos-llave:22
+msgid "Llave registrada. Para usarla: sudo naranjos-llave activa"
+msgstr "密钥已登记。要使用它:sudo naranjos-llave activa"
+
+#: esc/naranjos-llave:33
+msgid "La llave ya sirve para sudo y para desbloquear la pantalla"
+msgstr "现在该密钥可用于 sudo 和解锁屏幕"
+
+#: esc/naranjos-llave:38
+msgid "Vuelve a pedirse solo la contraseña"
+msgstr "又只需要密码了"
+
+#: esc/naranjos-llave:41
+msgid "llave de seguridad"
+msgstr "安全密钥"
+
+#: esc/naranjos-llave:44
+msgid "llave registrada"
+msgstr "已登记密钥"
+
+#: esc/naranjos-llave:44
+msgid "sin llave (naranjos-llave registra)"
+msgstr "无密钥(naranjos-llave registra)"
+
+#: esc/naranjos-llave:45
+msgid "activa en sudo y bloqueo"
+msgstr "对 sudo 和锁屏有效"
+
+#: esc/naranjos-llave:45
+msgid "sin activar"
+msgstr "未启用"
+
+#: esc/naranjos-menu:50
+msgid "Siguiente fondo"
+msgstr "下一张壁纸"
+
+#: esc/naranjos-menu:52
+msgid "Apariencia (todo)"
+msgstr "外观(全部)"
+
+#: esc/naranjos-menu:59
+msgid "Escritura: chino, japonés, coreano"
+msgstr "输入:中文、日语、韩语"
+
+#: esc/naranjos-menu:60
+msgid "Contraseñas (KeePassXC)"
+msgstr "密码(KeePassXC)"
+
+#: esc/naranjos-menu:61
+msgid "Sincronizar carpetas (Syncthing)"
+msgstr "同步文件夹(Syncthing)"
+
+#: esc/naranjos-menu:64 esc/naranjos-noche:82 esc/naranjos-noche:88
+msgid "Luz nocturna"
+msgstr "夜间灯光"
+
+#: esc/naranjos-menu:65
+msgid "Mostrar / ocultar la barra"
+msgstr "显示 / 隐藏状态栏"
+
+#: esc/naranjos-menu:66
+msgid "Pantalla, texto y barra"
+msgstr "屏幕、文字和状态栏"
+
+#: esc/naranjos-menu:67
+msgid "Temas en VS Code"
+msgstr "VS Code 中的主题"
+
+#: esc/naranjos-menu:68
+msgid "Restablecer una configuración"
+msgstr "重置配置"
+
+#: esc/naranjos-menu:73 esc/naranjos-tui:7
+msgid "Sonido"
+msgstr "声音"
+
+#: esc/naranjos-menu:74
+msgid "Energía (cargador / batería)"
+msgstr "能耗(电源 / 电池)"
+
+#: esc/naranjos-menu:75
+msgid "Avisos: no molestar, historial"
+msgstr "通知:勿扰、历史记录"
+
+#: esc/naranjos-menu:76 esc/naranjos-reloj:19
+msgid "Reloj mundial"
+msgstr "世界时钟"
+
+#: esc/naranjos-menu:77
+msgid "Huella dactilar"
+msgstr "指纹"
+
+#: esc/naranjos-menu:77
+msgid "Huella"
+msgstr "指纹"
+
+#: esc/naranjos-menu:78 esc/naranjos-tui:11 idiomas/naranjos-idioma:117
+#: idiomas/naranjos-idioma:124
+msgid "Idioma"
+msgstr "语言"
+
+#: esc/naranjos-menu:79
+msgid "El tiempo: elegir ciudad"
+msgstr "天气:选择城市"
+
+#: esc/naranjos-menu:80
+msgid "Llave de seguridad (FIDO2)"
+msgstr "安全密钥(FIDO2)"
+
+#: esc/naranjos-menu:80
+msgid "Llave"
+msgstr "密钥"
+
+#: esc/naranjos-menu:81
+msgid "Mi configuración de Hyprland (avanzado)"
+msgstr "我的 Hyprland 配置(高级)"
+
+#: esc/naranjos-menu:84
+msgid "Estado de la seguridad"
+msgstr "安全状态"
+
+#: esc/naranjos-menu:85
+msgid "VPN: conectar / desconectar"
+msgstr "VPN:连接 / 断开"
+
+#: esc/naranjos-menu:86
+msgid "Permitir un USB bloqueado"
+msgstr "允许被阻止的 USB 闪存盘"
+
+#: esc/naranjos-menu:87
+msgid "Vaciar la cuarentena del antivirus"
+msgstr "清空杀毒软件的隔离区"
+
+#: esc/naranjos-menu:87
+msgid "Cuarentena"
+msgstr "隔离区"
+
+#: esc/naranjos-menu:90
+msgid "Tailscale (red entre tus equipos)"
+msgstr "Tailscale(设备之间的网络)"
+
+#: esc/naranjos-menu:91
+msgid "Inicio: bonito (bloqueado) / clásico"
+msgstr "登录:图形(已锁定)/ 传统"
+
+#: esc/naranjos-menu:91
+msgid "Inicio"
+msgstr "登录"
+
+#: esc/naranjos-menu:92
+msgid "Actualizar NaranjOS"
+msgstr "更新 NaranjOS"
+
+#: esc/naranjos-menu:92 esc/naranjos-menu:96
+msgid "Actualizar"
+msgstr "更新"
+
+#: esc/naranjos-menu:93
+msgid "Fotos del sistema"
+msgstr "系统快照"
+
+#: esc/naranjos-menu:93 esc/naranjos-menu:94
+msgid "Fotos"
+msgstr "快照"
+
+#: esc/naranjos-menu:94
+msgid "Hacer una foto del sistema ahora"
+msgstr "立即创建系统快照"
+
+#: esc/naranjos-menu:94
+msgid "desde el menú"
+msgstr "从菜单"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar paquetes que sobran"
+msgstr "清理不需要的软件包"
+
+#: esc/naranjos-menu:95
+msgid "Limpiar"
+msgstr "清理"
+
+#: esc/naranjos-menu:96
+msgid "Traer lo último de NaranjOS"
+msgstr "获取 NaranjOS 的新内容"
+
+#: esc/naranjos-menu:97
+msgid "Qué ocupa el disco"
+msgstr "磁盘被什么占用"
+
+#: esc/naranjos-menu:97
+msgid "Disco"
+msgstr "磁盘"
+
+#: esc/naranjos-menu:98 gajos/naranjos-velocidad:20
+msgid "Velocidad del disco"
+msgstr "磁盘速度"
+
+#: esc/naranjos-menu:98 esc/naranjos-menu:99 esc/naranjos-red-panel:102
+msgid "Velocidad"
+msgstr "速度"
+
+#: esc/naranjos-menu:99 gajos/naranjos-velocidad:11
+msgid "Velocidad de la red"
+msgstr "网络速度"
+
+#: esc/naranjos-menu:100
+msgid "Servidor SSH (solo con clave)"
+msgstr "SSH 服务器(仅限密钥)"
+
+#: esc/naranjos-menu:101
+msgid "Agente de claves SSH"
+msgstr "SSH 密钥代理"
+
+#: esc/naranjos-menu:102
+msgid "Programas de otro equipo (SSH)"
+msgstr "另一台计算机上的程序(SSH)"
+
+#: esc/naranjos-menu:103
+msgid "Kernel por defecto"
+msgstr "默认内核"
+
+#: esc/naranjos-menu:104
+msgid "IA local (opcional, sin cuentas)"
+msgstr "本地 AI(可选,无需账号)"
+
+#: esc/naranjos-menu:104
+msgid "IA local"
+msgstr "本地 AI"
+
+#: esc/naranjos-menu:105
+msgid "Agente de IA para programar (opencode, local)"
+msgstr "编程用 AI 代理(opencode,本地)"
+
+#: esc/naranjos-menu:108 esc/naranjos-portapapeles:43
+#: esc/naranjos-portapapeles:44
+msgid "Portapapeles"
+msgstr "剪贴板"
+
+#: esc/naranjos-menu:109
+msgid "Emojis"
+msgstr "表情符号"
+
+#: esc/naranjos-menu:110
+msgid "Dictar (voz a texto)"
+msgstr "语音输入(语音转文字)"
+
+#: esc/naranjos-menu:111
+msgid "Nuevo recordatorio"
+msgstr "新建提醒"
+
+#: esc/naranjos-menu:112
+msgid "Mis recordatorios"
+msgstr "我的提醒"
+
+#: esc/naranjos-menu:112
+msgid "Recordatorios"
+msgstr "提醒"
+
+#: esc/naranjos-menu:113
+msgid "Nueva web app"
+msgstr "新建网页应用"
+
+#: esc/naranjos-menu:114
+msgid "Complementos"
+msgstr "插件"
+
+#: esc/naranjos-menu:116
+msgid "Juegos: Steam, RetroArch, Lutris, Heroic"
+msgstr "游戏:Steam、RetroArch、Lutris、Heroic"
+
+#: esc/naranjos-menu:116
+msgid "Juegos"
+msgstr "游戏"
+
+#: esc/naranjos-menu:117
+msgid "Webs de servicios (Microsoft 365, Slack…)"
+msgstr "服务网站(Microsoft 365、Slack…)"
+
+#: esc/naranjos-menu:118
+msgid "Presentación desde un Markdown"
+msgstr "用 Markdown 制作演示文稿"
+
+#: esc/naranjos-menu:118
+msgid "Presentación"
+msgstr "演示文稿"
+
+#: esc/naranjos-menu:118
+msgid "Fichero .md:"
+msgstr ".md 文件:"
+
+#: esc/naranjos-menu:119
+msgid "Recortar un vídeo"
+msgstr "剪辑视频"
+
+#: esc/naranjos-menu:121
+msgid "Mantener despierto (sí / no)"
+msgstr "保持唤醒(开 / 关)"
+
+#: esc/naranjos-menu:122
+msgid "Salvapantallas"
+msgstr "屏幕保护程序"
+
+#: esc/naranjos-menu:123
+msgid "Contenedores (lazydocker)"
+msgstr "容器(lazydocker)"
+
+#: esc/naranjos-menu:124
+msgid "Git (lazygit)"
+msgstr "Git(lazygit)"
+
+#: esc/naranjos-menu:127
+msgid "Captura de una zona"
+msgstr "区域截图"
+
+#: esc/naranjos-menu:128
+msgid "Captura de la pantalla"
+msgstr "整屏截图"
+
+#: esc/naranjos-menu:129
+msgid "Grabar una zona (otra vez: parar)"
+msgstr "录制区域(再按一次:停止)"
+
+#: esc/naranjos-menu:130
+msgid "Grabar la pantalla (otra vez: parar)"
+msgstr "录制屏幕(再按一次:停止)"
+
+#: esc/naranjos-menu:131
+msgid "Copiar el texto de una zona"
+msgstr "复制区域中的文字"
+
+#: esc/naranjos-menu:132
+msgid "Leer un QR de la pantalla"
+msgstr "读取屏幕上的二维码"
+
+#: esc/naranjos-menu:133
+msgid "Grabar la cámara (otra vez: parar)"
+msgstr "录制摄像头(再按一次:停止)"
+
+#: esc/naranjos-menu:134
+msgid "La cámara encima de todo"
+msgstr "摄像头置顶"
+
+#: esc/naranjos-menu:137
+msgid "Atajos de teclado"
+msgstr "键盘快捷键"
+
+#: esc/naranjos-menu:141 esc/naranjos-sistema:5
+msgid "Bloquear"
+msgstr "锁定"
+
+#: esc/naranjos-menu:142 esc/naranjos-sistema:5
+msgid "Cerrar sesión"
+msgstr "注销"
+
+#: esc/naranjos-menu:143 esc/naranjos-sistema:5
+msgid "Suspender"
+msgstr "挂起"
+
+#: esc/naranjos-menu:151
+msgid "Aplicaciones"
+msgstr "应用"
+
+#: esc/naranjos-menu:151
+msgid "Utilidades"
+msgstr "实用工具"
+
+#: esc/naranjos-menu:151
+msgid "Aspecto"
+msgstr "外观"
+
+#: esc/naranjos-menu:152
+msgid "Ajustes"
+msgstr "设置"
+
+#: esc/naranjos-menu:152 esc/naranjos-tui:8
+msgid "Seguridad"
+msgstr "安全"
+
+#: esc/naranjos-menu:153
+msgid "Sistema"
+msgstr "系统"
+
+#: esc/naranjos-menu:154
+msgid "Ayuda"
+msgstr "帮助"
+
+#: esc/naranjos-menu:154 gajos/naranjos-energia:42 gajos/naranjos-energia:44
+#: gajos/naranjos-energia:45
+msgid "Energía"
+msgstr "能耗"
+
+#: esc/naranjos-menu:160
+msgid "Nombre del tema"
+msgstr "主题名称"
+
+#: esc/naranjos-menu:161
+msgid "naranja"
+msgstr "橙色"
+
+#: esc/naranjos-menu:161
+msgid "violeta"
+msgstr "紫色"
+
+#: esc/naranjos-menu:161
+msgid "turquesa"
+msgstr "青绿色"
+
+#: esc/naranjos-menu:161
+msgid "frambuesa"
+msgstr "覆盆子红"
+
+#: esc/naranjos-menu:161
+msgid "pizarra"
+msgstr "石板灰"
+
+#: esc/naranjos-menu:162
+msgid "Color (o escribe uno, p. ej. 3d9bff)"
+msgstr "颜色(或输入一个,例如 3d9bff)"
+
+#: esc/naranjos-menu:163 temas/naranjos-tema:218
+msgid "No pude crear el tema"
+msgstr "无法创建主题"
+
+#: esc/naranjos-menu:178
+msgid "Volver"
+msgstr "返回"
+
+#: esc/naranjos-navegador:7
+msgid "Firefox no está instalado"
+msgstr "未安装 Firefox"
+
+#: esc/naranjos-navegador:7
+msgid "En una terminal:"
+msgstr "在终端中:"
+
+#: esc/naranjos-noche:65
+msgid "automática"
+msgstr "自动"
+
+#: esc/naranjos-noche:66
+msgid "encendida"
+msgstr "开"
+
+#: esc/naranjos-noche:67 peel/naranjos-peel:584
+msgid "apagada"
+msgstr "关"
+
+#: esc/naranjos-noche:72
+msgid "luz nocturna"
+msgstr "夜间灯光"
+
+#: esc/naranjos-noche:73
+msgid "Modo:"
+msgstr "模式:"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz cálida"
+msgstr "当前:暖光"
+
+#: esc/naranjos-noche:74
+msgid "Ahora: luz normal"
+msgstr "当前:正常光"
+
+#: esc/naranjos-noche:86 esc/naranjos-red-panel:66
+msgid "Automática"
+msgstr "自动"
+
+#: esc/naranjos-noche:86
+msgid "Encender ahora"
+msgstr "立即开启"
+
+#: esc/naranjos-noche:87
+msgid "Más cálida"
+msgstr "更暖"
+
+#: esc/naranjos-noche:87
+msgid "Menos cálida"
+msgstr "不那么暖"
+
+#: esc/naranjos-noche:95 esc/naranjos-noche:101 esc/naranjos-noche:112
+msgid "Luz nocturna:"
+msgstr "夜间灯光:"
+
+#: esc/naranjos-noche:98
+msgid "Dime la temperatura en K, p. ej.:"
+msgstr "请以 K 为单位输入色温,例如:"
+
+#: esc/naranjos-noche:120
+msgid "Orden desconocida. Mira:"
+msgstr "未知命令。请查看:"
+
+#: esc/naranjos-notificaciones:15
+msgid "Acción"
+msgstr "操作"
+
+#: esc/naranjos-notificaciones:15
+msgid "Avisos"
+msgstr "通知"
+
+#: esc/naranjos-notificaciones:15
+msgid "Ningún aviso tiene acciones ahora"
+msgstr "目前没有带操作的通知"
+
+#: esc/naranjos-notificaciones:19
+msgid "No molestar"
+msgstr "勿扰"
+
+#: esc/naranjos-notificaciones:19
+msgid "Avisos activados"
+msgstr "已启用通知"
+
+#: esc/naranjos-notificaciones:23
+msgid "No molestar (clic para quitarlo)"
+msgstr "勿扰(点击关闭)"
+
+#: esc/naranjos-notificaciones:24
+msgid "Avisos (clic: no molestar · clic derecho: historial)"
+msgstr "通知(点击:勿扰 · 右键:历史记录)"
+
+#: esc/naranjos-notificaciones:29
+msgid "Ver atajos"
+msgstr "查看快捷键"
+
+#: esc/naranjos-notificaciones:29
+msgid "Novedades: dock, modo escritorio, paneles rápidos y la orden «naranjos». Pulsa para ver los atajos (Super + K)."
+msgstr "新功能:程序坞、桌面模式、快捷面板以及“naranjos”命令。按下查看快捷键(Super + K)。"
+
+#: esc/naranjos-osd:38
+msgid "Sin salida de sonido"
+msgstr "没有音频输出"
+
+#: esc/naranjos-osd:40
+msgid "Silencio"
+msgstr "静音"
+
+#: esc/naranjos-osd:48
+msgid "Micrófono silenciado"
+msgstr "麦克风已关闭"
+
+#: esc/naranjos-osd:49
+msgid "Micrófono activo"
+msgstr "麦克风已开启"
+
+#: esc/naranjos-pantalla:39
+msgid "Dime un número, p. ej.:"
+msgstr "请输入一个数字,例如:"
+
+#: esc/naranjos-pantalla:41
+msgid "Entre 0.8 y 2"
+msgstr "介于 0.8 和 2 之间"
+
+#: esc/naranjos-pantalla:42
+msgid "Tamaño del texto:"
+msgstr "文字大小:"
+
+#: esc/naranjos-pantalla:43
+msgid "Las terminales y programas que abras a partir de ahora ya salen así."
+msgstr "从现在起打开的终端和程序将如此显示。"
+
+#: esc/naranjos-pantalla:48
+msgid "Dime la fuente, p. ej.:"
+msgstr "请输入字体,例如:"
+
+#: esc/naranjos-pantalla:48 fotos/fotos:181 temas/naranjos-tema:151
+#: temas/naranjos-tema:153
+msgid "mira:"
+msgstr "查看:"
+
+#: esc/naranjos-pantalla:49
+msgid "No tengo esa fuente instalada:"
+msgstr "未安装该字体:"
+
+#: esc/naranjos-pantalla:52 esc/naranjos-pantalla:83
+msgid "Fuente:"
+msgstr "字体:"
+
+#: esc/naranjos-pantalla:59
+msgid "Dime la escala, p. ej.:"
+msgstr "请输入缩放比例,例如:"
+
+#: esc/naranjos-pantalla:68
+msgid "Escala de"
+msgstr "缩放比例:"
+
+#: esc/naranjos-pantalla:75
+msgid "De 0 (opaca) a 90"
+msgstr "从 0(不透明)到 90"
+
+#: esc/naranjos-pantalla:78
+msgid "Barra cambiada"
+msgstr "状态栏已修改"
+
+#: esc/naranjos-pantalla:82
+msgid "pantalla"
+msgstr "屏幕"
+
+#: esc/naranjos-pantalla:83
+msgid "Texto:"
+msgstr "文字:"
+
+#: esc/naranjos-pantalla:83
+msgid "Barra:"
+msgstr "状态栏:"
+
+#: esc/naranjos-pantalla:83
+msgid "transparencia"
+msgstr "透明度"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto normal"
+msgstr "正常文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto grande"
+msgstr "大号文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto muy grande"
+msgstr "超大号文字"
+
+#: esc/naranjos-pantalla:90
+msgid "Texto pequeño"
+msgstr "小号文字"
+
+#: esc/naranjos-pantalla:91
+msgid "Escala de la pantalla"
+msgstr "屏幕缩放"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra arriba"
+msgstr "状态栏在上方"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra abajo"
+msgstr "状态栏在下方"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la izquierda"
+msgstr "状态栏在左侧"
+
+#: esc/naranjos-pantalla:91
+msgid "Barra a la derecha"
+msgstr "状态栏在右侧"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra opaca"
+msgstr "不透明状态栏"
+
+#: esc/naranjos-pantalla:92
+msgid "Barra transparente"
+msgstr "透明状态栏"
+
+#: esc/naranjos-pantalla:92
+msgid "Cambiar la fuente"
+msgstr "更换字体"
+
+#: esc/naranjos-pantalla:92
+msgid "Pantalla"
+msgstr "屏幕"
+
+#: esc/naranjos-pantalla:95
+msgid "Escala"
+msgstr "缩放"
+
+#: esc/naranjos-pantalla:104
+msgid "Pantallas separadas"
+msgstr "独立屏幕"
+
+#: esc/naranjos-pantalla:110
+msgid "Hace falta la pantalla del portátil y un monitor externo conectado"
+msgstr "需要笔记本屏幕和已连接的外接显示器"
+
+#: esc/naranjos-pantalla:112
+msgid "Duplicando"
+msgstr "复制屏幕"
+
+#: esc/naranjos-portapapeles:38
+msgid "Imagen"
+msgstr "图片"
+
+#: esc/naranjos-portapapeles:43
+msgid "Aún no has copiado nada"
+msgstr "您还没有复制任何内容"
+
+#: esc/naranjos-portapapeles:50
+msgid "Historial del portapapeles vaciado"
+msgstr "剪贴板历史记录已清空"
+
+#: esc/naranjos-qr:14
+msgid "No encuentro ningún QR en esa zona"
+msgstr "该区域未找到二维码"
+
+#: esc/naranjos-qr:16
+msgid "Copiado al portapapeles:"
+msgstr "已复制到剪贴板:"
+
+#: esc/naranjos-qr:18
+msgid "WiFi por QR"
+msgstr "二维码 WiFi"
+
+#: esc/naranjos-qr:19
+msgid "Hace falta NetworkManager (sudo naranjos-red usa networkmanager)"
+msgstr "需要 NetworkManager(sudo naranjos-red usa networkmanager)"
+
+#: esc/naranjos-recorta:13
+msgid "Vídeo"
+msgstr "视频"
+
+#: esc/naranjos-recorta:15
+msgid "No encuentro el vídeo:"
+msgstr "未找到视频:"
+
+#: esc/naranjos-recorta:17
+msgid "Desde (0:00)"
+msgstr "从(0:00)"
+
+#: esc/naranjos-recorta:18
+msgid "Hasta (vacío = el final;"
+msgstr "到(留空 = 到结尾;"
+
+#: esc/naranjos-recorta:19
+msgid "recorte"
+msgstr "剪辑"
+
+#: esc/naranjos-recorta:24
+msgid "Vídeo recortado"
+msgstr "视频已剪辑"
+
+#: esc/naranjos-recorta:26
+msgid "No pude recortar el vídeo"
+msgstr "无法剪辑视频"
+
+#: esc/naranjos-recuerda:11 esc/naranjos-recuerda:37 esc/naranjos-recuerda:47
+msgid "Recordatorio"
+msgstr "提醒"
+
+#: esc/naranjos-recuerda:34
+msgid "No entiendo cuándo. Ejemplos: «en 20m», «a las 18:30», «mañana 9:00»"
+msgstr "我没明白是什么时候。示例:“en 20m”“a las 18:30”“mañana 9:00”"
+
+#: esc/naranjos-recuerda:39
+msgid "No pude crear el recordatorio"
+msgstr "无法创建提醒"
+
+#: esc/naranjos-recuerda:41
+msgid "Recordatorio creado"
+msgstr "提醒已创建"
+
+#: esc/naranjos-recuerda:62
+msgid "No tienes recordatorios pendientes"
+msgstr "您没有待处理的提醒"
+
+#: esc/naranjos-recuerda:67
+msgid "Dime el número (míralo con: naranjos-recuerda lista)"
+msgstr "请输入编号(用以下命令查看:naranjos-recuerda lista)"
+
+#: esc/naranjos-recuerda:69
+msgid "Recordatorio quitado"
+msgstr "提醒已移除"
+
+#: esc/naranjos-recuerda:74
+msgid "Recordarme"
+msgstr "提醒我"
+
+#: esc/naranjos-recuerda:76 esc/naranjos-recuerda:87
+msgid "en"
+msgstr "en"
+
+#: esc/naranjos-recuerda:76
+msgid "a las"
+msgstr "a las"
+
+#: esc/naranjos-recuerda:76
+msgid "mañana"
+msgstr "mañana"
+
+#: esc/naranjos-recuerda:77
+msgid "Cuándo"
+msgstr "何时"
+
+#: esc/naranjos-recuerda:87
+msgid "texto"
+msgstr "文字"
+
+#: esc/naranjos-red-panel:21
+msgid "Portal"
+msgstr "门户"
+
+#: esc/naranjos-red-panel:21
+msgid "Esta red pide iniciar sesión: pulsa para abrir la página"
+msgstr "此网络需要登录:点击打开页面"
+
+#: esc/naranjos-red-panel:35 esc/naranjos-red-panel:43
+#: esc/naranjos-red-panel:45
+msgid "Conectado a"
+msgstr "已连接到"
+
+#: esc/naranjos-red-panel:41
+msgid "Contraseña de"
+msgstr "密码:"
+
+#: esc/naranjos-red-panel:43
+msgid "No pude conectar a"
+msgstr "无法连接到"
+
+#: esc/naranjos-red-panel:51 esc/naranjos-red-panel:73
+#: esc/naranjos-red-panel:98
+msgid "Red"
+msgstr "网络"
+
+#: esc/naranjos-red-panel:51
+msgid "No hay ninguna conexión activa"
+msgstr "没有活动连接"
+
+#: esc/naranjos-red-panel:52
+msgid "Automático (el de la red)"
+msgstr "自动(跟随网络)"
+
+#: esc/naranjos-red-panel:66
+msgid "Banda WiFi"
+msgstr "WiFi 频段"
+
+#: esc/naranjos-red-panel:69
+msgid "Banda"
+msgstr "频段"
+
+#: esc/naranjos-red-panel:78
+msgid "Tráfico de red"
+msgstr "网络流量"
+
+#: esc/naranjos-red-panel:88 esc/naranjos-red-panel:100
+msgid "Redes WiFi cercanas"
+msgstr "附近的 WiFi 网络"
+
+#: esc/naranjos-red-panel:89 esc/naranjos-red-panel:101
+msgid "Estado"
+msgstr "状态"
+
+#: esc/naranjos-red-panel:89
+msgid "sin conexión"
+msgstr "离线"
+
+#: esc/naranjos-red-panel:90 esc/naranjos-red-panel:102
+msgid "Test de velocidad"
+msgstr "速度测试"
+
+#: esc/naranjos-red-panel:91
+msgid "Ping (Cloudflare)"
+msgstr "Ping(Cloudflare)"
+
+#: esc/naranjos-red-panel:92 esc/naranjos-red-panel:104
+msgid "Tráfico en directo"
+msgstr "实时流量"
+
+#: esc/naranjos-red-panel:93
+msgid "Servidor DNS"
+msgstr "DNS 服务器"
+
+#: esc/naranjos-red-panel:94
+msgid "Compartir esta WiFi por QR"
+msgstr "通过二维码分享此 WiFi"
+
+#: esc/naranjos-red-panel:95 esc/naranjos-red-panel:107
+msgid "Banda WiFi (2,4 / 5 GHz)"
+msgstr "WiFi 频段(2.4 / 5 GHz)"
+
+#: esc/naranjos-red-panel:96 esc/naranjos-red-panel:108
+msgid "Abrir el portal de inicio de sesión"
+msgstr "打开登录门户"
+
+#: esc/naranjos-red-panel:97 esc/naranjos-red-panel:109
+msgid "Activar / desactivar la WiFi"
+msgstr "开启 / 关闭 WiFi"
+
+#: esc/naranjos-red-panel:98 esc/naranjos-red-panel:111
+msgid "Olvidar una red"
+msgstr "忘记网络"
+
+#: esc/naranjos-red-panel:112
+msgid "Olvidar"
+msgstr "忘记"
+
+#: esc/naranjos-red-panel:113
+msgid "Olvidada"
+msgstr "已忘记"
+
+#: esc/naranjos-reloj:29
+msgid "Zona"
+msgstr "区域"
+
+#: esc/naranjos-reloj:31
+msgid "No conozco esa zona:"
+msgstr "我不认识该区域:"
+
+#: esc/naranjos-reloj:32
+msgid "Nombre (p. ej. Nueva York)"
+msgstr "名称(例如 New York)"
+
+#: esc/naranjos-reloj:33
+msgid "Contactos allí (opcional)"
+msgstr "那里的联系人(可选)"
+
+#: esc/naranjos-reloj:37
+msgid "Quitar"
+msgstr "移除"
+
+#: esc/naranjos-remoto:13
+msgid "Sesiones remotas abiertas"
+msgstr "已打开的远程会话"
+
+#: esc/naranjos-remoto:20
+msgid "Equipo (usuario@equipo)"
+msgstr "主机(用户@主机)"
+
+#: esc/naranjos-remoto:23
+msgid "Programa"
+msgstr "程序"
+
+#: esc/naranjos-restablece:24
+msgid "No conozco:"
+msgstr "我不认识:"
+
+#: esc/naranjos-restablece:32 esc/naranjos-restablece:49
+msgid "Restablecido:"
+msgstr "已重置:"
+
+#: esc/naranjos-restablece:40
+msgid "restablecer configuración"
+msgstr "重置配置"
+
+#: esc/naranjos-restablece:42
+msgid "todo lo anterior"
+msgstr "以上全部"
+
+#: esc/naranjos-restablece:48
+msgid "Restablecer"
+msgstr "重置"
+
+#: esc/naranjos-restablece:49
+msgid "Tu versión queda como copia .antes-…"
+msgstr "您的版本会保留为 .antes-… 副本"
+
+#: esc/naranjos-tailscale:14
+msgid "Tailscale encendido"
+msgstr "Tailscale 已开启"
+
+#: esc/naranjos-tailscale:16
+msgid "Tailscale apagado"
+msgstr "Tailscale 已关闭"
+
+#: esc/naranjos-tailscale:25
+msgid "Tailscale está apagado. Para encenderlo: naranjos-tailscale activa"
+msgstr "Tailscale 已关闭。要开启:naranjos-tailscale activa"
+
+#: esc/naranjos-tiempo:20
+msgid "Dime la ciudad, p. ej.:"
+msgstr "请输入城市,例如:"
+
+#: esc/naranjos-tiempo:22 esc/naranjos-tiempo:87
+msgid "Sin conexión con Open-Meteo"
+msgstr "无法连接 Open-Meteo"
+
+#: esc/naranjos-tiempo:23 esc/naranjos-tiempo:85
+msgid "No encuentro esa ciudad"
+msgstr "未找到城市"
+
+#: esc/naranjos-tiempo:47
+msgid "Despejado"
+msgstr "晴"
+
+#: esc/naranjos-tiempo:47
+msgid "Algunas nubes"
+msgstr "少云"
+
+#: esc/naranjos-tiempo:47
+msgid "Nublado"
+msgstr "多云"
+
+#: esc/naranjos-tiempo:47
+msgid "Niebla"
+msgstr "雾"
+
+#: esc/naranjos-tiempo:47
+msgid "Llovizna"
+msgstr "毛毛雨"
+
+#: esc/naranjos-tiempo:47
+msgid "Lluvia"
+msgstr "雨"
+
+#: esc/naranjos-tiempo:48
+msgid "Nieve"
+msgstr "雪"
+
+#: esc/naranjos-tiempo:48
+msgid "Chubascos"
+msgstr "阵雨"
+
+#: esc/naranjos-tiempo:48
+msgid "Tormenta"
+msgstr "雷暴"
+
+#: esc/naranjos-tiempo:48
+msgid "Sensación"
+msgstr "体感"
+
+#: esc/naranjos-tiempo:48
+msgid "Viento"
+msgstr "风"
+
+#: esc/naranjos-tiempo:48
+msgid "Humedad"
+msgstr "湿度"
+
+#: esc/naranjos-tiempo:48
+msgid "lluvia"
+msgstr "雨"
+
+#: esc/naranjos-tiempo:80 esc/naranjos-tiempo:85
+msgid "Ciudad del tiempo:"
+msgstr "天气所用城市:"
+
+#: esc/naranjos-tiempo:81
+msgid "El tiempo ya no sale en la barra"
+msgstr "天气不再显示在状态栏中"
+
+#: esc/naranjos-tiempo:84
+msgid "Ciudad del tiempo"
+msgstr "天气所用城市"
+
+#: esc/naranjos-tiempo:86
+msgid "Primero elige ciudad:"
+msgstr "请先选择一个城市:"
+
+#: esc/naranjos-utiles:42
+msgid "No existe el disco"
+msgstr "该磁盘不存在"
+
+#: esc/naranjos-utiles:42
+msgid "míralo con: naranjos-utiles discos"
+msgstr "用以下命令查看:naranjos-utiles discos"
+
+#: esc/naranjos-utiles:43
+msgid "no es un USB: por seguridad, solo se borran USB"
+msgstr "这不是 USB 闪存盘:出于安全考虑,只会擦除 USB 闪存盘"
+
+#: esc/naranjos-utiles:44
+msgid "Se BORRARÁ todo lo que hay en:"
+msgstr "其中的所有内容都将被擦除:"
+
+#: esc/naranjos-utiles:52
+msgid "USB listo para arrancar"
+msgstr "可启动 USB 闪存盘已就绪"
+
+#: esc/naranjos-utiles:57
+msgid "Falta mkfs.exfat (exfatprogs)"
+msgstr "缺少 mkfs.exfat(exfatprogs)"
+
+#: esc/naranjos-utiles:59
+msgid "USB vacío y listo:"
+msgstr "空白 USB 闪存盘已就绪:"
+
+#: esc/naranjos-webapp:11 esc/naranjos-webapp:56
+msgid "Web apps"
+msgstr "网页应用"
+
+#: esc/naranjos-webapp:16
+msgid "Las web apps usan Chromium (Flatpak). Se instala ahora (unos 300 MB)."
+msgstr "网页应用使用 Chromium(Flatpak)。现在开始安装(约 300 MB)。"
+
+#: esc/naranjos-webapp:17
+msgid "No pude instalar Chromium"
+msgstr "无法安装 Chromium"
+
+#: esc/naranjos-webapp:22
+msgid "Nombre"
+msgstr "名称"
+
+#: esc/naranjos-webapp:31
+msgid "Web app de NaranjOS"
+msgstr "NaranjOS 网页应用"
+
+#: esc/naranjos-webapp:39
+msgid "Web app creada:"
+msgstr "网页应用已创建:"
+
+#: esc/naranjos-webapp:43
+msgid "web apps"
+msgstr "网页应用"
+
+#: esc/naranjos-webapp:48
+msgid "No existe esa web app"
+msgstr "该网页应用不存在"
+
+#: esc/naranjos-webapp:49
+msgid "Web app quitada"
+msgstr "网页应用已移除"
+
+#: esc/naranjos-webapp:53
+msgid "Nombre de la web app"
+msgstr "网页应用的名称"
+
+#: esc/naranjos-webapp:54
+msgid "Dirección (https://…)"
+msgstr "地址(https://…)"
+
+#: esc/naranjos-webapp:63
+msgid "Servicio"
+msgstr "服务"
+
+#: fotos/fotos:47
+msgid "NaranjOS no está en Btrfs: las fotos se activan tras la migración (fase 6h2)"
+msgstr "NaranjOS 不在 Btrfs 上:快照将在迁移后启用(阶段 6h2)"
+
+#: fotos/fotos:62
+msgid "No pude montar la raíz del Btrfs"
+msgstr "无法挂载 Btrfs 根"
+
+#: fotos/fotos:64
+msgid "No encuentro el subvolumen"
+msgstr "未找到子卷"
+
+#: fotos/fotos:83 fotos/fotos:203
+msgid "No pude rehacer el menú de arranque"
+msgstr "无法重建启动菜单"
+
+#: fotos/fotos:88
+msgid "No pude borrar la foto"
+msgstr "无法删除快照"
+
+#: fotos/fotos:99
+msgid "foto manual"
+msgstr "手动快照"
+
+#: fotos/fotos:102
+msgid "Estás arrancado en una foto: lo que cambies se pierde al apagar. Primero: sudo fotos vuelve"
+msgstr "您正从快照启动:所做的更改会在关机时丢失。请先:sudo fotos vuelve"
+
+#: fotos/fotos:103
+msgid "Has vuelto a una foto: reinicia antes de seguir (lo que cambies ahora se perdería)"
+msgstr "您已回到快照:继续之前请重启(现在所做的更改会丢失)"
+
+#: fotos/fotos:106 fotos/fotos:165 fotos/fotos:191
+msgid "Hay otra operación de fotos en marcha"
+msgstr "另一个快照操作正在进行"
+
+#: fotos/fotos:110
+msgid "No pude hacer la foto"
+msgstr "无法创建快照"
+
+#: fotos/fotos:122
+msgid "Borrada la foto automática más vieja:"
+msgstr "已删除最旧的自动快照:"
+
+#: fotos/fotos:150 fotos/fotos:224
+msgid "fotos del sistema"
+msgstr "系统快照"
+
+#: fotos/fotos:154
+msgid "arrancada ahora"
+msgstr "当前启动"
+
+#: fotos/fotos:158
+msgid "Aún no hay ninguna foto. Haz una con:"
+msgstr "还没有快照。用以下命令创建:"
+
+#: fotos/fotos:158
+msgid "motivo"
+msgstr "原因"
+
+#: fotos/fotos:163
+msgid "Dime qué foto borrar:"
+msgstr "请指定要删除的快照:"
+
+#: fotos/fotos:168 fotos/fotos:181
+msgid "No existe la foto"
+msgstr "该快照不存在"
+
+#: fotos/fotos:169
+msgid "No se puede borrar la foto con la que has arrancado"
+msgstr "无法删除您当前启动所用的快照"
+
+#: fotos/fotos:171
+msgid "Borrada la foto"
+msgstr "快照已删除"
+
+#: fotos/fotos:183
+msgid "volver a una foto"
+msgstr "回退到快照"
+
+#: fotos/fotos:185
+msgid "El sistema (todo menos /home, /var/log, /srv y la caché de paquetes) volverá a como estaba entonces."
+msgstr "系统(除 /home、/var/log、/srv 和软件包缓存之外的全部内容)将恢复到当时的状态。"
+
+#: fotos/fotos:186
+msgid "Antes se guarda una foto del estado actual, por si quieres deshacerlo."
+msgstr "在此之前会保存当前状态的快照,以便您需要撤销时使用。"
+
+#: fotos/fotos:190
+msgid "antes de volver a la foto"
+msgstr "回退到快照之前"
+
+#: fotos/fotos:193
+msgid "No pude copiar la foto"
+msgstr "无法复制快照"
+
+#: fotos/fotos:195
+msgid "No pude apartar el sistema actual"
+msgstr "无法搁置当前系统"
+
+#: fotos/fotos:197
+msgid "No pude poner la foto en su sitio (no ha cambiado nada)"
+msgstr "无法把快照放回原位(未发生任何更改)"
+
+#: fotos/fotos:205
+msgid "Hecho: al reiniciar, NaranjOS será la foto"
+msgstr "完成:重启后,NaranjOS 将是该快照"
+
+#: fotos/fotos:206
+msgid "Reinicia y elige la primera entrada («NaranjOS»)."
+msgstr "请重启并选择第一项(“NaranjOS”)。"
+
+#: fotos/fotos:207
+msgid "El sistema de antes queda aparte y se borra solo en el siguiente arranque (tienes su foto)."
+msgstr "旧系统已被搁置,并将在下次启动时自动删除(您有它的快照)。"
+
+#: fotos/fotos:218
+msgid "Borrado:"
+msgstr "已删除:"
+
+#: fotos/fotos:218
+msgid "No pude borrar"
+msgstr "无法删除"
+
+#: fotos/fotos:227
+msgid "Activas: la raíz es Btrfs"
+msgstr "已启用:根分区在 Btrfs 上"
+
+#: fotos/fotos:227
+msgid "se guardan"
+msgstr "将被保留"
+
+#: fotos/fotos:227
+msgid "automáticas"
+msgstr "自动"
+
+#: fotos/fotos:228
+msgid "Sin activar: NaranjOS aún no está en Btrfs (fase 6h2)"
+msgstr "未启用:NaranjOS 尚未使用 Btrfs(阶段 6h2)"
+
+#: fotos/fotos:229
+msgid "lo que cambies se pierde al apagar."
+msgstr "所做的更改会在关机时丢失。"
+
+#: fotos/fotos:230
+msgid "Para quedarte con ella:"
+msgstr "要保留它:"
+
+#: fotos/fotos:231
+msgid "Has vuelto a una foto: reinicia para entrar en ella."
+msgstr "您已回到快照:请重启以进入它。"
+
+#: fotos/fotos:239
+msgid "fotos del sistema de NaranjOS (vuelta atrás)"
+msgstr "NaranjOS 系统快照(回退)"
+
+#: fotos/fotos:240
+msgid "estado"
+msgstr "状态"
+
+#: fotos/fotos:241
+msgid "las fotos que hay"
+msgstr "现有快照"
+
+#: fotos/fotos:242
+msgid "hace una foto ahora"
+msgstr "立即创建快照"
+
+#: fotos/fotos:243
+msgid "borra fotos"
+msgstr "删除快照"
+
+#: fotos/fotos:244
+msgid "vuelve a la foto n (al reiniciar)"
+msgstr "回退到快照 n(重启时)"
+
+#: fotos/fotos:245
+msgid "zumo hace una foto sola antes de cada «zumo actualiza». Cada foto sale en el menú de arranque,"
+msgstr "zumo 会在每次“zumo actualiza”之前自动创建快照。每个快照都会出现在启动菜单的"
+
+#: fotos/fotos:246
+msgid "en «Fotos de NaranjOS»: se arranca sin tocar nada, y si te convence, «fotos vuelve»."
+msgstr "“NaranjOS 快照”中:不碰任何东西地启动,如果满意,再执行“fotos vuelve”。"
+
+#: gajos/naranjos-energia:29
+msgid "Tu equipo admite:"
+msgstr "您的计算机支持:"
+
+#: gajos/naranjos-energia:31
+msgid "Guardado"
+msgstr "已保存"
+
+#: gajos/naranjos-energia:35
+msgid "Perfil"
+msgstr "模式"
+
+#: gajos/naranjos-energia:35
+msgid "con cargador"
+msgstr "接通电源"
+
+#: gajos/naranjos-energia:35
+msgid "con batería"
+msgstr "使用电池"
+
+#: gajos/naranjos-energia:36
+msgid "Admite:"
+msgstr "支持:"
+
+#: gajos/naranjos-energia:36
+msgid "Cargador:"
+msgstr "电源:"
+
+#: gajos/naranjos-energia:36
+msgid "Batería:"
+msgstr "电池:"
+
+#: gajos/naranjos-energia:41 gajos/naranjos-energia:44
+msgid "Con cargador"
+msgstr "接通电源时"
+
+#: gajos/naranjos-energia:41
+msgid "Con batería"
+msgstr "使用电池时"
+
+#: gajos/naranjos-huella:16
+msgid "Falta fprintd"
+msgstr "缺少 fprintd"
+
+#: gajos/naranjos-huella:17 gajos/naranjos-huella:18 gajos/naranjos-huella:21
+msgid "Este equipo no tiene lector de huellas."
+msgstr "这台计算机没有指纹读取器。"
+
+#: gajos/naranjos-huella:26
+msgid "Huella activa (desbloqueo, sudo y permisos). La contraseña sigue funcionando."
+msgstr "指纹已启用(解锁、sudo 和授权)。密码仍然可用。"
+
+#: gajos/naranjos-huella:31
+msgid "Huella desactivada y huellas borradas"
+msgstr "指纹已停用,已登记的指纹已删除"
+
+#: gajos/naranjos-ssh:16
+msgid "Servidor"
+msgstr "服务器"
+
+#: gajos/naranjos-ssh:17
+msgid "Agente"
+msgstr "代理"
+
+#: gajos/naranjos-ssh:18
+msgid "Tus claves"
+msgstr "您的密钥"
+
+#: gajos/naranjos-ssh:19
+msgid "No tienes clave. Crea una con:"
+msgstr "您没有密钥。用以下命令创建:"
+
+#: gajos/naranjos-ssh:26
+msgid "Lánzalo con sudo desde tu usuario"
+msgstr "请以您的用户身份用 sudo 执行"
+
+#: gajos/naranjos-ssh:28
+msgid "Primero añade la clave pública del otro equipo a ~/.ssh/authorized_keys (ssh-copy-id desde allí no funciona sin contraseña: cópiala a mano o con un USB)."
+msgstr "请先把另一台计算机的公钥添加到 ~/.ssh/authorized_keys(没有密码时无法从对方用 ssh-copy-id:请手动复制或用 USB 闪存盘)。"
+
+#: gajos/naranjos-ssh:33
+msgid "Servidor SSH activo: solo con clave, solo para"
+msgstr "SSH 服务器已启用:仅限密钥,仅限"
+
+#: gajos/naranjos-ssh:37
+msgid "Servidor SSH apagado"
+msgstr "SSH 服务器已关闭"
+
+#: gajos/naranjos-ssh:44
+msgid "Agente SSH activo (desde la próxima sesión, en todas las terminales)"
+msgstr "SSH 代理已启用(从下一次会话起,在所有终端中)"
+
+#: gajos/naranjos-ssh:45
+msgid "Agente SSH apagado"
+msgstr "SSH 代理已关闭"
+
+#: gajos/naranjos-velocidad:13
+msgid "Latencia"
+msgstr "延迟"
+
+#: gajos/naranjos-velocidad:15
+msgid "Bajada"
+msgstr "下载"
+
+#: gajos/naranjos-velocidad:17
+msgid "Subida"
+msgstr "上传"
+
+#: gajos/naranjos-velocidad:23
+msgid "Lectura"
+msgstr "读取"
+
+#: idiomas/naranjos-idioma:45
+msgid "Idioma de NaranjOS"
+msgstr "NaranjOS 的语言"
+
+#: idiomas/naranjos-idioma:45
+msgid "(ahora: %s)"
+msgstr "(当前:%s)"
+
+#: idiomas/naranjos-idioma:51
+msgid "NaranjOS traducido; en los demás, los programas salen en ese idioma y lo de NaranjOS aún no"
+msgstr "NaranjOS 已翻译;其他语言下程序会以该语言显示,但 NaranjOS 本身尚未翻译"
+
+#: idiomas/naranjos-idioma:53
+msgid "cambia tu idioma"
+msgstr "更改您的语言"
+
+#: idiomas/naranjos-idioma:54
+msgid "cambia el del sistema (inicio de sesión y usuarios nuevos)"
+msgstr "更改系统语言(登录界面和新用户)"
+
+#: idiomas/naranjos-idioma:55
+msgid "¿Falta tu idioma? Puedes traducir NaranjOS: /usr/share/doc/naranjos/traducir.md"
+msgstr "没有您的语言?您可以翻译 NaranjOS:/usr/share/doc/naranjos/traducir.md"
+
+#: idiomas/naranjos-idioma:62
+msgid "glibc no tiene el idioma %s"
+msgstr "glibc 没有 %s 语言"
+
+#: idiomas/naranjos-idioma:63
+msgid "Preparando %s (solo la primera vez)…"
+msgstr "正在准备 %s(仅第一次)…"
+
+#: idiomas/naranjos-idioma:64
+msgid "No se pudo preparar el idioma"
+msgstr "无法准备该语言"
+
+#: idiomas/naranjos-idioma:90
+msgid "Idioma desconocido: %s (mira la lista con: naranjos-idioma)"
+msgstr "未知语言:%s(用 naranjos-idioma 查看列表)"
+
+#: idiomas/naranjos-idioma:91
+msgid "Hazlo como tu usuario, sin sudo (para todo el sistema: --sistema)"
+msgstr "请以您的用户身份执行,不要用 sudo(对整个系统:--sistema)"
+
+#: idiomas/naranjos-idioma:104
+msgid "No se pudo cambiar el idioma del sistema"
+msgstr "无法更改系统语言"
+
+#: idiomas/naranjos-idioma:108
+msgid "Idioma del sistema"
+msgstr "系统语言"
+
+#: idiomas/naranjos-idioma:130
+msgid "Escribe el código del idioma (Enter para salir):"
+msgstr "请输入语言代码(按 Enter 退出):"
+
+#: initramfs/naranjos-initramfs:95
+msgid "Este kernel no tiene módulos: solo va el microcódigo"
+msgstr "此内核没有模块:只加载微码"
+
+#: initramfs/naranjos-initramfs:113
+msgid "depmod ha fallado"
+msgstr "depmod 失败"
+
+#: initramfs/naranjos-initramfs:191
+msgid "No puedo leer %s (prueba con sudo)"
+msgstr "无法读取 %s(请尝试 sudo)"
+
+#: initramfs/naranjos-initramfs:214
+msgid "No existe /boot/vmlinuz-%s"
+msgstr "/boot/vmlinuz-%s 不存在"
+
+#: initramfs/naranjos-initramfs:217
+msgid "Creando el initramfs del kernel %s…"
+msgstr "正在创建内核 %s 的 initramfs…"
+
+#: initramfs/naranjos-initramfs:231
+msgid "No se pudo crear el initramfs"
+msgstr "无法创建 initramfs"
+
+#: initramfs/naranjos-initramfs:235
+msgid "%s (%s, en %s s)"
+msgstr "%s(%s,用时 %s 秒)"
+
+#: initramfs/naranjos-initramfs:257
+msgid "sin initramfs"
+msgstr "无 initramfs"
+
+#: initramfs/naranjos-initramfs:261
+msgid "Microcódigo: %s · módulos extra: %s"
+msgstr "微码:%s · 额外模块:%s"
+
+#: initramfs/naranjos-initramfs:261 peel/naranjos-peel:56
+msgid "ninguno"
+msgstr "无"
+
+#: initramfs/naranjos-initramfs:262
+msgid "Ajustes: %s"
+msgstr "设置:%s"
+
+#: initramfs/naranjos-initramfs:266
+msgid "el initramfs de NaranjOS"
+msgstr "NaranjOS 的 initramfs"
+
+#: initramfs/naranjos-initramfs:267
+msgid "estado de los initramfs"
+msgstr "initramfs 状态"
+
+#: initramfs/naranjos-initramfs:268
+msgid "rehacer el de todos los kernels"
+msgstr "重建所有内核的 initramfs"
+
+#: initramfs/naranjos-initramfs:269
+msgid "rehacer el de un kernel"
+msgstr "重建某个内核的 initramfs"
+
+#: initramfs/naranjos-initramfs:270
+msgid "lista lo que hay dentro"
+msgstr "列出其中的内容"
+
+#: initramfs/naranjos-initramfs:272
+msgid "Se rehace solo cuando zumo instala un kernel, módulos o microcódigo nuevos."
+msgstr "仅当 zumo 安装新的内核、模块或微码时才会重建。"
+
+#: initramfs/naranjos-initramfs:273
+msgid "Ajustes (módulos extra, microcódigo):"
+msgstr "设置(额外模块、微码):"
+
+#: initramfs/naranjos-kernel:40
+msgid "No se pudo firmar el kernel"
+msgstr "无法为内核签名"
+
+#: initramfs/naranjos-kernel:41
+msgid "La firma del kernel no se verifica"
+msgstr "内核的签名未通过验证"
+
+#: initramfs/naranjos-kernel:46
+msgid "Secure Boot está activo y no hay clave MOK en /etc/naranjos/mok: este kernel NO arrancará"
+msgstr "Secure Boot 已启用,但 /etc/naranjos/mok 中没有 MOK 密钥:此内核将无法启动"
+
+#: initramfs/naranjos-kernel:66
+msgid "firmado para Secure Boot"
+msgstr "已为 Secure Boot 签名"
+
+#: initramfs/naranjos-kernel:66
+msgid "sin firmar"
+msgstr "未签名"
+
+#: initramfs/naranjos-kernel:71
+msgid "Kernel %s en /boot/vmlinuz-%s (%s)"
+msgstr "内核 %s,位于 /boot/vmlinuz-%s(%s)"
+
+#: initramfs/naranjos-kernel:84
+msgid "Quitado de /boot: %s"
+msgstr "已从 /boot 移除:%s"
+
+#: initramfs/naranjos-kernel:90
+msgid "en uso"
+msgstr "正在使用"
+
+#: keyring/naranjos-keyring.install:6
+msgid "llavero de NaranjOS al día"
+msgstr "NaranjOS 密钥环已是最新"
+
+#: keyring/naranjos-keyring.install:7
+msgid "no se pudo actualizar el llavero: sudo pacman-key --populate naranjos"
+msgstr "无法更新密钥环:sudo pacman-key --populate naranjos"
+
+#: keyring/naranjos-keyring.install:9
+msgid "pacman aún no tiene llavero: sudo pacman-key --init && sudo pacman-key --populate naranjos"
+msgstr "pacman 还没有密钥环:sudo pacman-key --init && sudo pacman-key --populate naranjos"
+
+#: peel/naranjos-peel:37
+msgid "Las reglas tienen un error; no se ha cambiado nada"
+msgstr "规则中有错误;未做任何更改"
+
+#: peel/naranjos-peel:38
+msgid "No se pudo recargar el cortafuegos"
+msgstr "无法重新加载防火墙"
+
+#: peel/naranjos-peel:47
+msgid "(la piel que protege la naranja)"
+msgstr "(保护橙子的果皮)"
+
+#: peel/naranjos-peel:49
+msgid "Cortafuegos"
+msgstr "防火墙"
+
+#: peel/naranjos-peel:51 peel/naranjos-peel:53
+msgid "cortafuegos"
+msgstr "防火墙"
+
+#: peel/naranjos-peel:51
+msgid "activo (entrante cerrado, saliente abierto)"
+msgstr "已启用(入站关闭,出站开放)"
+
+#: peel/naranjos-peel:53
+msgid "APAGADO"
+msgstr "已关闭"
+
+#: peel/naranjos-peel:56
+msgid "puertos abiertos"
+msgstr "开放的端口"
+
+#: peel/naranjos-peel:61 peel/naranjos-peel:719
+msgid "Antivirus"
+msgstr "杀毒"
+
+#: peel/naranjos-peel:64
+msgid "Integridad y USB"
+msgstr "完整性与 USB"
+
+#: peel/naranjos-peel:79
+msgid "apagada con el interruptor o la tecla del avión"
+msgstr "已通过开关或飞行模式键关闭"
+
+#: peel/naranjos-peel:80
+msgid "en modo avión"
+msgstr "处于飞行模式"
+
+#: peel/naranjos-peel:83 peel/naranjos-peel:85
+msgid "MAC aleatoria"
+msgstr "随机 MAC"
+
+#: peel/naranjos-peel:83
+msgid "sí (una distinta por cada red; se aplica al reiniciar iwd)"
+msgstr "是(每个网络使用不同的地址;在 iwd 重启后生效)"
+
+#: peel/naranjos-peel:85
+msgid "no configurada"
+msgstr "未配置"
+
+#: peel/naranjos-peel:99 peel/naranjos-peel:102
+msgid "endurecimiento"
+msgstr "安全加固"
+
+#: peel/naranjos-peel:99
+msgid "aplicado (%s/%s)"
+msgstr "已应用(%s/%s)"
+
+#: peel/naranjos-peel:100
+msgid "(%s más solo se pueden comprobar con: sudo naranjos-peel)"
+msgstr "(另有 %s 项只能用以下命令检查:sudo naranjos-peel)"
+
+#: peel/naranjos-peel:102
+msgid "%s/%s (reinicia para aplicarlo todo)"
+msgstr "%s/%s(重启后全部生效)"
+
+#: peel/naranjos-peel:103
+msgid "faltan:"
+msgstr "缺少:"
+
+#: peel/naranjos-peel:108
+msgid "desactivado"
+msgstr "已停用"
+
+#: peel/naranjos-peel:109 peel/naranjos-peel:1051
+msgid "desconocido"
+msgstr "未知"
+
+#: peel/naranjos-peel:114
+msgid "Auditoría"
+msgstr "审计"
+
+#: peel/naranjos-peel:118
+msgid "última auditoría"
+msgstr "上次审计"
+
+#: peel/naranjos-peel:118
+msgid "puntuación Lynis: %s/100"
+msgstr "Lynis 评分:%s/100"
+
+#: peel/naranjos-peel:120
+msgid "Hay una auditoría hecha; para ver la puntuación: sudo naranjos-peel"
+msgstr "已完成审计;要查看评分:sudo naranjos-peel"
+
+#: peel/naranjos-peel:122
+msgid "Haz una con: naranjos-peel auditoria"
+msgstr "用以下命令进行审计:naranjos-peel auditoria"
+
+#: peel/naranjos-peel:125
+msgid "Más: naranjos-peel ayuda"
+msgstr "更多:naranjos-peel ayuda"
+
+#: peel/naranjos-peel:132
+msgid "Cortafuegos activo"
+msgstr "防火墙已启用"
+
+#: peel/naranjos-peel:133
+msgid "abiertos:"
+msgstr "开放:"
+
+#: peel/naranjos-peel:135
+msgid "¡Cortafuegos APAGADO!"
+msgstr "防火墙已关闭!"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "caída"
+msgstr "已中断"
+
+#: peel/naranjos-peel:141 peel/naranjos-peel:314
+msgid "Internet bloqueado por el kill switch"
+msgstr "互联网已被断网开关阻断"
+
+#: peel/naranjos-peel:143 peel/naranjos-peel:316
+msgid "desconectada"
+msgstr "已断开"
+
+#: peel/naranjos-peel:145 peel/naranjos-peel:206 peel/naranjos-peel:208
+msgid "DNS cifrado"
+msgstr "DNS 已加密"
+
+#: peel/naranjos-peel:146
+msgid "DNS sin cifrar"
+msgstr "DNS 未加密"
+
+#: peel/naranjos-peel:150
+msgid "Antivirus: firmas sin actualizar"
+msgstr "杀毒:特征库未更新"
+
+#: peel/naranjos-peel:151
+msgid "Antivirus: al día"
+msgstr "杀毒:已是最新"
+
+#: peel/naranjos-peel:153
+msgid "Cuarentena: %s fichero(s)"
+msgstr "隔离区:%s 个文件"
+
+#: peel/naranjos-peel:159
+msgid "Integridad: hay cosas que revisar"
+msgstr "完整性:有需要检查的内容"
+
+#: peel/naranjos-peel:160
+msgid "Integridad: algo ha cambiado en el sistema"
+msgstr "完整性:系统中有内容发生了变化"
+
+#: peel/naranjos-peel:161
+msgid "Integridad: sin cambios"
+msgstr "完整性:没有变化"
+
+#: peel/naranjos-peel:166
+msgid "USB bloqueados: %s (Super + Ctrl + U)"
+msgstr "被阻止的 USB:%s(Super + Ctrl + U)"
+
+#: peel/naranjos-peel:167
+msgid "USB: protegido"
+msgstr "USB:受保护"
+
+#: peel/naranjos-peel:170
+msgid "clic: centro de seguridad"
+msgstr "点击:安全中心"
+
+#: peel/naranjos-peel:171
+msgid "clic derecho: conectar/desconectar la VPN"
+msgstr "右键:连接/断开 VPN"
+
+#: peel/naranjos-peel:179
+msgid "Puerto no válido: %s (ejemplo: 22/tcp)"
+msgstr "端口无效:%s(示例:22/tcp)"
+
+#: peel/naranjos-peel:181
+msgid "Protocolo no válido: %s (tcp o udp)"
+msgstr "协议无效:%s(tcp 或 udp)"
+
+#: peel/naranjos-peel:190
+msgid "Regla no válida; no se ha cambiado nada"
+msgstr "规则无效;未做任何更改"
+
+#: peel/naranjos-peel:191
+msgid "Abierto:"
+msgstr "已开放:"
+
+#: peel/naranjos-peel:198
+msgid "Cerrado:"
+msgstr "已关闭:"
+
+#: peel/naranjos-peel:204
+msgid "DNS del sistema"
+msgstr "系统 DNS"
+
+#: peel/naranjos-peel:204
+msgid "/etc/resolv.conf no usa systemd-resolved (el DNS NO va cifrado)"
+msgstr "/etc/resolv.conf 没有使用 systemd-resolved(DNS 未加密)"
+
+#: peel/naranjos-peel:206
+msgid "estricto (solo DNS-over-TLS)"
+msgstr "严格(仅 DNS-over-TLS)"
+
+#: peel/naranjos-peel:208
+msgid "flexible (cifra siempre que la red lo permite)"
+msgstr "宽松(网络允许时就加密)"
+
+#: peel/naranjos-peel:212
+msgid "servidores: %s"
+msgstr "服务器:%s"
+
+#: peel/naranjos-peel:214
+msgid "(systemd-resolved no dice que use DNS-over-TLS: puede ir sin cifrar)"
+msgstr "(systemd-resolved 没有表明使用 DNS-over-TLS:可能以明文传输)"
+
+#: peel/naranjos-peel:216 peel/naranjos-peel:218
+msgid "red local"
+msgstr "局域网"
+
+#: peel/naranjos-peel:216
+msgid "visible (LLMNR/mDNS encendidos)"
+msgstr "可见(已启用 LLMNR/mDNS)"
+
+#: peel/naranjos-peel:218
+msgid "invisible (tu nombre de equipo no se anuncia)"
+msgstr "不可见(不公布您的主机名)"
+
+#: peel/naranjos-peel:230
+msgid "DNS estricto: si la red bloquea DNS-over-TLS no habrá DNS (vuelve con: naranjos-peel dns flexible)"
+msgstr "严格 DNS:如果网络阻止 DNS-over-TLS,则没有 DNS(恢复用:naranjos-peel dns flexible)"
+
+#: peel/naranjos-peel:233
+msgid "DNS flexible: cifrado siempre que la red lo permita"
+msgstr "宽松 DNS:网络允许时加密"
+
+#: peel/naranjos-peel:244
+msgid "No hay conexión de red"
+msgstr "没有网络连接"
+
+#: peel/naranjos-peel:247
+msgid "Vuelve el DNS cifrado de NaranjOS en %s"
+msgstr "NaranjOS 的加密 DNS 将在 %s 后恢复"
+
+#: peel/naranjos-peel:250
+msgid "No encuentro el router de %s"
+msgstr "未找到 %s 的路由器"
+
+#: peel/naranjos-peel:253
+msgid "Modo portal en %s: usa el DNS de la red (%s). Abre el navegador e inicia sesión."
+msgstr "%s 的门户模式:使用网络的 DNS(%s)。请打开浏览器并登录。"
+
+#: peel/naranjos-peel:254
+msgid "Cuando termines:"
+msgstr "完成后:"
+
+#: peel/naranjos-peel:258
+msgid "Falta lynis (zumo instala lynis)"
+msgstr "缺少 lynis(zumo instala lynis)"
+
+#: peel/naranjos-peel:261
+msgid "Informe completo:"
+msgstr "完整报告:"
+
+#: peel/naranjos-peel:271
+msgid "Red local visible: impresoras, Chromecast y equipos por nombre (vuelve con: naranjos-peel red-local no)"
+msgstr "局域网可见:可按名称发现打印机、Chromecast 和主机(恢复用:naranjos-peel red-local no)"
+
+#: peel/naranjos-peel:275
+msgid "Red local invisible: tu equipo no anuncia su nombre"
+msgstr "局域网不可见:您的主机不公布其名称"
+
+#: peel/naranjos-peel:305 peel/naranjos-peel:492
+msgid "conectada"
+msgstr "已连接"
+
+#: peel/naranjos-peel:306
+msgid "kill switch activo: si el túnel se cae, no sale nada a Internet"
+msgstr "断网开关已启用:隧道中断时,不会有任何数据流向互联网"
+
+#: peel/naranjos-peel:310
+msgid "último contacto con el servidor: hace %s s"
+msgstr "与服务器最后一次联系:%s 秒前"
+
+#: peel/naranjos-peel:311
+msgid "todavía sin contacto con el servidor"
+msgstr "尚未与服务器联系"
+
+#: peel/naranjos-peel:318 peel/naranjos-peel:495
+msgid "sin perfiles. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "没有配置文件。用以下命令导入:naranjos-peel vpn importa <文件.conf>"
+
+#: peel/naranjos-peel:329
+msgid "Nombre de perfil no válido"
+msgstr "配置文件名称无效"
+
+#: peel/naranjos-peel:357
+msgid "Este fichero no trae la clave: Proton la tapa con ***** si lo descargas más tarde desde la lista."
+msgstr "此文件不包含密钥:如果您之后从列表下载,Proton 会用 ***** 遮蔽它。"
+
+#: peel/naranjos-peel:358
+msgid "Crea una configuración NUEVA y pulsa Download en la ventana que sale justo después de Create."
+msgstr "请创建一个新的配置,并在 Create 之后立即出现的窗口中点击 Download。"
+
+#: peel/naranjos-peel:361
+msgid "El fichero no tiene una clave privada de WireGuard válida"
+msgstr "文件中没有有效的 WireGuard 私钥"
+
+#: peel/naranjos-peel:362
+msgid "El fichero no tiene la clave pública del servidor"
+msgstr "文件中没有服务器的公钥"
+
+#: peel/naranjos-peel:363
+msgid "La clave precompartida no es válida"
+msgstr "预共享密钥无效"
+
+#: peel/naranjos-peel:364
+msgid "Faltan la dirección (Address) o el servidor (Endpoint)"
+msgstr "缺少地址(Address)或服务器(Endpoint)"
+
+#: peel/naranjos-peel:365
+msgid "el fichero tiene varios servidores; NaranjOS usa el primero"
+msgstr "文件包含多个服务器;NaranjOS 使用第一个"
+
+#: peel/naranjos-peel:379
+msgid "Perfil «%s» importado. Conéctate con: naranjos-peel vpn conecta %s"
+msgstr "已导入配置文件“%s”。连接请用:naranjos-peel vpn conecta %s"
+
+#: peel/naranjos-peel:380
+msgid "Ya puedes borrar el fichero original: la clave queda guardada solo para root."
+msgstr "您可以删除原文件:密钥只以 root 可读的方式保存。"
+
+#: peel/naranjos-peel:388
+msgid "No hay perfiles de VPN. Importa uno con: naranjos-peel vpn importa <fichero.conf>"
+msgstr "没有 VPN 配置文件。用以下命令导入:naranjos-peel vpn importa <文件.conf>"
+
+#: peel/naranjos-peel:390 peel/naranjos-peel:502
+msgid "No existe el perfil «%s»"
+msgstr "配置文件“%s”不存在"
+
+#: peel/naranjos-peel:392
+msgid "El kernel no tiene WireGuard (módulo «wireguard»)"
+msgstr "内核没有 WireGuard(模块“wireguard”)"
+
+#: peel/naranjos-peel:402
+msgid "No encuentro la dirección del servidor %s"
+msgstr "未找到服务器 %s 的地址"
+
+#: peel/naranjos-peel:446
+msgid "No se pudo poner el kill switch; no se ha conectado"
+msgstr "无法设置断网开关;连接未建立"
+
+#: peel/naranjos-peel:451
+msgid "Conectando a «%s»…"
+msgstr "正在连接“%s”…"
+
+#: peel/naranjos-peel:463
+msgid "VPN conectada: %s (kill switch activo)"
+msgstr "VPN 已连接:%s(断网开关已启用)"
+
+#: peel/naranjos-peel:465
+msgid "el servidor aún no responde; Internet queda bloqueado hasta que conecte o desconectes"
+msgstr "服务器尚未响应;在连接成功或断开之前,互联网将保持阻断"
+
+#: peel/naranjos-peel:482
+msgid "VPN desconectada (kill switch quitado)"
+msgstr "VPN 已断开(断网开关已解除)"
+
+#: peel/naranjos-peel:508
+msgid "Perfil «%s» borrado"
+msgstr "配置文件“%s”已删除"
+
+#: peel/naranjos-peel:515
+msgid "La VPN se conectará sola al encender (con el último perfil usado)"
+msgstr "VPN 将在启动时自动连接(使用上次用过的配置文件)"
+
+#: peel/naranjos-peel:518
+msgid "La VPN ya no se conecta sola al encender"
+msgstr "VPN 不再在启动时自动连接"
+
+#: peel/naranjos-peel:525
+msgid "VPN gratis con Proton VPN (0 €, sin tarjeta):"
+msgstr "使用 Proton VPN 的免费 VPN(0 元,无需银行卡):"
+
+#: peel/naranjos-peel:526
+msgid "Crea una cuenta gratuita en https://account.protonvpn.com"
+msgstr "请在 https://account.protonvpn.com 创建免费账号"
+
+#: peel/naranjos-peel:527
+msgid "Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create"
+msgstr "Downloads → WireGuard configuration → 平台选“GNU/Linux” → 一个免费服务器 → Create"
+
+#: peel/naranjos-peel:528
+msgid "Descarga el fichero .conf y en una terminal:"
+msgstr "下载 .conf 文件,然后在终端中:"
+
+#: peel/naranjos-peel:530
+msgid "(o Super + Ctrl + V)"
+msgstr "(或 Super + Ctrl + V)"
+
+#: peel/naranjos-peel:571 peel/naranjos-peel:628
+msgid "antivirus"
+msgstr "杀毒"
+
+#: peel/naranjos-peel:571
+msgid "no instalado"
+msgstr "未安装"
+
+#: peel/naranjos-peel:574 peel/naranjos-peel:578 peel/naranjos-peel:579
+msgid "firmas"
+msgstr "特征库"
+
+#: peel/naranjos-peel:574
+msgid "aún no descargadas"
+msgstr "尚未下载"
+
+#: peel/naranjos-peel:578 peel/naranjos-peel:1070
+msgid "al día (%s)"
+msgstr "已是最新(%s)"
+
+#: peel/naranjos-peel:579
+msgid "de hace %s días"
+msgstr "%s 天前"
+
+#: peel/naranjos-peel:582 peel/naranjos-peel:584
+msgid "vigilancia"
+msgstr "监控"
+
+#: peel/naranjos-peel:582
+msgid "activa en"
+msgstr "已启用于"
+
+#: peel/naranjos-peel:588 peel/naranjos-peel:589 peel/naranjos-peel:620
+msgid "cuarentena"
+msgstr "隔离区"
+
+#: peel/naranjos-peel:588
+msgid "%s fichero(s)"
+msgstr "%s 个文件"
+
+#: peel/naranjos-peel:589
+msgid "vacía"
+msgstr "为空"
+
+#: peel/naranjos-peel:590
+msgid "último análisis:"
+msgstr "上次扫描:"
+
+#: peel/naranjos-peel:610
+msgid "Falta el motor del antivirus (zumo instala clamav)"
+msgstr "缺少杀毒引擎(zumo instala clamav)"
+
+#: peel/naranjos-peel:611
+msgid "Aún no hay firmas. Descárgalas con: naranjos-peel antivirus actualiza"
+msgstr "还没有特征库。用以下命令下载:naranjos-peel antivirus actualiza"
+
+#: peel/naranjos-peel:620 peel/naranjos-peel:623
+msgid "amenaza"
+msgstr "威胁"
+
+#: peel/naranjos-peel:621
+msgid "NaranjOS peel: amenaza bloqueada"
+msgstr "NaranjOS peel:已阻止威胁"
+
+#: peel/naranjos-peel:621
+msgid "está en cuarentena"
+msgstr "已被隔离"
+
+#: peel/naranjos-peel:623
+msgid "no se pudo mover a la cuarentena"
+msgstr "无法隔离"
+
+#: peel/naranjos-peel:624
+msgid "NaranjOS peel: amenaza encontrada"
+msgstr "NaranjOS peel:检测到威胁"
+
+#: peel/naranjos-peel:628
+msgid "algunos ficheros no se pudieron leer"
+msgstr "部分文件无法读取"
+
+#: peel/naranjos-peel:633
+msgid "Analiza como tu usuario, sin sudo"
+msgstr "请以您的用户身份扫描,不要用 sudo"
+
+#: peel/naranjos-peel:636
+msgid "Analizando %s… (cargar las firmas tarda unos segundos)"
+msgstr "正在扫描 %s…(加载特征库需要几秒钟)"
+
+#: peel/naranjos-peel:637
+msgid "Todo limpio"
+msgstr "一切正常"
+
+#: peel/naranjos-peel:662
+msgid "Descargando las firmas del antivirus (la primera vez son unos 200 MB)…"
+msgstr "正在下载杀毒特征库(第一次约 200 MB)…"
+
+#: peel/naranjos-peel:663
+msgid "No se pudieron descargar las firmas (mira: journalctl -u naranjos-firmas)"
+msgstr "无法下载特征库(请查看:journalctl -u naranjos-firmas)"
+
+#: peel/naranjos-peel:664
+msgid "Firmas al día"
+msgstr "特征库已是最新"
+
+#: peel/naranjos-peel:673
+msgid "Vigilancia de descargas activada (y análisis semanal)"
+msgstr "已启用下载监控(以及每周扫描)"
+
+#: peel/naranjos-peel:675
+msgid "Vigilancia de descargas apagada"
+msgstr "已关闭下载监控"
+
+#: peel/naranjos-peel:687 peel/naranjos-peel:704
+msgid "La cuarentena está vacía"
+msgstr "隔离区为空"
+
+#: peel/naranjos-peel:692
+msgid "míralo con: naranjos-peel antivirus cuarentena"
+msgstr "用以下命令查看:naranjos-peel antivirus cuarentena"
+
+#: peel/naranjos-peel:695
+msgid "No está en la cuarentena: %s"
+msgstr "不在隔离区中:%s"
+
+#: peel/naranjos-peel:698
+msgid "No se pudo restaurar"
+msgstr "无法恢复"
+
+#: peel/naranjos-peel:699
+msgid "restaurado"
+msgstr "已恢复"
+
+#: peel/naranjos-peel:699
+msgid "el antivirus lo consideraba peligroso: ábrelo solo si estás seguro"
+msgstr "杀毒软件认为它有危险:确定无误再打开"
+
+#: peel/naranjos-peel:708
+msgid "Se borrarán %s fichero(s) de la cuarentena para siempre."
+msgstr "隔离区中的 %s 个文件将被永久删除。"
+
+#: peel/naranjos-peel:714
+msgid "Cuarentena vaciada (%s fichero(s) borrados)"
+msgstr "已清空隔离区(已删除 %s 个文件)"
+
+#: peel/naranjos-peel:763
+msgid "Guardando las huellas de la base del sistema (tarda un poco)…"
+msgstr "正在保存系统基础的指纹(需要一点时间)…"
+
+#: peel/naranjos-peel:768
+msgid "Huellas guardadas: %s ficheros de la base"
+msgstr "已保存指纹:基础中的 %s 个文件"
+
+#: peel/naranjos-peel:788
+msgid "zumo está instalando paquetes: la comprobación se hará más tarde"
+msgstr "zumo 正在安装软件包:稍后再检查"
+
+#: peel/naranjos-peel:797
+msgid "modificado (paquete)"
+msgstr "已修改(软件包)"
+
+#: peel/naranjos-peel:806
+msgid "desaparecido (base)"
+msgstr "已消失(基础)"
+
+#: peel/naranjos-peel:807
+msgid "modificado (base)"
+msgstr "已修改(基础)"
+
+#: peel/naranjos-peel:810
+msgid "programa nuevo sin paquete"
+msgstr "没有软件包的新程序"
+
+#: peel/naranjos-peel:813
+msgid "/etc/ld.so.preload no está vacío (carga código en todos los programas)"
+msgstr "/etc/ld.so.preload 不为空(它会向所有程序加载代码)"
+
+#: peel/naranjos-peel:815
+msgid "usuario con poderes de root"
+msgstr "拥有 root 权限的用户"
+
+#: peel/naranjos-peel:818
+msgid "usuario sin contraseña"
+msgstr "没有密码的用户"
+
+#: peel/naranjos-peel:821
+msgid "módulo del kernel sin fichero en el sistema"
+msgstr "系统中没有文件的内核模块"
+
+#: peel/naranjos-peel:823
+msgid "nuevo programa con permisos de root (SUID)"
+msgstr "拥有 root 权限(SUID)的新程序"
+
+#: peel/naranjos-peel:825
+msgid "ejecutable en una carpeta temporal"
+msgstr "临时文件夹中的可执行文件"
+
+#: peel/naranjos-peel:828
+msgid "tarjeta de red escuchando todo el tráfico (modo promiscuo)"
+msgstr "正在监听所有流量的网卡(混杂模式)"
+
+#: peel/naranjos-peel:841
+msgid "NaranjOS peel: algo ha cambiado en el sistema"
+msgstr "NaranjOS peel:系统中有内容发生了变化"
+
+#: peel/naranjos-peel:842
+msgid "%s cosa(s) que revisar: sudo naranjos-peel integridad"
+msgstr "有 %s 项需要检查:sudo naranjos-peel integridad"
+
+#: peel/naranjos-peel:850
+msgid "Aún no se ha comprobado: sudo naranjos-peel integridad comprueba"
+msgstr "尚未检查:sudo naranjos-peel integridad comprueba"
+
+#: peel/naranjos-peel:853 peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "integridad"
+msgstr "完整性"
+
+#: peel/naranjos-peel:853
+msgid "sin cambios"
+msgstr "没有变化"
+
+#: peel/naranjos-peel:854 peel/naranjos-peel:855
+msgid "cosa(s) que revisar"
+msgstr "项需要检查"
+
+#: peel/naranjos-peel:859
+msgid "Si lo cambiaste tú (o un programa que instalaste a mano): sudo naranjos-peel integridad acepta"
+msgstr "如果是您自己改的(或是手动安装的程序):sudo naranjos-peel integridad acepta"
+
+#: peel/naranjos-peel:865
+msgid "Integridad"
+msgstr "完整性"
+
+#: peel/naranjos-peel:889
+msgid "dispositivo USB"
+msgstr "USB 设备"
+
+#: peel/naranjos-peel:895
+msgid "protegido: los dispositivos desconocidos no funcionan hasta que los permites"
+msgstr "受保护:未知设备在您允许之前无法使用"
+
+#: peel/naranjos-peel:896
+msgid "abierto: cualquier USB funciona al enchufarlo"
+msgstr "开放:任何 USB 闪存盘一插上就能使用"
+
+#: peel/naranjos-peel:899
+msgid "bloqueado"
+msgstr "已阻止"
+
+#: peel/naranjos-peel:903
+msgid "%s dispositivo(s) bloqueado(s). Super + Ctrl + U para permitirlos"
+msgstr "已阻止 %s 个设备。按 Super + Ctrl + U 允许"
+
+#: peel/naranjos-peel:924
+msgid "Permitido"
+msgstr "已允许"
+
+#: peel/naranjos-peel:927
+msgid "No encuentro ese dispositivo: %s (míralos con: naranjos-peel usb lista)"
+msgstr "未找到设备:%s(用以下命令查看:naranjos-peel usb lista)"
+
+#: peel/naranjos-peel:941
+msgid "Olvidado"
+msgstr "已忘记"
+
+#: peel/naranjos-peel:957
+msgid "USB protegido. Lo que estaba conectado queda permitido; lo nuevo habrá que permitirlo."
+msgstr "USB 受保护。已连接的设备保持允许;新设备需要先允许。"
+
+#: peel/naranjos-peel:961
+msgid "USB abierto: cualquier dispositivo funciona al enchufarlo"
+msgstr "USB 已开放:任何设备一连接就能使用"
+
+#: peel/naranjos-peel:970
+msgid "Dispositivos USB bloqueados"
+msgstr "被阻止的 USB 设备"
+
+#: peel/naranjos-peel:971
+msgid "No hay ninguno bloqueado."
+msgstr "没有被阻止的设备。"
+
+#: peel/naranjos-peel:973
+msgid "¡Ojo! Permite solo lo que acabas de enchufar tú. Un «teclado» que no esperabas puede ser un ataque."
+msgstr "注意!只允许您刚刚亲自连接的设备。意外出现的“键盘”可能是一次攻击。"
+
+#: peel/naranjos-peel:974
+msgid "Número a permitir (t = todos, Enter = ninguno):"
+msgstr "要允许的编号(t = 全部,Enter = 都不允许):"
+
+#: peel/naranjos-peel:990
+msgid "estricto (los perfiles bloquean)"
+msgstr "严格(配置文件执行阻止)"
+
+#: peel/naranjos-peel:991
+msgid "aprendiz (los perfiles solo avisan)"
+msgstr "学习(配置文件仅警告)"
+
+#: peel/naranjos-peel:996
+msgid "apagado en el kernel"
+msgstr "内核中已停用"
+
+#: peel/naranjos-peel:999
+msgid "activo en el kernel, pero faltan sus herramientas"
+msgstr "内核中已启用,但缺少其工具"
+
+#: peel/naranjos-peel:1006
+msgid "%s perfiles · modo %s"
+msgstr "%s 个配置文件 · 模式 %s"
+
+#: peel/naranjos-peel:1008
+msgid "activo, pero sin perfiles cargados"
+msgstr "已启用,但没有加载配置文件"
+
+#: peel/naranjos-peel:1021
+msgid "No se pudieron cargar los perfiles"
+msgstr "无法加载配置文件"
+
+#: peel/naranjos-peel:1036
+msgid "Algunos perfiles no se pudieron cargar (programas que NaranjOS no tiene):"
+msgstr "部分配置文件无法加载(NaranjOS 中没有的程序):"
+
+#: peel/naranjos-peel:1041
+msgid "Perfiles recargados"
+msgstr "已重新加载配置文件"
+
+#: peel/naranjos-peel:1051 peel/naranjos-peel:1063 peel/naranjos-peel:1065
+#: peel/naranjos-peel:1070
+msgid "microcódigo"
+msgstr "微码"
+
+#: peel/naranjos-peel:1063
+msgid "%s → %s al reiniciar"
+msgstr "重启后 %s → %s"
+
+#: peel/naranjos-peel:1065
+msgid "%s, hay uno más nuevo pero falta el initramfs"
+msgstr "%s,有更新的版本,但缺少 initramfs"
+
+#: peel/naranjos-peel:1105
+msgid "centro de seguridad de NaranjOS"
+msgstr "NaranjOS 安全中心"
+
+#: peel/naranjos-peel:1108
+msgid "estado de todo (cortafuegos, DNS, WiFi, kernel…)"
+msgstr "全部状态(防火墙、DNS、WiFi、内核…)"
+
+#: peel/naranjos-peel:1109
+msgid "abre un puerto de entrada (tcp por defecto)"
+msgstr "开放一个入站端口(默认 tcp)"
+
+#: peel/naranjos-peel:1110
+msgid "lo vuelve a cerrar"
+msgstr "再把它关闭"
+
+#: peel/naranjos-peel:1111
+msgid "lo último que ha frenado el cortafuegos (hoy)"
+msgstr "防火墙最近一次拦截(今天)"
+
+#: peel/naranjos-peel:1112
+msgid "estado de la VPN (y cómo conseguir una gratis)"
+msgstr "VPN 状态(以及如何获得免费 VPN)"
+
+#: peel/naranjos-peel:1113
+msgid "importa un perfil de WireGuard (Proton VPN, etc.)"
+msgstr "导入 WireGuard 配置文件(Proton VPN 等)"
+
+#: peel/naranjos-peel:1114
+msgid "conecta (con kill switch)"
+msgstr "连接(带断网开关)"
+
+#: peel/naranjos-peel:1115
+msgid "desconecta"
+msgstr "断开"
+
+#: peel/naranjos-peel:1116
+msgid "perfiles guardados / borrar uno"
+msgstr "已保存的配置文件 / 删除一个"
+
+#: peel/naranjos-peel:1117
+msgid "conectar sola al encender"
+msgstr "启动时自动连接"
+
+#: peel/naranjos-peel:1118
+msgid "estado del antivirus"
+msgstr "杀毒状态"
+
+#: peel/naranjos-peel:1119
+msgid "analiza (por defecto, tus descargas)"
+msgstr "扫描(默认扫描您的下载文件夹)"
+
+#: peel/naranjos-peel:1120
+msgid "pone al día las firmas"
+msgstr "更新特征库"
+
+#: peel/naranjos-peel:1121
+msgid "vigilar las descargas (por defecto: sí)"
+msgstr "监控下载(默认:是)"
+
+#: peel/naranjos-peel:1122
+msgid "lo bloqueado (restaura <n> / vacia)"
+msgstr "被阻止的内容(恢复 <n> / vacia)"
+
+#: peel/naranjos-peel:1123
+msgid "detector de rootkits: ¿algo del sistema ha cambiado?"
+msgstr "Rootkit 检测:系统中有什么变化吗?"
+
+#: peel/naranjos-peel:1124
+msgid "comprobar ahora (tarda unos minutos)"
+msgstr "立即检查(几分钟)"
+
+#: peel/naranjos-peel:1125
+msgid "dar por buenos los cambios que hiciste tú"
+msgstr "接受您所做的更改"
+
+#: peel/naranjos-peel:1126
+msgid "protección USB y dispositivos conectados"
+msgstr "USB 保护和已连接的设备"
+
+#: peel/naranjos-peel:1127
+msgid "permitir un USB bloqueado (Super + Ctrl + U)"
+msgstr "允许被阻止的 USB 闪存盘(Super + Ctrl + U)"
+
+#: peel/naranjos-peel:1128
+msgid "dejar de permitir un USB"
+msgstr "不再允许某个 USB 闪存盘"
+
+#: peel/naranjos-peel:1129
+msgid "bloquear lo desconocido o no"
+msgstr "是否阻止未知设备"
+
+#: peel/naranjos-peel:1130
+msgid "AppArmor: cada programa solo toca lo suyo"
+msgstr "AppArmor:每个程序只能接触与它相关的内容"
+
+#: peel/naranjos-peel:1131
+msgid "que los perfiles solo avisen o que bloqueen"
+msgstr "配置文件只警告还是执行阻止"
+
+#: peel/naranjos-peel:1132
+msgid "lo que AppArmor ha frenado o frenaría (hoy)"
+msgstr "AppArmor 已阻止或将会阻止的内容(今天)"
+
+#: peel/naranjos-peel:1133
+msgid "DNS siempre cifrado (si la red lo bloquea, no hay DNS)"
+msgstr "DNS 始终加密(如果网络阻止,则没有 DNS)"
+
+#: peel/naranjos-peel:1134
+msgid "cifrado cuando se puede (por defecto)"
+msgstr "尽可能加密(默认)"
+
+#: peel/naranjos-peel:1135
+msgid "ver impresoras/Chromecast por nombre (por defecto: no)"
+msgstr "按名称查看打印机/Chromecast(默认:否)"
+
+#: peel/naranjos-peel:1136
+msgid "para WiFi de hotel/tren con página de acceso"
+msgstr "适用于有登录页面的酒店/列车 WiFi"
+
+#: peel/naranjos-peel:1137
+msgid "auditoría completa del sistema con Lynis"
+msgstr "使用 Lynis 进行完整的系统审计"
+
+#: peel/naranjos-peel:1140
+msgid "En el escritorio: Super + Ctrl + S, o clic en el escudo de la barra."
+msgstr "在桌面上:Super + Ctrl + S,或点击状态栏上的盾牌。"
+
+#: peel/naranjos-peel:1141
+msgid "VPN: Super + Ctrl + V, o clic derecho en el escudo."
+msgstr "VPN:Super + Ctrl + V,或右键点击盾牌。"
+
+#: peel/naranjos-peel:1142
+msgid "Más información:"
+msgstr "更多信息:"
+
+#: peel/naranjos-peel.install:4
+msgid "NaranjOS peel: preparando la seguridad…"
+msgstr "NaranjOS peel:正在准备安全功能…"
+
+#: peel/naranjos-peel.install:10
+msgid "cortafuegos activo"
+msgstr "防火墙已启用"
+
+#: peel/naranjos-peel.install:10
+msgid "no se pudo arrancar el cortafuegos: systemctl status nftables"
+msgstr "无法启动防火墙:systemctl status nftables"
+
+#: peel/naranjos-peel.install:12
+msgid "las reglas del cortafuegos no cargan (¿faltan módulos nf_tables en el kernel?)"
+msgstr "防火墙规则无法加载(内核缺少 nf_tables 模块?)"
+
+#: peel/naranjos-peel.install:19
+msgid "MAC aleatoria en la WiFi (se aplica al reiniciar)"
+msgstr "WiFi 随机 MAC(重启后生效)"
+
+#: peel/naranjos-peel.install:27
+msgid "/etc/resolv.conf ahora usa systemd-resolved (copia: /etc/resolv.conf.antes-de-peel)"
+msgstr "/etc/resolv.conf 现在使用 systemd-resolved(副本:/etc/resolv.conf.antes-de-peel)"
+
+#: peel/naranjos-peel.install:30
+msgid "DNS cifrado (Quad9, DNS-over-TLS)"
+msgstr "DNS 已加密(Quad9,DNS-over-TLS)"
+
+#: peel/naranjos-peel.install:32
+msgid "systemd-resolved no está activo: el DNS cifrado no funcionará"
+msgstr "systemd-resolved 未运行:加密 DNS 将无法工作"
+
+#: peel/naranjos-peel.install:40
+msgid "AppArmor: perfiles cargados en modo aprendiz (solo avisan)"
+msgstr "AppArmor:配置文件已以学习模式加载(仅警告)"
+
+#: peel/naranjos-peel.install:41
+msgid "protección USB: lo conectado ahora queda permitido; lo nuevo habrá que permitirlo (Super + Ctrl + U)"
+msgstr "USB 保护:现在已连接的设备保持允许;新设备需要先允许(Super + Ctrl + U)"
+
+#: peel/naranjos-peel.install:42
+msgid "integridad: guardando las huellas del sistema en segundo plano"
+msgstr "完整性:正在后台保存系统指纹"
+
+#: peel/naranjos-peel.install:43
+msgid "antivirus: descargando las firmas en segundo plano (unos 200 MB la primera vez)"
+msgstr "杀毒:正在后台下载特征库(第一次约 200 MB)"
+
+#: peel/naranjos-peel.install:44
+msgid "Mira el estado con: naranjos-peel"
+msgstr "用以下命令查看状态:naranjos-peel"
+
+#: peel/naranjos-usb:23
+msgid "NaranjOS peel: USB bloqueado"
+msgstr "NaranjOS peel:USB 已被阻止"
+
+#: peel/naranjos-usb:24
+msgid "si lo has enchufado tú, permítelo con Super + Ctrl + U"
+msgstr "如果是您自己连接的,请按 Super + Ctrl + U 允许"
+
+#: red/naranjos-red:51
+msgid "NetworkManager no está instalado"
+msgstr "未安装 NetworkManager"
+
+#: red/naranjos-red:53
+msgid "WiFi guardadas traídas de iwd:"
+msgstr "已从 iwd 导入保存的 WiFi:"
+
+#: red/naranjos-red:54
+msgid "Las WiFi de empresa (802.1X) hay que volver a añadirlas desde el panel de red."
+msgstr "企业 WiFi(802.1X)需要在网络面板中重新添加。"
+
+#: red/naranjos-red:58
+msgid "NetworkManager no arranca"
+msgstr "NetworkManager 无法启动"
+
+#: red/naranjos-red:59
+msgid "Comprobando la conexión"
+msgstr "正在检查连接"
+
+#: red/naranjos-red:61
+msgid "Red con NetworkManager: conectada"
+msgstr "使用 NetworkManager 的网络:已连接"
+
+#: red/naranjos-red:64
+msgid "Sin conexión en 40 s: vuelvo a iwd."
+msgstr "40 秒内未能连接:退回 iwd。"
+
+#: red/naranjos-red:73
+msgid "Red con iwd + systemd-networkd"
+msgstr "使用 iwd + systemd-networkd 的网络"
+
+#: red/naranjos-red:78
+msgid "La red la lleva:"
+msgstr "网络由以下管理:"
+
+#: temas/naranjos-tema:28
+msgid "Cada usuario elige su tema: ejecútalo sin sudo."
+msgstr "每位用户选择自己的主题:请不要用 sudo 执行。"
+
+#: temas/naranjos-tema:43
+msgid "temas"
+msgstr "主题"
+
+#: temas/naranjos-tema:65
+msgid "Estos ficheros tuyos no siguen el tema (los cambiaste):"
+msgstr "您的以下文件没有跟随主题(您修改过它们):"
+
+#: temas/naranjos-tema:70
+msgid "Para ponerlos como los de NaranjOS (se guarda copia .anterior):"
+msgstr "要把它们恢复成 NaranjOS 的版本(会保留 .anterior 副本):"
+
+#: temas/naranjos-tema:151
+msgid "Dime qué tema:"
+msgstr "请指定哪个主题:"
+
+#: temas/naranjos-tema:153 temas/naranjos-tema:195
+msgid "No existe el tema"
+msgstr "该主题不存在"
+
+#: temas/naranjos-tema:169
+msgid "Las terminales nuevas ya salen con el tema."
+msgstr "新终端已使用该主题显示。"
+
+#: temas/naranjos-tema:170
+msgid "Tema puesto:"
+msgstr "已应用主题:"
+
+#: temas/naranjos-tema:180
+msgid "No encuentro fondos en"
+msgstr "未找到壁纸,位于"
+
+#: temas/naranjos-tema:185
+msgid "Fondo:"
+msgstr "壁纸:"
+
+#: temas/naranjos-tema:208
+msgid "No encuentro VS Code ni VSCodium en tu usuario"
+msgstr "未找到您用户下的 VS Code 和 VSCodium"
+
+#: temas/naranjos-tema:214
+msgid "Mi tema"
+msgstr "我的主题"
+
+#: temas/naranjos-tema:216
+msgid "Ese nombre no vale"
+msgstr "该名称无效"
+
+#: temas/naranjos-tema:217
+msgid "Ya hay un tema de NaranjOS con ese nombre"
+msgstr "已有同名的 NaranjOS 主题"
+
+#: temas/naranjos-tema:219
+msgid "claro"
+msgstr "浅色"
+
+#: temas/naranjos-tema:220
+msgid "Tema creado:"
+msgstr "已创建主题:"
+
+#: temas/naranjos-tema:221
+msgid "Retócalo a tu gusto: cambia los COLOR_… de «colores» y los demás ficheros de esa carpeta."
+msgstr "按您的喜好调整:修改“colores”中的 COLOR_… 以及该文件夹中的其他文件。"
+
+#: temas/naranjos-tema:226
+msgid "No tienes un tema con ese nombre"
+msgstr "您没有这个名称的主题"
+
+#: temas/naranjos-tema:228
+msgid "Tema borrado"
+msgstr "主题已删除"
+
+#: temas/naranjos-tema:261
+msgid "Todo sigue el tema."
+msgstr "一切都跟随主题。"
+
+#: zumo:24
+msgid "orden"
+msgstr "命令"
+
+#: zumo:24
+msgid "paquetes"
+msgstr "软件包"
+
+#: zumo:25
+msgid "Instalar y quitar"
+msgstr "安装和移除"
+
+#: zumo:28
+msgid "Instala paquetes (y sus dependencias)"
+msgstr "安装软件包(及其依赖)"
+
+#: zumo:29
+msgid "Desinstala paquetes y lo que ya no haga falta"
+msgstr "卸载软件包以及不再需要的内容"
+
+#: zumo:30
+msgid "Instala un fichero .pkg.tar.zst"
+msgstr "安装 .pkg.tar.zst 文件"
+
+#: zumo:31
+msgid "Mantener el sistema al día"
+msgstr "保持系统最新"
+
+#: zumo:32
+msgid "Actualiza todo el sistema"
+msgstr "更新整个系统"
+
+#: zumo:33
+msgid "Quita huérfanos y vacía la caché antigua"
+msgstr "移除孤立包并清空旧缓存"
+
+#: zumo:34
+msgid "Consultar"
+msgstr "查询"
+
+#: zumo:35
+msgid "Busca en los repositorios"
+msgstr "在软件仓库中搜索"
+
+#: zumo:36
+msgid "Información de un paquete"
+msgstr "软件包的信息"
+
+#: zumo:37
+msgid "Paquetes instalados"
+msgstr "已安装的软件包"
+
+#: zumo:38
+msgid "Ficheros que instaló un paquete"
+msgstr "软件包安装的文件"
+
+#: zumo:39
+msgid "Qué paquete instaló un fichero"
+msgstr "某个文件由哪个软件包安装"
+
+#: zumo:40
+msgid "Dependencias que ya nadie usa"
+msgstr "不再有人使用的依赖"
+
+#: zumo:41
+msgid "Licencia de un paquete"
+msgstr "软件包的许可证"
+
+#: zumo:42
+msgid "Baja su código fuente (receta, parches y original)"
+msgstr "下载其源代码(配方、补丁和原件)"
+
+#: zumo:43
+msgid "Para quien crea paquetes"
+msgstr "给制作软件包的人"
+
+#: zumo:45
+msgid "Construye, firma y añade al repositorio"
+msgstr "编译、签名并添加到仓库"
+
+#: zumo:46
+msgid "(-i: además lo instala · -y: sin preguntar)."
+msgstr "(-i:同时安装 · -y:不询问)。"
+
+#: zumo:47
+msgid "(-a: adopta lo que la base de LFS ya instaló suelto: lo sobrescribe)."
+msgstr "(-a:接管 LFS 基础已零散安装的内容:会覆盖它)。"
+
+#: zumo:48
+msgid "Las recetas se buscan en ~/naranjos-recetas"
+msgstr "配方在 ~/naranjos-recetas 中查找"
+
+#: zumo:50
+msgid "Versión de zumo y de pacman"
+msgstr "zumo 和 pacman 的版本"
+
+#: zumo:51
+msgid "Esta ayuda"
+msgstr "此帮助"
+
+#: zumo:53
+msgid "Ejemplos:"
+msgstr "示例:"
+
+#: zumo:54
+msgid "Cada orden tiene también su nombre en inglés (install, remove, update…)."
+msgstr "每个命令也有英文名称(install、remove、update…)。"
+
+#: zumo:59
+msgid "'exprime' se usa con tu usuario normal, no como root."
+msgstr "“exprime”要用普通用户执行,不要用 root。"
+
+#: zumo:69
+msgid "no encuentro la clave de firma de NaranjOS (gpg)"
+msgstr "未找到 NaranjOS 的签名密钥(gpg)"
+
+#: zumo:82
+msgid "dime qué receta(s) exprimir. Ejemplo: zumo exprime wayland"
+msgstr "请指定要压榨哪个(些)配方。示例:zumo exprime wayland"
+
+#: zumo:84
+msgid "Refrescando la lista de paquetes…"
+msgstr "正在更新软件包列表…"
+
+#: zumo:85
+msgid "pacman -Sy falló"
+msgstr "pacman -Sy 失败"
+
+#: zumo:93
+msgid "makepkg no dijo qué paquetes generó"
+msgstr "makepkg 没有说明生成了哪些软件包"
+
+#: zumo:117
+msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
+msgstr "完成。要发布到 GitHub:naranjos-github.sh(在 Ubuntu 中)"
+
+#: zumo:127
+msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"
+msgstr "您正从快照启动:您更新的内容会在关机时丢失。请先:sudo fotos vuelve"
+
+#: zumo:128
+msgid "Has vuelto a una foto: reinicia antes de actualizar (lo que actualices ahora se perdería)"
+msgstr "您已回到快照:更新前请重启(现在更新的内容会丢失)"
+
+#: zumo:130
+msgid "Actualizando NaranjOS…"
+msgstr "正在更新 NaranjOS…"
+
+#: zumo:131
+msgid "No pude leer los repositorios"
+msgstr "无法读取软件仓库"
+
+#: zumo:132
+msgid "Todo al día."
+msgstr "一切都是最新的。"
+
+#: zumo:134
+msgid "Haciendo una foto del sistema antes de actualizar…"
+msgstr "更新前正在创建系统快照…"
+
+#: zumo:136
+msgid "No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto"
+msgstr "无法创建快照。要在没有快照的情况下更新:zumo actualiza --sin-foto"
+
+#: zumo:204 zumo:206
+msgid "No hay huérfanos."
+msgstr "没有孤立包。"
+
+#: zumo:206
+msgid "Quitando huérfanos…"
+msgstr "正在移除孤立包…"
+
+#: zumo:207
+msgid "Vaciando la caché de versiones antiguas…"
+msgstr "正在清空旧版本的缓存…"
+
+#: 7e
+msgid "NaranjOS en vivo"
+msgstr "NaranjOS 实时系统"
+
+#: 7e
+msgid "Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS»."
+msgstr "放心试用:不会保存任何内容。要安装:Super + 空格 →“安装 NaranjOS”。"
+
+#: 7e
+msgid "Instalar NaranjOS"
+msgstr "安装 NaranjOS"
+
+#: 7e
+msgid "(todo lo que ha pasado está en /tmp/naranjos-instala.log)"
+msgstr "(所有过程都记录在 /tmp/naranjos-instala.log 中)"
+
+#: 7e
+msgid "naranjos-instala solo funciona en la sesión en vivo de la ISO de NaranjOS."
+msgstr "naranjos-instala 只能在 NaranjOS ISO 的实时会话中运行。"
+
+#: 7e
+msgid "Este equipo ha arrancado en modo BIOS (sin UEFI): NaranjOS necesita UEFI."
+msgstr "这台计算机以 BIOS 模式(无 UEFI)启动:NaranjOS 需要 UEFI。"
+
+#: 7e
+msgid "Hace falta sudo sin contraseña (la sesión en vivo lo trae)."
+msgstr "需要免密码的 sudo(实时会话中已具备)。"
+
+#: 7e
+msgid "Número:"
+msgstr "编号:"
+
+#: 7e
+msgid "Otra vez:"
+msgstr "再输入一次:"
+
+#: 7e
+msgid "No coinciden. Otra vez."
+msgstr "两次输入不一致。请再试一次。"
+
+#: 7e
+msgid "Mínimo 6 caracteres."
+msgstr "至少 6 个字符。"
+
+#: 7e
+msgid "Vamos a instalar NaranjOS en este equipo. Primero te pregunto todo;"
+msgstr "我们将把 NaranjOS 安装到这台计算机上。我会先询问所有内容;"
+
+#: 7e
+msgid "no se toca ningún disco hasta el final, cuando escribas SI."
+msgstr "在最后您输入 SI 之前,不会动任何磁盘。"
+
+#: 7e
+msgid "1 · Teclado"
+msgstr "1 · 键盘"
+
+#: 7e
+msgid "Español (España)"
+msgstr "西班牙语(西班牙)"
+
+#: 7e
+msgid "Español (Latinoamérica)"
+msgstr "西班牙语(拉丁美洲)"
+
+#: 7e
+msgid "Inglés (EE. UU.)"
+msgstr "英语(美国)"
+
+#: 7e
+msgid "Inglés (Reino Unido)"
+msgstr "英语(英国)"
+
+#: 7e
+msgid "Francés"
+msgstr "法语"
+
+#: 7e
+msgid "Alemán"
+msgstr "德语"
+
+#: 7e
+msgid "Italiano"
+msgstr "意大利语"
+
+#: 7e
+msgid "Portugués (Portugal)"
+msgstr "葡萄牙语(葡萄牙)"
+
+#: 7e
+msgid "Portugués (Brasil)"
+msgstr "葡萄牙语(巴西)"
+
+#: 7e
+msgid "Teclado"
+msgstr "键盘"
+
+#: 7e
+msgid "2 · Zona horaria"
+msgstr "2 · 时区"
+
+#: 7e
+msgid "Zona horaria"
+msgstr "时区"
+
+#: 7e
+msgid "3 · Disco"
+msgstr "3 · 磁盘"
+
+#: 7e
+msgid "vacío"
+msgstr "空"
+
+#: 7e
+msgid "disco"
+msgstr "磁盘"
+
+#: 7e
+msgid "con datos"
+msgstr "有数据"
+
+#: 7e
+msgid "No hay ningún disco de al menos %s GB (sin contar el USB/DVD de NaranjOS)."
+msgstr "没有至少 %s GB 的磁盘(不含 NaranjOS 的 USB 闪存盘/DVD)。"
+
+#: 7e
+msgid "Disco donde instalar"
+msgstr "安装到的磁盘"
+
+#: 7e
+msgid "Algo de ese disco está en uso (montado). Desmóntalo y vuelve a empezar."
+msgstr "此磁盘的一部分正在使用(已挂载)。请先卸载,然后重新开始。"
+
+#: 7e
+msgid "Borrar TODO el disco e instalar NaranjOS"
+msgstr "擦除整个磁盘并安装 NaranjOS"
+
+#: 7e
+msgid "Usar el espacio libre (%s GB) y dejar lo demás como está"
+msgstr "使用可用空间(%s GB),其余保持不变"
+
+#: 7e
+msgid "Cómo usar %s"
+msgstr "如何使用 %s"
+
+#: 7e
+msgid "Disco entero: SE BORRARÁ TODO lo que hay en %s"
+msgstr "整个磁盘:%s 上的所有内容都将被擦除"
+
+#: 7e
+msgid "Espacio libre: %s GB (se usa la partición EFI que ya hay: %s)"
+msgstr "可用空间:%s GB(使用现有的 EFI 分区:%s)"
+
+#: 7e
+msgid "(para instalar junto a otro sistema hace falta un hueco libre de %s GB o más en un disco GPT con partición EFI;"
+msgstr "(要与其他系统并存安装,需要在带 EFI 分区的 GPT 磁盘上有 %s GB 或更多可用空间;"
+
+#: 7e
+msgid "hazlo antes desde ese sistema, p. ej. «Administración de discos» en Windows → Reducir volumen)"
+msgstr "请先在那个系统中操作,例如 Windows 的“磁盘管理”→ 压缩卷)"
+
+#: 7e
+msgid "4 · Tu usuario"
+msgstr "4 · 您的用户"
+
+#: 7e
+msgid "Tu nombre (p. ej. Ana García):"
+msgstr "您的姓名(例如 张伟):"
+
+#: 7e
+msgid "Nombre de usuario"
+msgstr "用户名"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no sea root ni naranjos)."
+msgstr "仅限小写字母、数字、- 和 _,且以字母开头(不能是 root 或 naranjos)。"
+
+#: 7e
+msgid "Contraseña de %s"
+msgstr "%s 的密码"
+
+#: 7e
+msgid "Nombre del equipo"
+msgstr "计算机名称"
+
+#: 7e
+msgid "Letras, números y guiones."
+msgstr "字母、数字和连字符。"
+
+#: 7e
+msgid "5 · Cifrado del disco"
+msgstr "5 · 磁盘加密"
+
+#: 7e
+msgid "NaranjOS cifra el disco: sin la contraseña, nadie puede leer tus datos aunque se lleve el equipo."
+msgstr "NaranjOS 会加密磁盘:没有密码,即使有人拿走计算机,也无法读取您的数据。"
+
+#: 7e
+msgid "Se pide al encender."
+msgstr "开机时会要求输入。"
+
+#: 7e
+msgid "Si la olvidas, los datos se pierden para siempre."
+msgstr "如果您忘记了,数据将永远丢失。"
+
+#: 7e
+msgid "Contraseña del disco"
+msgstr "磁盘密码"
+
+#: 7e
+msgid "La misma que la de %s"
+msgstr "与 %s 的密码相同"
+
+#: 7e
+msgid "Otra distinta"
+msgstr "另设一个"
+
+#: 7e
+msgid "6 · La hora (hay Windows)"
+msgstr "6 · 时间(检测到 Windows)"
+
+#: 7e
+msgid "Windows guarda la hora del reloj del equipo en hora local; Linux, en UTC. Si no coinciden, al pasar"
+msgstr "Windows 把计算机时钟保存为本地时间;Linux 则保存为 UTC。如果两者不一致,在二者之间切换时"
+
+#: 7e
+msgid "de uno a otro la hora sale mal (1 o 2 horas)."
+msgstr "时间会出错(差 1 或 2 小时)。"
+
+#: 7e
+msgid "Hora del reloj del equipo"
+msgstr "计算机时钟的时间"
+
+#: 7e
+msgid "Hora local, como Windows (recomendado con Windows)"
+msgstr "本地时间,与 Windows 相同(有 Windows 时推荐)"
+
+#: 7e
+msgid "UTC (lo normal en Linux)"
+msgstr "UTC(Linux 中最常用)"
+
+#: 7e
+msgid "Resumen"
+msgstr "摘要"
+
+#: 7e
+msgid "Idioma:"
+msgstr "语言:"
+
+#: 7e
+msgid "Teclado:"
+msgstr "键盘:"
+
+#: 7e
+msgid "Zona:"
+msgstr "时区:"
+
+#: 7e
+msgid "reloj en hora local"
+msgstr "时钟使用本地时间"
+
+#: 7e
+msgid "Usuario:"
+msgstr "用户:"
+
+#: 7e
+msgid "Equipo:"
+msgstr "计算机:"
+
+#: 7e
+msgid "Disco:"
+msgstr "磁盘:"
+
+#: 7e
+msgid "SE BORRA TODO EL DISCO %s"
+msgstr "整个磁盘 %s 将被擦除"
+
+#: 7e
+msgid "y se crean: EFI 1 GB · /boot 1 GB · NaranjOS cifrado (el resto)"
+msgstr "并创建:EFI 1 GB · /boot 1 GB · 加密的 NaranjOS(其余全部)"
+
+#: 7e
+msgid "En el espacio libre (%s GB): /boot 1 GB · NaranjOS cifrado (el resto). Lo demás no se toca."
+msgstr "在可用空间(%s GB)中:/boot 1 GB · 加密的 NaranjOS(其余全部)。其余部分不会被动。"
+
+#: 7e
+msgid "El arranque se añade a la partición EFI que ya hay (%s), en EFI/naranjos (nada más)."
+msgstr "启动项会添加到现有的 EFI 分区(%s)中,位于 EFI/naranjos(不涉及其他内容)。"
+
+#: 7e
+msgid "activo → al reiniciar tendrás que registrar la clave de este equipo (te explico cómo)"
+msgstr "已启用 → 重启时您需要登记这台计算机的密钥(我会告诉您怎么做)"
+
+#: 7e
+msgid "Escribe SI (en mayúsculas) para instalar:"
+msgstr "输入 SI(大写)进行安装:"
+
+#: 7e
+msgid "No se ha tocado nada."
+msgstr "未动任何内容。"
+
+#: 7e
+msgid "Instalando"
+msgstr "安装"
+
+#: 7e
+msgid "Creando las particiones…"
+msgstr "正在创建分区…"
+
+#: 7e
+msgid "sfdisk no pudo crear las particiones"
+msgstr "sfdisk 无法创建分区"
+
+#: 7e
+msgid "Creando las particiones en el espacio libre…"
+msgstr "正在可用空间中创建分区…"
+
+#: 7e
+msgid "No veo las particiones nuevas"
+msgstr "我看不到新的分区"
+
+#: 7e
+msgid "Particiones:"
+msgstr "分区:"
+
+#: 7e
+msgid "Cifrando %s (LUKS2)…"
+msgstr "正在加密 %s(LUKS2)…"
+
+#: 7e
+msgid "Cifrado y Btrfs listos"
+msgstr "加密和 Btrfs 已就绪"
+
+#: 7e
+msgid "Copiando NaranjOS al disco (unos minutos)…"
+msgstr "正在把 NaranjOS 复制到磁盘(几分钟)…"
+
+#: 7e
+msgid "%s escritos en el disco (comprimidos)…"
+msgstr "已向磁盘写入 %s(压缩后)…"
+
+#: 7e
+msgid "La copia falló"
+msgstr "复制失败"
+
+#: 7e
+msgid "Sistema copiado"
+msgstr "系统已复制"
+
+#: 7e
+msgid "Configurando el sistema nuevo…"
+msgstr "正在配置新系统…"
+
+#: 7e
+msgid "quitando lo de la sesión en vivo"
+msgstr "清除来自实时会话的内容"
+
+#: 7e
+msgid "llavero de pacman"
+msgstr "pacman 密钥环"
+
+#: 7e
+msgid "equipo, hora, idioma y teclado"
+msgstr "计算机、时间、语言和键盘"
+
+#: 7e
+msgid "usuario"
+msgstr "用户"
+
+#: 7e
+msgid "clave MOK de este equipo"
+msgstr "这台计算机的 MOK 密钥"
+
+#: 7e
+msgid "kernel firmado"
+msgstr "已签名的内核"
+
+#: 7e
+msgid "arranque (GRUB firmado y menú)"
+msgstr "启动(已签名的 GRUB 和菜单)"
+
+#: 7e
+msgid "entrada en el firmware"
+msgstr "固件中的启动项"
+
+#: 7e
+msgid "foto de fábrica"
+msgstr "出厂快照"
+
+#: 7e
+msgid "La configuración del sistema nuevo falló"
+msgstr "新系统的配置失败"
+
+#: 7e
+msgid "Usuario %s, clave MOK de %s, kernel firmado, initramfs y arranque"
+msgstr "用户 %s、%s 的 MOK 密钥、已签名的内核、initramfs 和启动"
+
+#: 7e
+msgid "¡NaranjOS está instalado!"
+msgstr "NaranjOS 已安装!"
+
+#: 7e
+msgid "1. Apaga, quita el USB/DVD de NaranjOS y enciende."
+msgstr "1. 关机,取出 NaranjOS 的 USB 闪存盘/DVD,然后重新开机。"
+
+#: 7e
+msgid "2. Al arrancar te pedirá la contraseña del disco y luego la de %s."
+msgstr "2. 启动时会要求输入磁盘密码,然后是 %s 的密码。"
+
+#: 7e
+msgid "Con Secure Boot, la primera vez saldrá una pantalla azul (MokManager):"
+msgstr "启用 Secure Boot 时,第一次会出现蓝色屏幕(MokManager):"
+
+#: 7e
+msgid "«Verification failed» → Enter · «Press any key to perform MOK management» → pulsa una tecla YA (10 s)"
+msgstr "“Verification failed” → Enter · “Press any key to perform MOK management” → 立刻按任意键(10 秒)"
+
+#: 7e
+msgid "→ Enroll key from disk → la partición EFI → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+msgstr "→ Enroll key from disk → EFI 分区 → EFI → naranjos → NARANJOS-MOK.der → Continue → Yes → Reboot"
+
+#: 7e
+msgid "Si algún día quieres dejarlo como recién instalado: Super + Espacio → «Restablecer NaranjOS»."
+msgstr "如果有一天想让它恢复到安装时的状态:Super + 空格 →“重置 NaranjOS”。"
+
+#: 7e
+msgid "Pulsa una tecla…"
+msgstr "按任意键…"
+
+#: 7e
+msgid "Restablecer NaranjOS"
+msgstr "重置 NaranjOS"
+
+#: 7e
+msgid "Esto es para un NaranjOS instalado, no para la sesión en vivo."
+msgstr "这是针对已安装的 NaranjOS 的,不适用于实时会话。"
+
+#: 7e
+msgid "Has arrancado una foto: arranca NaranjOS normal antes."
+msgstr "您启动的是快照:请先正常启动 NaranjOS。"
+
+#: 7e
+msgid "Falta fotos (naranjos-fotos)"
+msgstr "缺少 fotos(naranjos-fotos)"
+
+#: 7e
+msgid "No encuentro la foto «fábrica» (la hace el instalador al terminar). Sin ella no se puede restablecer."
+msgstr "未找到“出厂”快照(安装程序在最后创建它)。没有它就无法重置。"
+
+#: 7e
+msgid "restablecer"
+msgstr "重置"
+
+#: 7e
+msgid "foto de fábrica:"
+msgstr "出厂快照:"
+
+#: 7e
+msgid "Restablecer el sistema"
+msgstr "重置系统"
+
+#: 7e
+msgid "NaranjOS como recién instalado."
+msgstr "NaranjOS 恢复到安装时的样子。"
+
+#: 7e
+msgid "Tus usuarios y archivos se quedan."
+msgstr "您的用户和文件会保留。"
+
+#: 7e
+msgid "(programas instalados después, ajustes del sistema, Wi-Fi guardadas… vuelven a como estaban)"
+msgstr "(之后安装的程序、系统设置、保存的 WiFi… 都会恢复为原始状态)"
+
+#: 7e
+msgid "Nuevo dueño"
+msgstr "新主人"
+
+#: 7e
+msgid "se borra TODO lo tuyo"
+msgstr "属于您的一切都会被擦除"
+
+#: 7e
+msgid "(usuarios, archivos, Wi-Fi, fotos del sistema)."
+msgstr "(用户、文件、WiFi、系统快照)。"
+
+#: 7e
+msgid "Para venderlo o regalarlo: al encender, la otra persona crea su usuario y su contraseña del disco."
+msgstr "用于出售或赠送:开机时,对方会创建自己的用户和磁盘密码。"
+
+#: 7e
+msgid "Elige 1 o 2 (otra cosa para salir):"
+msgstr "请选择 1 或 2(其他输入则退出):"
+
+#: 7e
+msgid "Escribe SI para restablecer el sistema:"
+msgstr "输入 SI 重置系统:"
+
+#: 7e
+msgid "No pude volver a la foto de fábrica"
+msgstr "无法回退到出厂快照"
+
+#: 7e
+msgid "Listo: al reiniciar, NaranjOS estará como recién instalado (tus archivos siguen ahí)."
+msgstr "完成:重启后,NaranjOS 将恢复到安装时的样子(您的文件仍在)。"
+
+#: 7e
+msgid "Se borrará TODO lo tuyo de este equipo"
+msgstr "属于您的一切都将从这台计算机上擦除"
+
+#: 7e
+msgid "usuarios, archivos de /home, Wi-Fi, registros y fotos."
+msgstr "用户、/home 中的文件、WiFi、日志和快照。"
+
+#: 7e
+msgid "BORRAR TODO"
+msgstr "全部擦除"
+
+#: 7e
+msgid "Escribe %s para seguir:"
+msgstr "输入 %s 继续:"
+
+#: 7e
+msgid "Ahora la contraseña del disco: primero la tuya de ahora; luego una temporal para el nuevo dueño"
+msgstr "接下来是磁盘密码:先输入您当前的密码;再设一个给新主人用的临时密码"
+
+#: 7e
+msgid "(dásela: la necesitará al encender y la cambiará por la suya)."
+msgstr "(请交给对方:开机时需要它,之后对方会换成自己的密码)。"
+
+#: 7e
+msgid "No se cambió. ¿Otra vez? (s/n)"
+msgstr "未修改。再试一次?(s/n)"
+
+#: 7e
+msgid "Cancelado: no se ha borrado nada."
+msgstr "已取消:没有擦除任何内容。"
+
+#: 7e
+msgid "Contraseña temporal del disco puesta"
+msgstr "已设置临时磁盘密码"
+
+#: 7e
+msgid "Volviendo a la foto de fábrica…"
+msgstr "正在回退到出厂快照…"
+
+#: 7e
+msgid "No pude montar el Btrfs"
+msgstr "无法挂载 Btrfs"
+
+#: 7e
+msgid "No pude quitar los usuarios"
+msgstr "无法移除用户"
+
+#: 7e
+msgid "Sistema de fábrica, sin usuarios"
+msgstr "出厂系统,无用户"
+
+#: 7e
+msgid "Borrando tus archivos, registros y fotos…"
+msgstr "正在擦除您的文件、日志和快照…"
+
+#: 7e
+msgid "Archivos, registros y fotos borrados (queda solo la de fábrica)"
+msgstr "文件、日志和快照已擦除(只剩出厂快照)"
+
+#: 7e
+msgid "Listo."
+msgstr "完成。"
+
+#: 7e
+msgid "Apaga el equipo. Al encenderlo, el nuevo dueño:"
+msgstr "请关机。开机时,新主人将:"
+
+#: 7e
+msgid "1. escribe la contraseña temporal del disco que le des,"
+msgstr "1. 输入您交给他的临时磁盘密码,"
+
+#: 7e
+msgid "2. y NaranjOS le da la bienvenida: teclado, hora, su usuario y su contraseña."
+msgstr "2. 然后 NaranjOS 会欢迎他:设置键盘、时间、他的用户和密码。"
+
+#: 7e
+msgid "¿Reiniciar ahora?"
+msgstr "现在重启吗?"
+
+#: 7e
+msgid "¿Apagar ahora?"
+msgstr "现在关机吗?"
+
+#: 7e
+msgid "Vale: se aplicará la próxima vez que enciendas el equipo."
+msgstr "好的:将在下次开机时生效。"
+
+#: 7e
+msgid "¡Bienvenido/a a NaranjOS! Este equipo es tuyo ahora. Cuatro preguntas y a estrenarlo."
+msgstr "欢迎使用 NaranjOS!这台计算机现在是您的了。回答四个问题就可以开始使用。"
+
+#: 7e
+msgid "Otra (la escribo)"
+msgstr "其他(我自己输入)"
+
+#: 7e
+msgid "Zona (p. ej. America/Caracas):"
+msgstr "时区(例如 America/Caracas):"
+
+#: 7e
+msgid "No la encuentro."
+msgstr "未找到。"
+
+#: 7e
+msgid "3 · Tu usuario"
+msgstr "3 · 您的用户"
+
+#: 7e
+msgid "Solo minúsculas, números, - y _, empezando por una letra (y que no exista ya)."
+msgstr "仅限小写字母、数字、- 和 _,且以字母开头(且尚不存在)。"
+
+#: 7e
+msgid "4 · Contraseña del disco"
+msgstr "4 · 磁盘密码"
+
+#: 7e
+msgid "El disco está cifrado. Pon tu propia contraseña: primero escribe la temporal que te dieron"
+msgstr "磁盘已加密。请设置您自己的密码:先输入拿到的临时密码"
+
+#: 7e
+msgid "(la de al encender) y luego la tuya, dos veces."
+msgstr "(开机时用的那个),然后输入您自己的,输入两次。"
+
+#: 7e
+msgid "No se cambió: sigue valiendo la temporal (cámbiala luego con: sudo cryptsetup luksChangeKey %s)"
+msgstr "未修改:临时密码仍然有效(之后请用以下命令修改:sudo cryptsetup luksChangeKey %s)"
+
+#: 7e
+msgid "No se cambió. Otra vez."
+msgstr "未修改。再试一次。"
+
+#: 7e
+msgid "Contraseña del disco cambiada"
+msgstr "磁盘密码已修改"
+
+#: 7e
+msgid "Preparando tu NaranjOS"
+msgstr "正在准备您的 NaranjOS"
+
+#: 7e
+msgid "No pude crear el usuario"
+msgstr "无法创建用户"
+
+#: 7e
+msgid "No pude rehacer el initramfs (el teclado del arranque sigue siendo el de antes)"
+msgstr "无法重建 initramfs(启动时的键盘仍是旧的)"
+
+#: 7e
+msgid "¡Listo, %s! Ahora entra con tu usuario: %s"
+msgstr "准备好了,%s!现在请用您的用户登录:%s"
+
+#: 7e
+msgid "Instalando desde Flathub (gratis y sin cuenta)…"
+msgstr "正在从 Flathub 安装(免费,无需账号)…"
+
+#: 7e
+msgid "gráficas"
+msgstr "显卡"
+
+#: 7e
+msgid "virtual"
+msgstr "虚拟"
+
+#: 7e
+msgid "controlador:"
+msgstr "驱动:"
+
+#: 7e
+msgid "Hay una NVIDIA sin su controlador: naranjos-graficos nvidia"
+msgstr "有 NVIDIA 显卡但没有驱动:naranjos-graficos nvidia"
+
+#: 7e
+msgid "Este equipo no tiene gráfica NVIDIA."
+msgstr "这台计算机没有 NVIDIA 显卡。"
+
+#: 7e
+msgid "El controlador de NVIDIA ya está instalado."
+msgstr "NVIDIA 驱动已安装。"
+
+#: 7e
+msgid "Se instalará el controlador de NVIDIA (unos 900 MB) desde el repositorio de NaranjOS."
+msgstr "将从 NaranjOS 的软件仓库安装 NVIDIA 驱动(约 900 MB)。"
+
+#: 7e
+msgid "No se pudo instalar (¿hay internet?)"
+msgstr "无法安装(有网络吗?)"
+
+#: 7e
+msgid "Listo: reinicia para usar la NVIDIA."
+msgstr "完成:重启以使用 NVIDIA。"
+
+#: 7e
+msgid "Nombre:"
+msgstr "姓名:"
+
+#: 7e
+msgid "Correo:"
+msgstr "电子邮箱:"
+
+#: 7e
+msgid "Tu nombre para git:"
+msgstr "您用于 git 的姓名:"
+
+#: 7e
+msgid "Tu correo para git:"
+msgstr "您用于 git 的电子邮箱:"
+
+#: 7e
+msgid "Listo. (Si no quieres que se vea tu correo de verdad, usa el «noreply» que te da GitHub o tu forja.)"
+msgstr "完成。(如果不想让别人看到您的真实邮箱,请使用 GitHub 或您的代码托管平台提供的“noreply”地址。)"
+
+#: 7e
+msgid "Ventanas opacas"
+msgstr "不透明窗口"
+
+#: 7e
+msgid "Ventanas transparentes"
+msgstr "透明窗口"
+
+#: 7e
+msgid "Ventanas de cristal (desenfoque)"
+msgstr "玻璃窗口(模糊)"
+
+#: 7e
+msgid "Esquinas del tema"
+msgstr "主题圆角"
+
+#: 7e
+msgid "Esquinas rectas"
+msgstr "直角"
+
+#: 7e
+msgid "Esquinas redondas"
+msgstr "圆角"
+
+#: 7e
+msgid "Con animaciones"
+msgstr "有动画"
+
+#: 7e
+msgid "Sin animaciones"
+msgstr "无动画"
+
+#: 7e
+msgid "Estilo"
+msgstr "样式"
+
+#: 7f
+msgid "No pude conectar con Flathub: ¿hay internet?"
+msgstr "无法连接 Flathub:有网络吗?"
+
+#: 7f
+msgid "No pude instalarlo. Detalle en %s"
+msgstr "无法安装。详情见 %s"
+
+#: 7g
+msgid "No pude montar el sistema restaurado"
+msgstr "无法挂载已恢复的系统"
+
+#: 7g
+msgid "Kernel, initramfs y arranque de /boot al día con la foto"
+msgstr "/boot 中的内核、initramfs 和启动项已按快照更新"
+
+#: 7g
+msgid "No pude rehacer /boot desde la foto. Detalle en:"
+msgstr "无法根据快照重建 /boot。详情见:"
+
+#: 7g
+msgid "Arranca, entra y ejecuta:"
+msgstr "启动并登录,然后执行:"
+
+#: 7g
+msgid "Hibernar"
+msgstr "休眠"
+
+#: 7g
+msgid "Hibernación preparada"
+msgstr "已准备休眠"
+
+#: 7g
+msgid "Hibernación quitada"
+msgstr "已移除休眠"
+
+#: 7g
+msgid "initramfs rehecho"
+msgstr "已重建 initramfs"
+
+#: 7g
+msgid "menú de arranque rehecho"
+msgstr "已重建启动菜单"
+
+#: 7g
+msgid "No pude rehacer el initramfs: sudo naranjos-initramfs --todos"
+msgstr "无法重建 initramfs:sudo naranjos-initramfs --todos"
+
+#: 7g
+msgid "No pude rehacer el arranque: sudo naranjos-arranque instala --si"
+msgstr "无法重建启动项:sudo naranjos-arranque instala --si"
+
+#: 7g
+msgid "El kernel sabe hibernar"
+msgstr "内核支持休眠"
+
+#: 7g
+msgid "El kernel no ofrece hibernar en este equipo"
+msgstr "内核在这台计算机上不提供休眠"
+
+#: 7g
+msgid "El arranque seguro bloquea la hibernación (lockdown) en este equipo"
+msgstr "这台计算机上的安全启动阻止休眠(lockdown)"
+
+#: 7g
+msgid "%s es Btrfs"
+msgstr "%s 在 Btrfs 上"
+
+#: 7g
+msgid "%s no es Btrfs: aquí no se puede preparar"
+msgstr "%s 不在 Btrfs 上:无法在此准备"
+
+#: 7g
+msgid "%s no es Btrfs: solo se prepara en instalaciones Btrfs"
+msgstr "%s 不在 Btrfs 上:仅在 Btrfs 安装中准备"
+
+#: 7g
+msgid "Archivo de hibernación: %s"
+msgstr "休眠文件:%s"
+
+#: 7g
+msgid "El archivo es más pequeño que la memoria: puede fallar con mucha memoria en uso"
+msgstr "文件小于内存:内存占用高时可能失败"
+
+#: 7g
+msgid "No hay archivo de hibernación activo: sudo naranjos-hibernacion activa"
+msgstr "没有已启用的休眠文件:sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El arranque sabe reanudar"
+msgstr "启动项支持恢复"
+
+#: 7g
+msgid "Falta resume= en el arranque"
+msgstr "启动项中缺少 resume="
+
+#: 7g
+msgid "No está listo: sudo naranjos-hibernacion activa"
+msgstr "尚未就绪:sudo naranjos-hibernacion activa"
+
+#: 7g
+msgid "El tamaño debe ser un número de GB"
+msgstr "大小必须是以 GB 为单位的数字"
+
+#: 7g
+msgid "Hace falta espacio: %s GB para el archivo y 2 GB libres de margen; hay %s"
+msgstr "需要空间:文件需要 %s GB,另需 2 GB 空闲作为余量;当前有 %s GB"
+
+#: 7g
+msgid "Creando el archivo de hibernación de %s GB (unos segundos)…"
+msgstr "正在创建 %s GB 的休眠文件(几秒钟)…"
+
+#: 7g
+msgid "No pude crear el archivo de hibernación"
+msgstr "无法创建休眠文件"
+
+#: 7g
+msgid "No pude activar el archivo de hibernación"
+msgstr "无法启用休眠文件"
+
+#: 7g
+msgid "No pude calcular dónde está el archivo en el disco"
+msgstr "无法计算文件在磁盘上的位置"
+
+#: 7g
+msgid "No pude leer el UUID o la posición del archivo"
+msgstr "无法读取文件的 UUID 或位置"
+
+#: 7g
+msgid "Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas)."
+msgstr "完成。要测试:naranjos-hibernacion ahora  (开机时您会回到原来的状态)。"
+
+#: 7g
+msgid "Chino (cangjie)"
+msgstr "中文(仓颉)"
+
+#: 7g
+msgid "Chino (zhuyin)"
+msgstr "中文(注音)"
+
+#: 7g
+msgid "Escritorios:"
+msgstr "桌面:"
+
+#: 7g
+msgid "escritorios separados o compartidos entre monitores"
+msgstr "各显示器的桌面分开,或共享"
+
+#: 7g
+msgid "viento, oleaje y mareas de tus lugares de navegación"
+msgstr "您航行地点的风、涌浪和潮汐"
+
+#: 7g
+msgid "Mar"
+msgstr "海洋"
+
+#: 7g
+msgid "Mar: viento, olas y mareas"
+msgstr "海洋:风、浪和潮汐"
+
+#: 7g
+msgid "Mar: elegir lugar"
+msgstr "海洋:选择地点"
+
+#: 7g
+msgid "Mar: gráficas en una página"
+msgstr "海洋:单页图表"
+
+#: 7g
+msgid "Lugar"
+msgstr "地点"
+
+#: 7g
+msgid "Nombre del lugar:"
+msgstr "地点名称:"
+
+#: 7g
+msgid "Latitud (ej. 42.22):"
+msgstr "纬度(例如 42.22):"
+
+#: 7g
+msgid "Longitud (ej. -8.90):"
+msgstr "经度(例如 -8.90):"
+
+#: 7g
+msgid "Datos no válidos: no he guardado nada."
+msgstr "数据无效:未保存任何内容。"
+
+#: 7g
+msgid "Guardado: %s"
+msgstr "已保存:%s"
+
+#: 7g
+msgid "Unidades: %s"
+msgstr "单位:%s"
+
+#: 7g
+msgid "Usa: naranjos-mar unidades kn|kmh|ms|mph"
+msgstr "用法:naranjos-mar unidades kn|kmh|ms|mph"
+
+#: 7g
+msgid "Orden desconocida. Prueba: naranjos-mar ayuda"
+msgstr "未知命令。请试试:naranjos-mar ayuda"
+
+#: 7i
+msgid "Windows con BitLocker"
+msgstr "带 BitLocker 的 Windows"
+
+#: 7i
+msgid "Hay un disco de Windows cifrado con BitLocker. NaranjOS no lo toca."
+msgstr "有一个 Windows 磁盘已用 BitLocker 加密。NaranjOS 不会触碰它。"
+
+#: 7i
+msgid "Al cambiar el arranque del equipo, Windows puede pedirte la clave de recuperación la primera vez que lo inicies."
+msgstr "更改计算机的启动项后,Windows 在第一次启动时可能会要求输入恢复密钥。"
+
+#: 7i
+msgid "Antes de seguir, ten esa clave a mano:"
+msgstr "继续之前,请把该密钥准备好:"
+
+#: 7i
+msgid "está en https://aka.ms/myrecoverykey (con tu cuenta de Microsoft) o en la copia que guardaste."
+msgstr "它在 https://aka.ms/myrecoverykey(使用您的 Microsoft 账户),或在您保存的副本中。"
+
+#: 7i
+msgid "Tengo la clave a mano: continuar"
+msgstr "我已准备好密钥:继续"
+
+#: 7i
+msgid "Cancelar (no se ha tocado nada)"
+msgstr "取消(未动任何内容)"
+
+#: 7j
+msgid "Aún no hay monitores guardados: se guardan al activar «separados» con varios monitores."
+msgstr "尚未登记任何显示器:在多显示器下启用“独立”后会进行登记。"
+
+#: 7j
+msgid "conectado"
+msgstr "已连接"
+
+#: 7j
+msgid "desenchufado"
+msgstr "已拔出"
+
+#: 7j
+msgid "Hecho: los monitores se repartirán los escritorios otra vez por orden de conexión."
+msgstr "完成:显示器将再次按连接顺序分配桌面。"
+
+#: 7k
+msgid "Tiempo de la instalación: %s"
+msgstr "安装用时:%s"

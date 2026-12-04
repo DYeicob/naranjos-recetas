@@ -1,6 +1,6 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-7e.sh (NO editar a mano)
 pkgname=naranjos-instalador
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='Instalador de NaranjOS (desde la ISO), restablecer de fábrica y bienvenida del nuevo dueño'
 arch=('any')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('cryptsetup' 'btrfs-progs' 'e2fsprogs' 'dosfstools' 'util-linux' 'efibootmgr' 'openssl' 'sbsigntools' 'naranjos-arranque' 'naranjos-initramfs' 'naranjos-shim16' 'naranjos-fotos' 'foot' 'fuzzel' 'sudo' 'python')
 makedepends=()
 source=('naranjos-instala' 'naranjos-fabrica' 'naranjos-bienvenida' 'naranjos-bienvenida.service' 'naranjos-fabrica.desktop')
-sha256sums=('8a9797f876cfe3e026c6db049f0abbec71a34e6f7d67f72636c61abf3329ee23' '13fa58a82f30b88bb06009da06185bbf63e37fc3a1f459682865b4fa83d35695' '8980e895e324260e5c69668a68dd54097a0ae24a1efde9444e05196f2b03e896' '7f58c219a34d78068414f04cd2e7622a4d27bc1309e0629fe9a0c6553c314db0' 'a9ec55ddc50690fa1f1e2b80353dd0e07ad2fe641927e121eb4db5d164f951c8')
+sha256sums=('fdf44cd45b4005adebea1bcc326822bff2aa7b595842dd39bc18de55f4abceac' '13fa58a82f30b88bb06009da06185bbf63e37fc3a1f459682865b4fa83d35695' '87fb2d0c2946243669204e9ee594b66f8e5236f2313b3588c0c12eaa8676cbfc' '7f58c219a34d78068414f04cd2e7622a4d27bc1309e0629fe9a0c6553c314db0' 'a9ec55ddc50690fa1f1e2b80353dd0e07ad2fe641927e121eb4db5d164f951c8')
 package() {
   local s
   for s in naranjos-instala naranjos-fabrica naranjos-bienvenida; do install -Dm755 "$s" "$pkgdir/usr/bin/$s"; done

@@ -8,7 +8,7 @@
 #   naranjos-instala              (desde el menú: «Instalar NaranjOS»)
 #   naranjos-instala --bienvenida (aviso al entrar en la sesión en vivo)
 set -uo pipefail
-VERSION=0.3.4
+VERSION=0.3.5
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; D=$'\e[2m'; B=$'\e[1m'; Z=$'\e[0m'
 VIVO=/run/naranjos-vivo; ABAJO=$VIVO/abajo
 DEST=/mnt/naranjos-destino; MAPA=naranjos-instala
@@ -78,16 +78,36 @@ trap 'echo; fin_mal "$(_ 'Cancelado.')"' INT
 clear
 # --- 0. idioma ----------------------------------------------------------------------------------------------
 if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v fuzzel >/dev/null; then
-  i=$(printf 'Español\nEnglish\nGalego\nPortuguês (Brasil)\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 4 --width 40) || i=0
+  i=$(printf 'Español\nEnglish\nGalego\nPortuguês (Brasil)\nCatalà\nEuskara\nPortuguês (Portugal)\nFrançais\nDeutsch\nItaliano\nNederlands\nPolski\nРусский (Russian)\nУкраїнська (Ukrainian)\n日本語 (Japanese)\n中文 (Chinese)\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 16 --width 40) || i=0
 else
-  printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n'; read -rp "[1]: " i; i=$(( ${i:-1} - 1 ))
+  printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n  5) Català\n  6) Euskara\n  7) Português (Portugal)\n  8) Français\n  9) Deutsch\n  10) Italiano\n  11) Nederlands\n  12) Polski\n  13) Русский (Russian)\n  14) Українська (Ukrainian)\n  15) 日本語 (Japanese)\n  16) 中文 (Chinese)\n'; read -rp "[1]: " i; i=$(( ${i:-1} - 1 ))
 fi
-# idiomas (7m): Español, English, Galego y Português (Brasil) (LENGUA = el código que entiende gettext)
+# idiomas (7n): 16 idiomas (LENGUA = el código que entiende gettext)
 case "$i" in
   1) LENGUA=en; LOCAL=en_US.UTF-8 ;;
   2) LENGUA=gl; LOCAL=gl_ES.UTF-8 ;;
   3) LENGUA=pt_BR; LOCAL=pt_BR.UTF-8 ;;
+  4) LENGUA=ca; LOCAL=ca_ES.UTF-8 ;;
+  5) LENGUA=eu; LOCAL=eu_ES.UTF-8 ;;
+  6) LENGUA=pt; LOCAL=pt_PT.UTF-8 ;;
+  7) LENGUA=fr; LOCAL=fr_FR.UTF-8 ;;
+  8) LENGUA=de; LOCAL=de_DE.UTF-8 ;;
+  9) LENGUA=it; LOCAL=it_IT.UTF-8 ;;
+  10) LENGUA=nl; LOCAL=nl_NL.UTF-8 ;;
+  11) LENGUA=pl; LOCAL=pl_PL.UTF-8 ;;
+  12) LENGUA=ru; LOCAL=ru_RU.UTF-8 ;;
+  13) LENGUA=uk; LOCAL=uk_UA.UTF-8 ;;
+  14) LENGUA=ja; LOCAL=ja_JP.UTF-8 ;;
+  15) LENGUA=zh; LOCAL=zh_CN.UTF-8 ;;
   *) LENGUA=es; LOCAL=es_ES.UTF-8 ;;
+esac
+# sin tipografía (o en la consola de texto de Linux) el cirílico, el japonés y el chino salen como cuadros: el instalador va en English
+case "$LENGUA" in ru|uk|ja|zh)
+  FL=$LENGUA; [ "$FL" = zh ] && FL=zh-cn
+  if [ "${TERM:-}" = linux ] || ! { command -v fc-list >/dev/null && fc-list ":lang=$FL" 2>/dev/null | grep -q .; }; then
+    echo "This screen cannot show that language yet (no font): continuing in English. Change it later with: naranjos-idioma"
+    LENGUA=en; LOCAL=en_US.UTF-8; sleep 3
+  fi ;;
 esac
 export LANGUAGE=$LENGUA
 printf '%s' "$O"
@@ -107,6 +127,8 @@ TECLADOS=("$(_ 'Español (España)')|es|es" "$(_ 'Español (Latinoamérica)')|la
           "$(_ 'Francés')|fr|fr" "$(_ 'Alemán')|de|de" "$(_ 'Italiano')|it|it" "$(_ 'Portugués (Portugal)')|pt|pt-latin1" "$(_ 'Portugués (Brasil)')|br|br-abnt2")
 [ "$LENGUA" = en ] && TECLADOS=("${TECLADOS[2]}" "${TECLADOS[3]}" "${TECLADOS[0]}" "${TECLADOS[@]:4}" "${TECLADOS[1]}")
 [ "$LENGUA" = pt_BR ] && TECLADOS=("${TECLADOS[8]}" "${TECLADOS[@]:0:8}")
+case "$LENGUA" in pt) PRIM=7 ;; fr) PRIM=4 ;; de) PRIM=5 ;; it) PRIM=6 ;; nl|pl|ru|uk|ja|zh) PRIM=2 ;; *) PRIM=0 ;; esac
+[ "$PRIM" != 0 ] && TECLADOS=("${TECLADOS[PRIM]}" "${TECLADOS[@]:0:PRIM}" "${TECLADOS[@]:PRIM+1}")
 elige "$(_ 'Teclado')" "${TECLADOS[@]%%|*}" || fin_mal "$(_ 'Cancelado.')"
 IFS='|' read -r TEC_NOMBRE XKB KEYMAP <<< "${TECLADOS[$ELEGIDO]}"
 bien "$TEC_NOMBRE"
@@ -116,6 +138,8 @@ mapfile -t ZONAS < <(cd /usr/share/zoneinfo && find . -type f -path './[A-Z]*/*'
                      | sed 's|^\./||' | sort)
 ZONAS=("Europe/Madrid" "Atlantic/Canary" "${ZONAS[@]}")
 [ "$LENGUA" = pt_BR ] && ZONAS=("America/Sao_Paulo" "${ZONAS[@]}")
+case "$LENGUA" in pt) Z1=Europe/Lisbon ;; fr) Z1=Europe/Paris ;; de) Z1=Europe/Berlin ;; it) Z1=Europe/Rome ;; nl) Z1=Europe/Amsterdam ;; pl) Z1=Europe/Warsaw ;; ru) Z1=Europe/Moscow ;; uk) Z1=Europe/Kyiv ;; ja) Z1=Asia/Tokyo ;; zh) Z1=Asia/Shanghai ;; *) Z1= ;; esac
+[ -n "$Z1" ] && [ -f "/usr/share/zoneinfo/$Z1" ] && ZONAS=("$Z1" "${ZONAS[@]}")
 elige "$(_ 'Zona horaria')" "${ZONAS[@]}" || fin_mal "$(_ 'Cancelado.')"
 ZONA=${ZONAS[$ELEGIDO]}; bien "$ZONA"
 
@@ -223,7 +247,7 @@ fi
 
 # --- 4. resumen y confirmación ------------------------------------------------------------------------------
 titulo "$(_ 'Resumen')"
-echo "  $(_ 'Idioma:')      $(case "$LENGUA" in en) echo English ;; gl) echo Galego ;; pt_BR) echo "Português (Brasil)" ;; *) echo Español ;; esac)      $(_ 'Teclado:') $TEC_NOMBRE"
+echo "  $(_ 'Idioma:')      $(case "$LENGUA" in en) echo English ;; gl) echo Galego ;; pt_BR) echo "Português (Brasil)" ;; ca) echo "Català" ;; eu) echo "Euskara" ;; pt) echo "Português (Portugal)" ;; fr) echo "Français" ;; de) echo "Deutsch" ;; it) echo "Italiano" ;; nl) echo "Nederlands" ;; pl) echo "Polski" ;; ru) echo "Русский (Russian)" ;; uk) echo "Українська (Ukrainian)" ;; ja) echo "日本語 (Japanese)" ;; zh) echo "中文 (Chinese)" ;; *) echo Español ;; esac)      $(_ 'Teclado:') $TEC_NOMBRE"
 echo "  $(_ 'Zona:')        $ZONA$([ "$HORA_LOCAL" = 1 ] && echo "  ($(_ 'reloj en hora local'))")"
 echo "  $(_ 'Usuario:')     $USUARIO ($NOMBRE)      $(_ 'Equipo:') $EQUIPO"
 echo "  $(_ 'Disco:')       $DISCO  ($(gib "$(lsblk -dbno SIZE "$DISCO")") GB)"

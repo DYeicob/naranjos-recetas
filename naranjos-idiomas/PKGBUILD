@@ -1,6 +1,6 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-7e.sh (NO editar a mano)
 pkgname=naranjos-idiomas
-pkgver=0.1.24
+pkgver=0.1.25
 pkgrel=1
 pkgdesc='Idiomas de NaranjOS: orden naranjos-idioma, traducciones y guía para traducir'
 arch=('any')
@@ -8,8 +8,8 @@ url='https://github.com/DYeicob/naranjos-recetas'
 license=('GPL-3.0-or-later')
 depends=('gettext' 'glibc')
 makedepends=('gettext')
-source=('en.po' 'gl.po' 'pt_BR.po' 'naranjos-i18n.sh' 'naranjos-idioma' 'naranjos.pot' 'traducir.md')
-sha256sums=('38117676050044ea73e4358a647e5039ae7e4347973309a33ddd1eb00ab74d35' '253de6c72401597b77d598ab613351adbc75c3a9fab5d9c3cbc2a2f91af7ac9c' '2a7a4044effe7ae9966d271f7a53b0a10e71e626f4dcb6ad8648a5c49520f463' '7ddf7023754efbdfb55e2220b6e711ea2965ba28aa398bae55fab09169dbeecf' 'cf2cbe3401f2aad2a6745c0549084cc522683cce535340ba8cfa9001b4f0c63e' '8352725ea1cf4fc24c0410391dcd998f7a47b2ac83ea13ec15a493a136a98906' '16974bcae3c0d40d0d1f25137ab783e38e5024b6a87e433797f6f99642b11148')
+source=('en.po' 'gl.po' 'pt_BR.po' 'ca.po' 'eu.po' 'pt.po' 'fr.po' 'de.po' 'it.po' 'nl.po' 'pl.po' 'ru.po' 'uk.po' 'ja.po' 'zh.po' 'naranjos-i18n.sh' 'naranjos-idioma' 'naranjos.pot' 'traducir.md')
+sha256sums=('38117676050044ea73e4358a647e5039ae7e4347973309a33ddd1eb00ab74d35' '253de6c72401597b77d598ab613351adbc75c3a9fab5d9c3cbc2a2f91af7ac9c' '2a7a4044effe7ae9966d271f7a53b0a10e71e626f4dcb6ad8648a5c49520f463' '4c7210bd8cc9d889ab614285fafdd636df394a218506cdb5c574546c8ff9642f' '5e1d99ef4b9c48b6f91d3517cab8c741edb27c6182da1085879fe6e65e3ac7f3' '0741fce6d8d09de0559498041c691cf228411dfe8bfb2d003419863ac1f9d437' '681a15c5acf1a5f0141feb80e6a1fedff1e2a98e7d344278267fab6ed846321b' '00fa9d1ac3235cc2fb115e494c2e4d43f6ee576f598448fcc49790e7fa00e01f' '66e2482b48b6f82ad65c5d9088075f36aa2a63a3c6a03c3c63b3060e34d3c80e' '89ff3be53c41c1c7a35248b427015edb87d7129f52990f8d5531d745262fc0a4' '7079b86dbd5719b651cea0e285b88d7ebcdd1c83b21f6c31336e02cc69e78a44' 'b78d142aadd02d9f10e6f4faafd0b86e7c8651cb841c6ee838d0157b8ffbb128' '072b9652052a761e77a76f9b67b15974ddc59ca8daab22e0b09bea7ced99e4b3' '48d59ae4bf232729a7155cffceee7fcf3f460b260161698f4197b2871045392b' 'd094a566084ed964fa9bb218eafe53ebc4af30c95e79fd2d1da1c31519696999' '7ddf7023754efbdfb55e2220b6e711ea2965ba28aa398bae55fab09169dbeecf' 'cf2cbe3401f2aad2a6745c0549084cc522683cce535340ba8cfa9001b4f0c63e' '8352725ea1cf4fc24c0410391dcd998f7a47b2ac83ea13ec15a493a136a98906' '16974bcae3c0d40d0d1f25137ab783e38e5024b6a87e433797f6f99642b11148')
 package() {
   install -Dm755 naranjos-idioma   "$pkgdir/usr/bin/naranjos-idioma"
   install -Dm644 naranjos-i18n.sh  "$pkgdir/usr/lib/naranjos/naranjos-i18n.sh"
