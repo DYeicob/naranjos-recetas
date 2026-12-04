@@ -1,0 +1,2 @@
+ttf-noto-sans-cjk
+naranjos-idiomas

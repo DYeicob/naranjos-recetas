@@ -1,0 +1,3 @@
+post_install() { fc-cache -s; }
+post_upgrade() { post_install; }
+post_remove() { fc-cache -s; }
