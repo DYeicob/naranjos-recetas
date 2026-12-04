@@ -19,7 +19,7 @@ if [ -z "$faltan" ]; then
   echo "${G}✔${Z} GitHub está al día: los equipos instalados reciben todo lo tuyo."
 else
   echo "${A}!${Z} En GitHub faltan o están viejos $(echo "$faltan" | wc -l) paquetes, p. ej.:"; echo "$faltan" | head -15 | sed 's/^/    /'
-  echo "  Para publicarlos: aquí  bash herramientas/fuentes.sh  y en Ubuntu  sudo bash hito1-montaje.sh  y  bash naranjos-github.sh"
+  echo "  Para publicarlos:  bash herramientas/fuentes.sh  y  bash herramientas/publica-repo.sh --sube"
 fi
 [ -n "$sobran" ] && { echo "  (en GitHub hay $(echo "$sobran" | wc -l) versiones que aquí ya no: se quitarán al publicar)"; }
 exit 0

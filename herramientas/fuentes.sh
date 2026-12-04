@@ -4,8 +4,8 @@
 # Por cada receta con paquete en el repo (/srv/zumo/naranjos-core):
 #   · /srv/zumo/naranjos-fuentes/<receta>-<versión>.src.tar.gz  (makepkg --allsource: receta + parches + fuente original)
 #   · /srv/zumo/naranjos-fuentes/licencias/<receta>/…            (COPYING, LICENSE… sacados de la fuente original)
-# Salta lo que ya está hecho en la misma versión y borra las versiones viejas. Luego, en Ubuntu,
-# naranjos-github.sh lo publica en la Release «naranjos-fuentes».
+# Salta lo que ya está hecho en la misma versión y borra las versiones viejas. Luego
+# herramientas/publica-repo.sh --sube lo publica en la Release «naranjos-fuentes».
 set -uo pipefail
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; Z=$'\e[0m'
 [ "$(id -u)" != 0 ] || { echo "Sin sudo, por favor."; exit 1; }
@@ -69,4 +69,4 @@ echo "${G}Fuentes: $hechas nuevas, $saltadas ya estaban, $total recetas con paqu
 if [ ${#fallos[@]} -gt 0 ]; then
   echo "${R}Fallaron ${#fallos[@]}:${Z}"; printf '  %s\n' "${fallos[@]}"; exit 1
 fi
-echo "Siguiente: en Ubuntu,  bash ~/naranjos-workspace/naranjos-github.sh  (publica la Release naranjos-fuentes)"
+echo "Siguiente:  bash herramientas/publica-repo.sh --sube  (publica la Release naranjos-fuentes)"
