@@ -67,10 +67,10 @@ def es_en(es, en):
 def pagina_instalar():
     partes = []
     partes.append("""<h1><span data-es>Instalar</span><span data-en>Install</span> Naranj<span>OS</span></h1>""")
-    partes.append(es_en("""Esta guía va de la descarga al primer arranque. NaranjOS %s «Semilla» es una **versión de prueba**: léela entera antes de tocar tu disco.
+    partes.append(es_en("""Esta guía va de la descarga al primer arranque. NaranjOS %s «Semilla» es la primera versión pública: léela entera antes de tocar tu disco.
 
 <div class="aviso">Instalar NaranjOS puede <b>borrar datos</b>. El instalador te lo avisa antes y te pide escribir <code>SI</code>, pero haz una copia de lo importante antes de empezar.</div>""" % VER,
-                        """This guide goes from the download to the first boot. NaranjOS %s "Semilla" is a **test release**: read it all before touching your disk.
+                        """This guide goes from the download to the first boot. NaranjOS %s "Semilla" is the first public release: read it all before touching your disk.
 
 <div class="aviso">Installing NaranjOS can <b>erase data</b>. The installer warns you first and asks you to type <code>SI</code> (yes), but back up anything important before you start.</div>""" % VER))
     partes.append('<div class="paso">' + es_en("""## Lo que necesitas
@@ -96,7 +96,7 @@ Ve a la página de [versiones (Releases)](%s/releases) y baja de la versión de 
 - `%s.sha256.asc` — la firma de esa suma.
 - `%s.paquetes.tsv` — lista de paquetes con su licencia (opcional).
 
-Mientras no haya versión oficial, la página marca la descarga como **prueba (pre-release)**.""" % (GH, ISO, ISO, ISO, ISO[:-4]),
+La versión actual aparece marcada como **Latest** en esa página.""" % (GH, ISO, ISO, ISO, ISO[:-4]),
                                       """## Download
 
 Go to the [Releases](%s/releases) page and download these files from the NaranjOS release:
@@ -106,7 +106,7 @@ Go to the [Releases](%s/releases) page and download these files from the NaranjO
 - `%s.sha256.asc` — the signature of that checksum.
 - `%s.paquetes.tsv` — list of packages with their licences (optional).
 
-Until there is an official release, the page marks the download as a **pre-release**.""" % (GH, ISO, ISO, ISO, ISO[:-4])) + "</div>")
+The current version is marked **Latest** on that page.""" % (GH, ISO, ISO, ISO, ISO[:-4])) + "</div>")
     partes.append('<div class="paso">' + es_en("""## Comprobar que la descarga es buena
 
 En la carpeta donde guardaste los ficheros:
@@ -191,7 +191,7 @@ En la sesión en vivo pulsa **Super + Espacio** (Super es la tecla de Windows) y
 
 - Puedes instalar en **el disco entero** o en **el espacio libre** de un disco, junto a Windows u otro Linux.
 - El sistema queda **cifrado** (LUKS2) y en Btrfs, con «fotos» del sistema para volver atrás.
-- El instalador está en **español e inglés**.
+- El instalador está en **17 idiomas** (los puedes ver en el menú de idioma del principio).
 - Antes de borrar nada te lo dice y tienes que escribir `SI`.
 - Con Secure Boot, el instalador crea una **clave propia de tu equipo** (MOK). Puede que, al arrancar por primera vez, el equipo te pida confirmarla: sigue las indicaciones de la pantalla.
 
@@ -206,7 +206,7 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 
 - You can install on **the whole disk** or in **the free space** of a disk, next to Windows or another Linux.
 - The system is **encrypted** (LUKS2) and uses Btrfs, with system "snapshots" to go back.
-- The installer is in **Spanish and English**.
+- The installer is in **17 languages** (see the language menu at the start).
 - It tells you before erasing anything and you must type `SI` (yes).
 - With Secure Boot, the installer creates a **key of your own** for your computer (MOK). On the first boot the computer may ask you to confirm it: follow the on-screen instructions.
 
@@ -244,13 +244,13 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 
 ## Lo que funciona
 
-- El sistema instalado se usa a diario en el portátil del autor: escritorio Hyprland, temas, fotos del sistema, `zumo`, seguridad (`peel`), hibernación, escritura en chino, japonés y coreano, y el tiempo y el mar en la barra.
-- La imagen ISO (sesión en vivo, instalador en español e inglés, instalación en el espacio libre, Flathub, consola de IA) está probada en **QEMU**.
+- El sistema instalado se usa a diario en el portátil del autor: escritorio Hyprland, temas, fotos del sistema, `zumo`, seguridad (`peel`), hibernación, escritura en chino (pinyin, Cangjie y Zhuyin), japonés y coreano, y el tiempo y el mar en la barra.
+- La imagen ISO (sesión en vivo, instalador en 17 idiomas, instalación en el espacio libre, Flathub, consola de IA) está probada en **QEMU**; también se han probado sistemas instalados en francés y japonés.
 - El repositorio de paquetes está publicado y firmado; el código fuente de todo, también.
 
 ## Lo que aún no se ha probado
 
-- **La ISO desde un USB en un PC real.** Es lo principal que falta. Por eso la primera publicación es una **prueba (pre-release)**.
+- **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
 - **Dos monitores** con los escritorios separados por monitor.
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
 - **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
@@ -258,14 +258,14 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 
 ## Lo que falta
 
-- **Idiomas:** solo español e inglés. Los demás llegarán con revisión de hablantes nativos.
-- **Zhuyin** (chino fonético): hay Pinyin y Cangjie, además de japonés y coreano.
+- **Revisión de las traducciones:** NaranjOS está en 17 idiomas (español, inglés, gallego, catalán, euskera, portugués de Portugal y de Brasil, francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano), pero salvo el gallego aún no las ha revisado un hablante nativo: habrá erratas. El manual y los atajos solo están en español e inglés.
+- **Teclado ruso y ucraniano:** el instalador los deja con teclado inglés; la disposición cirílica se añade después.
 - **Instalación rápida:** copiar el sistema al disco tarda unos minutos.
 - **Solo x86_64 con UEFI:** no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.
 
 ## Importante
 
-- Es una versión de prueba y se ofrece **sin garantía**. Haz una copia de lo importante antes de instalarla.
+- Es una primera versión y se ofrece **sin garantía**. Haz una copia de lo importante antes de instalarla.
 - Los datos del tiempo y del mar vienen de [Open-Meteo](https://open-meteo.com) (CC BY 4.0) y son **orientativos**: las mareas y las corrientes tienen una resolución de unos 8 km y no sustituyen al parte oficial ni al almanaque náutico.
 - Cualquier cosa que pida una cuenta o dinero queda fuera, por decisión del proyecto.""" % VER
     en = """# NaranjOS %s "Semilla" status
@@ -274,13 +274,13 @@ What works, what has not been tested and what is missing, plainly.
 
 ## What works
 
-- The installed system is used daily on the author's laptop: Hyprland desktop, themes, system snapshots, `zumo`, security (`peel`), hibernation, typing in Chinese, Japanese and Korean, and weather and sea conditions in the bar.
-- The ISO image (live session, installer in Spanish and English, install into free space, Flathub, AI console) has been tested in **QEMU**.
+- The installed system is used daily on the author's laptop: Hyprland desktop, themes, system snapshots, `zumo`, security (`peel`), hibernation, typing in Chinese (Pinyin, Cangjie and Zhuyin), Japanese and Korean, and weather and sea conditions in the bar.
+- The ISO image (live session, installer in 17 languages, install into free space, Flathub, AI console) has been tested in **QEMU**; installed systems in French and Japanese have been tested too.
 - The package repository is published and signed; so is the source code of everything.
 
 ## What has not been tested yet
 
-- **The ISO from a USB stick on a real PC.** This is the main gap. That is why the first release is a **test (pre-release)**.
+- **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
 - **Two monitors** with per-monitor workspaces.
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
 - **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
@@ -288,14 +288,14 @@ What works, what has not been tested and what is missing, plainly.
 
 ## What is missing
 
-- **Languages:** only Spanish and English. More will come with review by native speakers.
-- **Zhuyin** (phonetic Chinese): there are Pinyin and Cangjie, plus Japanese and Korean.
+- **Translation review:** NaranjOS is in 17 languages (Spanish, English, Galician, Catalan, Basque, Portuguese (Portugal and Brazil), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Japanese, Chinese and Korean), but except for Galician no native speaker has reviewed them yet: expect typos. The manual and the shortcuts are only in Spanish and English.
+- **Russian and Ukrainian keyboards:** the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.
 - **Fast install:** copying the system to disk takes a few minutes.
 - **x86_64 with UEFI only:** no ARM or Apple Silicon version, and no old-BIOS support.
 
 ## Important
 
-- This is a test release and is offered **without warranty**. Back up anything important before installing it.
+- This is a first release and is offered **without warranty**. Back up anything important before installing it.
 - Weather and sea data come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0) and are **indicative only**: tides and currents have a resolution of about 8 km and do not replace the official forecast or the nautical almanac.
 - Anything that needs an account or money is out, by project decision.""" % VER
     pagina("estado.html", "Estado", "Status", es_en(es, en))
