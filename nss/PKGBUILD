@@ -1,7 +1,7 @@
 # Receta de NaranjOS — generada por naranjos-tanda-7z.sh
 pkgname=nss
 pkgver=3.130
-pkgrel=1
+pkgrel=2
 pkgdesc='Network Security Services de Mozilla (TLS, certificados, PKCS#11)'
 arch=('x86_64')
 url='https://github.com/DYeicob/naranjos-recetas'
@@ -31,7 +31,7 @@ package() {
   cp -RL {public,private}/nss/* "$pkgdir/usr/include/nss"
   install -m755 Linux*/bin/{certutil,nss-config,pk12util} "$pkgdir/usr/bin"
   install -m644 Linux*/lib/pkgconfig/nss.pc "$pkgdir/usr/lib/pkgconfig"
-  # los certificados de confianza los pone p11-kit (el almacén del sistema), no la lista interna de NSS
-  ln -sf ./pkcs11/p11-kit-trust.so "$pkgdir/usr/lib/libnssckbi.so"
+  # libnssckbi.so ya lo trae p11-kit (los certificados de confianza son los del sistema): este paquete no lo instala
+  rm -f "$pkgdir/usr/lib/libnssckbi.so"
   if [ -f ../nss/COPYING ]; then install -Dm644 ../nss/COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"; fi
 }
