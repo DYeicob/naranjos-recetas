@@ -17,3 +17,6 @@ go
 mise
 cargo-c
 nwg-dock-hyprland
+corrosion
+github-cli
+python-markdown

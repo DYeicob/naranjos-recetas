@@ -23,6 +23,26 @@ rehaz_arranque(){
   command -v naranjos-arranque >/dev/null && { naranjos-arranque instala --si >/dev/null 2>&1 && ok "$(_ 'menú de arranque rehecho')" || mal "$(_ 'No pude rehacer el arranque: sudo naranjos-arranque instala --si')"; }
 }
 kb_ram(){ awk '/MemTotal/ {print $2}' /proc/meminfo; }
+# Qué va detrás de «resume=». En un Btrfs de UNA partición, su UUID. Pero en un Btrfs de VARIAS particiones
+# todas comparten el mismo UUID y el kernel puede elegir cualquiera: hay que nombrar la que de verdad guarda el
+# archivo (su PARTUUID). Se sabe cuál es porque el archivo empieza con la marca «SWAPSPACE2» en su primera página.
+partuuid_de(){ lsblk -no PARTUUID "$1" 2>/dev/null | head -n1; }
+resume_destino(){   # resume_destino <archivo> <posición en páginas>
+  local f=$1 off=$2 uuid dir devs n d pag pu
+  uuid=$(findmnt -no UUID -T "$f") && [ -n "$uuid" ] || return 1
+  dir=$(findmnt -no TARGET -T "$f") || return 1
+  devs=$(btrfs filesystem show "$dir" 2>/dev/null | awk '$1=="devid"{print $NF}')
+  n=$(printf '%s\n' "$devs" | grep -c .) || n=0
+  if [ "$n" -le 1 ]; then printf 'UUID=%s\n' "$uuid"; return 0; fi
+  pag=$(getconf PAGESIZE) || return 1
+  for d in $devs; do
+    if [ "$(dd if="$d" bs="$pag" skip="$off" count=1 2>/dev/null | tail -c 10 | tr -d '\0')" = SWAPSPACE2 ]; then
+      pu=$(partuuid_de "$d"); [ -n "$pu" ] || return 1
+      printf 'PARTUUID=%s\n' "$pu"; return 0
+    fi
+  done
+  return 1
+}
 estado(){
   local fallo=0
   grep -qw disk /sys/power/state 2>/dev/null && ok "$(_ 'El kernel sabe hibernar')" || { mal "$(_ 'El kernel no ofrece hibernar en este equipo')"; fallo=1; }
@@ -59,10 +79,10 @@ case "${1:-estado}" in
     grep -qs "^$FICH " /proc/swaps || swapon -p 1 "$FICH" || die "$(_ 'No pude activar el archivo de hibernación')"
     grep -qs "^$FICH[[:space:]]" "$FSTAB" || printf '%s none swap defaults,pri=1 0 0\n' "$FICH" >> "$FSTAB"
     off=$(btrfs inspect-internal map-swapfile -r "$FICH") || die "$(_ 'No pude calcular dónde está el archivo en el disco')"
-    uuid=$(findmnt -no UUID -T "$FICH")
-    [ -n "$off" ] && [ -n "$uuid" ] || die "$(_ 'No pude leer el UUID o la posición del archivo')"
+    destino=$(resume_destino "$FICH" "$off")
+    [ -n "$off" ] && [ -n "$destino" ] || die "$(_ 'No pude leer el UUID o la posición del archivo')"
     touch "$CMD"; sin_resume
-    printf '%s resume=UUID=%s resume_offset=%s\n' "$(cat "$CMD")" "$uuid" "$off" | sed 's/^ //' > "$CMD.n" && mv -f "$CMD.n" "$CMD"
+    printf '%s resume=%s resume_offset=%s\n' "$(cat "$CMD")" "$destino" "$off" | sed 's/^ //' > "$CMD.n" && mv -f "$CMD.n" "$CMD"
     ok "$(_ 'Hibernación preparada')"
     rehaz_arranque
     printf '%s\n' "$(_ 'Hecho. Para probar: naranjos-hibernacion ahora  (al encender, vuelves a donde estabas).')" ;;

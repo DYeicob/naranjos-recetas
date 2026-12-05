@@ -1,0 +1,5 @@
+# NaranjOS · paquetes NUEVOS que sí van en la ISO (uno por línea).
+# haz-iso.sh se para si encuentra un paquete que no estaba en la ISO anterior y no está aquí ni en excluir.txt:
+# así una app que instales para ti nunca llega a la ISO de otras personas sin que lo decidas.
+fcitx5-chewing
+libchewing

@@ -34,3 +34,4 @@ __pycache__/
 ^/usr/share/mime/
 \.la$
 icon-theme\.cache$
+^/etc/naranjos/cmdline

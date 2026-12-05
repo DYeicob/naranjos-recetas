@@ -10,6 +10,8 @@
 # · La raíz se monta con paquetes de zumo (/srv/zumo/naranjos-core), SIN tus datos: ni usuarios, ni contraseñas,
 #   ni WiFi, ni claves (la MOK privada solo se usa aquí para firmar GRUB y el kernel; NO entra en la ISO).
 # · Fuera de la ISO (se instalan luego con zumo): NVIDIA, herramientas de ciberseguridad, Rust/Go/mise.
+# · Nada tuyo en la ISO: no se copia tu /home; se para si hay historiales, sesiones, claves o huellas de tu equipo,
+#   y se para si instalas un paquete nuevo sin aceptarlo en herramientas/iso/aceptados.txt (o excluirlo en excluir.txt).
 # · En vivo: usuario «naranjos» sin contraseña, entra solo al escritorio; los cambios se pierden al apagar.
 set -euo pipefail
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; D=$'\e[2m'; Z=$'\e[0m'
@@ -117,6 +119,24 @@ for p in "${TODO[@]}"; do
   if grep -qxF "$p" "$T/en-repo"; then LISTA+=("$p"); else FALTAN+=("$p"); fi
 done
 ((${#FALTAN[@]} == 0)) || echo "${R}  ! No están en el repositorio (no entran en la ISO): ${FALTAN[*]}${Z}"
+# --- guarda de apps: NADA entra en la ISO sin que lo hayas aceptado ---------------------------------------
+# La lista sale de lo que tienes instalado. Si instalas una app para ti (un navegador, un cliente, una herramienta),
+# acabaría dentro de la ISO de todo el mundo. Por eso, cada paquete que no estaba en la ISO anterior y no figura en
+# herramientas/iso/aceptados.txt PARA la construcción: o lo dejas fuera (excluir.txt) o lo aceptas (aceptados.txt).
+ANTES=$(ls -t "$SAL"/naranjos-*.paquetes.tsv 2>/dev/null | head -n1 || true)
+if [ -n "$ANTES" ]; then
+  cut -f1 "$ANTES" | sort -u > "$T/antes"
+  { grep -v '^\s*#' "$DATOS/aceptados.txt" 2>/dev/null | grep -v '^\s*$' || true; } | sort -u > "$T/aceptados"
+  printf '%s\n' "${LISTA[@]}" | sort -u | comm -23 - "$T/antes" | comm -23 - "$T/aceptados" > "$T/nuevos"
+  if [ -s "$T/nuevos" ]; then
+    echo "${R}  ! Paquetes que no estaban en la ISO anterior ($(basename "$ANTES")) y no has aceptado:${Z}"
+    sed 's/^/      /' "$T/nuevos"
+    die "La ISO se ha parado para que ninguna app tuya llegue a otras personas. Cada paquete de arriba: déjalo fuera apuntándolo en herramientas/iso/excluir.txt, o acéptalo en herramientas/iso/aceptados.txt (y vuelve a lanzar)."
+  fi
+  ok "Ningún paquete nuevo sin aceptar (comparado con $(basename "$ANTES"))"
+else
+  echo "${R}  ! No hay una ISO anterior con la que comparar los paquetes: se instalará todo lo que tengas instalado (revisa la lista de abajo)${Z}"
+fi
 say "Instalando ${#LISTA[@]} paquetes en la raíz de la ISO (de ${#TODO[@]}; fuera: ${#EXCLUIR[@]})…"
 sudo pacman --root "$RZ" --config "$T/pacman.conf" --cachedir /var/cache/pacman/pkg --gpgdir /etc/pacman.d/gnupg \
   -Sy --noconfirm --needed "${LISTA[@]}" > "$T/pacman.log" 2>&1 || { tail -30 "$T/pacman.log"; die "pacman falló (log: $T/pacman.log)"; }
@@ -219,8 +239,29 @@ MAL=$(sudo find "$RZ" -xdev \( -name 'MOK.priv' -o -name '*.priv' -o -name '*.ke
 OTROS=$(sudo find "$RZ/home" -mindepth 1 -maxdepth 1 ! -name naranjos -print 2>/dev/null)
 # (las líneas de comentario no cuentan: p. ej. el ejemplo del indicador en /etc/zsh/zshrc)
 TUYO=$(sudo grep -rIlE --exclude-dir=pacman.d "^[^#]*($(id -un)@|/home/$(id -un)([/ \"']|$))" "$RZ/etc" 2>/dev/null | head -10 || true)
-if [ -n "$MAL$OTROS$TUYO" ]; then
-  printf '%s\n' $MAL $OTROS $TUYO | sed 's/^/    /'
+# ficheros que delatan a una persona: historiales de la terminal, sesiones y contraseñas del navegador, claves y credenciales
+PRIV=$(sudo find "$RZ/root" "$RZ/home" "$RZ/etc" "$RZ/var/lib" "$RZ/srv" -xdev \( \
+        -name '.bash_history' -o -name '.zsh_history' -o -name '.zhistory' -o -name '.python_history' -o -name '.lesshst' \
+        -o -name '.viminfo' -o -name '.node_repl_history' -o -name '.psql_history' -o -name '.sqlite_history' -o -name '.wget-hsts' \
+        -o -name '.mozilla' -o -name 'logins.json' -o -name 'key4.db' -o -name 'cookies.sqlite' -o -name 'places.sqlite' \
+        -o -name 'formhistory.sqlite' -o -name 'sessionstore*.jsonlz4' \
+        -o -name '.ssh' -o -name 'id_rsa' -o -name 'id_ed25519' -o -name 'id_ecdsa' -o -name '.netrc' -o -name '.git-credentials' \
+        -o -name '.gitconfig' -o -name '.gnupg' -o -name '*.kdbx' -o -name '.aws' -o -name '.kube' \
+        -o -path '*/.config/gh/hosts.yml' -o -path '*/.config/containers/auth.json' -o -path '*/.docker/config.json' \
+        -o -path '*/.local/share/keyrings' -o -path '*/.local/share/recently-used.xbel' \) -print 2>/dev/null | head -20 || true)
+# claves privadas dentro de cualquier fichero de texto
+CLAVES=$(sudo grep -rIlE 'BEGIN ([A-Z0-9]+ )*PRIVATE KEY' "$RZ/etc" "$RZ/root" "$RZ/home" "$RZ/var/lib" 2>/dev/null | head -10 || true)
+# huellas de TU equipo dentro de la ISO (el PARTUUID/UUID de tu raíz, tu machine-id): p. ej. un /etc/naranjos/cmdline con tu resume=
+IDS=()
+for id in "$(findmnt -no PARTUUID / 2>/dev/null || true)" "$(findmnt -no UUID / 2>/dev/null || true)" "$(cat /etc/machine-id 2>/dev/null || true)"; do
+  [ "${#id}" -ge 8 ] && IDS+=(-e "$id")
+done
+HUELLA=""
+if ((${#IDS[@]})); then
+  HUELLA=$(sudo grep -rIlF "${IDS[@]}" "$RZ/etc" "$RZ/boot" "$RZ/root" "$RZ/home" "$RZ/var/lib" 2>/dev/null | head -10 || true)
+fi
+if [ -n "$MAL$OTROS$TUYO$PRIV$CLAVES$HUELLA" ]; then
+  printf '%s\n' $MAL $OTROS $TUYO $PRIV $CLAVES $HUELLA | sed 's/^/    /'
   die "La ISO llevaría cosas privadas (arriba). No se ha hecho la ISO: quítalas de herramientas/iso/no-copiar.txt o del sistema."
 fi
 ok "Sin claves, contraseñas, Wi-Fi ni nada tuyo dentro; se actualiza desde GitHub"
