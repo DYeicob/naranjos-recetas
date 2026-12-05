@@ -1,7 +1,7 @@
 # Receta de NaranjOS — generada por naranjos-tanda-7x.sh
 pkgname=qemu
 pkgver=11.1.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Emulador y virtualizador de máquinas (qemu-system-x86_64 con KVM, qemu-img…)'
 arch=('x86_64')
 url='https://github.com/DYeicob/naranjos-recetas'
@@ -26,6 +26,8 @@ build() {
 package() {
   cd qemu-$pkgver/build
   make DESTDIR="$pkgdir" install
+  # /var/run es un enlace a /run en NaranjOS: el paquete no puede traerlo como carpeta (pacman: «/var/run existe en el sistema de archivos»)
+  rm -rf "$pkgdir/var/run"
   install -Dm644 ../COPYING     "$pkgdir/usr/share/licenses/$pkgname/COPYING"
   install -Dm644 ../COPYING.LIB "$pkgdir/usr/share/licenses/$pkgname/COPYING.LIB"
 }

@@ -344,7 +344,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-3 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-4 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -407,7 +407,7 @@ del repositorio `naranjos-core`.
 | `python-setuptools` | 84.0.0-1 | MIT |
 | `python-wheel` | 0.48.0-1 | MIT |
 | `python-yaml` | 6.0.3-1 | MIT |
-| `qemu` | 11.1.4-1 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
+| `qemu` | 11.1.4-2 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
 | `re2` | 2025.11.05-1 | BSD-3-Clause |
 | `readline` | 8.3-1 | GPL-3.0-or-later |
 | `ripgrep` | 16.0.0-1 | Unlicense OR MIT |
