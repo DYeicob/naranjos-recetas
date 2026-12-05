@@ -239,6 +239,8 @@ MAL=$(sudo find "$RZ" -xdev \( -name 'MOK.priv' -o -name '*.priv' -o -name '*.ke
 OTROS=$(sudo find "$RZ/home" -mindepth 1 -maxdepth 1 ! -name naranjos -print 2>/dev/null)
 # (las líneas de comentario no cuentan: p. ej. el ejemplo del indicador en /etc/zsh/zshrc)
 TUYO=$(sudo grep -rIlE --exclude-dir=pacman.d "^[^#]*($(id -un)@|/home/$(id -un)([/ \"']|$))" "$RZ/etc" 2>/dev/null | head -10 || true)
+# carpetas VACÍAS que crea la instalación de paquetes (p. ej. /root/.ssh): no delatan a nadie; se quitan antes de mirar
+sudo find "$RZ/root" "$RZ/home" -depth -type d -empty \( -name '.ssh' -o -name '.gnupg' -o -name '.aws' -o -name '.kube' \) -delete 2>/dev/null || true
 # ficheros que delatan a una persona: historiales de la terminal, sesiones y contraseñas del navegador, claves y credenciales
 PRIV=$(sudo find "$RZ/root" "$RZ/home" "$RZ/etc" "$RZ/var/lib" "$RZ/srv" -xdev \( \
         -name '.bash_history' -o -name '.zsh_history' -o -name '.zhistory' -o -name '.python_history' -o -name '.lesshst' \
