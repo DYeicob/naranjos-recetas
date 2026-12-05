@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-04 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-05 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -255,6 +255,7 @@ del repositorio `naranjos-core`.
 | `librsvg` | 2.62.3-1 | LGPL-2.1-or-later |
 | `libseccomp` | 2.6.1-1 | LGPL-2.1-only |
 | `libsigcpp2` | 2.12.1-1 | LGPL-2.1-or-later |
+| `libslirp` | 4.9.7-1 | BSD-3-Clause |
 | `libsm` | 1.2.6-1 | MIT |
 | `libtasn1` | 4.21.0-1 | LGPL-2.1-or-later · GPL-3.0-or-later |
 | `libtirpc` | 1.3.7-1 | BSD-3-Clause |
@@ -337,13 +338,13 @@ del repositorio `naranjos-core`.
 | `naranjos-escritorio` | 0.17.0-1 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.4.0-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
-| `naranjos-gajos` | 0.2.0-1 | GPL-3.0-or-later |
+| `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-ganchos` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-idiomas` | 0.1.27-1 | GPL-3.0-or-later |
-| `naranjos-initramfs` | 0.7.0-1 | GPL-3.0-or-later |
+| `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-2 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-3 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -406,6 +407,7 @@ del repositorio `naranjos-core`.
 | `python-setuptools` | 84.0.0-1 | MIT |
 | `python-wheel` | 0.48.0-1 | MIT |
 | `python-yaml` | 6.0.3-1 | MIT |
+| `qemu` | 11.1.4-1 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
 | `re2` | 2025.11.05-1 | BSD-3-Clause |
 | `readline` | 8.3-1 | GPL-3.0-or-later |
 | `ripgrep` | 16.0.0-1 | Unlicense OR MIT |

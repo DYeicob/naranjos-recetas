@@ -1,0 +1,25 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7x.sh
+pkgname=libslirp
+pkgver=4.9.7
+pkgrel=1
+pkgdesc='Pila TCP/IP en espacio de usuario (la red de las máquinas virtuales de QEMU)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('BSD-3-Clause')
+depends=('glib2')
+makedepends=('meson' 'ninja')
+source=('https://mirrors.edge.kernel.org/debian/pool/main/libs/libslirp/libslirp_4.9.7.orig.tar.bz2')
+sha256sums=('363dfacf2821758c52388303b691093030b43ce8fd63142a55e878cbeb9a889c')
+build() {
+  cd "$srcdir"/libslirp-*/
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release
+  meson compile -C build
+}
+package() {
+  cd "$srcdir"/libslirp-*/
+  meson install -C build --destdir "$pkgdir"
+  local f
+  for f in COPYRIGHT LICENSE; do
+    if [ -f "$f" ]; then install -Dm644 "$f" "$pkgdir/usr/share/licenses/$pkgname/$f"; fi
+  done
+}

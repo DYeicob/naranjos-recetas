@@ -20,3 +20,5 @@ nwg-dock-hyprland
 corrosion
 github-cli
 python-markdown
+qemu
+libslirp

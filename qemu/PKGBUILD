@@ -1,0 +1,31 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7x.sh
+pkgname=qemu
+pkgver=11.1.4
+pkgrel=1
+pkgdesc='Emulador y virtualizador de máquinas (qemu-system-x86_64 con KVM, qemu-img…)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-only' 'LGPL-2.1-only' 'MIT' 'BSD-2-Clause')
+depends=('glib2' 'pixman' 'libslirp' 'gtk3' 'libepoxy' 'libaio' 'libseccomp' 'pipewire' 'alsa-lib' 'zlib' 'zstd' 'libpng' 'libjpeg-turbo' 'ncurses')
+makedepends=('python' 'meson' 'ninja')
+source=('https://download.qemu.org/qemu-11.1.4.tar.xz')
+sha256sums=('2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458')
+options=('!lto' '!debug')
+build() {
+  cd qemu-$pkgver
+  mkdir -p build && cd build
+  # solo la máquina de 64 bits de PC, con aceleración KVM. Sin documentación, sin descargas (no hay red al compilar),
+  # sin las partes opcionales que NaranjOS no tiene (SDL, VTE, SPICE, capstone) ni Rust
+  ../configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib/qemu \
+    --target-list=x86_64-softmmu --enable-kvm --enable-slirp --enable-gtk \
+    --audio-drv-list=pipewire,alsa \
+    --disable-docs --disable-download --disable-werror \
+    --disable-sdl --disable-vte --disable-spice --disable-capstone --disable-rust
+  make
+}
+package() {
+  cd qemu-$pkgver/build
+  make DESTDIR="$pkgdir" install
+  install -Dm644 ../COPYING     "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+  install -Dm644 ../COPYING.LIB "$pkgdir/usr/share/licenses/$pkgname/COPYING.LIB"
+}
