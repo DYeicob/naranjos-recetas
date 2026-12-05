@@ -1,0 +1,25 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z.sh
+pkgname=nspr
+pkgver=4.41
+pkgrel=1
+pkgdesc='Netscape Portable Runtime (biblioteca base de NSS)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MPL-2.0')
+depends=('glibc')
+makedepends=()
+source=('https://archive.mozilla.org/pub/nspr/releases/v4.41/src/nspr-4.41.tar.gz')
+sha256sums=('c562b8ddfe93704b7dc077be013f01448fdc6c124b1821c0f10471a71cb2e9e6')
+build() {
+  cd "$srcdir"/nspr-$pkgver/nspr
+  # (BLFS) no instalar dos scripts que no hacen falta ni las bibliotecas estáticas
+  sed -i '/^RELEASE/s|^|#|' pr/src/misc/Makefile.in
+  sed -i 's|$(LIBRARY) ||' config/rules.mk
+  ./configure --prefix=/usr --with-mozilla --with-pthreads --enable-64bit
+  make
+}
+package() {
+  cd "$srcdir"/nspr-$pkgver/nspr
+  make DESTDIR="$pkgdir" install
+  if [ -f LICENSE ]; then install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"; fi
+}

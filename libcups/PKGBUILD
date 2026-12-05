@@ -1,0 +1,29 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z.sh
+pkgname=libcups
+pkgver=2.4.20
+pkgrel=1
+pkgdesc='Biblioteca cliente de CUPS (libcups.so.2), sin TLS ni servidor de impresión'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('Apache-2.0')
+depends=('zlib')
+makedepends=()
+source=('https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz')
+sha256sums=('ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff')
+build() {
+  cd "$srcdir"/cups-$pkgver
+  # cups_enum_dests usa data.num_local y data.local_dests aunque no haya DNS-SD: se añaden a _cups_getdata_t
+  sed -i '/^typedef struct _cups_getdata_s/,/^} _cups_getdata_t;/{/^  int[[:space:]]*num_dests;/a\  int\t\tnum_local;\t\t/* Number of local cupsd queues */\n  cups_dest_t\t*local_dests;\t\t/* Local cupsd queues */
+}' cups/dest.c
+  [ "$(grep -c '^  int[[:space:]]*num_local;' cups/dest.c)" = 2 ] || { echo "El parche de dest.c no se aplicó"; return 1; }
+  ./configure --prefix=/usr --libdir=/usr/lib --with-rundir=/run/cups \
+    --with-tls=no --disable-dbus --disable-pam --without-dnssd --disable-libusb
+  make libs
+}
+package() {
+  cd "$srcdir"/cups-$pkgver
+  make DESTDIR="$pkgdir" install-libs install-headers
+  install -Dm755 cups-config "$pkgdir/usr/bin/cups-config"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 NOTICE  "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

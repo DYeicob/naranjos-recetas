@@ -210,6 +210,7 @@ del repositorio `naranjos-core`.
 | `libcap` | 2.78-1 | BSD-3-Clause · GPL-2.0-only |
 | `libcbor` | 0.15.0-1 | MIT |
 | `libchewing` | 0.12.0-1 | LGPL-2.1-or-later |
+| `libcups` | 2.4.20-1 | Apache-2.0 |
 | `libdbusmenu-gtk3` | 16.04.0-1 | LGPL-3.0-only OR LGPL-2.1-only |
 | `libdisplay-info` | 0.4.0-1 | MIT |
 | `libdrm` | 2.4.134-1 | MIT |
@@ -344,7 +345,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-4 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-5 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -365,6 +366,8 @@ del repositorio `naranjos-core`.
 | `nlohmann-json` | 3.12.0-1 | MIT |
 | `nmap` | 7.992-1 | LicenseRef-NPSL |
 | `npth` | 1.8-1 | LGPL-2.1-or-later |
+| `nspr` | 4.41-1 | MPL-2.0 |
+| `nss` | 3.130-1 | MPL-2.0 |
 | `nvidia-open` | 620.73.04-3 | MIT · GPL-2.0-only |
 | `nvidia-utils` | 620.73.04-2 | LicenseRef-NVIDIA |
 | `nwg-dock-hyprland` | 0.4.11-1 | MIT |

@@ -22,3 +22,6 @@ github-cli
 python-markdown
 qemu
 libslirp
+nspr
+nss
+libcups

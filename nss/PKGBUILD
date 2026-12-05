@@ -1,0 +1,37 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z.sh
+pkgname=nss
+pkgver=3.130
+pkgrel=1
+pkgdesc='Network Security Services de Mozilla (TLS, certificados, PKCS#11)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MPL-2.0')
+depends=('nspr' 'sqlite' 'zlib' 'p11-kit')
+makedepends=()
+source=('https://archive.mozilla.org/pub/security/nss/releases/NSS_3_130_RTM/src/nss-3.130.tar.gz' 'nss-standalone-1.patch')
+sha256sums=('afab9f82c78bfa3e7e8b4a61ac31922675c58203f67ff385a2714df7fe9bd5c5' '87bb1af0b11fd41311b9899187f6e4b3fca9940651123c7bc836ec7497d2da84')
+build() {
+  cd "$srcdir"/nss-$pkgver
+  patch -Np1 -i "$srcdir"/nss-standalone-1.patch
+  cd nss
+  # (BLFS) con las bibliotecas del sistema (zlib, sqlite); sin compilar los tests
+  make BUILD_OPT=1 \
+    NSPR_INCLUDE_DIR=/usr/include/nspr \
+    USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz \
+    NSS_ENABLE_WERROR=0 \
+    NSS_USE_SYSTEM_SQLITE=1 \
+    NSS_DISABLE_GTESTS=1 \
+    USE_64=1
+}
+package() {
+  cd "$srcdir"/nss-$pkgver/dist
+  install -d "$pkgdir/usr/lib/pkgconfig" "$pkgdir/usr/bin" "$pkgdir/usr/include/nss"
+  install -m755 Linux*/lib/*.so "$pkgdir/usr/lib"
+  install -m644 Linux*/lib/*.chk "$pkgdir/usr/lib"
+  cp -RL {public,private}/nss/* "$pkgdir/usr/include/nss"
+  install -m755 Linux*/bin/{certutil,nss-config,pk12util} "$pkgdir/usr/bin"
+  install -m644 Linux*/lib/pkgconfig/nss.pc "$pkgdir/usr/lib/pkgconfig"
+  # los certificados de confianza los pone p11-kit (el almacén del sistema), no la lista interna de NSS
+  ln -sf ./pkcs11/p11-kit-trust.so "$pkgdir/usr/lib/libnssckbi.so"
+  if [ -f ../nss/COPYING ]; then install -Dm644 ../nss/COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"; fi
+}
