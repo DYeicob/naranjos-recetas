@@ -9,6 +9,7 @@
 #   naranjos-tema fondo [siguiente] otro fondo del tema (Super + Ctrl + Espacio)
 #   naranjos-tema modo [claro|oscuro]  el mismo cítrico en claro u oscuro (Super + Ctrl + Mayús + T)
 #   naranjos-tema vscode          los temas de NaranjOS en VS Code / VSCodium
+#   naranjos-tema flatpak         el gtk.css del tema dentro de tus aplicaciones Flatpak
 #   naranjos-tema crea "Mi tema" 8a2be2   un tema tuyo a partir de un color (oscuro y claro); borra <tema> lo quita
 # El tema elegido es un enlace: ~/.config/naranjos/tema → /usr/share/naranjos/temas/<tema>
 set -uo pipefail
@@ -139,6 +140,18 @@ pon_gtk(){
   fi
 }
 
+# (7z4) los Flatpak ven ~/.config/gtk-3.0/gtk.css pero no ~/.config/naranjos: se les deja una copia del gtk.css del tema
+pon_flatpak(){
+  local c d
+  [ -r "$ENLACE/gtk.css" ] || return 0
+  for c in "$HOME"/.var/app/*/config; do
+    [ -d "$c" ] || continue
+    d="$c/naranjos/tema"
+    mkdir -p "$d" 2>/dev/null && cp -L "$ENLACE/gtk.css" "$d/gtk.css.nuevo" 2>/dev/null && mv -f "$d/gtk.css.nuevo" "$d/gtk.css" || true
+  done
+  return 0
+}
+
 recarga(){
   [ -n "${WAYLAND_DISPLAY:-}" ] || return 0
   hyprctl reload >/dev/null 2>&1 || true
@@ -160,6 +173,7 @@ pon(){
   pon_iconos "$ICONOS"
   # (6o) btop sigue el tema: su tema «naranjos» apunta siempre al tema puesto
   mkdir -p "$CONF/btop/themes"; ln -sfn "$ENLACE/btop.theme" "$CONF/btop/themes/naranjos.theme"
+  pon_flatpak
   [ "$quieto" = --sin-recargar ] && return 0
   recarga
   pon_cursor "$CURSOR"
@@ -256,10 +270,11 @@ case "${1:-}" in
   crea|new)        shift; crea "$@" ;;
   borra|delete)    shift; borra_mio "$@" ;;
   vscode|code)     vscode ;;
+  flatpak)         pon_flatpak ;;
   actual|current)  actual ;;
   fondo|wallpaper) if [ "${2:-}" = pon ] && [ -r "${3:-}" ]; then pon_fondo "$3" --siempre; else fondo; fi ;;
   revisa|check)    revisa && printf '%s✔%s %s\n' "$G" "$Z" "$(_ 'Todo sigue el tema.')" ;;
   ayuda|help|-h|--help)
-    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) pon "$1" ;;
 esac

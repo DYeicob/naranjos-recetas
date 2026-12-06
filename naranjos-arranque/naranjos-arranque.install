@@ -4,3 +4,5 @@ post_install() {
   echo "  $(_ 'NaranjOS: para usar el arranque propio (shim + GRUB firmados en EFI/naranjos):')"
   echo "    sudo naranjos-arranque instala"
 }
+# el directorio de estado guarda copias de la EFI: privado (en equipos antiguos lo había creado el script con 755)
+post_upgrade() { chmod 700 /var/lib/naranjos/arranque 2>/dev/null || true; }

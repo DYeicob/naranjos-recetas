@@ -1,7 +1,7 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-7e.sh (NO editar a mano)
 pkgname=naranjos-arranque
 pkgver=0.3.7
-pkgrel=2
+pkgrel=3
 pkgdesc='Arranque propio de NaranjOS: menú, GRUB firmado con la MOK y shim en EFI/naranjos'
 arch=('any')
 url='https://github.com/DYeicob/naranjos-recetas'
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('bash' 'grub' 'naranjos-shim' 'sbsigntools' 'binutils' 'util-linux' 'coreutils' 'tar' 'gawk' 'naranjos-idiomas' 'naranjos-initramfs')
 optdepends=('naranjos-fotos: las fotos del sistema en el menú de arranque')
 source=('grub-dejavu-16.pf2' 'grub-dejavu-bold-26.pf2' 'grub-logo.png' 'grub-theme.txt' '95-naranjos-arranque.hook' 'naranjos-arranque' 'sbat.csv')
-sha256sums=('41b686825e285469673d0adf9822e98a6415d9e5997bb4bb606fe0953297658c' '10afbe2640cef82bbb81b0523187c4f0a10c1d17ca4d5e1b8d1d15649d6880c2' '4729083b2bb300cee3f06e5b25f0c7d845f721413444688c92848cd4681e3818' '52ea6869c2b3c8a245656343c5a8dde5e35746cafe4590ca2ecbbb9cc73e6a75' 'f07e5c0cb7754d8742216c3b1dc3524004a03050be8586cae280bebfb2c1d765' 'f4a1de495d76cb7f41b88f66cc3a20f7221c6243d1bb792277f76352f70135eb' 'd121446da8509b4b692cd3c88134d4bedb9fc10b9d97ec9f5904c1db8e577117')
+sha256sums=('41b686825e285469673d0adf9822e98a6415d9e5997bb4bb606fe0953297658c' '10afbe2640cef82bbb81b0523187c4f0a10c1d17ca4d5e1b8d1d15649d6880c2' '4729083b2bb300cee3f06e5b25f0c7d845f721413444688c92848cd4681e3818' '52ea6869c2b3c8a245656343c5a8dde5e35746cafe4590ca2ecbbb9cc73e6a75' 'f07e5c0cb7754d8742216c3b1dc3524004a03050be8586cae280bebfb2c1d765' 'a497aa3c3e7da8144da45699abc20786ee9f1983520a0b63a2e363342794418b' 'd121446da8509b4b692cd3c88134d4bedb9fc10b9d97ec9f5904c1db8e577117')
 install=naranjos-arranque.install
 package() {
   install -Dm755 naranjos-arranque          "$pkgdir/usr/bin/naranjos-arranque"

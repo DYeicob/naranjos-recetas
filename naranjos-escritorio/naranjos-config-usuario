@@ -53,4 +53,6 @@ fi
 command -v naranjos-pantalla >/dev/null 2>&1 && naranjos-pantalla prepara >/dev/null 2>&1
 mkdir -p "$HOME/.config/naranjos"; [ -e "$HOME/.config/naranjos/complementos.lua" ] || : > "$HOME/.config/naranjos/complementos.lua"
 [ -e "$HOME/.config/btop/themes/naranjos.theme" ] || { mkdir -p "$HOME/.config/btop/themes"; ln -sfn "$HOME/.config/naranjos/tema/btop.theme" "$HOME/.config/btop/themes/naranjos.theme"; }
+# (7z4) los Flatpak no ven ~/.config/naranjos: el gtk.css del tema se les copia
+[ -e "$HOME/.config/naranjos/tema" ] && command -v naranjos-tema >/dev/null 2>&1 && naranjos-tema flatpak >/dev/null 2>&1
 exit 0

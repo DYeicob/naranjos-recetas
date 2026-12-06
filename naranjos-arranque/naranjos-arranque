@@ -313,7 +313,7 @@ menu(){  # menu [--raiz <dir>]
   fi
   monta_esp ro
   install -dm755 "$(dirname "$CFG")"
-  [ -n "$KRAIZ" ] || install -dm755 "$ESTADO"
+  [ -n "$KRAIZ" ] || install -dm700 "$ESTADO"
   # un grub.cfg anterior que no sea nuestro se guarda una vez
   if [ -z "$KRAIZ" ] && [ -e "$CFG" ] && ! grep -q 'naranjos-arranque' "$CFG" && [ ! -e "$ESTADO/grub.cfg.anterior" ]; then
     cp -a "$CFG" "$ESTADO/grub.cfg.anterior"
@@ -365,7 +365,7 @@ instala(){  # instala [--si]
   t=$(mktemp -d /tmp/naranjos-arranque.XXXXXX)
   construye_imagen "$t"
   monta_esp ro
-  install -dm755 /boot/grub "$ESTADO"
+  install -dm755 /boot/grub; install -dm700 "$ESTADO"; chmod 700 "$ESTADO"
   genera_menu "$t/grub.cfg"
   if ! ya_instalado "$ESP_DIR" && [ "$si" != --si ]; then
     echo
