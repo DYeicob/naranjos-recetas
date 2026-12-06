@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-05 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-06 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -330,22 +330,22 @@ del repositorio `naranjos-core`.
 | `mtdev` | 1.1.7-1 | MIT |
 | `muparser` | 2.3.5-1 | BSD-2-Clause |
 | `naranjos-adornos` | 0.3.0-1 | GPL-3.0-or-later |
-| `naranjos-arranque` | 0.3.7-1 | GPL-3.0-or-later |
+| `naranjos-arranque` | 0.3.7-2 | GPL-3.0-or-later |
 | `naranjos-base` | 13.1-14 | GPL-3.0-or-later |
 | `naranjos-ciber` | 1.0.0-1 | GPL-3.0-or-later |
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.17.0-1 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.17.0-2 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.4.0-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-ganchos` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-idiomas` | 0.1.27-1 | GPL-3.0-or-later |
+| `naranjos-idiomas` | 0.1.27-2 | GPL-3.0-or-later |
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-6 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-7 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -487,6 +487,7 @@ del repositorio `naranjos-core`.
 | `xdg-desktop-portal` | 1.22.1-1 | LGPL-2.1-or-later |
 | `xdg-desktop-portal-gtk` | 1.15.3-1 | LGPL-2.1-or-later |
 | `xdg-desktop-portal-wlr` | 0.8.4-1 | MIT |
+| `xdg-utils` | 1.2.1-1 | MIT |
 | `xfconf` | 4.20.0-1 | GPL-2.0-or-later |
 | `xkeyboard-config` | 2.48-1 | MIT |
 | `xorg-font-util` | 1.4.2-1 | MIT |
@@ -502,7 +503,7 @@ del repositorio `naranjos-core`.
 | `zsh-autosuggestions` | 0.7.1-1 | MIT |
 | `zsh-syntax-highlighting` | 0.8.0-1 | BSD-3-Clause |
 | `zstd` | 1.5.7-1 | BSD-3-Clause · GPL-2.0-only |
-| `zumo` | 0.3.4-1 | GPL-3.0-or-later |
+| `zumo` | 0.3.4-2 | GPL-3.0-or-later |
 | `zxing-cpp` | 3.2.0-1 | Apache-2.0 |
 
 ### Licencias «LicenseRef»

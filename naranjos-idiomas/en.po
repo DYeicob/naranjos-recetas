@@ -304,12 +304,8 @@ msgid "menú"
 msgstr "menu"
 
 #: arranque/naranjos-arranque:326
-msgid ""
-"Siguiente paso: crear la entrada en el firmware y probarla una vez (desde "
-"Ubuntu, o con efibootmgr)."
-msgstr ""
-"Next step: create the firmware entry and test it once (from Ubuntu, or with "
-"efibootmgr)."
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (con efibootmgr)."
+msgstr "Next step: create the firmware entry and test it once (with efibootmgr)."
 
 #: arranque/naranjos-arranque:339
 msgid "arranque"
@@ -4312,8 +4308,8 @@ msgid "makepkg no dijo qué paquetes generó"
 msgstr "makepkg did not say which packages it built"
 
 #: zumo:117
-msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
-msgstr "Done. To publish it on GitHub: naranjos-github.sh (from Ubuntu)"
+msgid "Listo. Para publicarlo en GitHub: bash herramientas/publica-repo.sh --sube"
+msgstr "Done. To publish it on GitHub: bash herramientas/publica-repo.sh --sube"
 
 #: zumo:127
 msgid ""

@@ -1,0 +1,30 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z3.sh
+pkgname=xdg-utils
+pkgver=1.2.1
+pkgrel=1
+pkgdesc='Herramientas de integración con el escritorio (xdg-open, xdg-mime, xdg-settings…)'
+arch=('any')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MIT')
+depends=('which' 'file' 'shared-mime-info')
+makedepends=('python')
+source=('https://mirrors.edge.kernel.org/debian/pool/main/x/xdg-utils/xdg-utils_1.2.1.orig.tar.gz' 'xml2txt.py')
+sha256sums=('f6b648c064464c2636884c05746e80428110a576f8daacf46ef2e554dcfdae75' '1a45936716a4a5f9d2d8ef0b51ca65d12ff6dd16a7cd9981a2397c908c115cdc')
+_dir() { find "$srcdir" -mindepth 1 -maxdepth 1 -type d -name 'xdg-utils-*' | head -n1; }
+build() {
+  local d; d=$(_dir); [ -d "$d/scripts" ] || { echo "No encuentro scripts/ dentro de la fuente"; return 1; }
+  cd "$d"
+  ./configure --prefix=/usr
+  local x
+  for x in xdg-desktop-menu xdg-desktop-icon xdg-mime xdg-icon-resource xdg-open xdg-email xdg-screensaver xdg-settings; do
+    python3 -I "$srcdir"/xml2txt.py scripts/desc/$x.xml > scripts/$x.txt
+  done
+  make -C scripts scripts
+}
+package() {
+  cd "$(_dir)"
+  make -C scripts DESTDIR="$pkgdir" install
+  # sin páginas de manual (no hay xmlto): quitar las carpetas que quedan vacías
+  rmdir "$pkgdir/usr/share/man/man1" "$pkgdir/usr/share/man" "$pkgdir/usr/share" 2>/dev/null || true
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

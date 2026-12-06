@@ -1,0 +1,6 @@
+xdg-utils
+naranjos-idiomas
+naranjos-arranque
+naranjos-escritorio
+naranjos-licencias
+zumo

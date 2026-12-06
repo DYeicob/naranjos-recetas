@@ -293,8 +293,8 @@ msgid "menú"
 msgstr "메뉴"
 
 #: arranque/naranjos-arranque:326
-msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
-msgstr "다음 단계: 펌웨어에 항목을 만들고 한 번 시험해 보세요 (Ubuntu 또는 efibootmgr 사용)."
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (con efibootmgr)."
+msgstr "다음 단계: 펌웨어에 항목을 만들고 한 번 시험해 보세요 (efibootmgr 사용)."
 
 #: arranque/naranjos-arranque:339
 msgid "arranque"
@@ -4126,8 +4126,8 @@ msgid "makepkg no dijo qué paquetes generó"
 msgstr "makepkg가 어떤 패키지를 만들었는지 알려 주지 않았습니다"
 
 #: zumo:117
-msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
-msgstr "완료되었습니다. GitHub에 게시하려면: naranjos-github.sh (Ubuntu에서)"
+msgid "Listo. Para publicarlo en GitHub: bash herramientas/publica-repo.sh --sube"
+msgstr "완료되었습니다. GitHub에 게시하려면: bash herramientas/publica-repo.sh --sube"
 
 #: zumo:127
 msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"

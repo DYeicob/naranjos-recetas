@@ -114,7 +114,7 @@ exprime(){
     sudo pacman -S --needed "${SIN[@]}" "${ADOPTA[@]}" "${nombres[@]}" \
       || die "$(_f 'pacman NO instaló: %s (mira el error justo encima)' "${nombres[*]}")"
   fi
-  okm "$(_ 'Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)')"
+  okm "$(_ 'Listo. Para publicarlo en GitHub: bash herramientas/publica-repo.sh --sube')"
 }
 
 

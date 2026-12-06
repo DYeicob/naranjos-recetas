@@ -401,7 +401,7 @@ instala(){  # instala [--si]
   rm -rf "$t"
   hecho "$(_ 'Arranque de NaranjOS en') /$CARPETA (shim + GRUB $(_ 'firmado') + $(_ 'menú'))"
   if [ "$si" != --si ]; then
-    echo "  $(_ 'Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr).')"
+    echo "  $(_ 'Siguiente paso: crear la entrada en el firmware y probarla una vez (con efibootmgr).')"
   fi
 }
 

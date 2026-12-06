@@ -3,3 +3,4 @@
 # así una app que instales para ti nunca llega a la ISO de otras personas sin que lo decidas.
 fcitx5-chewing
 libchewing
+xdg-utils

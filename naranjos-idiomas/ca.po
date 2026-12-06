@@ -293,8 +293,8 @@ msgid "menú"
 msgstr "menú"
 
 #: arranque/naranjos-arranque:326
-msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (desde Ubuntu, o con efibootmgr)."
-msgstr "Pas següent: crear l'entrada al microprogramari i provar-la una vegada (des d'Ubuntu, o amb efibootmgr)."
+msgid "Siguiente paso: crear la entrada en el firmware y probarla una vez (con efibootmgr)."
+msgstr "Pas següent: crear l'entrada al microprogramari i provar-la una vegada (amb efibootmgr)."
 
 #: arranque/naranjos-arranque:339
 msgid "arranque"
@@ -4126,8 +4126,8 @@ msgid "makepkg no dijo qué paquetes generó"
 msgstr "makepkg no ha dit quins paquets ha generat"
 
 #: zumo:117
-msgid "Listo. Para publicarlo en GitHub: naranjos-github.sh (desde Ubuntu)"
-msgstr "Fet. Per publicar-ho a GitHub: naranjos-github.sh (des d'Ubuntu)"
+msgid "Listo. Para publicarlo en GitHub: bash herramientas/publica-repo.sh --sube"
+msgstr "Fet. Per publicar-ho a GitHub: bash herramientas/publica-repo.sh --sube"
 
 #: zumo:127
 msgid "Estás arrancado en una foto: lo que actualices se perdería al apagar. Primero: sudo fotos vuelve"

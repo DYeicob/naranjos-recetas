@@ -277,7 +277,7 @@ desmonta; trap - EXIT
 if :; then   # también con --rapida: el instalador y el arranque cambian dentro de la raíz
   say "Comprimiendo la raíz (squashfs + xz; unos minutos)…"
   sudo mksquashfs "$RZ" "$ISO/naranjos/x86_64/raiz.sfs" -comp xz -Xbcj x86 -b 1M -noappend -no-progress -quiet \
-    -e boot/initramfs-linux-naranjos.img > /dev/null
+    -e boot/initramfs-linux-naranjos.img > /dev/null 2> >(grep -v 'Unrecognised xattr prefix' >&2 || true)
 fi
 ok "raiz.sfs: $(du -h "$ISO/naranjos/x86_64/raiz.sfs" | cut -f1)"
 
