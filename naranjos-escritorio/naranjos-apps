@@ -56,7 +56,7 @@ menu(){
   if [ "$i" -eq 0 ]; then   # la búsqueda: escribe el nombre y zumo lo instala (repositorio, Flathub…)
     q=$(fuzzel --dmenu --prompt "$(_ 'Nombre de la aplicación') ❯ " --lines 0 --width 44 < /dev/null) || exit 0
     [ -n "$q" ] || exit 0
-    setsid -f foot --app-id=naranjos-tui -T Zumo naranjos-instala "$q"; exit 0
+    setsid -f foot --app-id=naranjos-tui -T Zumo naranjos-instala-app "$q"; exit 0
   fi
   i=$((i - 1))
   IFS='|' read -r id n d <<< "${APPS[$i]}"

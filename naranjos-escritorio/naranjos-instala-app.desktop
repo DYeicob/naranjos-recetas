@@ -6,7 +6,7 @@ Name[gl]=Instalar aplicacións
 Comment=Instala programas, ficheros .deb o AppImage y apps de Flathub con zumo
 Comment[en]=Install programs, .deb files, AppImages and Flathub apps with zumo
 Comment[gl]=Instala programas, ficheiros .deb ou AppImage e apps de Flathub con zumo
-Exec=foot --app-id=naranjos-tui -T Zumo naranjos-instala %F
+Exec=foot --app-id=naranjos-tui -T Zumo naranjos-instala-app %F
 Icon=system-software-install
 Terminal=false
 Categories=System;PackageManager;

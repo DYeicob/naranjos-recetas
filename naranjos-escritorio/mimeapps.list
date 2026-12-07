@@ -1,8 +1,8 @@
 # NaranjOS · aplicaciones por defecto del sistema (cada usuario puede cambiarlas en ~/.config/mimeapps.list)
 [Default Applications]
 inode/directory=thunar.desktop
-application/vnd.debian.binary-package=naranjos-instala.desktop
-application/vnd.appimage=naranjos-instala.desktop
-application/x-iso9660-appimage=naranjos-instala.desktop
-application/vnd.flatpak.ref=naranjos-instala.desktop
-application/vnd.flatpak=naranjos-instala.desktop
+application/vnd.debian.binary-package=naranjos-instala-app.desktop
+application/vnd.appimage=naranjos-instala-app.desktop
+application/x-iso9660-appimage=naranjos-instala-app.desktop
+application/vnd.flatpak.ref=naranjos-instala-app.desktop
+application/vnd.flatpak=naranjos-instala-app.desktop

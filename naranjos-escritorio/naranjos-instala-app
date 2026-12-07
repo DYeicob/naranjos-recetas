@@ -1,5 +1,5 @@
 #!/bin/bash
-# naranjos-instala — instala con zumo lo que le pases (.deb, .AppImage, .flatpakref…) o el nombre que escribas, y espera una tecla al acabar
+# naranjos-instala-app — instala con zumo lo que le pases (.deb, .AppImage, .flatpakref…) o el nombre que escribas, y espera una tecla al acabar
 #   Se abre con doble clic en esos ficheros y desde el lanzador («Instalar aplicaciones»).
 . /usr/lib/naranjos/naranjos-i18n.sh
 if [ $# -eq 0 ]; then
