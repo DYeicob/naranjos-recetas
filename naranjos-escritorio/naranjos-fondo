@@ -1,13 +1,32 @@
 #!/bin/bash
-# naranjos-fondo — lanza hyprpaper (el fondo) cuando ya hay pantalla y lo vuelve a lanzar si se cae
+# naranjos-fondo — pone el fondo de pantalla: lanza hyprpaper cuando ya hay pantalla y lo vuelve a lanzar si se cae
 #   Se lanza solo al entrar en la sesión (Hyprland). El motivo de cada caída queda en ~/.cache/naranjos/fondo.log
 #   Si lo cierras a propósito (pkill hyprpaper, naranjos-fondo-video…), no lo vuelve a lanzar.
+#   En una máquina que no deja a hyprpaper reservar su búfer gráfico (máquina virtual sin 3D) pone la misma imagen con mpvpaper.
+#   naranjos-fondo recarga   vuelve a leer la imagen (solo cuando está en ese modo; lo usa naranjos-tema)
 set -u
 L="${XDG_CACHE_HOME:-$HOME/.cache}/naranjos"; LOG="$L/fondo.log"
 mkdir -p "$L"
+if [ "${1:-}" = recarga ]; then
+  p=$(cat "$L/fondo-mpv.pid" 2>/dev/null) && [ -n "$p" ] && kill -0 "$p" 2>/dev/null && kill -USR1 "$p" 2>/dev/null
+  exit $?
+fi
 exec 9> "$L/fondo.lock"; flock -n 9 || exit 0          # solo uno a la vez
 [ -f "$LOG" ] && [ "$(stat -c %s "$LOG" 2>/dev/null || echo 0)" -gt 200000 ] && : > "$LOG"
 log(){ printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
+T=$(mktemp); hijo=""
+trap 'rm -f "$T" "$L/fondo-mpv.pid"' EXIT
+trap 'RECARGA=1; [ -n "$hijo" ] && kill "$hijo" 2>/dev/null' USR1
+trap '[ -n "$hijo" ] && kill "$hijo" 2>/dev/null; exit 0' TERM INT HUP
+
+imagen(){ # la imagen de ~/.config/hypr/hyprpaper.conf (si es una carpeta, la primera; si no hay, la de NaranjOS)
+  local c="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprpaper.conf" p=""
+  [ -r "$c" ] && p=$(sed -n -E 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$c" | head -n1 | sed 's/[[:space:]]*$//')
+  p=${p/#\~/$HOME}
+  [ -d "$p" ] && p=$(find "$p" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | sort | head -n1)
+  [ -r "$p" ] || p=/usr/share/backgrounds/naranjos/naranjos-01.jpg
+  echo "$p"
+}
 
 # esperar (máx. 15 s) a que Hyprland tenga una pantalla con tamaño
 for _ in $(seq 1 30); do
@@ -16,17 +35,36 @@ for _ in $(seq 1 30); do
 done
 sleep 1
 
+modo=hyprpaper; RECARGA=0
 n=0; t0=$(date +%s)
 while :; do
-  log "lanzando hyprpaper"
-  hyprpaper >> "$LOG" 2>&1
-  rc=$?
+  if [ "$modo" = mpv ]; then
+    img=$(imagen); log "lanzando mpvpaper con $img"
+    RECARGA=0
+    mpvpaper -o "no-audio loop image-display-duration=inf panscan=1.0 really-quiet" '*' "$img" >> "$LOG" 2>&1 &
+    hijo=$!; echo $$ > "$L/fondo-mpv.pid"
+    wait "$hijo"; rc=$?
+    while kill -0 "$hijo" 2>/dev/null; do wait "$hijo"; rc=$?; done   # si nos interrumpió una señal, esperar de verdad
+    rm -f "$L/fondo-mpv.pid"; hijo=""
+    if [ "$RECARGA" = 1 ]; then log "recargando el fondo"; continue; fi
+    prog=mpvpaper
+  else
+    log "lanzando hyprpaper"
+    hyprpaper > "$T" 2>&1
+    rc=$?
+    cat "$T" >> "$LOG"
+    prog=hyprpaper
+  fi
   case $rc in
-    0|129|130|143) log "hyprpaper cerrado a propósito (código $rc)"; exit 0 ;;   # salida normal, Ctrl+C o pkill
+    0|129|130|143) log "$prog cerrado a propósito (código $rc)"; exit 0 ;;   # salida normal, Ctrl+C o pkill
   esac
-  log "hyprpaper se cayó (código $rc)"
-  now=$(date +%s)
-  [ $((now - t0)) -gt 60 ] && { n=0; t0=$now; }
+  log "$prog se cayó (código $rc)"
+  # el fallo de las máquinas sin 3D: hyprpaper no consigue su búfer gráfico y se cae siempre igual
+  if [ "$modo" = hyprpaper ] && [ "$rc" = 139 ] && grep -qE 'Failed acquiring a buffer|CREATE_DUMB failed' "$T"; then
+    log "esta máquina no deja a hyprpaper reservar su búfer gráfico (¿máquina virtual sin 3D?): uso mpvpaper con la misma imagen"
+    modo=mpv; n=0; t0=$(date +%s); continue
+  fi
+  now=$(date +%s); [ $((now - t0)) -gt 60 ] && { n=0; t0=$now; }
   n=$((n + 1))
   if [ "$n" -gt 5 ]; then
     log "demasiadas caídas seguidas: no lo vuelvo a lanzar (mira este fichero)"

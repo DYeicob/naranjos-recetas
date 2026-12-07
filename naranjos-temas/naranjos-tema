@@ -93,6 +93,8 @@ pon_fondo(){  # pon_fondo <imagen> [--siempre]
     hyprctl hyprpaper wallpaper ", $fondo, cover" >/dev/null 2>&1 && ok=1
   fi
   # si no está o no hace caso: se (re)lanza desde Hyprland, que es quien debe arrancarlo
+  # en el modo de reserva de naranjos-fondo (mpvpaper, máquinas sin 3D) basta con pedirle que relea la imagen
+  [ $ok = 0 ] && command -v naranjos-fondo >/dev/null 2>&1 && naranjos-fondo recarga >/dev/null 2>&1 && ok=1
   if [ $ok = 0 ]; then
     local fb=hyprpaper; command -v naranjos-fondo >/dev/null 2>&1 && fb=naranjos-fondo
     pkill -x hyprpaper 2>/dev/null; sleep 0.5
