@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 # zumo — gestor de paquetes de NaranjOS (usa pacman por dentro)
 # Textos traducibles con gettext (dominio «naranjos»): naranjos-idioma cambia el idioma.
-VERSION="0.3.3"
+VERSION="0.4.0"
 export TEXTDOMAIN=naranjos TEXTDOMAINDIR=/usr/share/locale
 _(){ gettext "$1" 2>/dev/null || printf '%s' "$1"; }
 # _f <texto con %s> <datos…>: texto traducido con datos dentro
@@ -25,14 +25,15 @@ ayuda(){
   printf '%s%s%s\n' "$B" "$(_ 'Instalar y quitar')" "$Z"
   # shellcheck disable=SC2059
   {
-  printf "$f" instala   install      "<paq...>"  "$(_ 'Instala paquetes (y sus dependencias)')"
-  printf "$f" quita     remove       "<paq...>"  "$(_ 'Desinstala paquetes y lo que ya no haga falta')"
+  printf "$f" instala   install      "<algo...>" "$(_ 'Instala programas: del repositorio, de Flathub o un fichero')"
+  printf '               %s\n' "$(_ '(.deb, .AppImage, .flatpakref o .pkg.tar.zst)')"
+  printf "$f" quita     remove       "<algo...>" "$(_ 'Desinstala programas (y lo que ya no haga falta)')"
   printf "$f" local     install-file "<fich>"  "$(_ 'Instala un fichero .pkg.tar.zst')"
   printf '\n%s%s%s\n' "$B" "$(_ 'Mantener el sistema al día')" "$Z"
-  printf "$f" actualiza update       ""        "$(_ 'Actualiza todo el sistema')"
+  printf "$f" actualiza update       ""        "$(_ 'Actualiza todo el sistema y las apps de Flathub')"
   printf "$f" limpia    clean        ""        "$(_ 'Quita huérfanos y vacía la caché antigua')"
   printf '\n%s%s%s\n' "$B" "$(_ 'Consultar')" "$Z"
-  printf "$f" busca     search       "<texto>" "$(_ 'Busca en los repositorios')"
+  printf "$f" busca     search       "<texto>" "$(_ 'Busca en NaranjOS y en Flathub')"
   printf "$f" info      info         "<paq>"   "$(_ 'Información de un paquete')"
   printf "$f" lista     list         ""        "$(_ 'Paquetes instalados')"
   printf "$f" archivos  files        "<paq>"   "$(_ 'Ficheros que instaló un paquete')"
@@ -50,7 +51,7 @@ ayuda(){
   printf "$f" version   --version    ""        "$(_ 'Versión de zumo y de pacman')"
   printf "$f" ayuda     help         ""        "$(_ 'Esta ayuda')"
   }
-  printf '\n%s%s%s  zumo busca editor   ·   zumo instala git   ·   zumo exprime -i wayland\n' "$B" "$(_ 'Ejemplos:')" "$Z"
+  printf '\n%s%s%s  zumo busca editor   ·   zumo instala git   ·   zumo instala ~/Descargas/programa.deb\n' "$B" "$(_ 'Ejemplos:')" "$Z"
   printf '%s\n' "$(_ 'Cada orden tiene también su nombre en inglés (install, remove, update…).')"
 }
 
@@ -129,13 +130,16 @@ actualiza(){
   esac
   msg "$(_ 'Actualizando NaranjOS…')"
   $SUDO pacman -Sy || die "$(_ 'No pude leer los repositorios')"
-  if ! pacman -Qu >/dev/null 2>&1; then msg "$(_ 'Todo al día.')"; return 0; fi
+  if ! pacman -Qu >/dev/null 2>&1; then msg "$(_ 'Todo al día.')"; actualiza_flatpak; return 0; fi
   if [ $foto = 1 ] && [ $e = 0 ]; then
     msg "$(_ 'Haciendo una foto del sistema antes de actualizar…')"
     $SUDO fotos crea --auto "zumo actualiza" \
       || die "$(_ 'No se pudo hacer la foto. Para actualizar sin ella: zumo actualiza --sin-foto')"
   fi
-  $SUDO pacman -Su "$@"
+  local rc=0
+  $SUDO pacman -Su "$@" || rc=$?
+  actualiza_flatpak
+  return $rc
 }
 
 # versión y receta (pkgbase) de un paquete instalado o del repositorio: «receta versión»
@@ -187,13 +191,306 @@ licencia(){
     [ $hay = 1 ] || printf '     %s\n' "$(_f 'Texto completo: en su código fuente (zumo fuentes %s)' "$p")"
   done
 }
+
+# =====================================================================================================================
+# Instalar de donde sea: repositorio de NaranjOS, Flathub o un fichero (.deb, .AppImage, .flatpakref)
+# =====================================================================================================================
+hay_flatpak(){ command -v flatpak >/dev/null 2>&1; }
+pregunta(){ # pregunta <texto> <defecto s|n>: sí/no (sin terminal, se usa el defecto)
+  local r d="${2:-n}" h='[s/N]'; [ "$d" = s ] && h='[S/n]'
+  [ -t 0 ] || { [ "$d" = s ]; return; }
+  read -r -p "$1 $h " r || return 1
+  case "${r,,}" in s|si|sí|y|yes) return 0 ;; n|no) return 1 ;; *) [ "$d" = s ] ;; esac
+}
+tipo_fichero(){
+  case "${1,,}" in
+    *.pkg.tar.*)                echo pkg ;;
+    *.deb)                      echo deb ;;
+    *.appimage)                 echo appimage ;;
+    *.flatpakref|*.flatpak)     echo flatpak ;;
+    *.rpm)                      echo rpm ;;
+    *.tar.gz|*.tgz|*.tar.xz|*.txz|*.tar.bz2|*.tar.zst|*.zip) echo comprimido ;;
+    *)                          echo ? ;;
+  esac
+}
+cierra_paso(){ printf '%szumo:%s %s\n' "$R" "$Z" "$*" >&2; }
+
+# flathub_busca <texto>: líneas «id<TAB>nombre<TAB>descripción» (hasta 12)
+flathub_busca(){
+  hay_flatpak || return 1
+  timeout 25 flatpak search --columns=application,name,description "$*" 2>/dev/null \
+    | awk -F'\t' 'NF>=2 && $1 ~ /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/' | head -n 12
+}
+
+# instala_flathub <texto o id>: lo busca en Flathub, deja elegir e instala
+instala_flathub(){
+  local q="$1" l=() i n id nombre desc sel
+  hay_flatpak || { cierra_paso "$(_f "«%s» no está en el repositorio de NaranjOS y Flatpak no está instalado para buscarlo en Flathub." "$q")"; return 1; }
+  msg "$(_f "«%s» no está en el repositorio de NaranjOS. Lo busco en Flathub…" "$q")"
+  mapfile -t l < <(flathub_busca "$q")
+  if [ ${#l[@]} -eq 0 ]; then cierra_paso "$(_f "no encuentro «%s» ni en NaranjOS ni en Flathub." "$q")"; return 1; fi
+  sel=""
+  for i in "${!l[@]}"; do IFS=$'\t' read -r id nombre desc <<< "${l[$i]}"
+    if [ "${id,,}" = "${q,,}" ]; then sel=$id; break; fi        # el id exacto, sin preguntar
+  done
+  if [ -z "$sel" ]; then
+    n=${#l[@]}
+    for i in "${!l[@]}"; do IFS=$'\t' read -r id nombre desc <<< "${l[$i]}"
+      printf '  %s%2d%s  %s%s%s — %s\n      %s%s%s\n' "$O" "$((i + 1))" "$Z" "$B" "$nombre" "$Z" "$desc" "$O" "$id" "$Z"
+    done
+    if ! [ -t 0 ]; then
+      cierra_paso "$(_f "elige uno y repite con su id. Ejemplo: zumo instala %s" "$(cut -f1 <<< "${l[0]}")")"; return 1
+    fi
+    read -r -p "$(_f '¿Cuál instalo? (1-%s, Enter = ninguno) ' "$n")" i || return 1
+    [[ "$i" =~ ^[0-9]+$ ]] && [ "$i" -ge 1 ] && [ "$i" -le "$n" ] || { msg "$(_ 'Nada instalado.')"; return 1; }
+    sel=$(cut -f1 <<< "${l[$((i - 1))]}")
+  fi
+  msg "$(_f 'Instalando %s desde Flathub…' "$sel")"
+  if flatpak install -y --user flathub "$sel" || flatpak install -y flathub "$sel"; then
+    okm "$(_f '%s instalada. Sale en el lanzador al volver a entrar en la sesión (ya puedes abrirla con: flatpak run %s)' "$sel" "$sel")"
+  else
+    cierra_paso "$(_f 'no pude instalar %s' "$sel")"; return 1
+  fi
+}
+
+# --- .flatpakref / .flatpak ---
+flatpak_instala(){
+  hay_flatpak || { cierra_paso "$(_ 'Flatpak no está instalado.')"; return 1; }
+  flatpak install -y --user "$1" || flatpak install -y "$1"
+}
+
+# --- .deb: se convierte en un paquete de NaranjOS (con su lista de ficheros: se quita con «zumo quita») ---
+# deja en PKG_FILE el paquete creado y en PKG_NAME su nombre
+deb_convierte(){
+  local deb="$1" t="$2" ctl data v ver rel arch pa name desc url tam tops=() d
+  mkdir -p "$t/deb" "$t/ctl" "$t/pkg"
+  bsdtar -xf "$deb" -C "$t/deb" 2>/dev/null || { cierra_paso "$(_f 'no puedo abrir %s: no parece un .deb' "$deb")"; return 1; }
+  ctl=$(ls "$t/deb"/control.tar* 2>/dev/null | head -n1); data=$(ls "$t/deb"/data.tar* 2>/dev/null | head -n1)
+  [ -n "$ctl" ] && [ -n "$data" ] || { cierra_paso "$(_f '%s no tiene el formato de un .deb' "$deb")"; return 1; }
+  bsdtar -xf "$ctl" -C "$t/ctl" 2>/dev/null && [ -f "$t/ctl/control" ] || { cierra_paso "$(_ 'el .deb no trae su ficha (control)')"; return 1; }
+  campo(){ awk -F: -v k="$1" 'tolower($1)==k {sub(/^[^:]*:[ \t]*/,""); print; exit}' "$t/ctl/control"; }
+  name=$(campo package); v=$(campo version); arch=$(campo architecture); desc=$(campo description); url=$(campo homepage)
+  [[ "$name" =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || { cierra_paso "$(_f 'nombre de paquete raro en el .deb: «%s»' "$name")"; return 1; }
+  [ -n "$v" ] || { cierra_paso "$(_ 'el .deb no dice su versión')"; return 1; }
+  case "$arch" in
+    amd64|x86_64) pa=x86_64 ;;
+    all)          pa=any ;;
+    *)            cierra_paso "$(_f 'este .deb es para %s y NaranjOS es x86_64' "$arch")"; return 1 ;;
+  esac
+  [[ "$v" =~ ^[0-9]+: ]] && v=${v#*:}
+  if [[ "$v" == *-* ]]; then ver=${v%-*}; rel=${v##*-}; else ver=$v; rel=1; fi
+  ver=$(printf '%s' "$ver" | sed 's/[^A-Za-z0-9._+]/./g; s/^[^A-Za-z0-9]*//'); [ -n "$ver" ] || ver=0
+  rel=$(printf '%s' "$rel" | sed 's/^\([0-9]*\).*/\1/'); [ -n "$rel" ] || rel=1
+  bsdtar -xpf "$data" -C "$t/pkg" --no-same-owner 2>/dev/null || { cierra_paso "$(_ 'no pude abrir el contenido del .deb')"; return 1; }
+  chmod -R u+rwX "$t/pkg"
+  find "$t/pkg" -perm /6000 -exec chmod ug-s {} + 2>/dev/null          # nada con setuid/setgid
+  rm -rf "$t/pkg/etc/apt" "$t/pkg/usr/share/lintian"                   # cosas de Debian que aquí no sirven
+  for d in bin sbin lib lib64; do                                       # NaranjOS tiene /bin, /sbin y /lib dentro de /usr
+    [ -d "$t/pkg/$d" ] && [ ! -L "$t/pkg/$d" ] || continue
+    mkdir -p "$t/pkg/usr/$d"; cp -a "$t/pkg/$d/." "$t/pkg/usr/$d/" && rm -rf "$t/pkg/$d"
+  done
+  [ -n "$(ls -A "$t/pkg")" ] || { cierra_paso "$(_ 'el .deb está vacío')"; return 1; }
+  tam=$(du -sb "$t/pkg" | cut -f1)
+  {
+    echo "pkgname = $name"
+    echo "pkgbase = $name"
+    echo "pkgver = $ver-$rel"
+    echo "pkgdesc = $(printf '%s' "$desc" | head -c 150) ($(_ 'convertido de un .deb con zumo'))"
+    [ -n "$url" ] && echo "url = $url"
+    echo "builddate = $(date +%s)"
+    echo "packager = zumo"
+    echo "size = $tam"
+    echo "arch = $pa"
+    echo "license = custom"
+  } > "$t/pkg/.PKGINFO"
+  PKG_NAME=$name; PKG_FILE="$t/$name-$ver-$rel-$pa.pkg.tar.zst"
+  mapfile -t tops < <(cd "$t/pkg" && ls -A | grep -vxF .PKGINFO)
+  ( cd "$t/pkg" && bsdtar -c --zstd --uid 0 --gid 0 --uname root --gname root -f "$PKG_FILE" .PKGINFO "${tops[@]}" ) \
+    || { cierra_paso "$(_ 'no pude crear el paquete')"; return 1; }
+  PKG_VER="$ver-$rel"; PKG_TAM=$tam; PKG_N=$(find "$t/pkg" ! -name .PKGINFO \( -type f -o -type l \) | wc -l)
+}
+
+# faltan_libs <paquete>: librerías que los programas del paquete piden y no están en el sistema
+faltan_libs(){
+  local p="$1" f falta
+  falta=$(pacman -Qlq "$p" 2>/dev/null | grep -v '/$' | while IFS= read -r f; do
+    [ -f "$f" ] && [ ! -L "$f" ] || continue
+    case "$f" in /usr/share/*) continue ;; esac
+    [ "$(head -c4 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')" = 7f454c46 ] || continue   # solo ELF
+    ldd "$f" 2>/dev/null | awk '/not found/{print $1}'
+  done | sort -u | tr '\n' ' ')
+  if [ -n "${falta// /}" ]; then
+    printf '%s  !%s %s\n' "$R" "$Z" "$(_f 'Ojo: este programa pide librerías que no encuentro: %s' "$falta")"
+    printf '    %s\n' "$(_ 'Si no abre, busca quién las trae con «zumo busca <nombre de la librería>».')"
+  fi
+}
+
+deb_instala(){
+  local deb="$1" t rc=0
+  command -v bsdtar >/dev/null 2>&1 || { cierra_paso "$(_ 'falta bsdtar (paquete libarchive)')"; return 1; }
+  t=$(mktemp -d "${TMPDIR:-/var/tmp}/zumo-deb.XXXXXX") || { cierra_paso "$(_ 'no pude crear una carpeta temporal')"; return 1; }
+  chmod 755 "$t"
+  msg "$(_f 'Preparando %s…' "$(basename "$deb")")"
+  PKG_NAME=; PKG_FILE=; PKG_VER=; PKG_TAM=0; PKG_N=0
+  deb_convierte "$deb" "$t" || rc=$?
+  if [ $rc = 0 ]; then
+    printf '  %s%s%s %s · %s %s · %s MiB\n' "$B" "$PKG_NAME" "$Z" "$PKG_VER" "$PKG_N" "$(_ 'ficheros')" "$(awk -v b="$PKG_TAM" 'BEGIN{printf "%.1f", b/1048576}')"
+    printf '  %s\n' "$(_ 'Es un .deb de Debian/Ubuntu: zumo lo convierte en un paquete de NaranjOS (se quita con «zumo quita»).')"
+    printf '  %s\n' "$(_ 'No se ejecutan sus scripts de instalación y se instala sin setuid. Las dependencias no se resuelven solas.')"
+    if pacman -Si "$PKG_NAME" >/dev/null 2>&1 && ! pregunta "$(_f 'Ya hay un «%s» en el repositorio de NaranjOS (mejor: zumo instala %s). ¿Instalar el .deb igualmente?' "$PKG_NAME" "$PKG_NAME")" n; then
+      rc=1
+    else
+      $SUDO pacman -U "$PKG_FILE" || rc=$?
+    fi
+  fi
+  rm -rf "$t"
+  if [ $rc = 0 ]; then faltan_libs "$PKG_NAME"; okm "$(_f '%s instalado.' "$PKG_NAME")"; fi
+  return $rc
+}
+
+# --- .AppImage: se guarda en ~/Aplicaciones y se crea su entrada en el lanzador ---
+appimage_instala(){
+  local f="$1" dir="$HOME/Aplicaciones" apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications" ic="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+  local base slug dest t nombre coment cats icono rutaicono="" p e viejo
+  base=$(basename "$f"); base=${base%.[Aa]pp[Ii]mage}
+  # el nombre corto sin la versión (Krita-5.2.2-x86_64 → krita): así una versión nueva sustituye a la vieja
+  slug=$(printf '%s' "$base" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9]+/-/g; s/^-//; s/-$//')
+  p=$(printf '%s' "$slug" | sed -E 's/-v?[0-9].*$//; s/-(x86-64|amd64|linux|x64)(-.*)?$//'); [ -n "$p" ] && slug=$p; [ -n "$slug" ] || slug=app
+  mkdir -p "$dir" "$apps" "$ic" || return 1
+  dest="$dir/$(basename "$f")"
+  [ "$(readlink -f "$f")" = "$(readlink -f "$dest")" ] || cp -f "$f" "$dest" || return 1
+  chmod 755 "$dest"
+  t=$(mktemp -d "${TMPDIR:-/tmp}/zumo-appimage.XXXXXX"); nombre=$base; coment=; cats="Utility;"; icono=
+  ( cd "$t" && timeout 120 "$dest" --appimage-extract '*.desktop' >/dev/null 2>&1 ) || true
+  e=$(ls "$t"/squashfs-root/*.desktop 2>/dev/null | head -n1)
+  if [ -n "$e" ]; then
+    nombre=$(sed -n 's/^Name=//p' "$e" | head -n1); [ -n "$nombre" ] || nombre=$base
+    coment=$(sed -n 's/^Comment=//p' "$e" | head -n1)
+    cats=$(sed -n 's/^Categories=//p' "$e" | head -n1); [ -n "$cats" ] || cats="Utility;"
+    icono=$(sed -n 's/^Icon=//p' "$e" | head -n1)
+  fi
+  if [ -n "$icono" ]; then
+    for p in "$icono.png" "$icono.svg" "usr/share/icons/hicolor/256x256/apps/$icono.png" "usr/share/icons/hicolor/512x512/apps/$icono.png" "usr/share/icons/hicolor/scalable/apps/$icono.svg" ".DirIcon"; do
+      ( cd "$t" && timeout 120 "$dest" --appimage-extract "$p" >/dev/null 2>&1 ) || true
+      if [ -f "$t/squashfs-root/$p" ]; then
+        e=${p##*.}; [ "$p" = .DirIcon ] && e=png
+        cp -L "$t/squashfs-root/$p" "$ic/zumo-appimage-$slug.$e" 2>/dev/null && { rutaicono="$ic/zumo-appimage-$slug.$e"; break; }
+      fi
+    done
+  fi
+  rm -rf "$t"
+  viejo=$(sed -n 's/^X-Zumo-AppImage=//p' "$apps/zumo-appimage-$slug.desktop" 2>/dev/null | head -n1)
+  {
+    echo "[Desktop Entry]"
+    echo "Type=Application"
+    echo "Name=$nombre"
+    [ -n "$coment" ] && echo "Comment=$coment"
+    echo "Exec=env APPIMAGE_EXTRACT_AND_RUN=1 \"$dest\" %U"
+    echo "Icon=${rutaicono:-application-x-executable}"
+    echo "Categories=$cats"
+    echo "Terminal=false"
+    echo "X-Zumo-AppImage=$dest"
+    [ -n "$rutaicono" ] && echo "X-Zumo-Icono=$rutaicono"
+  } > "$apps/zumo-appimage-$slug.desktop"
+  command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q "$apps" 2>/dev/null || true
+  if [ -n "$viejo" ] && [ "$viejo" != "$dest" ] && [ -f "$viejo" ]; then rm -f -- "$viejo"; msg "$(_f 'Sustituye a la versión anterior (%s).' "$(basename "$viejo")")"; fi
+  okm "$(_f '%s guardada en %s. Ya sale en el lanzador (Super + Espacio). Se quita con: zumo quita %s' "$nombre" "$dir" "$slug")"
+}
+
+# instala_fichero <fichero>
+instala_fichero(){
+  case "$(tipo_fichero "$1")" in
+    pkg)        $SUDO pacman -U "$1" ;;
+    deb)        deb_instala "$1" ;;
+    appimage)   appimage_instala "$1" ;;
+    flatpak)    flatpak_instala "$1" ;;
+    rpm)        cierra_paso "$(_ 'los .rpm no se instalan directamente. Mira si está en el repositorio o en Flathub: zumo busca <nombre>')"; return 1 ;;
+    comprimido) cierra_paso "$(_ 'es un comprimido, no un instalador. Mira si el programa está en Flathub (zumo busca <nombre>) o si trae un .deb o un .AppImage.')"; return 1 ;;
+    *)          cierra_paso "$(_f 'no sé instalar «%s» (admito .deb, .AppImage, .flatpakref y .pkg.tar.zst)' "$1")"; return 1 ;;
+  esac
+}
+
+instala(){
+  hace_falta "$@"
+  local pk=() resto=() a hay=0 fallo=0
+  for a in "$@"; do
+    if [[ "$a" == -* ]]; then pk+=("$a")
+    elif [ -f "$a" ] && [ "$(tipo_fichero "$a")" != '?' ]; then resto+=("$a")
+    elif pacman -Si "$a" >/dev/null 2>&1 || pacman -Sg "$a" 2>/dev/null | grep -q .; then pk+=("$a"); hay=1
+    else resto+=("$a"); fi
+  done
+  if [ $hay = 1 ]; then $SUDO pacman -S "${pk[@]}" || fallo=1; fi
+  for a in "${resto[@]}"; do
+    if [ -f "$a" ]; then instala_fichero "$a" || fallo=1; else instala_flathub "$a" || fallo=1; fi
+  done
+  return $fallo
+}
+
+busca(){
+  hace_falta "$@"
+  local r
+  msg "$(_ 'En el repositorio de NaranjOS:')"
+  pacman -Ss "$@" || printf '  %s\n' "$(_ '(nada)')"
+  hay_flatpak || return 0
+  msg "$(_ 'En Flathub (aplicaciones con ventana):')"
+  r=$(flathub_busca "$*")
+  if [ -z "$r" ]; then printf '  %s\n' "$(_ '(nada)')"; return 0; fi
+  printf '%s\n' "$r" | awk -F'\t' -v O="$O" -v Z="$Z" -v B="$B" '{printf "  %s%s%s %s\n      %s\n", B, $2, Z, O $1 Z, $3}'
+  printf '\n%s\n' "$(_ 'Para instalar cualquiera: zumo instala <nombre>')"
+}
+
+# quitar lo que no es del repositorio: apps de Flathub y AppImage
+quita_otro(){
+  local a="$1" m=() f slug nombre ruta icono apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+  if hay_flatpak; then
+    mapfile -t m < <(flatpak list --app --columns=application,name 2>/dev/null | awk -F'\t' -v q="${a,,}" '
+      { i=tolower($1); n=tolower($2) }
+      i==q || n==q || (length(i)>length(q) && substr(i, length(i)-length(q)) == "." q) { print $1 }')
+    if [ ${#m[@]} -gt 1 ]; then
+      cierra_paso "$(_f '«%s» puede ser varias apps de Flathub: %s. Dime cuál con su id.' "$a" "${m[*]}")"; return 1
+    elif [ ${#m[@]} -eq 1 ]; then flatpak uninstall "${m[0]}"; return $?; fi
+  fi
+  for f in "$apps"/zumo-appimage-*.desktop; do
+    [ -f "$f" ] || continue
+    slug=${f##*/zumo-appimage-}; slug=${slug%.desktop}
+    nombre=$(sed -n 's/^Name=//p' "$f" | head -n1)
+    if [ "${a,,}" = "$slug" ] || [ "${a,,}" = "${nombre,,}" ]; then
+      ruta=$(sed -n 's/^X-Zumo-AppImage=//p' "$f" | head -n1); icono=$(sed -n 's/^X-Zumo-Icono=//p' "$f" | head -n1)
+      pregunta "$(_f '¿Borrar %s (%s)?' "$nombre" "$ruta")" s || return 1
+      rm -f -- "$ruta" "$icono" "$f"
+      okm "$(_f '%s quitada.' "$nombre")"; return 0
+    fi
+  done
+  cierra_paso "$(_f "'%s' no está instalado (ni como paquete, ni de Flathub, ni como AppImage)" "$a")"; return 1
+}
+
+quita(){
+  hace_falta "$@"
+  local pk=() resto=() a hay=0 fallo=0
+  for a in "$@"; do
+    if [[ "$a" == -* ]]; then pk+=("$a")
+    elif pacman -Qq "$a" >/dev/null 2>&1; then pk+=("$a"); hay=1
+    else resto+=("$a"); fi
+  done
+  if [ $hay = 1 ]; then $SUDO pacman -Rns "${pk[@]}" || fallo=1; fi
+  for a in "${resto[@]}"; do quita_otro "$a" || fallo=1; done
+  return $fallo
+}
+
+# actualizar también las apps de Flathub
+actualiza_flatpak(){
+  hay_flatpak || return 0
+  [ -n "$(flatpak list --app --columns=application 2>/dev/null)" ] || return 0
+  msg "$(_ 'Actualizando las apps de Flathub…')"
+  flatpak update -y || true
+}
 ORDEN="${1:-ayuda}"; shift || true
 case "$ORDEN" in
-  instala|install|i)          hace_falta "$@"; $SUDO pacman -S "$@" ;;
-  quita|remove|rm)            hace_falta "$@"; $SUDO pacman -Rns "$@" ;;
+  instala|install|i)          instala "$@" ;;
+  quita|remove|rm)            quita "$@" ;;
   local|install-file)         hace_falta "$@"; $SUDO pacman -U "$@" ;;
   actualiza|update|up)        actualiza "$@" ;;
-  busca|search|s)             hace_falta "$@"; pacman -Ss "$@" ;;
+  busca|search|s)             busca "$@" ;;
   info)                       hace_falta "$@"
                               if pacman -Qq "$1" >/dev/null 2>&1; then pacman -Qi "$@"; else pacman -Si "$@"; fi ;;
   lista|list|ls)              pacman -Q "$@" ;;

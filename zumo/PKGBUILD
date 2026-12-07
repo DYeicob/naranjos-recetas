@@ -1,15 +1,15 @@
 # Receta de zumo, el gestor de paquetes de NaranjOS
 pkgname=zumo
-pkgver=0.3.4
-pkgrel=2
+pkgver=0.4.0
+pkgrel=1
 pkgdesc='Gestor de paquetes de NaranjOS'
 arch=('any')
 url='https://github.com/DYeicob/naranjos-recetas'
 license=('GPL-3.0-or-later')
 depends=('bash' 'pacman' 'sudo' 'gettext')
-optdepends=('git: para bajar recetas con git pull')
+optdepends=('git: para bajar recetas con git pull' 'flatpak: instalar y actualizar apps de Flathub')
 source=('zumo')
-sha256sums=('86f67062efbe32372a5fa75638ea28d4a8042953e2a19f90e71a5aa324950157')
+sha256sums=('16d0a8c03d82655a5fd30f77c6aec1c01855e178aab460674e5876523b90ccbb')
 
 package() {
   install -Dm755 zumo "$pkgdir/usr/bin/zumo"

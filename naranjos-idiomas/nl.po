@@ -5172,3 +5172,275 @@ msgstr "Klaar: de monitoren verdelen de bureaubladen weer in volgorde van aanslu
 #: 7k
 msgid "Tiempo de la instalación: %s"
 msgstr "Duur van de installatie: %s"
+
+#: 7z8
+msgid "falta el nombre del paquete. Ejemplo: zumo %s firefox"
+msgstr ""
+
+#: 7z8
+msgid "el gestor de paquetes de %s"
+msgstr ""
+
+#: 7z8
+msgid "Instala programas: del repositorio, de Flathub o un fichero"
+msgstr ""
+
+#: 7z8
+msgid "(.deb, .AppImage, .flatpakref o .pkg.tar.zst)"
+msgstr ""
+
+#: 7z8
+msgid "Desinstala programas (y lo que ya no haga falta)"
+msgstr ""
+
+#: 7z8
+msgid "Actualiza todo el sistema y las apps de Flathub"
+msgstr ""
+
+#: 7z8
+msgid "Busca en NaranjOS y en Flathub"
+msgstr ""
+
+#: 7z8
+msgid "no puedo escribir en el repositorio %s"
+msgstr ""
+
+#: 7z8
+msgid "no encuentro la receta '%s' (ni ./%s ni %s)"
+msgstr ""
+
+#: 7z8
+msgid "Exprimiendo %s…"
+msgstr ""
+
+#: 7z8
+msgid "makepkg falló en '%s'"
+msgstr ""
+
+#: 7z8
+msgid "repo-add falló con %s"
+msgstr ""
+
+#: 7z8
+msgid "Instalando: %s"
+msgstr ""
+
+#: 7z8
+msgid "pacman NO instaló: %s (mira el error justo encima)"
+msgstr ""
+
+#: 7z8
+msgid "no conozco el paquete '%s'"
+msgstr ""
+
+#: 7z8
+msgid "Bajando %s…"
+msgstr ""
+
+#: 7z8
+msgid "No pude bajar %s (¿está publicado en la Release naranjos-fuentes?)"
+msgstr ""
+
+#: 7z8
+msgid "%s: receta, parches y fuente original (ábrelo con: bsdtar -xf %s)"
+msgstr ""
+
+#: 7z8
+msgid "'%s' no está instalado"
+msgstr ""
+
+#: 7z8
+msgid "Texto completo: en su código fuente (zumo fuentes %s)"
+msgstr ""
+
+#: 7z8
+msgid "«%s» no está en el repositorio de NaranjOS y Flatpak no está instalado para buscarlo en Flathub."
+msgstr ""
+
+#: 7z8
+msgid "«%s» no está en el repositorio de NaranjOS. Lo busco en Flathub…"
+msgstr ""
+
+#: 7z8
+msgid "no encuentro «%s» ni en NaranjOS ni en Flathub."
+msgstr ""
+
+#: 7z8
+msgid "elige uno y repite con su id. Ejemplo: zumo instala %s"
+msgstr ""
+
+#: 7z8
+msgid "¿Cuál instalo? (1-%s, Enter = ninguno) "
+msgstr ""
+
+#: 7z8
+msgid "Nada instalado."
+msgstr ""
+
+#: 7z8
+msgid "Instalando %s desde Flathub…"
+msgstr ""
+
+#: 7z8
+msgid "%s instalada. Sale en el lanzador al volver a entrar en la sesión (ya puedes abrirla con: flatpak run %s)"
+msgstr ""
+
+#: 7z8
+msgid "no pude instalar %s"
+msgstr ""
+
+#: 7z8
+msgid "Flatpak no está instalado."
+msgstr ""
+
+#: 7z8
+msgid "no puedo abrir %s: no parece un .deb"
+msgstr ""
+
+#: 7z8
+msgid "%s no tiene el formato de un .deb"
+msgstr ""
+
+#: 7z8
+msgid "el .deb no trae su ficha (control)"
+msgstr ""
+
+#: 7z8
+msgid "nombre de paquete raro en el .deb: «%s»"
+msgstr ""
+
+#: 7z8
+msgid "el .deb no dice su versión"
+msgstr ""
+
+#: 7z8
+msgid "este .deb es para %s y NaranjOS es x86_64"
+msgstr ""
+
+#: 7z8
+msgid "no pude abrir el contenido del .deb"
+msgstr ""
+
+#: 7z8
+msgid "el .deb está vacío"
+msgstr ""
+
+#: 7z8
+msgid "convertido de un .deb con zumo"
+msgstr ""
+
+#: 7z8
+msgid "no pude crear el paquete"
+msgstr ""
+
+#: 7z8
+msgid "Ojo: este programa pide librerías que no encuentro: %s"
+msgstr ""
+
+#: 7z8
+msgid "Si no abre, busca quién las trae con «zumo busca <nombre de la librería>»."
+msgstr ""
+
+#: 7z8
+msgid "falta bsdtar (paquete libarchive)"
+msgstr ""
+
+#: 7z8
+msgid "no pude crear una carpeta temporal"
+msgstr ""
+
+#: 7z8
+msgid "Preparando %s…"
+msgstr ""
+
+#: 7z8
+msgid "ficheros"
+msgstr ""
+
+#: 7z8
+msgid "Es un .deb de Debian/Ubuntu: zumo lo convierte en un paquete de NaranjOS (se quita con «zumo quita»)."
+msgstr ""
+
+#: 7z8
+msgid "No se ejecutan sus scripts de instalación y se instala sin setuid. Las dependencias no se resuelven solas."
+msgstr ""
+
+#: 7z8
+msgid "Ya hay un «%s» en el repositorio de NaranjOS (mejor: zumo instala %s). ¿Instalar el .deb igualmente?"
+msgstr ""
+
+#: 7z8
+msgid "%s instalado."
+msgstr ""
+
+#: 7z8
+msgid "Sustituye a la versión anterior (%s)."
+msgstr ""
+
+#: 7z8
+msgid "%s guardada en %s. Ya sale en el lanzador (Super + Espacio). Se quita con: zumo quita %s"
+msgstr ""
+
+#: 7z8
+msgid "los .rpm no se instalan directamente. Mira si está en el repositorio o en Flathub: zumo busca <nombre>"
+msgstr ""
+
+#: 7z8
+msgid "es un comprimido, no un instalador. Mira si el programa está en Flathub (zumo busca <nombre>) o si trae un .deb o un .AppImage."
+msgstr ""
+
+#: 7z8
+msgid "no sé instalar «%s» (admito .deb, .AppImage, .flatpakref y .pkg.tar.zst)"
+msgstr ""
+
+#: 7z8
+msgid "En el repositorio de NaranjOS:"
+msgstr ""
+
+#: 7z8
+msgid "(nada)"
+msgstr ""
+
+#: 7z8
+msgid "En Flathub (aplicaciones con ventana):"
+msgstr ""
+
+#: 7z8
+msgid "Para instalar cualquiera: zumo instala <nombre>"
+msgstr ""
+
+#: 7z8
+msgid "«%s» puede ser varias apps de Flathub: %s. Dime cuál con su id."
+msgstr ""
+
+#: 7z8
+msgid "¿Borrar %s (%s)?"
+msgstr ""
+
+#: 7z8
+msgid "%s quitada."
+msgstr ""
+
+#: 7z8
+msgid "'%s' no está instalado (ni como paquete, ni de Flathub, ni como AppImage)"
+msgstr ""
+
+#: 7z8
+msgid "Actualizando las apps de Flathub…"
+msgstr ""
+
+#: 7z8
+msgid "orden desconocida: '%s'. Mira 'zumo ayuda'."
+msgstr ""
+
+#: 7z8
+msgid "Buscar otra aplicación…"
+msgstr ""
+
+#: 7z8
+msgid "Nombre de la aplicación"
+msgstr ""
+
+#: 7z8
+msgid "Nombre del programa a instalar (o ruta de un fichero .deb / .AppImage): "
+msgstr ""

@@ -47,12 +47,18 @@ lista(){
   done
 }
 menu(){
-  local l=() a id n d i
+  local l=("+  $(_ 'Buscar otra aplicación…')") a id n d i q
   for a in "${APPS[@]}"; do IFS='|' read -r id n d <<< "$a"
     if instalada "$id"; then l+=("●  $n — $d"); else l+=("   $n — $d"); fi
   done
   i=$(printf '%s\n' "${l[@]}" | fuzzel --dmenu --index --prompt "$(_ 'Apps recomendadas') ❯ " --width 60 --lines 16) || exit 0
   [[ "$i" =~ ^[0-9]+$ ]] || exit 0
+  if [ "$i" -eq 0 ]; then   # la búsqueda: escribe el nombre y zumo lo instala (repositorio, Flathub…)
+    q=$(fuzzel --dmenu --prompt "$(_ 'Nombre de la aplicación') ❯ " --lines 0 --width 44 < /dev/null) || exit 0
+    [ -n "$q" ] || exit 0
+    setsid -f foot --app-id=naranjos-tui -T Zumo naranjos-instala "$q"; exit 0
+  fi
+  i=$((i - 1))
   IFS='|' read -r id n d <<< "${APPS[$i]}"
   if instalada "$id"; then
     setsid -f foot --app-id=naranjos-tui -T "$n" bash -c "flatpak uninstall --user \"$id\" || flatpak uninstall \"$id\"; echo; read -rsn1 -p '$(_ 'Pulsa una tecla para cerrar…')'"

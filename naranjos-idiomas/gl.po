@@ -5172,3 +5172,275 @@ msgstr "Feito: os monitores repartiranse os escritorios outra vez por orde de co
 #: 7k
 msgid "Tiempo de la instalación: %s"
 msgstr "Tempo da instalación: %s"
+
+#: 7z8
+msgid "falta el nombre del paquete. Ejemplo: zumo %s firefox"
+msgstr "falta o nome do paquete. Exemplo: zumo %s firefox"
+
+#: 7z8
+msgid "el gestor de paquetes de %s"
+msgstr "o xestor de paquetes de %s"
+
+#: 7z8
+msgid "Instala programas: del repositorio, de Flathub o un fichero"
+msgstr "Instala programas: do repositorio, de Flathub ou un ficheiro"
+
+#: 7z8
+msgid "(.deb, .AppImage, .flatpakref o .pkg.tar.zst)"
+msgstr "(.deb, .AppImage, .flatpakref ou .pkg.tar.zst)"
+
+#: 7z8
+msgid "Desinstala programas (y lo que ya no haga falta)"
+msgstr "Desinstala programas (e o que xa non faga falta)"
+
+#: 7z8
+msgid "Actualiza todo el sistema y las apps de Flathub"
+msgstr "Actualiza todo o sistema e as apps de Flathub"
+
+#: 7z8
+msgid "Busca en NaranjOS y en Flathub"
+msgstr "Busca en NaranjOS e en Flathub"
+
+#: 7z8
+msgid "no puedo escribir en el repositorio %s"
+msgstr "non podo escribir no repositorio %s"
+
+#: 7z8
+msgid "no encuentro la receta '%s' (ni ./%s ni %s)"
+msgstr "non atopo a receita '%s' (nin ./%s nin %s)"
+
+#: 7z8
+msgid "Exprimiendo %s…"
+msgstr "Espremendo %s…"
+
+#: 7z8
+msgid "makepkg falló en '%s'"
+msgstr "makepkg fallou en '%s'"
+
+#: 7z8
+msgid "repo-add falló con %s"
+msgstr "repo-add fallou con %s"
+
+#: 7z8
+msgid "Instalando: %s"
+msgstr "Instalando: %s"
+
+#: 7z8
+msgid "pacman NO instaló: %s (mira el error justo encima)"
+msgstr "pacman NON instalou: %s (mira o erro xusto enriba)"
+
+#: 7z8
+msgid "no conozco el paquete '%s'"
+msgstr "non coñezo o paquete '%s'"
+
+#: 7z8
+msgid "Bajando %s…"
+msgstr "Baixando %s…"
+
+#: 7z8
+msgid "No pude bajar %s (¿está publicado en la Release naranjos-fuentes?)"
+msgstr "Non puiden baixar %s (está publicado na Release naranjos-fuentes?)"
+
+#: 7z8
+msgid "%s: receta, parches y fuente original (ábrelo con: bsdtar -xf %s)"
+msgstr "%s: receita, parches e fonte orixinal (ábreo con: bsdtar -xf %s)"
+
+#: 7z8
+msgid "'%s' no está instalado"
+msgstr "'%s' non está instalado"
+
+#: 7z8
+msgid "Texto completo: en su código fuente (zumo fuentes %s)"
+msgstr "Texto completo: no seu código fonte (zumo fuentes %s)"
+
+#: 7z8
+msgid "«%s» no está en el repositorio de NaranjOS y Flatpak no está instalado para buscarlo en Flathub."
+msgstr "«%s» non está no repositorio de NaranjOS e Flatpak non está instalado para buscalo en Flathub."
+
+#: 7z8
+msgid "«%s» no está en el repositorio de NaranjOS. Lo busco en Flathub…"
+msgstr "«%s» non está no repositorio de NaranjOS. Búscoo en Flathub…"
+
+#: 7z8
+msgid "no encuentro «%s» ni en NaranjOS ni en Flathub."
+msgstr "non atopo «%s» nin en NaranjOS nin en Flathub."
+
+#: 7z8
+msgid "elige uno y repite con su id. Ejemplo: zumo instala %s"
+msgstr "elixe un e repite co seu id. Exemplo: zumo instala %s"
+
+#: 7z8
+msgid "¿Cuál instalo? (1-%s, Enter = ninguno) "
+msgstr "Cal instalo? (1-%s, Enter = ningún) "
+
+#: 7z8
+msgid "Nada instalado."
+msgstr "Nada instalado."
+
+#: 7z8
+msgid "Instalando %s desde Flathub…"
+msgstr "Instalando %s desde Flathub…"
+
+#: 7z8
+msgid "%s instalada. Sale en el lanzador al volver a entrar en la sesión (ya puedes abrirla con: flatpak run %s)"
+msgstr "%s instalada. Sae no lanzador ao volver entrar na sesión (xa a podes abrir con: flatpak run %s)"
+
+#: 7z8
+msgid "no pude instalar %s"
+msgstr "non puiden instalar %s"
+
+#: 7z8
+msgid "Flatpak no está instalado."
+msgstr "Flatpak non está instalado."
+
+#: 7z8
+msgid "no puedo abrir %s: no parece un .deb"
+msgstr "non podo abrir %s: non parece un .deb"
+
+#: 7z8
+msgid "%s no tiene el formato de un .deb"
+msgstr "%s non ten o formato dun .deb"
+
+#: 7z8
+msgid "el .deb no trae su ficha (control)"
+msgstr "o .deb non trae a súa ficha (control)"
+
+#: 7z8
+msgid "nombre de paquete raro en el .deb: «%s»"
+msgstr "nome de paquete raro no .deb: «%s»"
+
+#: 7z8
+msgid "el .deb no dice su versión"
+msgstr "o .deb non di a súa versión"
+
+#: 7z8
+msgid "este .deb es para %s y NaranjOS es x86_64"
+msgstr "este .deb é para %s e NaranjOS é x86_64"
+
+#: 7z8
+msgid "no pude abrir el contenido del .deb"
+msgstr "non puiden abrir o contido do .deb"
+
+#: 7z8
+msgid "el .deb está vacío"
+msgstr "o .deb está baleiro"
+
+#: 7z8
+msgid "convertido de un .deb con zumo"
+msgstr "convertido dun .deb con zumo"
+
+#: 7z8
+msgid "no pude crear el paquete"
+msgstr "non puiden crear o paquete"
+
+#: 7z8
+msgid "Ojo: este programa pide librerías que no encuentro: %s"
+msgstr "Ollo: este programa pide bibliotecas que non atopo: %s"
+
+#: 7z8
+msgid "Si no abre, busca quién las trae con «zumo busca <nombre de la librería>»."
+msgstr "Se non abre, busca quen as trae con «zumo busca <nome da biblioteca>»."
+
+#: 7z8
+msgid "falta bsdtar (paquete libarchive)"
+msgstr "falta bsdtar (paquete libarchive)"
+
+#: 7z8
+msgid "no pude crear una carpeta temporal"
+msgstr "non puiden crear un cartafol temporal"
+
+#: 7z8
+msgid "Preparando %s…"
+msgstr "Preparando %s…"
+
+#: 7z8
+msgid "ficheros"
+msgstr "ficheiros"
+
+#: 7z8
+msgid "Es un .deb de Debian/Ubuntu: zumo lo convierte en un paquete de NaranjOS (se quita con «zumo quita»)."
+msgstr "É un .deb de Debian/Ubuntu: zumo convérteo nun paquete de NaranjOS (quítase con «zumo quita»)."
+
+#: 7z8
+msgid "No se ejecutan sus scripts de instalación y se instala sin setuid. Las dependencias no se resuelven solas."
+msgstr "Non se executan os seus scripts de instalación e instálase sen setuid. As dependencias non se resolven soas."
+
+#: 7z8
+msgid "Ya hay un «%s» en el repositorio de NaranjOS (mejor: zumo instala %s). ¿Instalar el .deb igualmente?"
+msgstr "Xa hai un «%s» no repositorio de NaranjOS (mellor: zumo instala %s). Instalar o .deb igualmente?"
+
+#: 7z8
+msgid "%s instalado."
+msgstr "%s instalado."
+
+#: 7z8
+msgid "Sustituye a la versión anterior (%s)."
+msgstr "Substitúe a versión anterior (%s)."
+
+#: 7z8
+msgid "%s guardada en %s. Ya sale en el lanzador (Super + Espacio). Se quita con: zumo quita %s"
+msgstr "%s gardada en %s. Xa sae no lanzador (Super + Espazo). Quítase con: zumo quita %s"
+
+#: 7z8
+msgid "los .rpm no se instalan directamente. Mira si está en el repositorio o en Flathub: zumo busca <nombre>"
+msgstr "os .rpm non se instalan directamente. Mira se está no repositorio ou en Flathub: zumo busca <nome>"
+
+#: 7z8
+msgid "es un comprimido, no un instalador. Mira si el programa está en Flathub (zumo busca <nombre>) o si trae un .deb o un .AppImage."
+msgstr "é un comprimido, non un instalador. Mira se o programa está en Flathub (zumo busca <nome>) ou se trae un .deb ou un .AppImage."
+
+#: 7z8
+msgid "no sé instalar «%s» (admito .deb, .AppImage, .flatpakref y .pkg.tar.zst)"
+msgstr "non sei instalar «%s» (admito .deb, .AppImage, .flatpakref e .pkg.tar.zst)"
+
+#: 7z8
+msgid "En el repositorio de NaranjOS:"
+msgstr "No repositorio de NaranjOS:"
+
+#: 7z8
+msgid "(nada)"
+msgstr "(nada)"
+
+#: 7z8
+msgid "En Flathub (aplicaciones con ventana):"
+msgstr "En Flathub (aplicacións con xanela):"
+
+#: 7z8
+msgid "Para instalar cualquiera: zumo instala <nombre>"
+msgstr "Para instalar calquera: zumo instala <nome>"
+
+#: 7z8
+msgid "«%s» puede ser varias apps de Flathub: %s. Dime cuál con su id."
+msgstr "«%s» pode ser varias apps de Flathub: %s. Dime cal co seu id."
+
+#: 7z8
+msgid "¿Borrar %s (%s)?"
+msgstr "Borrar %s (%s)?"
+
+#: 7z8
+msgid "%s quitada."
+msgstr "%s quitada."
+
+#: 7z8
+msgid "'%s' no está instalado (ni como paquete, ni de Flathub, ni como AppImage)"
+msgstr "'%s' non está instalado (nin como paquete, nin de Flathub, nin como AppImage)"
+
+#: 7z8
+msgid "Actualizando las apps de Flathub…"
+msgstr "Actualizando as apps de Flathub…"
+
+#: 7z8
+msgid "orden desconocida: '%s'. Mira 'zumo ayuda'."
+msgstr "orde descoñecida: '%s'. Mira 'zumo ayuda'."
+
+#: 7z8
+msgid "Buscar otra aplicación…"
+msgstr "Buscar outra aplicación…"
+
+#: 7z8
+msgid "Nombre de la aplicación"
+msgstr "Nome da aplicación"
+
+#: 7z8
+msgid "Nombre del programa a instalar (o ruta de un fichero .deb / .AppImage): "
+msgstr "Nome do programa a instalar (ou ruta dun ficheiro .deb / .AppImage): "

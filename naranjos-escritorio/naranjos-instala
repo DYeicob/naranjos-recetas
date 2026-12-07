@@ -1,0 +1,14 @@
+#!/bin/bash
+# naranjos-instala — instala con zumo lo que le pases (.deb, .AppImage, .flatpakref…) o el nombre que escribas, y espera una tecla al acabar
+#   Se abre con doble clic en esos ficheros y desde el lanzador («Instalar aplicaciones»).
+. /usr/lib/naranjos/naranjos-i18n.sh
+if [ $# -eq 0 ]; then
+  read -r -p "$(_ 'Nombre del programa a instalar (o ruta de un fichero .deb / .AppImage): ')" -a x || exit 1
+  [ ${#x[@]} -gt 0 ] || exit 0
+  set --
+  for w in "${x[@]}"; do set -- "$@" "${w/#\~/$HOME}"; done
+fi
+zumo instala "$@"; rc=$?
+echo
+read -rsn1 -p "$(_ 'Pulsa una tecla para cerrar…')"; echo
+exit $rc
