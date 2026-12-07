@@ -10,7 +10,7 @@
 <script src="idioma.js"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a class="activa" href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a class="activa" href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
 <main id="contenido" class="texto">
 <div data-es>
 <h1 id="estado-de-naranjos-01-semilla">Estado de NaranjOS 0.1 «Semilla»</h1>
@@ -29,6 +29,7 @@
 <li><strong>Instalar <code>.deb</code> y AppImage de cualquier programa:</strong> se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.</li>
 <li><strong>Steam y los juegos:</strong> el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.</li>
 <li><strong>Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:</strong> recetas nuevas, aún sin usar a fondo.</li>
+<li><strong>Modo de rescate (contraseña de usuario olvidada) y desinstalar NaranjOS junto a Windows:</strong> el manual los explica, pero los pasos salen de cómo instala NaranjOS y no se han ejecutado en un PC real.</li>
 <li><strong>Windows o Ubuntu en otro disco</strong> distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.</li>
 <li><strong>Otros Linux</strong> (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.</li>
 <li>Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.</li>
@@ -39,6 +40,7 @@
 <li><strong>Teclado ruso y ucraniano:</strong> el instalador los deja con teclado inglés; la disposición cirílica se añade después.</li>
 <li><strong>Instalación rápida:</strong> copiar el sistema al disco tarda unos minutos.</li>
 <li><strong>Impresoras y escáneres:</strong> aún no hay servicio de impresión ni de escaneo.</li>
+<li><strong>Accesibilidad:</strong> no hay lector de pantalla, lupa, teclado en pantalla ni ajuste del tamaño del cursor (sí hay texto más grande, escala, temas claros y menos animaciones: apartado 7.5 del manual).</li>
 <li><strong>Programas de Windows:</strong> no hay Wine en el sistema; con Steam Play (Proton), Bottles o Lutris, de Flathub, se pueden probar (el manual lo explica).</li>
 <li><strong>Solo x86_64 con UEFI:</strong> no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.</li>
 </ul>
@@ -66,6 +68,7 @@
 <li><strong>Installing <code>.deb</code> and AppImage files of any program:</strong> installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.</li>
 <li><strong>Steam and games:</strong> the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.</li>
 <li><strong>Backups with restic and rsync, and NTFS with ntfs-3g:</strong> new recipes, not yet used in depth.</li>
+<li><strong>Rescue mode (forgotten user password) and uninstalling NaranjOS next to Windows:</strong> the manual explains them, but the steps come from how NaranjOS installs and have not been run on a real PC.</li>
 <li><strong>Windows or Ubuntu on another disk</strong> than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.</li>
 <li><strong>Other Linux distributions</strong> (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.</li>
 <li>Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.</li>
@@ -76,6 +79,7 @@
 <li><strong>Russian and Ukrainian keyboards:</strong> the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.</li>
 <li><strong>Fast install:</strong> copying the system to disk takes a few minutes.</li>
 <li><strong>Printers and scanners:</strong> there is no printing or scanning service yet.</li>
+<li><strong>Accessibility:</strong> there is no screen reader, magnifier, on-screen keyboard or cursor-size setting (there is bigger text, scaling, light themes and fewer animations: section 7.5 of the manual).</li>
 <li><strong>Windows programs:</strong> there is no Wine in the system; Steam Play (Proton), Bottles or Lutris, from Flathub, can be tried (the manual explains how).</li>
 <li><strong>x86_64 with UEFI only:</strong> no ARM or Apple Silicon version, and no old-BIOS support.</li>
 </ul>

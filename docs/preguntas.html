@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas frecuentes y ayuda — NaranjOS</title>
+<link rel="icon" href="img/logo-64.png" type="image/png">
+<meta name="theme-color" content="#17130f">
+<link rel="stylesheet" href="estilo.css">
+<script src="idioma.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a class="activa" href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<main id="contenido" class="texto">
+<div data-es>
+<h1 id="preguntas-frecuentes-y-ayuda">Preguntas frecuentes y ayuda</h1>
+<p>Las dudas que más se repiten, con la respuesta corta y dónde está la larga. El <a href="manual.html">manual</a> lo cuenta todo con detalle.</p>
+<h2 id="antes-de-instalar">Antes de instalar</h2>
+<h3 id="que-es-naranjos-y-cuanto-cuesta">¿Qué es NaranjOS y cuánto cuesta?</h3>
+<p>Es un sistema operativo Linux hecho desde cero, con un escritorio moderno (Hyprland), oscuro y con acentos naranja. Es <strong>libre y gratis</strong>, sin cuentas ni publicidad. Lo que pida una cuenta o dinero queda fuera, por decisión del proyecto.</p>
+<h3 id="puedo-usarlo-como-mi-unico-sistema">¿Puedo usarlo como mi único sistema?</h3>
+<p>Es la primera versión (0.1 «Semilla») y se ofrece <strong>sin garantía</strong>. Se usa a diario en el portátil del autor, pero la imagen de instalación solo se ha probado en máquinas virtuales (QEMU), no en un PC real desde un USB. Haz una copia de lo importante antes de instalar y mira la página de <a href="estado.html">estado</a>: ahí está lo que falta, como las impresoras.</p>
+<h3 id="funcionara-en-mi-equipo">¿Funcionará en mi equipo?</h3>
+<p>Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua.</p>
+<h3 id="puedo-tenerlo-junto-a-windows">¿Puedo tenerlo junto a Windows?</h3>
+<p>Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.</p>
+<h2 id="usarlo-cada-dia">Usarlo cada día</h2>
+<h3 id="como-instalo-programas">¿Cómo instalo programas?</h3>
+<p><code>zumo instala &lt;nombre&gt;</code> busca en el repositorio de NaranjOS y en Flathub. Con <strong>Super + Mayús + A</strong> sale una lista de apps recomendadas, y un <code>.deb</code>, un <code>.AppImage</code> o un <code>.flatpakref</code> se instala con doble clic. El apartado 8.6 del manual dice qué programa usar para cada tarea.</p>
+<h3 id="hay-libreoffice-firefox-steam-gimp">¿Hay LibreOffice, Firefox, Steam, GIMP…?</h3>
+<p>Sí, desde Flathub (gratis y sin cuenta). Steam y los juegos todavía no se han probado a fondo en NaranjOS; el apartado 18 del manual explica la NVIDIA y los juegos.</p>
+<h3 id="puedo-ejecutar-programas-de-windows">¿Puedo ejecutar programas de Windows?</h3>
+<p>No hay Wine en el sistema. Se pueden probar con Steam Play (Proton), Bottles o Lutris, de Flathub, con una máquina virtual o con doble arranque (apartado 18).</p>
+<h3 id="puedo-imprimir-o-escanear">¿Puedo imprimir o escanear?</h3>
+<p>Todavía no: NaranjOS aún no tiene servicio de impresión ni de escaneo. Mientras tanto, guarda el documento como PDF y úsalo desde otro equipo. Es lo siguiente más importante que falta.</p>
+<h3 id="como-actualizo-tengo-que-reinstalar-para-una-version-nueva">¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?</h3>
+<p>No hay que reinstalar: <code>zumo actualiza</code> pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10).</p>
+<h3 id="una-actualizacion-rompio-algo-como-vuelvo-atras">Una actualización rompió algo, ¿cómo vuelvo atrás?</h3>
+<p>Reinicia, abre «Fotos de NaranjOS» en el menú de arranque y arranca la foto anterior. Las fotos <strong>no incluyen tus ficheros</strong> (<code>/home</code>): para eso hacen falta copias de seguridad (apartado 17).</p>
+<h3 id="como-hago-copias-de-seguridad">¿Cómo hago copias de seguridad?</h3>
+<p>El apartado 17 explica <code>restic</code> (copias cifradas, con versiones) y <code>rsync</code>, y por qué las fotos del sistema no son una copia de seguridad.</p>
+<h2 id="si-algo-va-mal">Si algo va mal</h2>
+<h3 id="olvide-la-contrasena">Olvidé la contraseña</h3>
+<p>Hay dos. La <strong>del disco</strong> (la de antes del arranque) no se puede recuperar. La <strong>de tu usuario</strong> sí se puede cambiar con el modo de rescate (apartados 19.7 y 22.4 del manual).</p>
+<h3 id="la-hora-el-idioma-o-el-teclado-estan-mal">La hora, el idioma o el teclado están mal</h3>
+<p>La hora y el nombre del equipo, apartado 14.4; el idioma y el teclado, apartados 14.1 y 14.3.</p>
+<h3 id="el-touchpad-o-el-brillo-no-hacen-lo-que-espero">El touchpad o el brillo no hacen lo que espero</h3>
+<p>Apartado 13.5 del manual (portátiles).</p>
+<h3 id="como-dejo-el-equipo-para-venderlo-o-regalarlo">¿Cómo dejo el equipo para venderlo o regalarlo?</h3>
+<p><code>sudo naranjos-fabrica nuevo-dueno</code> lo deja como recién instalado y sin nada tuyo (apartado 10.3). <strong>Borra tus ficheros</strong>: haz antes una copia.</p>
+<h2 id="pedir-ayuda-y-ayudar">Pedir ayuda y ayudar</h2>
+<h3 id="como-cuento-un-error-o-pido-ayuda">¿Cómo cuento un error o pido ayuda?</h3>
+<p>En <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a>, con el <strong>modelo de tu equipo</strong>, lo que hacías, lo que esperabas y lo que ha pasado (el mensaje de error, si lo hay). Antes, mira el apartado 23 del manual, «Problemas frecuentes». El proyecto no tiene otro canal de contacto por ahora.</p>
+<h3 id="como-puedo-ayudar">¿Cómo puedo ayudar?</h3>
+<ul>
+<li><strong>Probar la ISO en un PC real</strong> desde un USB y contar qué tal: es lo que más falta.</li>
+<li><strong>Traducir:</strong> NaranjOS está en 17 idiomas, pero salvo el gallego no los ha revisado un hablante nativo. La guía está en <code>/usr/share/doc/naranjos/traducir.md</code>.</li>
+<li><strong>Contar errores y pedir lo que echas en falta</strong> (accesibilidad, impresión…).</li>
+<li><strong>Aportar recetas</strong> de programas libres: el repositorio es público.</li>
+</ul>
+</div>
+<div data-en>
+<h1 id="frequently-asked-questions-and-help">Frequently asked questions and help</h1>
+<p>The questions that come up most, with the short answer and where the long one is. The <a href="manual-en.html">manual</a> covers everything in detail.</p>
+<h2 id="before-installing">Before installing</h2>
+<h3 id="what-is-naranjos-and-how-much-does-it-cost">What is NaranjOS and how much does it cost?</h3>
+<p>It is a Linux operating system built from scratch, with a modern desktop (Hyprland), dark with orange accents. It is <strong>free software and free of charge</strong>, with no accounts and no ads. Anything that needs an account or money is out, by project decision.</p>
+<h3 id="can-i-use-it-as-my-only-system">Can I use it as my only system?</h3>
+<p>This is the first version (0.1 "Semilla") and is offered <strong>without warranty</strong>. It is used daily on the author's laptop, but the installation image has only been tested in virtual machines (QEMU), not on a real PC from a USB stick. Back up anything important before installing and check the <a href="estado.html">status</a> page: it lists what is missing, such as printers.</p>
+<h3 id="will-it-work-on-my-computer">Will it work on my computer?</h3>
+<p>There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version.</p>
+<h3 id="can-i-have-it-next-to-windows">Can I have it next to Windows?</h3>
+<p>Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.</p>
+<h2 id="using-it-every-day">Using it every day</h2>
+<h3 id="how-do-i-install-programs">How do I install programs?</h3>
+<p><code>zumo instala &lt;name&gt;</code> searches the NaranjOS repository and Flathub. <strong>Super + Shift + A</strong> shows a list of recommended apps, and a <code>.deb</code>, <code>.AppImage</code> or <code>.flatpakref</code> installs with a double-click. Section 8.6 of the manual says which program to use for each task.</p>
+<h3 id="are-libreoffice-firefox-steam-gimp-available">Are LibreOffice, Firefox, Steam, GIMP… available?</h3>
+<p>Yes, from Flathub (free, no account). Steam and games have not yet been tested in depth on NaranjOS; section 18 of the manual covers NVIDIA and games.</p>
+<h3 id="can-i-run-windows-programs">Can I run Windows programs?</h3>
+<p>There is no Wine in the system. You can try Steam Play (Proton), Bottles or Lutris from Flathub, a virtual machine or dual boot (section 18).</p>
+<h3 id="can-i-print-or-scan">Can I print or scan?</h3>
+<p>Not yet: NaranjOS has no printing or scanning service. Meanwhile, save the document as a PDF and use it from another computer. It is the next most important thing missing.</p>
+<h3 id="how-do-i-update-do-i-have-to-reinstall-for-a-new-version">How do I update? Do I have to reinstall for a new version?</h3>
+<p>No reinstalling: <code>zumo actualiza</code> brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10).</p>
+<h3 id="an-update-broke-something-how-do-i-go-back">An update broke something, how do I go back?</h3>
+<p>Restart, open "Fotos de NaranjOS" in the boot menu and boot the previous snapshot. Snapshots <strong>do not include your files</strong> (<code>/home</code>): for that you need backups (section 17).</p>
+<h3 id="how-do-i-make-backups">How do I make backups?</h3>
+<p>Section 17 explains <code>restic</code> (encrypted, versioned backups) and <code>rsync</code>, and why system snapshots are not a backup.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<h3 id="i-forgot-my-password">I forgot my password</h3>
+<p>There are two. The <strong>disk</strong> one (before boot) cannot be recovered. <strong>Your user</strong> one can be changed with rescue mode (sections 19.7 and 22.4 of the manual).</p>
+<h3 id="the-time-language-or-keyboard-is-wrong">The time, language or keyboard is wrong</h3>
+<p>Time and computer name, section 14.4; language and keyboard, sections 14.1 and 14.3.</p>
+<h3 id="the-touchpad-or-brightness-does-not-do-what-i-expect">The touchpad or brightness does not do what I expect</h3>
+<p>Section 13.5 of the manual (laptops).</p>
+<h3 id="how-do-i-leave-the-computer-to-sell-or-give-away">How do I leave the computer to sell or give away?</h3>
+<p><code>sudo naranjos-fabrica nuevo-dueno</code> leaves it as freshly installed and with nothing of yours (section 10.3). It <strong>deletes your files</strong>: make a backup first.</p>
+<h2 id="asking-for-help-and-helping">Asking for help and helping</h2>
+<h3 id="how-do-i-report-a-bug-or-ask-for-help">How do I report a bug or ask for help?</h3>
+<p>On <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a>, with your <strong>computer's model</strong>, what you were doing, what you expected and what happened (the error message, if any). First, see section 23 of the manual, "Common problems". The project has no other contact channel for now.</p>
+<h3 id="how-can-i-help">How can I help?</h3>
+<ul>
+<li><strong>Test the ISO on a real PC</strong> from a USB stick and tell us how it went: it is what is missing most.</li>
+<li><strong>Translate:</strong> NaranjOS is in 17 languages, but except for Galician no native speaker has reviewed them. The guide is in <code>/usr/share/doc/naranjos/traducir.md</code>.</li>
+<li><strong>Report bugs and ask for what you miss</strong> (accessibility, printing…).</li>
+<li><strong>Contribute recipes</strong> for free software: the repository is public.</li>
+</ul>
+</div>
+</main>
+<footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
+</body>
+</html>

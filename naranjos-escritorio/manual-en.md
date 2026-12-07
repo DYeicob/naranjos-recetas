@@ -95,6 +95,19 @@ In the live session press **Super + Space** and choose **"Instalar NaranjOS"** (
 - **Making room:** shrink the volume from Windows ("Disk Management"). Linux cannot shrink a BitLocker disk.
 - **The boot menu** of NaranjOS lists NaranjOS, Windows and Ubuntu if it finds them, whichever disk they are on. Other distributions (Debian, Fedora…) are not in that menu: start them from your computer's boot menu (F12, F11 or Esc).
 
+### 2.7 Uninstalling NaranjOS
+
+If NaranjOS is installed **next to Windows** (in the disk's free space), you remove it from Windows without touching anything else. First, **save your files** to another disk (section 17): deleting the partitions loses everything on NaranjOS, including `/home`.
+
+1. Start Windows and open **Disk Management** (right-click Start).
+2. Find the two NaranjOS partitions at the end of the disk: a **1 GB** one and a **large** one, both **without a drive letter** and with a file system Windows does not recognise. Tell them apart by size; **do not delete** the Windows one (with the letter C:), the EFI partition or Windows' recovery partition.
+3. Right-click each → **Delete Volume**. Afterwards, if you want that space for Windows, right-click your C: drive → **Extend Volume**.
+4. Windows keeps booting as always: NaranjOS only wrote to its own `EFI/naranjos` folder on the EFI partition and never touched Windows' boot. Whatever remains of NaranjOS in the computer's boot menu is harmless; if it bothers you, from a Linux system `sudo efibootmgr` lists the entries and `sudo efibootmgr -B -b 000N` removes one (replace `000N` with the number of the "NaranjOS" entry).
+
+If you installed NaranjOS on a **whole disk**, just format it (from Windows, from another Linux, or with the installer of whatever you want to put there).
+
+> **Not tested in depth.** This procedure comes from reading how NaranjOS installs (which partitions it creates and where it writes the boot files), not from uninstalling on a real computer. If you do it, tell us how it went.
+
 ## 3. First steps
 
 1. At the login screen type your user name and password. (If it does not appear, log in at the console and type `start-hyprland`.)
@@ -316,6 +329,19 @@ Change it with Super + Ctrl + Space or from Appearance. `naranjos-fondo` is the 
 - **Night light:** Super + Ctrl + N.
 - The brightness of external monitors is controlled over DDC/CI with the same keys.
 
+### 7.5 Accessibility
+
+NaranjOS is not yet designed for every need. This is what exists today, stated plainly:
+
+- **Bigger text:** `naranjos-pantalla texto 1.25` (from 0.8 to 2; 1 is normal) enlarges the text across the desktop. Also in Super + Ctrl + P.
+- **A very small or very large screen:** `naranjos-pantalla escala 1.5` changes a monitor's scale (1, 1.25, 1.5, 2…).
+- **Font:** `naranjos-pantalla fuente "Name"` changes the font of the terminal, the launcher and the bar.
+- **Contrast and colours:** there are dark and light themes (section 7.1). `naranjos-tema modo claro` (Super + Ctrl + Shift + T) switches to the light version of your theme, which helps anyone who reads better on a light background. Super + Ctrl + N turns on the night light.
+- **Less motion:** `naranjos-apariencia animaciones no` removes the window animations.
+- **Typing without a keyboard:** dictation (Super + Ctrl + D) types what you say, all on your own computer (section 15).
+
+**What NaranjOS does not have yet:** a screen reader, a magnifier, an on-screen keyboard or a cursor-size setting. If you need them every day, tell the project at https://github.com/DYeicob/naranjos-recetas/issues: it is one of the things most worth adding.
+
 ## 8. Installing programs
 
 There are three places programs come from in NaranjOS, and **zumo joins them all in a single command**:
@@ -385,6 +411,32 @@ Flatpak apps run isolated from the rest of the system. `naranjos-tema flatpak` a
 
 Some tools (free and without an account) are downloaded from Flathub the first time you open them: `naranjos-extra pdf` (sign and write on PDFs with Xournal++), `naranjos-extra disco` (disk map) and `naranjos-extra juegos` (RetroArch); `naranjos-contrasenas` (KeePassXC); `naranjos-apps juegos` (Steam, RetroArch, Lutris and Heroic). Web apps (`naranjos-webapp crea "WhatsApp" https://web.whatsapp.com`) give a website its own window; there are also shortcuts to services (Microsoft 365, Slack…) in the menu → Utilities.
 
+### 8.6 Which program for what
+
+NaranjOS ships the basics and leaves the rest to you: everything in this table is free and needs no account, and appears in the recommended apps list (Super + Shift + A) or with `zumo instala <name>`.
+
+| I want to… | Program |
+|---|---|
+| Browse the web | **Firefox** (Super + B; `flatpak install flathub org.mozilla.firefox` if missing). It also opens PDFs |
+| Write documents, spreadsheets and presentations | **LibreOffice**; for the best compatibility with Microsoft Office, try **ONLYOFFICE** |
+| Fill in and sign a PDF | **Xournal++** (`naranjos-extra pdf`) |
+| Take notes | **Obsidian** or **Apostrophe** (Markdown) |
+| Simple presentations | `naranjos-diapos talk.md` (Markdown to slides) |
+| Files | **Thunar** (Super + E) |
+| Watch video and listen to music | **VLC** or **mpv**; for streaming music, Spotify from Flathub |
+| Edit video | **Kdenlive** |
+| Record the screen or stream live | **OBS Studio**; for quick recordings, Alt + Print (an area) or Alt + Shift + Print (the whole screen) |
+| Retouch photos | **GIMP** |
+| Draw | **Inkscape** (vector) and **Krita** (digital painting) |
+| Passwords | **KeePassXC** (`naranjos-contrasenas`) |
+| Chat | **Signal**, **Telegram**, **Discord** |
+| Send files to your phone | **LocalSend** |
+| Program | **VS Code** or **VSCodium**; in the terminal, **Neovim** (section 20) |
+| Virtual machines | **GNOME Boxes** |
+| Play | **Steam**, **Lutris**, **Heroic**, **RetroArch** (section 18) |
+
+Flathub programs install in your user account and update with `zumo actualiza`.
+
 ## 9. zumo: the package manager
 
 **zumo** is the NaranjOS package manager. Inside it uses the pacman engine, so it is fast and checks the signatures of everything it installs. Every command also has an English name (`install`, `remove`, `update`…).
@@ -440,6 +492,20 @@ Snapshots are Btrfs snapshots: they keep how the system root was (with `/boot` a
 The last five automatic snapshots are kept; the ones you take yourself are never deleted automatically.
 
 **If an update breaks something:** reboot, open "Fotos de NaranjOS" (NaranjOS snapshots) in the boot menu, choose the previous snapshot and boot it as it is: nothing is touched. If the system works well like that, `sudo fotos vuelve <n>` makes it the real system.
+
+### 10.3 New versions, resetting and starting over
+
+**You do not have to reinstall to get a new version.** `zumo actualiza` keeps everything up to date: the kernel, the desktop, the tools and the Flathub apps. The ISO image is only rebuilt when a new version comes out, for people installing from scratch; anyone who already has NaranjOS gets everything through zumo, always with a system snapshot first (section 10.2).
+
+To leave NaranjOS as freshly installed:
+
+| Command | What it does |
+|---|---|
+| `sudo naranjos-fabrica` | Lets you choose from a menu |
+| `sudo naranjos-fabrica sistema` | The **system** goes back to how it was when installed; your users and your files (`/home`) stay |
+| `sudo naranjos-fabrica nuevo-dueno` | **Everything** as freshly installed and **with nothing of yours**, to sell or give the computer away: the new owner creates their user and disk password when switching on |
+
+`nuevo-dueno` **deletes your files**: make a backup first (section 17). Neither works in the live session or when booted from a system snapshot.
 
 ## 11. Security
 
@@ -534,6 +600,13 @@ Hibernating saves everything to disk and powers off completely; when you turn it
 
 It needs Btrfs (as NaranjOS installs it) and free space the size of the memory. **While the computer is hibernated, do not mount its disk from another system** (Ubuntu, a USB stick…): it would be damaged. With a lot of memory in use (more than about 8 GB) it can fail; in that case you go back to the session without losing anything.
 
+### 13.5 Laptops: touchpad, brightness and battery
+
+- **Touchpad:** scrolling is "natural" (as on a phone: your fingers drag the content) and the touchpad is ignored while you type. **Three fingers left or right** switch desktop. To turn natural scrolling off, in your `~/.config/hypr/hyprland.lua`, below the `require(...)` line (section 5): `hl.config({ input = { touchpad = { natural_scroll = false } } })`.
+- **Brightness:** the laptop's brightness keys always work (also with the screen locked) and show the level on screen. With **Ctrl** held, they adjust the keyboard light. From the terminal: `brightnessctl set 50%`.
+- **Battery:** the top bar shows the percentage. `naranjos-energia` (Super + Ctrl + E, section 13.2) uses a saving profile on battery and another when plugged in. To keep your work before switching off, you can hibernate (section 13.4).
+- **Touchscreen:** NaranjOS has no gestures or on-screen keyboard of its own for touchscreens, and has not been tested with one.
+
 ## 14. Language and typing
 
 ### 14.1 Changing language
@@ -555,6 +628,20 @@ The change shows after you log out and back in. Apps (Firefox, GTK ones…) chan
 ### 14.3 Keyboard
 
 The installer sets the keyboard of your language. Languages with a Cyrillic alphabet (Russian, Ukrainian) start with a US English keyboard (the Cyrillic layout will be added in a later version).
+
+### 14.4 Date, time, time zone and computer name
+
+- **The time** sets itself over the internet (`es.pool.ntp.org` servers, with others as backup). Without a network, the clock stays as it was.
+- **The time zone** is chosen at install. To change it, find your zone's name with `ls /usr/share/zoneinfo/Europe` (or `America`, `Asia`…) and link it:
+
+        sudo ln -sf /usr/share/zoneinfo/Europe/Madrid /etc/localtime
+
+  The bar's time changes at once or, at most, when you log in again. `date` shows the time the computer has.
+- **The computer name** is the one you typed at install. To change it:
+
+        echo my-laptop | sudo tee /etc/hostname
+
+  It applies from the next boot. Only letters, digits and hyphens.
 
 ## 15. Everyday tools
 
@@ -754,6 +841,17 @@ The `-r` option also deletes their home folder: **copy first whatever you want t
 
 `sudo naranjos-inicio bonito` logs in by itself when the computer starts and asks for the password on the lock screen (section 22). Even so, the disk password is always asked at boot.
 
+### 19.7 If you forget your user password
+
+There are two different passwords and they are handled differently:
+
+- **The disk password** (the one before boot): **it cannot be recovered**. If you forget it, the data is inaccessible. That is why it is worth keeping it in your password manager (section 11) and having backups (section 17).
+- **Your user password** (the login screen and `sudo` one): **it can be changed**, as long as you know the disk password.
+    - If the computer has **another administrator user**, log in as them and use `sudo passwd <your user>`.
+    - Otherwise, use rescue mode (section 22.4).
+
+NaranjOS's `root` account is locked on purpose: there is no "master" password to try or to forget.
+
 ## 20. The terminal and programming
 
 ### 20.1 The terminal: zsh
@@ -816,6 +914,29 @@ zumo rebuilds it by itself when a kernel, GRUB or the shim changes. The boot spl
 
 Windows and Ubuntu show up in the menu; Debian, Fedora and others do not (their shim only trusts what Canonical signed): start them from the computer's boot menu (F12, F11 or Esc).
 
+### 22.4 If NaranjOS does not boot or you cannot log in
+
+The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** (NaranjOS snapshots) and boot the previous one (section 10.2). If it boots fine, the problem was an update.
+
+**Rescue mode (an administrator console without your user password).** It lets you change your user password or fix a broken file. You need to know the disk password.
+
+1. Restart. In the boot menu, select the NaranjOS entry and press **e**.
+2. With the arrow keys, go down to the line that starts with `linux` and add at the end, after a space: `systemd.unit=rescue.target`. Press **Ctrl + X** (or F10) to boot.
+3. Type the disk password. NaranjOS boots into a text console as administrator, **without asking for any other password**.
+4. If it says the system is read-only, type `mount -o remount,rw /`.
+5. Change the password with `passwd <your user>` (if you do not remember your username, `ls /home`).
+6. Restart with `reboot`.
+
+**From the live session** (if the system will not even boot): start the NaranjOS USB stick, open a terminal and type the following, replacing `<partition>` with the one `lsblk -f` shows with the label `NARANJOS_CIFRADO`:
+
+    sudo cryptsetup open /dev/<partition> naranjos
+    sudo mount -o subvol=@ /dev/mapper/naranjos /mnt
+    sudo chroot /mnt passwd <your user>
+    sudo umount /mnt
+    sudo cryptsetup close naranjos
+
+> **Not tested on a real computer.** The steps come from how NaranjOS installs (locked root, a rescue console without a password, an encrypted Btrfs disk), but they have not been run on a real PC. Try them calmly before you need them.
+
 ## 23. Common problems
 
 - **Nothing opens when I press a shortcut:** open a terminal with Super + Enter and check whether the program exists with `which <program>`.
@@ -840,6 +961,12 @@ Windows and Ubuntu show up in the menu; Debian, Fedora and others do not (their 
 - **After updating, "El kernel … aún no tiene el driver de NVIDIA" appears:** do not reboot yet and run `zumo actualiza` again later (section 18.3).
 - **Steam does not open with the NVIDIA card on a laptop with two graphics cards:** section 18.4.
 - **I ran out of space:** `naranjos disco` shows what takes up space; with Btrfs, `sudo btrfs filesystem usage /` tells you what is really left (section 16.5).
+
+- **I forgot my user password:** section 19.7 (the disk password cannot be recovered).
+- **The computer does not boot after an update:** "Fotos de NaranjOS" in the boot menu (section 22.4).
+- **The time or the time zone is wrong:** section 14.4.
+- **The touchpad scrolls the wrong way:** section 13.5.
+- **I want to remove NaranjOS and get the disk back:** section 2.7.
 
 If none of this solves the problem, tell us at https://github.com/DYeicob/naranjos-recetas/issues with your computer's model and what you see.
 
@@ -902,6 +1029,9 @@ If none of this solves the problem, tell us at https://github.com/DYeicob/naranj
 - **restic:** a program for encrypted backups, with versions.
 - **rsync:** copies one folder to another, bringing it up to date.
 - **wheel:** the group of users who can use `sudo`.
+- **Factory snapshot:** the system snapshot the installer makes at the end; `naranjos-fabrica` goes back to it.
+- **Rescue mode:** booting with only an administrator console to repair the system (section 22.4).
+- **Time zone:** the place in the world whose time the computer uses (`Europe/Madrid`…).
 
 ### 24.4 Other useful commands
 
@@ -913,6 +1043,9 @@ If none of this solves the problem, tell us at https://github.com/DYeicob/naranj
 | `restic` · `rsync` | Backups (section 17) |
 | `naranjos-graficos` · `prime-run` · `nvidia-smi` | The graphics card and games (section 18) |
 | `passwd` · `sudo useradd` · `sudo userdel` | Accounts (section 19) |
+| `sudo naranjos-fabrica` | Reset, or leave the computer for a new owner (section 10.3) |
+| `naranjos-pantalla texto 1.25` · `naranjos-apariencia animaciones no` | Bigger text, less motion (section 7.5) |
+| `brightnessctl set 50%` | Brightness from the terminal (section 13.5) |
 
 ## 25. Licences and help
 

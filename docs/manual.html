@@ -10,7 +10,7 @@
 <script src="idioma.js"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
 <main id="contenido" class="texto">
 <p><a href="manual-en.html">English version</a> · <a class="boton-pdf" href="naranjos-manual.pdf">Descargar el manual en PDF</a></p>
 <h1 id="manual-de-naranjos-01-semilla">Manual de NaranjOS 0.1 «Semilla»</h1>
@@ -113,6 +113,18 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Hacer sitio:</strong> reduce el volumen desde Windows («Administración de discos»). Linux no puede reducir un disco con BitLocker.</li>
 <li><strong>El menú de arranque</strong> de NaranjOS enseña NaranjOS, Windows y Ubuntu si los encuentra, estén en el disco que estén. Otras distribuciones (Debian, Fedora…) no salen en ese menú: arráncalas desde el menú de arranque de tu equipo (F12, F11 o Esc).</li>
 </ul>
+<h3 id="27-desinstalar-naranjos">2.7 Desinstalar NaranjOS</h3>
+<p>Si NaranjOS está instalada <strong>junto a Windows</strong> (en el espacio libre del disco), se quita desde Windows sin tocar el resto. Antes, <strong>guarda tus ficheros</strong> en otro disco (apartado 17): al borrar las particiones se pierde todo lo de NaranjOS, también <code>/home</code>.</p>
+<ol>
+<li>Arranca Windows y abre <strong>Administración de discos</strong> (clic derecho en Inicio).</li>
+<li>Busca las dos particiones de NaranjOS al final del disco: una de <strong>1 GB</strong> y otra <strong>grande</strong>, ambas <strong>sin letra</strong> y sin que Windows sepa qué sistema de archivos tienen. Identifícalas por el tamaño; <strong>no borres</strong> la de Windows (con letra C:), la partición EFI ni la de recuperación de Windows.</li>
+<li>Clic derecho en cada una → <strong>Eliminar volumen</strong>. Después, si quieres ese espacio para Windows, clic derecho en tu disco C: → <strong>Extender volumen</strong>.</li>
+<li>Windows sigue arrancando como siempre: NaranjOS solo escribió en su propia carpeta <code>EFI/naranjos</code> de la partición EFI y nunca tocó el arranque de Windows. Lo que quede de NaranjOS en el menú de arranque del equipo es inofensivo; si molesta, desde un Linux con <code>sudo efibootmgr</code> ves la lista y <code>sudo efibootmgr -B -b 000N</code> quita la entrada (cambia <code>000N</code> por el número de la entrada «NaranjOS»).</li>
+</ol>
+<p>Si instalaste NaranjOS en <strong>todo un disco</strong>, basta con formatearlo (desde Windows, desde otro Linux o con el instalador de lo que quieras poner).</p>
+<blockquote>
+<p><strong>Sin probar a fondo.</strong> Este procedimiento se ha comprobado leyendo cómo instala NaranjOS (qué particiones crea y dónde escribe el arranque), no desinstalando en un equipo real. Si lo haces, cuéntanos qué tal fue.</p>
+</blockquote>
 <h2 id="3-primeros-pasos">3. Primeros pasos</h2>
 <ol>
 <li>En la pantalla de inicio de sesión escribe tu usuario y tu contraseña. (Si no apareciera, entra en la consola y escribe <code>start-hyprland</code>.)</li>
@@ -675,6 +687,17 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Luz nocturna:</strong> Super + Ctrl + N.</li>
 <li>El brillo de monitores externos se controla por DDC/CI con las mismas teclas.</li>
 </ul>
+<h3 id="75-accesibilidad">7.5 Accesibilidad</h3>
+<p>NaranjOS aún no es un sistema pensado para todas las necesidades. Esto es lo que hay hoy, dicho con claridad:</p>
+<ul>
+<li><strong>Texto más grande:</strong> <code>naranjos-pantalla texto 1.25</code> (de 0.8 a 2; 1 es el normal) agranda el texto en todo el escritorio. También en Super + Ctrl + P.</li>
+<li><strong>Pantalla muy pequeña o muy grande:</strong> <code>naranjos-pantalla escala 1.5</code> cambia la escala de un monitor (1, 1.25, 1.5, 2…).</li>
+<li><strong>Letra:</strong> <code>naranjos-pantalla fuente "Nombre"</code> cambia la fuente de la terminal, el lanzador y la barra.</li>
+<li><strong>Contraste y colores:</strong> hay temas oscuros y claros (apartado 7.1). <code>naranjos-tema modo claro</code> (Super + Ctrl + Mayús + T) pasa a la versión clara de tu tema, que ayuda a quien lee mejor con fondo claro. Super + Ctrl + N activa la luz nocturna.</li>
+<li><strong>Menos movimiento:</strong> <code>naranjos-apariencia animaciones no</code> quita las animaciones de las ventanas.</li>
+<li><strong>Escribir sin teclado:</strong> el dictado (Super + Ctrl + D) escribe lo que dices, todo en tu equipo (apartado 15).</li>
+</ul>
+<p><strong>Lo que NaranjOS todavía no trae:</strong> lector de pantalla, lupa, teclado en pantalla ni ajuste del tamaño del cursor. Si los necesitas a diario, díselo al proyecto en https://github.com/DYeicob/naranjos-recetas/issues: es una de las cosas que más valdría la pena añadir.</p>
 <h2 id="8-instalar-programas">8. Instalar programas</h2>
 <p>Hay tres sitios de donde salen los programas en NaranjOS, y <strong>zumo los junta todos en una sola orden</strong>:</p>
 <table>
@@ -788,6 +811,87 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p>Las apps de Flatpak van aisladas del resto del sistema. <code>naranjos-tema flatpak</code> les aplica el tema de NaranjOS. Para compartir pantalla (Meet, Discord…) la app te deja elegir: haz clic en la pantalla que quieras compartir (sale un marco naranja).</p>
 <h3 id="85-aplicaciones-que-naranjos-instala-la-primera-vez-que-las-abres">8.5 Aplicaciones que NaranjOS instala la primera vez que las abres</h3>
 <p>Algunas herramientas (gratis y sin cuenta) se descargan de Flathub al abrirlas por primera vez: <code>naranjos-extra pdf</code> (firmar y escribir en PDF con Xournal++), <code>naranjos-extra disco</code> (mapa del disco) y <code>naranjos-extra juegos</code> (RetroArch); <code>naranjos-contrasenas</code> (KeePassXC); <code>naranjos-apps juegos</code> (Steam, RetroArch, Lutris y Heroic). Las web apps (<code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code>) dan ventana propia a una web; también hay accesos directos a servicios (Microsoft 365, Slack…) en el menú → Utilidades.</p>
+<h3 id="86-que-programa-uso-para-que">8.6 Qué programa uso para qué</h3>
+<p>NaranjOS trae lo básico y deja el resto a tu gusto: todo lo de esta tabla es gratis y sin cuenta, y sale en la lista de apps recomendadas (Super + Mayús + A) o con <code>zumo instala &lt;nombre&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver webs</td>
+<td><strong>Firefox</strong> (Super + B; <code>flatpak install flathub org.mozilla.firefox</code> si no está). Abre también los PDF</td>
+</tr>
+<tr>
+<td>Escribir documentos, hojas de cálculo y presentaciones</td>
+<td><strong>LibreOffice</strong>; si necesitas la máxima compatibilidad con Microsoft Office, prueba <strong>ONLYOFFICE</strong></td>
+</tr>
+<tr>
+<td>Rellenar y firmar un PDF</td>
+<td><strong>Xournal++</strong> (<code>naranjos-extra pdf</code>)</td>
+</tr>
+<tr>
+<td>Tomar notas</td>
+<td><strong>Obsidian</strong> o <strong>Apostrophe</strong> (Markdown)</td>
+</tr>
+<tr>
+<td>Presentaciones sencillas</td>
+<td><code>naranjos-diapos charla.md</code> (Markdown a presentación)</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td><strong>Thunar</strong> (Super + E)</td>
+</tr>
+<tr>
+<td>Ver vídeo y escuchar música</td>
+<td><strong>VLC</strong> o <strong>mpv</strong>; para música en streaming, Spotify de Flathub</td>
+</tr>
+<tr>
+<td>Editar vídeo</td>
+<td><strong>Kdenlive</strong></td>
+</tr>
+<tr>
+<td>Grabar la pantalla o emitir en directo</td>
+<td><strong>OBS Studio</strong>; para grabaciones rápidas, Alt + Impr (una zona) o Alt + Mayús + Impr (toda la pantalla)</td>
+</tr>
+<tr>
+<td>Retocar fotos</td>
+<td><strong>GIMP</strong></td>
+</tr>
+<tr>
+<td>Dibujar</td>
+<td><strong>Inkscape</strong> (vectorial) y <strong>Krita</strong> (pintura digital)</td>
+</tr>
+<tr>
+<td>Contraseñas</td>
+<td><strong>KeePassXC</strong> (<code>naranjos-contrasenas</code>)</td>
+</tr>
+<tr>
+<td>Chatear</td>
+<td><strong>Signal</strong>, <strong>Telegram</strong>, <strong>Discord</strong></td>
+</tr>
+<tr>
+<td>Pasar ficheros al móvil</td>
+<td><strong>LocalSend</strong></td>
+</tr>
+<tr>
+<td>Programar</td>
+<td><strong>VS Code</strong> o <strong>VSCodium</strong>; en la terminal, <strong>Neovim</strong> (apartado 20)</td>
+</tr>
+<tr>
+<td>Máquinas virtuales</td>
+<td><strong>GNOME Boxes</strong></td>
+</tr>
+<tr>
+<td>Jugar</td>
+<td><strong>Steam</strong>, <strong>Lutris</strong>, <strong>Heroic</strong>, <strong>RetroArch</strong> (apartado 18)</td>
+</tr>
+</tbody>
+</table>
+<p>Los programas de Flathub se instalan en tu usuario y se actualizan con <code>zumo actualiza</code>.</p>
 <h2 id="9-zumo-el-gestor-de-paquetes">9. zumo: el gestor de paquetes</h2>
 <p><strong>zumo</strong> es el gestor de paquetes de NaranjOS. Por dentro usa el motor de pacman, así que es rápido y comprueba las firmas de todo lo que instala. Cada orden tiene también su nombre en inglés (<code>install</code>, <code>remove</code>, <code>update</code>…).</p>
 <h3 id="91-referencia-de-ordenes">9.1 Referencia de órdenes</h3>
@@ -904,6 +1008,32 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </table>
 <p>Se guardan las cinco últimas fotos automáticas; las que haces tú no se borran solas.</p>
 <p><strong>Si una actualización rompe algo:</strong> reinicia, abre en el menú de arranque «Fotos de NaranjOS», elige la foto anterior y arranca tal cual: no se toca nada. Si el sistema funciona bien así, <code>sudo fotos vuelve &lt;n&gt;</code> la convierte en el sistema de verdad.</p>
+<h3 id="103-versiones-nuevas-restablecer-y-empezar-de-cero">10.3 Versiones nuevas, restablecer y empezar de cero</h3>
+<p><strong>No hay que reinstalar para tener una versión nueva.</strong> <code>zumo actualiza</code> mantiene al día todo: el kernel, el escritorio, las herramientas y las apps de Flathub. La imagen ISO solo se rehace cuando sale una versión nueva, para quien instala desde cero; quien ya tiene NaranjOS recibe todo por zumo, siempre con una foto del sistema antes (apartado 10.2).</p>
+<p>Para dejar NaranjOS como recién instalada:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo naranjos-fabrica</code></td>
+<td>Te deja elegir en un menú</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-fabrica sistema</code></td>
+<td>El <strong>sistema</strong> vuelve a como estaba al instalarlo; tus usuarios y tus ficheros (<code>/home</code>) se quedan</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-fabrica nuevo-dueno</code></td>
+<td><strong>Todo</strong> como recién instalado y <strong>sin nada tuyo</strong>, para vender o regalar el equipo: el nuevo dueño crea su usuario y su contraseña del disco al encender</td>
+</tr>
+</tbody>
+</table>
+<p><code>nuevo-dueno</code> <strong>borra tus ficheros</strong>: haz antes una copia (apartado 17). Ninguna de las dos sirve en la sesión en vivo ni arrancando desde una foto del sistema.</p>
 <h2 id="11-seguridad">11. Seguridad</h2>
 <h3 id="111-naranjos-peel">11.1 NaranjOS peel</h3>
 <p><code>naranjos-peel</code> es el centro de seguridad (<strong>Super + Ctrl + S</strong> o el escudo de la barra). De serie incluye:</p>
@@ -1022,6 +1152,13 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </tbody>
 </table>
 <p>Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. <strong>Con el equipo hibernado, no montes su disco desde otro sistema</strong> (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada.</p>
+<h3 id="135-portatiles-touchpad-brillo-y-bateria">13.5 Portátiles: touchpad, brillo y batería</h3>
+<ul>
+<li><strong>Touchpad:</strong> el desplazamiento es «natural» (como en el móvil: los dedos arrastran el contenido) y el touchpad se ignora mientras escribes. <strong>Tres dedos a izquierda o derecha</strong> cambian de escritorio. Para desactivar el desplazamiento natural, en tu <code>~/.config/hypr/hyprland.lua</code>, debajo de la línea <code>require(...)</code> (apartado 5): <code>hl.config({ input = { touchpad = { natural_scroll = false } } })</code>.</li>
+<li><strong>Brillo:</strong> las teclas de brillo del portátil funcionan siempre (también con la pantalla bloqueada) y enseñan el nivel en pantalla. Con <strong>Ctrl</strong> pulsado, regulan la luz del teclado. Desde la terminal: <code>brightnessctl set 50%</code>.</li>
+<li><strong>Batería:</strong> la barra superior enseña el porcentaje. <code>naranjos-energia</code> (Super + Ctrl + E, apartado 13.2) usa un perfil de ahorro con la batería y otro con el cargador. Para guardar el trabajo antes de apagar, puedes hibernar (apartado 13.4).</li>
+<li><strong>Pantalla táctil:</strong> NaranjOS no trae gestos ni teclado en pantalla propios para pantallas táctiles, y no se ha probado con una.</li>
+</ul>
 <h2 id="14-idioma-y-escritura">14. Idioma y escritura</h2>
 <h3 id="141-cambiar-de-idioma">14.1 Cambiar de idioma</h3>
 <p>NaranjOS está en 17 idiomas: español, inglés, gallego, catalán, euskera, portugués (Portugal y Brasil), francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano. Pulsa <strong>Super + Ctrl + I</strong> y elige el tuyo, o en una terminal:</p>
@@ -1052,6 +1189,18 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p><code>naranjos-escritura activa</code> (se aplica al volver a entrar) y <code>naranjos-escritura</code> para elegir método: teclado normal, chino (pinyin, y Cangjie o Zhuyin si están instalados), japonés (anthy) o coreano (hangul). <strong>Ctrl + Espacio</strong> cambia entre tu teclado y el último método usado.</p>
 <h3 id="143-teclado">14.3 Teclado</h3>
 <p>El instalador pone el teclado de tu idioma. Los idiomas con alfabeto cirílico (ruso, ucraniano) arrancan con teclado inglés de EE. UU. (la disposición cirílica se añadirá en una versión posterior).</p>
+<h3 id="144-fecha-hora-zona-horaria-y-nombre-del-equipo">14.4 Fecha, hora, zona horaria y nombre del equipo</h3>
+<ul>
+<li><strong>La hora</strong> se pone sola por internet (servidores <code>es.pool.ntp.org</code>, con otros de reserva). Si no tienes red, la hora se queda como estaba.</li>
+<li><strong>La zona horaria</strong> se elige al instalar. Para cambiarla, busca el nombre de tu zona con <code>ls /usr/share/zoneinfo/Europe</code> (o <code>America</code>, <code>Asia</code>…) y enlázala:<pre><code>sudo ln -sf /usr/share/zoneinfo/Europe/Madrid /etc/localtime
+</code></pre>
+</li>
+</ul>
+<p>La hora de la barra cambia al instante o, como mucho, al volver a entrar. <code>date</code> enseña la hora que tiene el equipo.
+- <strong>El nombre del equipo</strong> es el que escribiste al instalar. Para cambiarlo:</p>
+<pre><code>    echo mi-portatil | sudo tee /etc/hostname
+</code></pre>
+<p>Vale desde el próximo arranque. Solo letras, números y guiones.</p>
 <h2 id="15-herramientas-del-dia-a-dia">15. Herramientas del día a día</h2>
 <ul>
 <li><strong>Portapapeles</strong> (Super + V): lo último que copiaste, textos e imágenes. Solo en tu equipo; <code>naranjos-portapapeles borra</code> lo vacía.</li>
@@ -1236,6 +1385,17 @@ sudo passwd ana
 <p>La opción <code>-r</code> borra también su carpeta personal: <strong>copia antes lo que quieras conservar</strong>. Puede salir un aviso sobre el buzón de correo (<code>mail spool … not found</code>): es inofensivo.</p>
 <h3 id="196-entrar-sin-escribir-la-contrasena">19.6 Entrar sin escribir la contraseña</h3>
 <p><code>sudo naranjos-inicio bonito</code> entra solo al encender el equipo y te pide la contraseña en la pantalla de bloqueo (apartado 22). Aun así, la del disco se pide siempre al arrancar.</p>
+<h3 id="197-si-olvidas-la-contrasena-de-tu-usuario">19.7 Si olvidas la contraseña de tu usuario</h3>
+<p>Hay dos contraseñas distintas y se tratan de forma distinta:</p>
+<ul>
+<li><strong>La contraseña del disco</strong> (la de antes del arranque): <strong>no se puede recuperar</strong>. Si la olvidas, los datos quedan inaccesibles. Por eso conviene guardarla en tu gestor de contraseñas (apartado 11) y tener copias (apartado 17).</li>
+<li><strong>La contraseña de tu usuario</strong> (la de la pantalla de inicio y <code>sudo</code>): <strong>sí se puede cambiar</strong>, siempre que sepas la del disco.<ul>
+<li>Si en el equipo hay <strong>otro usuario administrador</strong>, entra con él y usa <code>sudo passwd &lt;tu usuario&gt;</code>.</li>
+<li>Si no, hay que usar el modo de rescate (apartado 22.4).</li>
+</ul>
+</li>
+</ul>
+<p>La cuenta <code>root</code> de NaranjOS está bloqueada a propósito: no hay una contraseña «maestra» que probar ni que se pueda olvidar.</p>
 <h2 id="20-la-terminal-y-programar">20. La terminal y programar</h2>
 <h3 id="201-la-terminal-zsh">20.1 La terminal: zsh</h3>
 <p>El prompt es así:</p>
@@ -1307,6 +1467,27 @@ sudo passwd ana
 <p>zumo lo rehace solo cuando cambia un kernel, el GRUB o el shim. La pantalla de arranque lleva la naranja de NaranjOS (Plymouth).</p>
 <h3 id="223-si-hay-otras-distribuciones">22.3 Si hay otras distribuciones</h3>
 <p>Windows y Ubuntu salen en el menú; Debian, Fedora y otras no (su shim solo confía en lo firmado por Canonical): arráncalas desde el menú de arranque del equipo (F12, F11 o Esc).</p>
+<h3 id="224-si-naranjos-no-arranca-o-no-puedes-entrar">22.4 Si NaranjOS no arranca o no puedes entrar</h3>
+<p>Primero lo más simple: reinicia y, en el menú de arranque, abre <strong>«Fotos de NaranjOS»</strong> y arranca la foto anterior (apartado 10.2). Si arranca bien, el problema fue una actualización.</p>
+<p><strong>Modo de rescate (consola de administrador sin contraseña de usuario).</strong> Sirve para cambiar la contraseña de tu usuario o arreglar un fichero estropeado. Hace falta saber la contraseña del disco.</p>
+<ol>
+<li>Reinicia. En el menú de arranque, selecciona la entrada de NaranjOS y pulsa <strong>e</strong>.</li>
+<li>Con las flechas, baja hasta la línea que empieza por <code>linux</code> y añade al final, separado por un espacio: <code>systemd.unit=rescue.target</code>. Pulsa <strong>Ctrl + X</strong> (o F10) para arrancar.</li>
+<li>Escribe la contraseña del disco. NaranjOS arranca en una consola de texto como administrador, <strong>sin pedir ninguna otra contraseña</strong>.</li>
+<li>Si te dice que el sistema es de solo lectura, escribe <code>mount -o remount,rw /</code>.</li>
+<li>Cambia la contraseña con <code>passwd &lt;tu usuario&gt;</code> (si no recuerdas cómo se llama tu usuario, <code>ls /home</code>).</li>
+<li>Reinicia con <code>reboot</code>.</li>
+</ol>
+<p><strong>Desde la sesión en vivo</strong> (si el sistema ni siquiera arranca): inicia el USB de NaranjOS, abre una terminal y escribe, cambiando <code>&lt;partición&gt;</code> por la que <code>lsblk -f</code> muestre con la etiqueta <code>NARANJOS_CIFRADO</code>:</p>
+<pre><code>sudo cryptsetup open /dev/&lt;partición&gt; naranjos
+sudo mount -o subvol=@ /dev/mapper/naranjos /mnt
+sudo chroot /mnt passwd &lt;tu usuario&gt;
+sudo umount /mnt
+sudo cryptsetup close naranjos
+</code></pre>
+<blockquote>
+<p><strong>Sin probar en un equipo real.</strong> Los pasos salen de cómo instala NaranjOS (root bloqueado, consola de rescate sin contraseña, disco cifrado con Btrfs), pero no se han ejecutado en un PC real. Haz una prueba tranquila antes de necesitarlos.</p>
+</blockquote>
 <h2 id="23-problemas-frecuentes">23. Problemas frecuentes</h2>
 <ul>
 <li><strong>No se abre nada al pulsar un atajo:</strong> abre una terminal con Super + Enter y mira si el programa existe con <code>which &lt;programa&gt;</code>.</li>
@@ -1333,7 +1514,16 @@ sudo passwd ana
 <li><strong>El equipo tiene una NVIDIA y el escritorio va lento o sin 3D:</strong> <code>naranjos-graficos</code> dice qué controlador usa cada gráfica; si la NVIDIA no tiene, <code>naranjos-graficos nvidia</code> (apartado 18).</li>
 <li><strong>Tras actualizar sale «El kernel … aún no tiene el driver de NVIDIA»:</strong> no reinicies todavía y vuelve a lanzar <code>zumo actualiza</code> más tarde (apartado 18.3).</li>
 <li><strong>Steam no abre con la NVIDIA en un portátil con dos gráficas:</strong> apartado 18.4.</li>
-<li><strong>Me quedé sin espacio:</strong> <code>naranjos disco</code> enseña qué ocupa; con Btrfs, <code>sudo btrfs filesystem usage /</code> dice lo que queda de verdad (apartado 16.5).</li>
+<li>
+<p><strong>Me quedé sin espacio:</strong> <code>naranjos disco</code> enseña qué ocupa; con Btrfs, <code>sudo btrfs filesystem usage /</code> dice lo que queda de verdad (apartado 16.5).</p>
+</li>
+<li>
+<p><strong>Olvidé la contraseña de mi usuario:</strong> apartado 19.7 (la del disco no se puede recuperar).</p>
+</li>
+<li><strong>El equipo no arranca tras una actualización:</strong> «Fotos de NaranjOS» en el menú de arranque (apartado 22.4).</li>
+<li><strong>La hora o la zona horaria están mal:</strong> apartado 14.4.</li>
+<li><strong>El touchpad se mueve al revés:</strong> apartado 13.5.</li>
+<li><strong>Quiero quitar NaranjOS y recuperar el disco:</strong> apartado 2.7.</li>
 </ul>
 <p>Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob/naranjos-recetas/issues con el modelo de tu equipo y lo que ves.</p>
 <h2 id="24-referencia-rapida">24. Referencia rápida</h2>
@@ -1471,6 +1661,9 @@ sudo passwd ana
 <li><strong>restic:</strong> programa de copias de seguridad cifradas, con versiones.</li>
 <li><strong>rsync:</strong> copia una carpeta a otra poniéndola al día.</li>
 <li><strong>wheel:</strong> el grupo de usuarios que pueden usar <code>sudo</code>.</li>
+<li><strong>Foto de fábrica:</strong> la foto del sistema que hace el instalador al terminar; <code>naranjos-fabrica</code> vuelve a ella.</li>
+<li><strong>Modo de rescate:</strong> arrancar solo con una consola de administrador para arreglar el sistema (apartado 22.4).</li>
+<li><strong>Zona horaria:</strong> el sitio del mundo cuya hora usa el equipo (<code>Europe/Madrid</code>…).</li>
 </ul>
 <h3 id="244-otras-ordenes-utiles">24.4 Otras órdenes útiles</h3>
 <table>
@@ -1504,6 +1697,18 @@ sudo passwd ana
 <tr>
 <td><code>passwd</code> · <code>sudo useradd</code> · <code>sudo userdel</code></td>
 <td>Cuentas (apartado 19)</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-fabrica</code></td>
+<td>Restablecer o dejar el equipo para un nuevo dueño (apartado 10.3)</td>
+</tr>
+<tr>
+<td><code>naranjos-pantalla texto 1.25</code> · <code>naranjos-apariencia animaciones no</code></td>
+<td>Texto más grande, menos movimiento (apartado 7.5)</td>
+</tr>
+<tr>
+<td><code>brightnessctl set 50%</code></td>
+<td>Brillo desde la terminal (apartado 13.5)</td>
 </tr>
 </tbody>
 </table>

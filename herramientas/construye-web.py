@@ -15,6 +15,7 @@ VER = "0.1"
 ISO = "naranjos-%s-x86_64.iso" % VER
 
 PAGINAS = [("index.html", "Inicio", "Home"), ("instalar.html", "Instalar", "Install"), ("manual.html", "Manual", "Manual"),
+           ("preguntas.html", "Preguntas", "Questions"), ("novedades.html", "Novedades", "News"),
            ("estado.html", "Estado", "Status"), ("licencias.html", "Licencias", "Licences")]
 
 
@@ -256,6 +257,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
 - **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
+- **Modo de rescate (contraseña de usuario olvidada) y desinstalar NaranjOS junto a Windows:** el manual los explica, pero los pasos salen de cómo instala NaranjOS y no se han ejecutado en un PC real.
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
 - **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
 - Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.
@@ -266,6 +268,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Teclado ruso y ucraniano:** el instalador los deja con teclado inglés; la disposición cirílica se añade después.
 - **Instalación rápida:** copiar el sistema al disco tarda unos minutos.
 - **Impresoras y escáneres:** aún no hay servicio de impresión ni de escaneo.
+- **Accesibilidad:** no hay lector de pantalla, lupa, teclado en pantalla ni ajuste del tamaño del cursor (sí hay texto más grande, escala, temas claros y menos animaciones: apartado 7.5 del manual).
 - **Programas de Windows:** no hay Wine en el sistema; con Steam Play (Proton), Bottles o Lutris, de Flathub, se pueden probar (el manual lo explica).
 - **Solo x86_64 con UEFI:** no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.
 
@@ -292,6 +295,7 @@ What works, what has not been tested and what is missing, plainly.
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
 - **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.
+- **Rescue mode (forgotten user password) and uninstalling NaranjOS next to Windows:** the manual explains them, but the steps come from how NaranjOS installs and have not been run on a real PC.
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
 - **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
 - Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.
@@ -302,6 +306,7 @@ What works, what has not been tested and what is missing, plainly.
 - **Russian and Ukrainian keyboards:** the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.
 - **Fast install:** copying the system to disk takes a few minutes.
 - **Printers and scanners:** there is no printing or scanning service yet.
+- **Accessibility:** there is no screen reader, magnifier, on-screen keyboard or cursor-size setting (there is bigger text, scaling, light themes and fewer animations: section 7.5 of the manual).
 - **Windows programs:** there is no Wine in the system; Steam Play (Proton), Bottles or Lutris, from Flathub, can be tried (the manual explains how).
 - **x86_64 with UEFI only:** no ARM or Apple Silicon version, and no old-BIOS support.
 
@@ -329,6 +334,188 @@ def pagina_manual():
         pagina(salida, titulo, titulo, html, activa="manual.html", lang=lang)
 
 
+# ---------------------------------------------------------------- preguntas y ayuda
+def pagina_preguntas():
+    es = """# Preguntas frecuentes y ayuda
+
+Las dudas que más se repiten, con la respuesta corta y dónde está la larga. El [manual](manual.html) lo cuenta todo con detalle.
+
+## Antes de instalar
+
+### ¿Qué es NaranjOS y cuánto cuesta?
+Es un sistema operativo Linux hecho desde cero, con un escritorio moderno (Hyprland), oscuro y con acentos naranja. Es **libre y gratis**, sin cuentas ni publicidad. Lo que pida una cuenta o dinero queda fuera, por decisión del proyecto.
+
+### ¿Puedo usarlo como mi único sistema?
+Es la primera versión (0.1 «Semilla») y se ofrece **sin garantía**. Se usa a diario en el portátil del autor, pero la imagen de instalación solo se ha probado en máquinas virtuales (QEMU), no en un PC real desde un USB. Haz una copia de lo importante antes de instalar y mira la página de [estado](estado.html): ahí está lo que falta, como las impresoras.
+
+### ¿Funcionará en mi equipo?
+Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua.
+
+### ¿Puedo tenerlo junto a Windows?
+Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.
+
+## Usarlo cada día
+
+### ¿Cómo instalo programas?
+`zumo instala <nombre>` busca en el repositorio de NaranjOS y en Flathub. Con **Super + Mayús + A** sale una lista de apps recomendadas, y un `.deb`, un `.AppImage` o un `.flatpakref` se instala con doble clic. El apartado 8.6 del manual dice qué programa usar para cada tarea.
+
+### ¿Hay LibreOffice, Firefox, Steam, GIMP…?
+Sí, desde Flathub (gratis y sin cuenta). Steam y los juegos todavía no se han probado a fondo en NaranjOS; el apartado 18 del manual explica la NVIDIA y los juegos.
+
+### ¿Puedo ejecutar programas de Windows?
+No hay Wine en el sistema. Se pueden probar con Steam Play (Proton), Bottles o Lutris, de Flathub, con una máquina virtual o con doble arranque (apartado 18).
+
+### ¿Puedo imprimir o escanear?
+Todavía no: NaranjOS aún no tiene servicio de impresión ni de escaneo. Mientras tanto, guarda el documento como PDF y úsalo desde otro equipo. Es lo siguiente más importante que falta.
+
+### ¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?
+No hay que reinstalar: `zumo actualiza` pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10).
+
+### Una actualización rompió algo, ¿cómo vuelvo atrás?
+Reinicia, abre «Fotos de NaranjOS» en el menú de arranque y arranca la foto anterior. Las fotos **no incluyen tus ficheros** (`/home`): para eso hacen falta copias de seguridad (apartado 17).
+
+### ¿Cómo hago copias de seguridad?
+El apartado 17 explica `restic` (copias cifradas, con versiones) y `rsync`, y por qué las fotos del sistema no son una copia de seguridad.
+
+## Si algo va mal
+
+### Olvidé la contraseña
+Hay dos. La **del disco** (la de antes del arranque) no se puede recuperar. La **de tu usuario** sí se puede cambiar con el modo de rescate (apartados 19.7 y 22.4 del manual).
+
+### La hora, el idioma o el teclado están mal
+La hora y el nombre del equipo, apartado 14.4; el idioma y el teclado, apartados 14.1 y 14.3.
+
+### El touchpad o el brillo no hacen lo que espero
+Apartado 13.5 del manual (portátiles).
+
+### ¿Cómo dejo el equipo para venderlo o regalarlo?
+`sudo naranjos-fabrica nuevo-dueno` lo deja como recién instalado y sin nada tuyo (apartado 10.3). **Borra tus ficheros**: haz antes una copia.
+
+## Pedir ayuda y ayudar
+
+### ¿Cómo cuento un error o pido ayuda?
+En [GitHub](%s/issues), con el **modelo de tu equipo**, lo que hacías, lo que esperabas y lo que ha pasado (el mensaje de error, si lo hay). Antes, mira el apartado 23 del manual, «Problemas frecuentes». El proyecto no tiene otro canal de contacto por ahora.
+
+### ¿Cómo puedo ayudar?
+- **Probar la ISO en un PC real** desde un USB y contar qué tal: es lo que más falta.
+- **Traducir:** NaranjOS está en 17 idiomas, pero salvo el gallego no los ha revisado un hablante nativo. La guía está en `/usr/share/doc/naranjos/traducir.md`.
+- **Contar errores y pedir lo que echas en falta** (accesibilidad, impresión…).
+- **Aportar recetas** de programas libres: el repositorio es público.""" % GH
+    en = """# Frequently asked questions and help
+
+The questions that come up most, with the short answer and where the long one is. The [manual](manual-en.html) covers everything in detail.
+
+## Before installing
+
+### What is NaranjOS and how much does it cost?
+It is a Linux operating system built from scratch, with a modern desktop (Hyprland), dark with orange accents. It is **free software and free of charge**, with no accounts and no ads. Anything that needs an account or money is out, by project decision.
+
+### Can I use it as my only system?
+This is the first version (0.1 "Semilla") and is offered **without warranty**. It is used daily on the author's laptop, but the installation image has only been tested in virtual machines (QEMU), not on a real PC from a USB stick. Back up anything important before installing and check the [status](estado.html) page: it lists what is missing, such as printers.
+
+### Will it work on my computer?
+There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version.
+
+### Can I have it next to Windows?
+Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.
+
+## Using it every day
+
+### How do I install programs?
+`zumo instala <name>` searches the NaranjOS repository and Flathub. **Super + Shift + A** shows a list of recommended apps, and a `.deb`, `.AppImage` or `.flatpakref` installs with a double-click. Section 8.6 of the manual says which program to use for each task.
+
+### Are LibreOffice, Firefox, Steam, GIMP… available?
+Yes, from Flathub (free, no account). Steam and games have not yet been tested in depth on NaranjOS; section 18 of the manual covers NVIDIA and games.
+
+### Can I run Windows programs?
+There is no Wine in the system. You can try Steam Play (Proton), Bottles or Lutris from Flathub, a virtual machine or dual boot (section 18).
+
+### Can I print or scan?
+Not yet: NaranjOS has no printing or scanning service. Meanwhile, save the document as a PDF and use it from another computer. It is the next most important thing missing.
+
+### How do I update? Do I have to reinstall for a new version?
+No reinstalling: `zumo actualiza` brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10).
+
+### An update broke something, how do I go back?
+Restart, open "Fotos de NaranjOS" in the boot menu and boot the previous snapshot. Snapshots **do not include your files** (`/home`): for that you need backups (section 17).
+
+### How do I make backups?
+Section 17 explains `restic` (encrypted, versioned backups) and `rsync`, and why system snapshots are not a backup.
+
+## If something goes wrong
+
+### I forgot my password
+There are two. The **disk** one (before boot) cannot be recovered. **Your user** one can be changed with rescue mode (sections 19.7 and 22.4 of the manual).
+
+### The time, language or keyboard is wrong
+Time and computer name, section 14.4; language and keyboard, sections 14.1 and 14.3.
+
+### The touchpad or brightness does not do what I expect
+Section 13.5 of the manual (laptops).
+
+### How do I leave the computer to sell or give away?
+`sudo naranjos-fabrica nuevo-dueno` leaves it as freshly installed and with nothing of yours (section 10.3). It **deletes your files**: make a backup first.
+
+## Asking for help and helping
+
+### How do I report a bug or ask for help?
+On [GitHub](%s/issues), with your **computer's model**, what you were doing, what you expected and what happened (the error message, if any). First, see section 23 of the manual, "Common problems". The project has no other contact channel for now.
+
+### How can I help?
+- **Test the ISO on a real PC** from a USB stick and tell us how it went: it is what is missing most.
+- **Translate:** NaranjOS is in 17 languages, but except for Galician no native speaker has reviewed them. The guide is in `/usr/share/doc/naranjos/traducir.md`.
+- **Report bugs and ask for what you miss** (accessibility, printing…).
+- **Contribute recipes** for free software: the repository is public.""" % GH
+    pagina("preguntas.html", "Preguntas frecuentes y ayuda", "Frequently asked questions and help", es_en(es, en))
+
+
+# ---------------------------------------------------------------- novedades
+def pagina_novedades():
+    es = """# Novedades
+
+Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
+
+## 7 de diciembre de 2026
+
+- **Manual más completo:** apartados nuevos sobre desinstalar NaranjOS, accesibilidad, qué programa usar para qué, restablecer el equipo, portátiles (touchpad, brillo, batería), fecha y hora, contraseña olvidada y modo de rescate. Esta web estrena las páginas de preguntas frecuentes y de novedades.
+- **Manual de 25 capítulos** (español e inglés, con PDF): discos y USB, copias de seguridad, juegos y NVIDIA, y cuentas y contraseñas.
+- **Programas nuevos:** `ntfs-3g` (herramientas para discos de Windows), `rsync` (copiar carpetas) y `restic` (copias de seguridad cifradas).
+- **Manual completo en la web** y en PDF, con la guía de instalación al día.
+- **`naranjos-instala-app`:** instala programas desde el repositorio, Flathub, un `.deb`, un `.AppImage` o un `.flatpakref`, con doble clic. `zumo` pasa a la versión 0.4.0.
+- **La ISO nueva** trae `xdg-utils` (los programas abren enlaces y ficheros) y un fondo de pantalla que se ve también en máquinas virtuales sin 3D, sin el aviso rojo de antes.
+- **Permisos del arranque** y tema dentro de las apps Flatpak (`naranjos-tema flatpak`).
+
+## 5 de diciembre de 2026
+
+- **La imagen ISO se sustituyó** por una con una comprobación de privacidad más estricta: no lleva datos del equipo que la hizo.
+
+## 4 de diciembre de 2026
+
+- **NaranjOS 0.1 «Semilla»:** primera versión pública. Escritorio Hyprland con siete temas cítricos, `zumo`, fotos del sistema, seguridad con `peel`, hibernación, 17 idiomas y la ISO con instalador."""
+    en = """# News
+
+What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 7 December 2026
+
+- **A more complete manual:** new sections on uninstalling NaranjOS, accessibility, which program to use for what, resetting the computer, laptops (touchpad, brightness, battery), date and time, a forgotten password and rescue mode. This website gains the frequently-asked-questions and news pages.
+- **A 25-chapter manual** (Spanish and English, with a PDF): disks and USB sticks, backups, games and NVIDIA, and accounts and passwords.
+- **New programs:** `ntfs-3g` (tools for Windows disks), `rsync` (copying folders) and `restic` (encrypted backups).
+- **The full manual on the web** and as a PDF, with the installation guide up to date.
+- **`naranjos-instala-app`:** installs programs from the repository, Flathub, a `.deb`, an `.AppImage` or a `.flatpakref`, with a double-click. `zumo` moves to version 0.4.0.
+- **The new ISO** includes `xdg-utils` (programs open links and files) and a wallpaper that also shows in virtual machines without 3D, without the red warning of before.
+- **Boot permissions** and the theme inside Flatpak apps (`naranjos-tema flatpak`).
+
+## 5 December 2026
+
+- **The ISO image was replaced** with one with a stricter privacy check: it carries no data from the computer that made it.
+
+## 4 December 2026
+
+- **NaranjOS 0.1 "Semilla":** the first public version. A Hyprland desktop with seven citrus themes, `zumo`, system snapshots, security with `peel`, hibernation, 17 languages and the ISO with an installer."""
+    pagina("novedades.html", "Novedades", "News", es_en(es, en))
+
+
 # ---------------------------------------------------------------- licencias
 def pagina_licencias():
     aviso = (R / "AVISO-LEGAL.md").read_text()
@@ -346,5 +533,7 @@ def pagina_licencias():
 pagina_instalar()
 pagina_estado()
 pagina_manual()
+pagina_preguntas()
+pagina_novedades()
 pagina_licencias()
 print("web: docs/ al día")
