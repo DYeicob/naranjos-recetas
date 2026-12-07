@@ -94,8 +94,9 @@ pon_fondo(){  # pon_fondo <imagen> [--siempre]
   fi
   # si no está o no hace caso: se (re)lanza desde Hyprland, que es quien debe arrancarlo
   if [ $ok = 0 ]; then
+    local fb=hyprpaper; command -v naranjos-fondo >/dev/null 2>&1 && fb=naranjos-fondo
     pkill -x hyprpaper 2>/dev/null; sleep 0.5
-    hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")' >/dev/null 2>&1 || setsid -f hyprpaper >/dev/null 2>&1
+    hyprctl dispatch "hl.dsp.exec_cmd(\"$fb\")" >/dev/null 2>&1 || setsid -f "$fb" >/dev/null 2>&1
   fi
 }
 

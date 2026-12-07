@@ -43,7 +43,7 @@ hl.on("hyprland.start", function()
     -- con el inicio bonito (naranjos-inicio), la sesión nace bloqueada: lo primero, la pantalla de bloqueo
     if os and os.getenv and os.getenv("NARANJOS_BLOQUEO_INICIAL") then hl.exec_cmd("naranjos-bloqueo-inicial") end
     hl.exec_cmd("hyprctl setcursor " .. tema.cursor .. " 24")  -- cursor del tema
-    hl.exec_cmd("hyprpaper")                                   -- fondo
+    hl.exec_cmd("naranjos-fondo")                              -- fondo (hyprpaper; se relanza si se cae)
     hl.exec_cmd("mako")                                        -- avisos
     hl.exec_cmd("hypridle")                                    -- bloqueo por inactividad
     hl.exec_cmd("naranjos-noche arranca")                      -- luz nocturna (hyprsunset)

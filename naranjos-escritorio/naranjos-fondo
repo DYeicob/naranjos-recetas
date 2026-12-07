@@ -1,0 +1,37 @@
+#!/bin/bash
+# naranjos-fondo — lanza hyprpaper (el fondo) cuando ya hay pantalla y lo vuelve a lanzar si se cae
+#   Se lanza solo al entrar en la sesión (Hyprland). El motivo de cada caída queda en ~/.cache/naranjos/fondo.log
+#   Si lo cierras a propósito (pkill hyprpaper, naranjos-fondo-video…), no lo vuelve a lanzar.
+set -u
+L="${XDG_CACHE_HOME:-$HOME/.cache}/naranjos"; LOG="$L/fondo.log"
+mkdir -p "$L"
+exec 9> "$L/fondo.lock"; flock -n 9 || exit 0          # solo uno a la vez
+[ -f "$LOG" ] && [ "$(stat -c %s "$LOG" 2>/dev/null || echo 0)" -gt 200000 ] && : > "$LOG"
+log(){ printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
+
+# esperar (máx. 15 s) a que Hyprland tenga una pantalla con tamaño
+for _ in $(seq 1 30); do
+  hyprctl monitors -j 2>/dev/null | grep -q '"width": *[1-9]' && break
+  sleep 0.5
+done
+sleep 1
+
+n=0; t0=$(date +%s)
+while :; do
+  log "lanzando hyprpaper"
+  hyprpaper >> "$LOG" 2>&1
+  rc=$?
+  case $rc in
+    0|129|130|143) log "hyprpaper cerrado a propósito (código $rc)"; exit 0 ;;   # salida normal, Ctrl+C o pkill
+  esac
+  log "hyprpaper se cayó (código $rc)"
+  now=$(date +%s)
+  [ $((now - t0)) -gt 60 ] && { n=0; t0=$now; }
+  n=$((n + 1))
+  if [ "$n" -gt 5 ]; then
+    log "demasiadas caídas seguidas: no lo vuelvo a lanzar (mira este fichero)"
+    command -v notify-send >/dev/null 2>&1 && notify-send -u low -a NaranjOS "NaranjOS" "El fondo de pantalla no arranca. Detalle: ~/.cache/naranjos/fondo.log" 2>/dev/null
+    exit 1
+  fi
+  sleep 1
+done
