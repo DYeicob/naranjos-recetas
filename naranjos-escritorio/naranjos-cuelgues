@@ -18,6 +18,11 @@ for l in sys.stdin:
     print("%s\t%s" % (e.get("COREDUMP_PID", "?"), exe), flush=True)
 ' | while IFS=$'\t' read -r pid exe; do
       n=${exe##*/}; grep -qxF "$n" "$S" 2>/dev/null && continue
+      # hyprpaper se cae siempre en las máquinas sin 3D y naranjos-fondo ya pone el fondo con mpvpaper: no es un fallo del que avisar
+      if [ "$n" = hyprpaper ]; then
+        sleep 3     # el informe llega un instante después de la caída; dejar que naranjos-fondo cambie de programa
+        fp=$(cat "${XDG_CACHE_HOME:-$HOME/.cache}/naranjos/fondo-mpv.pid" 2>/dev/null) && [ -n "$fp" ] && kill -0 "$fp" 2>/dev/null && continue
+      fi
       a=$(notify-send -u critical -A ver="$(_ 'Ver por qué')" -A calla="$(_ 'No avisar más de este')" \
             "$(_ 'Se ha cerrado de golpe'): $n" "$(_ 'El programa ha fallado. NaranjOS ha guardado el informe.')" --wait 2>/dev/null)
       case "$a" in
