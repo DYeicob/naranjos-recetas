@@ -1,0 +1,5 @@
+ntfs-3g
+rsync
+restic
+naranjos-escritorio
+naranjos-licencias

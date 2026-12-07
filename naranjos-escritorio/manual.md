@@ -18,6 +18,13 @@ Lo que la hace distinta:
 
 > **Estado.** NaranjOS 0.1 es la primera versión pública y se ofrece sin garantía. Lo que funciona y lo que aún no se ha probado está en la página «Estado» de la web.
 
+### Lo que NaranjOS todavía no tiene
+
+- **Impresoras y escáneres:** aún no hay servicio de impresión ni de escaneo. Para sacar un documento en papel, guárdalo como PDF (casi todos los programas lo permiten al imprimir) y úsalo desde otro equipo.
+- **Wine (programas de Windows):** no viene en el sistema; en el apartado 18 hay alternativas.
+- **Docker:** NaranjOS usa Podman, que es compatible (apartado 20.3).
+- **Otros PC:** solo hay versión para PC de 64 bits con UEFI.
+
 ### Cómo leer este manual
 
 Las órdenes de terminal van en este formato: `zumo busca firefox`. Los atajos de teclado, así: **Super + Enter**. La tecla **Super** es la de Windows (en un Mac, Cmd). Si dudas, **Super + K** muestra todos los atajos y `naranjos ayuda` todas las órdenes.
@@ -570,9 +577,186 @@ El instalador pone el teclado de tu idioma. Los idiomas con alfabeto cirílico (
 - **Sincronizar carpetas entre equipos** sin nube ni cuentas: `naranjos-sincroniza activa` (Syncthing).
 - **IA local (opcional):** `naranjos-ia instala` descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie. La consola de IA baja con **Super + º**.
 
-## 16. La terminal y programar
+## 16. Discos, USB y archivos
 
-### 16.1 La terminal: zsh
+### 16.1 Ver y abrir tus discos
+
+El gestor de archivos es Thunar (**Super + E**). Los discos y USB conectados salen en su columna izquierda: haz clic para abrirlos y pulsa el icono de expulsar antes de desenchufarlos. En la terminal, `discos` lista lo que hay conectado, con tamaño y nombre (`/dev/sdb`, `/dev/nvme0n1`…).
+
+Si enchufas un USB nuevo y no pasa nada, mira el apartado 11: lo desconocido está bloqueado hasta que lo permites con **Super + Ctrl + U**.
+
+### 16.2 Qué formatos entiende
+
+| Formato | Dónde lo verás | En NaranjOS |
+|---|---|---|
+| **exFAT** y **FAT32** | USB, tarjetas SD, cámaras | Leer y escribir. exFAT no tiene el límite de 4 GB por fichero y lo leen Windows, macOS y Linux: es lo mejor para llevar ficheros de un equipo a otro |
+| **NTFS** | Discos de Windows | Leer y escribir con el controlador del kernel. Para repararlo, `zumo instala ntfs-3g` (trae `ntfsfix`) |
+| **Btrfs** y **ext4** | Linux | Btrfs es el del propio NaranjOS; ext4 también se lee y se escribe |
+
+### 16.3 Un disco de Windows que no se deja abrir
+
+Windows no apaga del todo por defecto («inicio rápido»): deja sus discos NTFS marcados como «en uso», y NaranjOS se niega a abrirlos o los abre solo para leer. Lo correcto se hace en Windows:
+
+- apaga con **Mayús + Apagar**, o desactiva el «inicio rápido» en las opciones de energía; y
+- si se cerró mal, arráncalo otra vez y apágalo bien.
+
+`sudo ntfsfix -d /dev/<partición>` (con `zumo instala ntfs-3g`) solo quita la marca de «en uso»; **no revisa el disco**. No lo uses si Windows está hibernado: lo que Windows tenía guardado se perdería y el disco podría estropearse. Si el disco está cifrado con BitLocker, mira el apartado 2.
+
+Con NaranjOS pasa algo parecido (apartado 13): con el equipo hibernado, no montes su disco desde otro sistema.
+
+### 16.4 Un USB vacío o con una ISO
+
+Estas dos órdenes **borran el USB entero**. Para evitar accidentes, solo aceptan discos conectados por USB (nunca el disco interno del equipo) y te piden que escribas `SI`:
+
+    discos
+    formatea-usb /dev/sdX NOMBRE
+    usb-iso ~/Descargas/imagen.iso /dev/sdX
+
+Cambia `sdX` por el nombre del USB que te dio `discos`, sin número (`/dev/sdb`, no `/dev/sdb1`). `formatea-usb` lo deja vacío en exFAT, con el nombre que le des (`NARANJOS` si no pones ninguno); `usb-iso` graba una imagen para arrancar desde ella.
+
+### 16.5 Cuánto espacio queda
+
+`naranjos disco` abre un mapa de lo que ocupa cada cosa. Con Btrfs, `df` no cuenta bien el espacio libre: usa `sudo btrfs filesystem usage /`. `zumo actualiza` comprueba que haya sitio antes de empezar. Las fotos del sistema ocupan poco, pero si necesitas sitio puedes borrar las que no quieras con `sudo fotos borra <n>` (apartado 10).
+
+## 17. Copias de seguridad
+
+### 17.1 Las fotos del sistema no son una copia
+
+Las **fotos** (apartado 10) guardan cómo estaba el sistema y sirven para volver atrás tras una actualización que sale mal. Pero:
+
+- viven **en el mismo disco**: si el disco falla o te roban el portátil, se van con él; y
+- **no incluyen `/home`**: tus documentos, fotos y claves no están en ellas.
+
+Para tus ficheros hace falta una copia aparte, en **otro disco** (un disco externo, un USB grande u otro equipo). Y tampoco sincronizar es copiar: con `naranjos-sincroniza` (Syncthing), lo que borras en un equipo se borra también en los demás.
+
+### 17.2 Qué copiar
+
+Tu carpeta personal (`~`) tiene todo lo tuyo: documentos, fotos, claves SSH y GPG, la configuración de tus programas. Las aplicaciones de Flathub guardan sus datos en `~/.var/app/`. No hace falta copiar `~/.cache` (se rehace sola). El sistema no necesita copia: se reinstala y se vuelve a poner en minutos.
+
+### 17.3 La forma recomendada: restic
+
+restic hace copias **cifradas**, **incrementales** (la segunda tarda segundos) y con **versiones** (puedes recuperar cómo estaba un fichero hace un mes), en cualquier disco, sea del formato que sea.
+
+    zumo instala restic
+    restic init --repo /run/media/$USER/COPIAS/restic
+
+Un disco o USB conectado se monta en `/run/media/<tu usuario>/<nombre del disco>`; la ruta exacta la ves en Thunar. `restic init` te pide una contraseña: **sin ella no se puede abrir la copia**, ni siquiera tú. Guárdala en tu gestor de contraseñas (apartado 11).
+
+Para copiar (se repite cuando quieras: solo sube lo que cambió):
+
+    restic -r /run/media/$USER/COPIAS/restic backup ~ --exclude-caches --exclude ~/.cache
+
+Para consultar y recuperar:
+
+| Orden | Qué hace |
+|---|---|
+| `restic -r <repo> snapshots` | Lista las copias hechas |
+| `restic -r <repo> restore latest --target ~/recuperado` | Saca la última copia entera en una carpeta |
+| `restic -r <repo> restore latest --target ~/recuperado --include /home/$USER/Documentos` | Saca solo una carpeta |
+| `restic -r <repo> forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune` | Guarda 7 diarias, 4 semanales y 6 mensuales y borra el resto |
+| `restic -r <repo> check` | Comprueba que la copia está sana |
+
+Para no escribir la ruta cada vez: `export RESTIC_REPOSITORY=/run/media/$USER/COPIAS/restic`.
+
+### 17.4 La forma sencilla: rsync
+
+rsync copia una carpeta a otra poniéndose al día. Instálalo con `zumo instala rsync`.
+
+    rsync -a --info=progress2 ~/Documentos/ /run/media/$USER/COPIAS/Documentos/
+
+La barra final de `~/Documentos/` importa: con ella copia el **contenido**; sin ella, copia la carpeta entera dentro del destino. Con `--delete` el destino queda **idéntico** al origen (borra lo que ya no esté en el origen): útil, pero piénsalo antes de usarlo. En un disco exFAT o NTFS, que no guardan los permisos de Linux, usa `rsync -rt --info=progress2` en vez de `-a`.
+
+### 17.5 Pruébala
+
+Una copia que nunca has intentado recuperar es solo una esperanza. Cada pocos meses, saca un fichero cualquiera a una carpeta de prueba y ábrelo. Y guarda un disco de copia **fuera de casa** si lo que hay en él importa mucho.
+
+## 18. Juegos, gráfica y programas de Windows
+
+### 18.1 Tu gráfica
+
+`naranjos-graficos` te dice qué gráficas tiene el equipo y qué controlador usa cada una. **Intel y AMD** funcionan desde el primer arranque. La **NVIDIA** no viene en la ISO (no cabría): se instala después, con internet:
+
+    naranjos-graficos nvidia
+
+Descarga unos 900 MB, te pide que escribas `SI` y, al terminar, hay que reiniciar. Instala el controlador abierto de NVIDIA (`nvidia-open`) y la parte de usuario que publica NVIDIA (`nvidia-utils`, de licencia propia: mira el apartado 25). Con Secure Boot, NaranjOS firma los módulos con la clave de tu equipo (MOK), sin que tengas que hacer nada. Para ver la tarjeta funcionando: `nvidia-smi`.
+
+### 18.2 Portátiles con dos gráficas (Intel + NVIDIA)
+
+El escritorio se queda en la Intel, que gasta poco, y la NVIDIA se apaga sola cuando no se usa: la batería lo agradece. Para abrir un programa con la NVIDIA:
+
+    prime-run blender
+    prime-run steam
+
+### 18.3 Después de actualizar el kernel
+
+El controlador de NVIDIA se compila para cada kernel. Si al actualizar ves el aviso «El kernel … aún no tiene el driver de NVIDIA», **no reinicies todavía**: espera a que llegue el nuevo `nvidia-open` y vuelve a lanzar `zumo actualiza`. Si ya reiniciaste y falta la aceleración, arranca desde una «Foto de NaranjOS» (apartado 10).
+
+### 18.4 Steam y juegos
+
+    zumo instala steam
+
+Steam sale de Flathub. Dentro de Steam, en Ajustes → Compatibilidad, activa **Steam Play** (Proton) para todos los juegos: así corren también los de Windows. El kernel de NaranjOS trae los controladores de los mandos de PlayStation, Nintendo y Steam: conéctalos por USB o por Bluetooth (apartado 12). `naranjos-extra juegos` instala RetroArch, para juegos retro y emuladores.
+
+NaranjOS es de 64 bits y no trae las librerías de 32 bits del sistema; por eso Steam, que las necesita, va dentro de Flatpak, que las lleva consigo.
+
+**Con una NVIDIA en un portátil con dos gráficas:** `prime-run` no entra en el Flatpak. En Steam, clic derecho sobre el juego → Propiedades → Opciones de lanzamiento, y pon:
+
+    __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia %command%
+
+Los programas de Flatpak también necesitan el «componente gráfico NVIDIA» de la **misma versión** que tu controlador (`nvidia-smi` la dice). Si Flathub aún no lo tiene, Steam usará la gráfica integrada.
+
+> **Sin probar a fondo.** Steam y los juegos (con y sin NVIDIA) aún no se han probado a fondo en NaranjOS; si algo no va, cuéntalo en la página de errores (apartado 25).
+
+### 18.5 Programas de Windows
+
+NaranjOS no trae Wine. Opciones, de más a menos fácil:
+
+1. **Steam Play (Proton)**, para los juegos de Steam (apartado 18.4).
+2. **Bottles** (`zumo instala bottles`) o **Lutris** (`zumo instala lutris`), de Flathub: preparan un «espacio de Windows» para un programa o un juego. Algunos programas, sobre todo los que llevan anti-trampas o protecciones a nivel de sistema, no funcionan en Linux.
+3. **Una máquina virtual** con Windows dentro (QEMU/KVM o GNOME Boxes, apartado 20.3), si tienes una licencia de Windows.
+4. **Windows en doble arranque**: sale en el menú de arranque de NaranjOS (apartado 22).
+
+## 19. Cuentas y contraseñas
+
+### 19.1 Tu usuario
+
+El instalador crea tu usuario como **administrador**: pertenece al grupo `wheel`, que puede usar `sudo`. La contraseña que escribes al entrar es la misma que `sudo` te pide. La **contraseña del disco** (la de antes del arranque) es otra, y se cambia aparte.
+
+### 19.2 Cambiar tu contraseña
+
+    passwd
+
+Te pide la actual y la nueva. Vale para entrar a la sesión, para `sudo` y para el bloqueo de pantalla.
+
+### 19.3 Cambiar la contraseña del disco
+
+El disco va cifrado con LUKS2. Busca su partición (la que sale como `crypto_LUKS`, con la etiqueta `NARANJOS_CIFRADO`) y cambia la contraseña:
+
+    lsblk -f
+    sudo cryptsetup luksChangeKey /dev/<partición>
+
+Te pide la contraseña actual y la nueva; la nueva vale desde el próximo arranque. **Si la olvidas no hay forma de recuperarla**: los datos del disco quedan inaccesibles. Guárdala en tu gestor de contraseñas (apartado 11).
+
+### 19.4 Añadir otro usuario
+
+    sudo useradd -m -U -G video,audio,input,storage,plugdev -s /usr/bin/zsh -c "Ana López" ana
+    sudo passwd ana
+
+Así Ana tiene su propia carpeta, sus ficheros y su configuración, y **no** puede usar `sudo`. Para que sea administradora, añade `wheel` a la lista de grupos (`-G wheel,video,…`) o, después, `sudo usermod -aG wheel ana`. Para entrar, escribe su usuario en la pantalla de inicio de sesión; la primera vez, NaranjOS le copia la configuración del escritorio (`naranjos-config-usuario`).
+
+### 19.5 Borrar un usuario
+
+    sudo userdel -r ana
+
+La opción `-r` borra también su carpeta personal: **copia antes lo que quieras conservar**. Puede salir un aviso sobre el buzón de correo (`mail spool … not found`): es inofensivo.
+
+### 19.6 Entrar sin escribir la contraseña
+
+`sudo naranjos-inicio bonito` entra solo al encender el equipo y te pide la contraseña en la pantalla de bloqueo (apartado 22). Aun así, la del disco se pide siempre al arrancar.
+
+## 20. La terminal y programar
+
+### 20.1 La terminal: zsh
 
 El prompt es así:
 
@@ -586,11 +770,11 @@ El prompt es así:
 
 Tus alias y ajustes van en `~/.zshrc` (la base está en `/etc/zsh/zshrc`). Copiar y pegar desde la terminal: `wl-copy < fichero` y `wl-paste > fichero`.
 
-### 16.2 Herramientas incluidas
+### 20.2 Herramientas incluidas
 
-`cd` aprende tus carpetas (zoxide) · **Ctrl + R** busca en el historial (fzf) · `ls`, `ll` y `lt` con iconos (eza) · `ver fichero` (bat) · `rg` y `fd` para buscar · y los ayudantes `comprime`, `descomprime`, `convierte`, `video-ligero`, `usb-iso` y `formatea-usb`. Para ver qué ocupa el disco: `naranjos disco`.
+`cd` aprende tus carpetas (zoxide) · **Ctrl + R** busca en el historial (fzf) · `ls`, `ll` y `lt` con iconos (eza) · `ver fichero` (bat) · `rg` y `fd` para buscar · y los ayudantes `comprime`, `descomprime`, `convierte`, `video-ligero`, `usb-iso` y `formatea-usb` (apartado 16.4). Para ver qué ocupa el disco: `naranjos disco`.
 
-### 16.3 Programar
+### 20.3 Programar
 
 - **Editor:** `nvim` (Neovim con los colores del tema) y temas para VS Code/VSCodium (`naranjos-tema vscode`).
 - **Git:** `naranjos-git` te pregunta tu nombre y correo (sin iniciar sesión en ningún sitio); `lazygit` es una interfaz de terminal.
@@ -600,7 +784,7 @@ Tus alias y ajustes van en `~/.zshrc` (la base está en `/etc/zsh/zshrc`). Copia
 - **Monitor del sistema:** `btop`.
 - **tmux:** con prefijo **Ctrl + a** y los colores de NaranjOS (chuleta: Super + Alt + K).
 
-## 17. Trabajar con otros equipos
+## 21. Trabajar con otros equipos
 
 - **SSH:** `naranjos-ssh` enseña cómo está. `sudo naranjos-ssh servidor activa` deja entrar a tu equipo **solo con clave** (nunca con contraseña). `naranjos-ssh agente activa` activa el agente de claves (escribes la frase de la clave una vez por sesión).
 - **Programas de otro equipo:** `naranjos-remoto` abre aquí sus programas por SSH (waypipe).
@@ -608,15 +792,15 @@ Tus alias y ajustes van en `~/.zshrc` (la base está en `/etc/zsh/zshrc`). Copia
 - **Sincronizar carpetas:** `naranjos-sincroniza activa`.
 - **Escritorio remoto:** Remmina (RDP, VNC, SSH) desde las apps recomendadas.
 
-## 18. El arranque
+## 22. El arranque
 
-### 18.1 Cómo arranca NaranjOS
+### 22.1 Cómo arranca NaranjOS
 
 La cadena de arranque es propia: firmware → *shim* (firmado por Microsoft) → GRUB de NaranjOS (firmado con tu MOK) → kernel (firmado). NaranjOS solo escribe en su carpeta `EFI/naranjos` de la partición EFI y guarda una copia de la EFI entera la primera vez.
 
 El menú de arranque enseña los kernels de NaranjOS, las **«Fotos de NaranjOS»** (el sistema como estaba antes de cada actualización), Windows y Ubuntu si están, y un acceso al firmware. En el menú de arranque, «modo texto» enseña los mensajes si algo falla.
 
-### 18.2 Órdenes
+### 22.2 Órdenes
 
 | Orden | Qué hace |
 |---|---|
@@ -628,11 +812,11 @@ El menú de arranque enseña los kernels de NaranjOS, las **«Fotos de NaranjOS�
 
 zumo lo rehace solo cuando cambia un kernel, el GRUB o el shim. La pantalla de arranque lleva la naranja de NaranjOS (Plymouth).
 
-### 18.3 Si hay otras distribuciones
+### 22.3 Si hay otras distribuciones
 
 Windows y Ubuntu salen en el menú; Debian, Fedora y otras no (su shim solo confía en lo firmado por Canonical): arráncalas desde el menú de arranque del equipo (F12, F11 o Esc).
 
-## 19. Problemas frecuentes
+## 23. Problemas frecuentes
 
 - **No se abre nada al pulsar un atajo:** abre una terminal con Super + Enter y mira si el programa existe con `which <programa>`.
 - **Aviso rojo arriba de la pantalla:** hay un error en tu `hyprland.lua`. El aviso dice la línea. Corrígela; Hyprland recarga solo al guardar (o Super + Shift + R).
@@ -650,11 +834,18 @@ Windows y Ubuntu salen en el menú; Debian, Fedora y otras no (su shim solo conf
 - **El fondo no se ve (máquina virtual):** NaranjOS usa una alternativa sin 3D; si sigue sin verse, mira `~/.cache/naranjos/fondo.log`.
 - **Quiero volver a la configuración de fábrica del escritorio:** `naranjos-config-usuario --forzar` (guarda lo tuyo como `.anterior`).
 
+- **Un disco de Windows (NTFS) no se abre o está en solo lectura:** Windows lo dejó marcado como «en uso»; apaga Windows con Mayús + Apagar o desactiva el «inicio rápido» (apartado 16.3).
+- **No puedo imprimir:** NaranjOS aún no tiene servicio de impresión (apartado 1).
+- **El equipo tiene una NVIDIA y el escritorio va lento o sin 3D:** `naranjos-graficos` dice qué controlador usa cada gráfica; si la NVIDIA no tiene, `naranjos-graficos nvidia` (apartado 18).
+- **Tras actualizar sale «El kernel … aún no tiene el driver de NVIDIA»:** no reinicies todavía y vuelve a lanzar `zumo actualiza` más tarde (apartado 18.3).
+- **Steam no abre con la NVIDIA en un portátil con dos gráficas:** apartado 18.4.
+- **Me quedé sin espacio:** `naranjos disco` enseña qué ocupa; con Btrfs, `sudo btrfs filesystem usage /` dice lo que queda de verdad (apartado 16.5).
+
 Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob/naranjos-recetas/issues con el modelo de tu equipo y lo que ves.
 
-## 20. Referencia rápida
+## 24. Referencia rápida
 
-### 20.1 La orden `naranjos`
+### 24.1 La orden `naranjos`
 
 `naranjos` abre el menú; `naranjos <tema> …` llama a cada herramienta (con Tab se completan). Las principales:
 
@@ -671,7 +862,7 @@ Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob
 | `naranjos fotos` · `kernel` · `actualiza` | Sistema |
 | `naranjos atajos` · `ayuda` · `version` | Ayuda |
 
-### 20.2 Dónde están las cosas
+### 24.2 Dónde están las cosas
 
 | Qué | Dónde |
 |---|---|
@@ -684,8 +875,11 @@ Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob
 | Capturas y grabaciones | `~/Imágenes/Capturas`, `~/Vídeos/Grabaciones` |
 | Registro del fondo | `~/.cache/naranjos/fondo.log` |
 | Repositorio de paquetes | `/srv/zumo/naranjos-core` y GitHub |
+| Discos y USB conectados | `/run/media/<usuario>/<nombre>` |
+| Datos de las apps de Flathub | `~/.var/app/` |
+| Copias de seguridad | Donde tú las pongas (otro disco, apartado 17) |
 
-### 20.3 Glosario
+### 24.3 Glosario
 
 - **Super:** la tecla de Windows.
 - **Hyprland:** el gestor de ventanas en mosaico del escritorio.
@@ -702,8 +896,25 @@ Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob
 - **Kill switch:** si la VPN se cae, se corta todo Internet en vez de salir sin protección.
 - **Portal cautivo:** la página de acceso de una WiFi de hotel o tren.
 - **peel:** el centro de seguridad de NaranjOS.
+- **NTFS / exFAT:** el formato de disco de Windows / un formato que leen todos los sistemas (USB, tarjetas SD).
+- **Proton (Steam Play):** la parte de Steam que ejecuta juegos de Windows en Linux.
+- **PRIME:** cómo un portátil con dos gráficas usa la NVIDIA solo cuando se lo pides (`prime-run`).
+- **restic:** programa de copias de seguridad cifradas, con versiones.
+- **rsync:** copia una carpeta a otra poniéndola al día.
+- **wheel:** el grupo de usuarios que pueden usar `sudo`.
 
-## 21. Licencias y ayuda
+### 24.4 Otras órdenes útiles
+
+| Orden | Para qué |
+|---|---|
+| `zumo instala <nombre>` · `zumo busca` · `zumo quita` · `zumo actualiza` | Programas y actualizaciones (apartados 8 a 10) |
+| `sudo fotos …` | Fotos del sistema (apartado 10) |
+| `discos` · `formatea-usb` · `usb-iso` | Discos y USB (apartado 16) |
+| `restic` · `rsync` | Copias de seguridad (apartado 17) |
+| `naranjos-graficos` · `prime-run` · `nvidia-smi` | La gráfica y los juegos (apartado 18) |
+| `passwd` · `sudo useradd` · `sudo userdel` | Cuentas (apartado 19) |
+
+## 25. Licencias y ayuda
 
 NaranjOS es software libre hecho con el software libre de otros proyectos, cada uno con su licencia. Las recetas y las herramientas de NaranjOS son GPL-3.0-or-later; el arte (logo y fondos) es CC BY-SA 4.0. La lista completa de paquetes, lo que no es libre y dónde está el código fuente de cada uno están en `LICENCIAS.md` (también en la web). NaranjOS no tiene garantía de ningún tipo.
 

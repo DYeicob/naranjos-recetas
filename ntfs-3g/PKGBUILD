@@ -1,0 +1,35 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z11.sh
+pkgname=ntfs-3g
+pkgver=2026.2.25
+pkgrel=1
+pkgdesc='Herramientas NTFS: ntfsfix, mkntfs, ntfsresize, ntfsclone y el controlador FUSE ntfs-3g'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-or-later' 'LGPL-2.0-or-later')
+depends=('util-linux')
+makedepends=()
+source=('https://tuxera.com/opensource/ntfs-3g_ntfsprogs-2026.2.25.tgz')
+sha256sums=('7754f3b32e8baf9c472459b4e9c981e3ae0f5039107cdd8d8201aed0a949008a')
+_dir() { find "$srcdir" -mindepth 1 -maxdepth 1 -type d -name 'ntfs-3g*' | head -n1; }
+build() {
+  local d; d=$(_dir); [ -f "$d/configure" ] || { echo "No encuentro configure dentro de la fuente"; return 1; }
+  cd "$d"
+  ./configure --prefix=/usr --sbindir=/usr/bin --disable-static --disable-ldconfig \
+    --with-fuse=internal --enable-posix-acls --enable-xattr-mappings --disable-plugins
+  make
+}
+package() {
+  local d; d=$(_dir); cd "$d"
+  make DESTDIR="$pkgdir" install
+  cd "$pkgdir"
+  # /bin y /sbin son enlaces a usr/ en NaranjOS: lo que cae ahí se pasa a usr/bin y usr/sbin
+  mkdir -p usr/bin usr/sbin
+  [ -d bin ] && mv bin/* usr/bin/
+  rm -f sbin/mount.ntfs-3g sbin/mount.lowntfs-3g
+  ln -s ../bin/ntfs-3g usr/sbin/mount.ntfs-3g
+  ln -s ../bin/lowntfs-3g usr/sbin/mount.lowntfs-3g
+  rm -rf bin sbin
+  rm -f usr/lib/*.la
+  install -Dm644 "$d/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+  install -Dm644 "$d/COPYING.LIB" "$pkgdir/usr/share/licenses/$pkgname/COPYING.LIB"
+}

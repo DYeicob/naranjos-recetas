@@ -1,0 +1,26 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z11.sh
+pkgname=restic
+pkgver=0.19.1
+pkgrel=1
+pkgdesc='Copias de seguridad cifradas, incrementales y con versiones'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('BSD-2-Clause')
+depends=()
+makedepends=('go')
+source=('https://github.com/restic/restic/archive/v0.19.1/restic-0.19.1.tar.gz')
+sha256sums=('bb9b1a19040744d26d8a79be029d4e6b189c45ccc9d8831d7fe367d3c33df725')
+build() {
+  cd "restic-$pkgver"
+  export CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-trimpath -mod=mod" GOPATH="$srcdir/gopath" GOCACHE="$srcdir/gocache"
+  go build -ldflags "-s -w -X main.version=$pkgver" -o restic ./cmd/restic
+  ./restic generate --bash-completion restic.bash --zsh-completion restic.zsh || true
+}
+package() {
+  cd "restic-$pkgver"
+  install -Dm755 restic "$pkgdir/usr/bin/restic"
+  [ -s restic.bash ] && install -Dm644 restic.bash "$pkgdir/usr/share/bash-completion/completions/restic"
+  [ -s restic.zsh ]  && install -Dm644 restic.zsh  "$pkgdir/usr/share/zsh/site-functions/_restic"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  return 0
+}

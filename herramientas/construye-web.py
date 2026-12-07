@@ -229,10 +229,10 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 4. Install programs with `zumo instala firefox`: it searches NaranjOS and Flathub. You can also double-click a `.deb` or an `.AppImage`, or open the recommended apps with **Super + Shift + A** (more in the manual, section 8).""") + "</div>")
     partes.append(es_en("""## Si algo no va
 
-Mira el apartado 19, «Problemas frecuentes», del [manual](manual.html) (también [en PDF](naranjos-manual.pdf)) y cuéntanos qué te ha pasado en [GitHub](%s/issues), con el modelo de tu equipo. Mira también la página de [estado](estado.html): ahí está lo que todavía no funciona o no se ha probado.""" % GH,
+Mira el apartado 23, «Problemas frecuentes», del [manual](manual.html) (también [en PDF](naranjos-manual.pdf)) y cuéntanos qué te ha pasado en [GitHub](%s/issues), con el modelo de tu equipo. Mira también la página de [estado](estado.html): ahí está lo que todavía no funciona o no se ha probado.""" % GH,
                         """## If something goes wrong
 
-See "Common problems" (section 19) in the [manual](manual-en.html) (also [as a PDF](naranjos-manual-en.pdf)) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page: it lists what does not work yet or has not been tested.""" % GH))
+See "Common problems" (section 23) in the [manual](manual-en.html) (also [as a PDF](naranjos-manual-en.pdf)) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page: it lists what does not work yet or has not been tested.""" % GH))
     pagina("instalar.html", "Instalar", "Install", "\n".join(partes), clase="pasos")
 
 
@@ -254,6 +254,8 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
 - **Dos monitores** con los escritorios separados por monitor.
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
+- **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
+- **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
 - **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
 - Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.
@@ -263,6 +265,8 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Revisión de las traducciones:** NaranjOS está en 17 idiomas (español, inglés, gallego, catalán, euskera, portugués de Portugal y de Brasil, francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano), pero salvo el gallego aún no las ha revisado un hablante nativo: habrá erratas. El manual y los atajos solo están en español e inglés.
 - **Teclado ruso y ucraniano:** el instalador los deja con teclado inglés; la disposición cirílica se añade después.
 - **Instalación rápida:** copiar el sistema al disco tarda unos minutos.
+- **Impresoras y escáneres:** aún no hay servicio de impresión ni de escaneo.
+- **Programas de Windows:** no hay Wine en el sistema; con Steam Play (Proton), Bottles o Lutris, de Flathub, se pueden probar (el manual lo explica).
 - **Solo x86_64 con UEFI:** no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.
 
 ## Importante
@@ -286,6 +290,8 @@ What works, what has not been tested and what is missing, plainly.
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
 - **Two monitors** with per-monitor workspaces.
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
+- **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
+- **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
 - **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
 - Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.
@@ -295,6 +301,8 @@ What works, what has not been tested and what is missing, plainly.
 - **Translation review:** NaranjOS is in 17 languages (Spanish, English, Galician, Catalan, Basque, Portuguese (Portugal and Brazil), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Japanese, Chinese and Korean), but except for Galician no native speaker has reviewed them yet: expect typos. The manual and the shortcuts are only in Spanish and English.
 - **Russian and Ukrainian keyboards:** the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.
 - **Fast install:** copying the system to disk takes a few minutes.
+- **Printers and scanners:** there is no printing or scanning service yet.
+- **Windows programs:** there is no Wine in the system; Steam Play (Proton), Bottles or Lutris, from Flathub, can be tried (the manual explains how).
 - **x86_64 with UEFI only:** no ARM or Apple Silicon version, and no old-BIOS support.
 
 ## Important

@@ -18,6 +18,13 @@ What makes it different:
 
 > **Status.** NaranjOS 0.1 is the first public release and comes without warranty. What works and what has not been tested yet is on the "Status" page of the website.
 
+### What NaranjOS does not have yet
+
+- **Printers and scanners:** there is no printing or scanning service yet. To get a document on paper, save it as a PDF (almost every program can when printing) and use it from another computer.
+- **Wine (Windows programs):** it does not ship with the system; section 18 has alternatives.
+- **Docker:** NaranjOS uses Podman, which is compatible (section 20.3).
+- **Other PCs:** there is only a version for 64-bit PCs with UEFI.
+
 ### How to read this manual
 
 Terminal commands look like this: `zumo busca firefox`. Keyboard shortcuts look like this: **Super + Enter**. The **Super** key is the Windows key (on a Mac, Cmd). If in doubt, **Super + K** shows all the shortcuts and `naranjos ayuda` all the commands.
@@ -570,9 +577,186 @@ The installer sets the keyboard of your language. Languages with a Cyrillic alph
 - **Sync folders between computers** with no cloud and no accounts: `naranjos-sincroniza activa` (Syncthing).
 - **Local AI (optional):** `naranjos-ia instala` downloads Ollama in your user account only; free, no accounts and nothing leaves your computer. NaranjOS does not ship it by default. The AI console drops down with **Super + º**.
 
-## 16. The terminal and programming
+## 16. Disks, USB sticks and files
 
-### 16.1 The terminal: zsh
+### 16.1 Seeing and opening your disks
+
+The file manager is Thunar (**Super + E**). Connected disks and USB sticks appear in its left column: click to open them and press the eject icon before unplugging. In the terminal, `discos` lists what is connected, with size and name (`/dev/sdb`, `/dev/nvme0n1`…).
+
+If you plug in a new USB device and nothing happens, see section 11: anything unknown is blocked until you allow it with **Super + Ctrl + U**.
+
+### 16.2 Which formats it understands
+
+| Format | Where you will see it | In NaranjOS |
+|---|---|---|
+| **exFAT** and **FAT32** | USB sticks, SD cards, cameras | Read and write. exFAT has no 4 GB-per-file limit and is read by Windows, macOS and Linux: the best choice for carrying files between computers |
+| **NTFS** | Windows disks | Read and write with the kernel driver. To repair one, `zumo instala ntfs-3g` (it brings `ntfsfix`) |
+| **Btrfs** and **ext4** | Linux | Btrfs is NaranjOS's own; ext4 is read and written too |
+
+### 16.3 A Windows disk that will not open
+
+By default Windows does not shut down completely ("fast startup"): it leaves its NTFS disks marked as "in use", and NaranjOS refuses to open them or opens them read-only. The right fix is done in Windows:
+
+- shut down with **Shift + Shut down**, or turn off "fast startup" in the power options; and
+- if it was closed badly, start it again and shut it down properly.
+
+`sudo ntfsfix -d /dev/<partition>` (with `zumo instala ntfs-3g`) only removes the "in use" mark; **it does not check the disk**. Do not use it if Windows is hibernated: what Windows had saved would be lost and the disk could be damaged. If the disk is encrypted with BitLocker, see section 2.
+
+NaranjOS is the same (section 13): with the computer hibernated, do not mount its disk from another system.
+
+### 16.4 An empty USB stick, or one with an ISO
+
+These two commands **erase the whole USB stick**. To avoid accidents, they only accept disks connected by USB (never the computer's internal disk) and ask you to type `SI`:
+
+    discos
+    formatea-usb /dev/sdX NAME
+    usb-iso ~/Downloads/image.iso /dev/sdX
+
+Replace `sdX` with the name of the USB stick that `discos` showed you, without a number (`/dev/sdb`, not `/dev/sdb1`). `formatea-usb` leaves it empty in exFAT, with the name you give (`NARANJOS` if you give none); `usb-iso` writes an image to boot from.
+
+### 16.5 How much space is left
+
+`naranjos disco` opens a map of what takes up space. With Btrfs, `df` does not count free space correctly: use `sudo btrfs filesystem usage /`. `zumo actualiza` checks there is room before starting. System snapshots take little space, but if you need room you can delete the ones you do not want with `sudo fotos borra <n>` (section 10).
+
+## 17. Backups
+
+### 17.1 System snapshots are not a backup
+
+The **snapshots** (section 10) keep how the system was and let you go back after an update goes wrong. But:
+
+- they live **on the same disk**: if the disk fails or the laptop is stolen, they go with it; and
+- they **do not include `/home`**: your documents, photos and keys are not in them.
+
+For your files you need a separate copy, on **another disk** (an external disk, a big USB stick or another computer). And syncing is not copying either: with `naranjos-sincroniza` (Syncthing), what you delete on one computer is deleted on the others too.
+
+### 17.2 What to copy
+
+Your home folder (`~`) has everything of yours: documents, photos, SSH and GPG keys, your programs' settings. Flathub applications keep their data in `~/.var/app/`. There is no need to copy `~/.cache` (it rebuilds itself). The system itself needs no copy: it can be reinstalled and set up again in minutes.
+
+### 17.3 The recommended way: restic
+
+restic makes **encrypted**, **incremental** copies (the second one takes seconds) with **versions** (you can get a file back as it was a month ago), on any disk, whatever its format.
+
+    zumo instala restic
+    restic init --repo /run/media/$USER/BACKUPS/restic
+
+A connected disk or USB stick is mounted at `/run/media/<your user>/<disk name>`; you can see the exact path in Thunar. `restic init` asks for a password: **without it the copy cannot be opened**, not even by you. Keep it in your password manager (section 11).
+
+To copy (repeat whenever you like: it only uploads what changed):
+
+    restic -r /run/media/$USER/BACKUPS/restic backup ~ --exclude-caches --exclude ~/.cache
+
+To look and to recover:
+
+| Command | What it does |
+|---|---|
+| `restic -r <repo> snapshots` | Lists the copies made |
+| `restic -r <repo> restore latest --target ~/recovered` | Takes the whole latest copy out into a folder |
+| `restic -r <repo> restore latest --target ~/recovered --include /home/$USER/Documents` | Takes out just one folder |
+| `restic -r <repo> forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune` | Keeps 7 daily, 4 weekly and 6 monthly copies and deletes the rest |
+| `restic -r <repo> check` | Checks that the copy is healthy |
+
+To avoid typing the path every time: `export RESTIC_REPOSITORY=/run/media/$USER/BACKUPS/restic`.
+
+### 17.4 The simple way: rsync
+
+rsync copies one folder to another, bringing it up to date. Install it with `zumo instala rsync`.
+
+    rsync -a --info=progress2 ~/Documents/ /run/media/$USER/BACKUPS/Documents/
+
+The trailing slash on `~/Documents/` matters: with it, it copies the **contents**; without it, it copies the whole folder inside the destination. With `--delete` the destination becomes **identical** to the source (it deletes what is no longer in the source): useful, but think before using it. On an exFAT or NTFS disk, which do not keep Linux permissions, use `rsync -rt --info=progress2` instead of `-a`.
+
+### 17.5 Test it
+
+A copy you have never tried to recover is just a hope. Every few months, take any file out into a test folder and open it. And keep a backup disk **away from home** if what is on it matters a lot.
+
+## 18. Games, graphics and Windows programs
+
+### 18.1 Your graphics card
+
+`naranjos-graficos` tells you which graphics cards the computer has and which driver each one uses. **Intel and AMD** work from the first boot. **NVIDIA** does not come on the ISO (it would not fit): it is installed afterwards, with internet:
+
+    naranjos-graficos nvidia
+
+It downloads about 900 MB, asks you to type `SI` and, when it finishes, you need to reboot. It installs NVIDIA's open driver (`nvidia-open`) and the user-space part that NVIDIA publishes (`nvidia-utils`, under its own licence: see section 25). With Secure Boot, NaranjOS signs the modules with your computer's key (MOK), without you having to do anything. To see the card working: `nvidia-smi`.
+
+### 18.2 Laptops with two graphics cards (Intel + NVIDIA)
+
+The desktop stays on the Intel one, which uses little power, and the NVIDIA turns itself off when not in use: your battery will thank you. To open a program with the NVIDIA:
+
+    prime-run blender
+    prime-run steam
+
+### 18.3 After a kernel update
+
+The NVIDIA driver is built for each kernel. If, when updating, you see the warning "El kernel … aún no tiene el driver de NVIDIA" (the kernel does not have the NVIDIA driver yet), **do not reboot yet**: wait for the new `nvidia-open` to arrive and run `zumo actualiza` again. If you already rebooted and acceleration is missing, boot from a "Foto de NaranjOS" (section 10).
+
+### 18.4 Steam and games
+
+    zumo instala steam
+
+Steam comes from Flathub. Inside Steam, in Settings → Compatibility, turn on **Steam Play** (Proton) for all games: that way Windows games run too. The NaranjOS kernel includes the drivers for PlayStation, Nintendo and Steam controllers: connect them by USB or Bluetooth (section 12). `naranjos-extra juegos` installs RetroArch, for retro games and emulators.
+
+NaranjOS is 64-bit and does not ship the system's 32-bit libraries; that is why Steam, which needs them, runs inside Flatpak, which carries its own.
+
+**With an NVIDIA card on a laptop with two graphics cards:** `prime-run` does not reach into Flatpak. In Steam, right-click the game → Properties → Launch options, and enter:
+
+    __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia %command%
+
+Flatpak programs also need the "NVIDIA graphics component" of the **same version** as your driver (`nvidia-smi` tells you the version). If Flathub does not have it yet, Steam will use the integrated graphics.
+
+> **Not tested in depth.** Steam and games (with and without NVIDIA) have not yet been tested in depth on NaranjOS; if something does not work, tell us on the issues page (section 25).
+
+### 18.5 Windows programs
+
+NaranjOS does not ship Wine. Options, from easiest to hardest:
+
+1. **Steam Play (Proton)**, for Steam games (section 18.4).
+2. **Bottles** (`zumo instala bottles`) or **Lutris** (`zumo instala lutris`), from Flathub: they prepare a "Windows space" for a program or a game. Some programs, especially those with anti-cheat or system-level protections, do not work on Linux.
+3. **A virtual machine** with Windows inside (QEMU/KVM or GNOME Boxes, section 20.3), if you have a Windows licence.
+4. **Windows in dual boot**: it appears in the NaranjOS boot menu (section 22).
+
+## 19. Accounts and passwords
+
+### 19.1 Your user
+
+The installer creates your user as an **administrator**: it belongs to the `wheel` group, which can use `sudo`. The password you type to log in is the same one `sudo` asks for. The **disk password** (the one before boot) is a different one, and is changed separately.
+
+### 19.2 Changing your password
+
+    passwd
+
+It asks for the current one and the new one. It works for logging in, for `sudo` and for the lock screen.
+
+### 19.3 Changing the disk password
+
+The disk is encrypted with LUKS2. Find its partition (the one shown as `crypto_LUKS`, labelled `NARANJOS_CIFRADO`) and change the password:
+
+    lsblk -f
+    sudo cryptsetup luksChangeKey /dev/<partition>
+
+It asks for the current password and the new one; the new one works from the next boot. **If you forget it there is no way to recover it**: the data on the disk becomes unreachable. Keep it in your password manager (section 11).
+
+### 19.4 Adding another user
+
+    sudo useradd -m -U -G video,audio,input,storage,plugdev -s /usr/bin/zsh -c "Ana Lopez" ana
+    sudo passwd ana
+
+That way Ana has her own folder, files and settings, and she **cannot** use `sudo`. To make her an administrator, add `wheel` to the group list (`-G wheel,video,…`) or, afterwards, `sudo usermod -aG wheel ana`. To log in, she types her username on the login screen; the first time, NaranjOS copies the desktop settings for her (`naranjos-config-usuario`).
+
+### 19.5 Deleting a user
+
+    sudo userdel -r ana
+
+The `-r` option also deletes their home folder: **copy first whatever you want to keep**. A warning about the mailbox may appear (`mail spool … not found`): it is harmless.
+
+### 19.6 Logging in without typing the password
+
+`sudo naranjos-inicio bonito` logs in by itself when the computer starts and asks for the password on the lock screen (section 22). Even so, the disk password is always asked at boot.
+
+## 20. The terminal and programming
+
+### 20.1 The terminal: zsh
 
 The prompt looks like this:
 
@@ -586,11 +770,11 @@ The prompt looks like this:
 
 Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Copy and paste from the terminal: `wl-copy < file` and `wl-paste > file`.
 
-### 16.2 Included tools
+### 20.2 Included tools
 
-`cd` learns your folders (zoxide) · **Ctrl + R** searches the history (fzf) · `ls`, `ll` and `lt` with icons (eza) · `ver file` (bat) · `rg` and `fd` for searching · and the helpers `comprime`, `descomprime`, `convierte`, `video-ligero`, `usb-iso` and `formatea-usb`. To see what takes up the disk: `naranjos disco`.
+`cd` learns your folders (zoxide) · **Ctrl + R** searches the history (fzf) · `ls`, `ll` and `lt` with icons (eza) · `ver file` (bat) · `rg` and `fd` for searching · and the helpers `comprime`, `descomprime`, `convierte`, `video-ligero`, `usb-iso` and `formatea-usb` (section 16.4). To see what takes up the disk: `naranjos disco`.
 
-### 16.3 Programming
+### 20.3 Programming
 
 - **Editor:** `nvim` (Neovim with your theme colours) and themes for VS Code/VSCodium (`naranjos-tema vscode`).
 - **Git:** `naranjos-git` asks for your name and email (it does not log in anywhere); `lazygit` is a terminal interface.
@@ -600,7 +784,7 @@ Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Co
 - **System monitor:** `btop`.
 - **tmux:** with the prefix **Ctrl + a** and the NaranjOS colours (cheat sheet: Super + Alt + K).
 
-## 17. Working with other computers
+## 21. Working with other computers
 
 - **SSH:** `naranjos-ssh` shows how it is set up. `sudo naranjos-ssh servidor activa` lets people into your computer **with a key only** (never with a password). `naranjos-ssh agente activa` enables the key agent (you type the key's passphrase once per session).
 - **Programs from another computer:** `naranjos-remoto` opens its programs here over SSH (waypipe).
@@ -608,15 +792,15 @@ Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Co
 - **Sync folders:** `naranjos-sincroniza activa`.
 - **Remote desktop:** Remmina (RDP, VNC, SSH) from the recommended apps.
 
-## 18. Booting
+## 22. Booting
 
-### 18.1 How NaranjOS boots
+### 22.1 How NaranjOS boots
 
 The boot chain is its own: firmware → *shim* (signed by Microsoft) → NaranjOS GRUB (signed with your MOK) → kernel (signed). NaranjOS only writes to its own `EFI/naranjos` folder on the EFI partition and keeps a copy of the whole EFI the first time.
 
 The boot menu lists the NaranjOS kernels, the **"Fotos de NaranjOS"** (the system as it was before each update), Windows and Ubuntu if present, and a shortcut to the firmware. In the boot menu, "text mode" shows the messages if something fails.
 
-### 18.2 Commands
+### 22.2 Commands
 
 | Command | What it does |
 |---|---|
@@ -628,11 +812,11 @@ The boot menu lists the NaranjOS kernels, the **"Fotos de NaranjOS"** (the syste
 
 zumo rebuilds it by itself when a kernel, GRUB or the shim changes. The boot splash shows the NaranjOS orange (Plymouth).
 
-### 18.3 If there are other distributions
+### 22.3 If there are other distributions
 
 Windows and Ubuntu show up in the menu; Debian, Fedora and others do not (their shim only trusts what Canonical signed): start them from the computer's boot menu (F12, F11 or Esc).
 
-## 19. Common problems
+## 23. Common problems
 
 - **Nothing opens when I press a shortcut:** open a terminal with Super + Enter and check whether the program exists with `which <program>`.
 - **A red warning at the top of the screen:** there is an error in your `hyprland.lua`. The warning gives the line. Fix it; Hyprland reloads by itself when you save (or Super + Shift + R).
@@ -650,11 +834,18 @@ Windows and Ubuntu show up in the menu; Debian, Fedora and others do not (their 
 - **The wallpaper does not show (virtual machine):** NaranjOS uses a no-3D alternative; if it still does not show, look at `~/.cache/naranjos/fondo.log`.
 - **I want the desktop's factory settings back:** `naranjos-config-usuario --forzar` (it keeps yours as `.anterior`).
 
+- **A Windows (NTFS) disk will not open or is read-only:** Windows left it marked "in use"; shut Windows down with Shift + Shut down or turn off "fast startup" (section 16.3).
+- **I cannot print:** NaranjOS does not have a printing service yet (section 1).
+- **The computer has an NVIDIA card and the desktop is slow or has no 3D:** `naranjos-graficos` tells you which driver each card uses; if the NVIDIA has none, run `naranjos-graficos nvidia` (section 18).
+- **After updating, "El kernel … aún no tiene el driver de NVIDIA" appears:** do not reboot yet and run `zumo actualiza` again later (section 18.3).
+- **Steam does not open with the NVIDIA card on a laptop with two graphics cards:** section 18.4.
+- **I ran out of space:** `naranjos disco` shows what takes up space; with Btrfs, `sudo btrfs filesystem usage /` tells you what is really left (section 16.5).
+
 If none of this solves the problem, tell us at https://github.com/DYeicob/naranjos-recetas/issues with your computer's model and what you see.
 
-## 20. Quick reference
+## 24. Quick reference
 
-### 20.1 The `naranjos` command
+### 24.1 The `naranjos` command
 
 `naranjos` opens the menu; `naranjos <topic> …` calls each tool (Tab completes them). The main ones:
 
@@ -671,7 +862,7 @@ If none of this solves the problem, tell us at https://github.com/DYeicob/naranj
 | `naranjos fotos` · `kernel` · `actualiza` | System |
 | `naranjos atajos` · `ayuda` · `version` | Help |
 
-### 20.2 Where things are
+### 24.2 Where things are
 
 | What | Where |
 |---|---|
@@ -684,8 +875,11 @@ If none of this solves the problem, tell us at https://github.com/DYeicob/naranj
 | Screenshots and recordings | `~/Pictures/Screenshots`, `~/Videos/Recordings` |
 | Wallpaper log | `~/.cache/naranjos/fondo.log` |
 | Package repository | `/srv/zumo/naranjos-core` and GitHub |
+| Connected disks and USB sticks | `/run/media/<user>/<name>` |
+| Data of Flathub apps | `~/.var/app/` |
+| Backups | Wherever you put them (another disk, section 17) |
 
-### 20.3 Glossary
+### 24.3 Glossary
 
 - **Super:** the Windows key.
 - **Hyprland:** the tiling window manager of the desktop.
@@ -702,8 +896,25 @@ If none of this solves the problem, tell us at https://github.com/DYeicob/naranj
 - **Kill switch:** if the VPN drops, all Internet is cut instead of going out unprotected.
 - **Captive portal:** the login page of a hotel or train WiFi.
 - **peel:** the NaranjOS security centre.
+- **NTFS / exFAT:** the Windows disk format / a format every system reads (USB sticks, SD cards).
+- **Proton (Steam Play):** the part of Steam that runs Windows games on Linux.
+- **PRIME:** how a laptop with two graphics cards uses the NVIDIA one only when you ask (`prime-run`).
+- **restic:** a program for encrypted backups, with versions.
+- **rsync:** copies one folder to another, bringing it up to date.
+- **wheel:** the group of users who can use `sudo`.
 
-## 21. Licences and help
+### 24.4 Other useful commands
+
+| Command | What for |
+|---|---|
+| `zumo instala <name>` · `zumo busca` · `zumo quita` · `zumo actualiza` | Programs and updates (sections 8 to 10) |
+| `sudo fotos …` | System snapshots (section 10) |
+| `discos` · `formatea-usb` · `usb-iso` | Disks and USB sticks (section 16) |
+| `restic` · `rsync` | Backups (section 17) |
+| `naranjos-graficos` · `prime-run` · `nvidia-smi` | The graphics card and games (section 18) |
+| `passwd` · `sudo useradd` · `sudo userdel` | Accounts (section 19) |
+
+## 25. Licences and help
 
 NaranjOS is free software made with the free software of other projects, each under its own licence. The recipes and NaranjOS tools are GPL-3.0-or-later; the artwork (logo and wallpapers) is CC BY-SA 4.0. The complete list of packages, what is not free and where the source code of each one is are in `LICENCIAS.md` (also on the website). NaranjOS comes with no warranty of any kind.
 

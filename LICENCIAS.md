@@ -336,7 +336,7 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.17.0-9 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.17.0-10 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.4.0-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
@@ -345,7 +345,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-14 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-15 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -368,6 +368,7 @@ del repositorio `naranjos-core`.
 | `npth` | 1.8-1 | LGPL-2.1-or-later |
 | `nspr` | 4.41-1 | MPL-2.0 |
 | `nss` | 3.130-2 | MPL-2.0 |
+| `ntfs-3g` | 2026.2.25-1 | GPL-2.0-or-later · LGPL-2.0-or-later |
 | `nvidia-open` | 620.73.04-3 | MIT · GPL-2.0-only |
 | `nvidia-utils` | 620.73.04-2 | LicenseRef-NVIDIA |
 | `nwg-dock-hyprland` | 0.4.11-1 | MIT |
@@ -413,7 +414,9 @@ del repositorio `naranjos-core`.
 | `qemu` | 11.1.4-2 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
 | `re2` | 2025.11.05-1 | BSD-3-Clause |
 | `readline` | 8.3-1 | GPL-3.0-or-later |
+| `restic` | 0.19.1-1 | BSD-2-Clause |
 | `ripgrep` | 16.0.0-1 | Unlicense OR MIT |
+| `rsync` | 3.5.2-1 | GPL-3.0-or-later |
 | `rtkit` | 0.13-1 | GPL-3.0-or-later · MIT |
 | `rust` | 1.97.1-1 | Apache-2.0 OR MIT |
 | `sbc` | 2.2-1 | GPL-2.0-or-later AND LGPL-2.1-or-later |

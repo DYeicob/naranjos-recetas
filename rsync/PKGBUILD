@@ -1,0 +1,24 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z11.sh
+pkgname=rsync
+pkgver=3.5.2
+pkgrel=1
+pkgdesc='Copia de ficheros y carpetas, en local o por SSH'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=()
+source=('https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz')
+sha256sums=('a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8')
+build() {
+  cd "rsync-$pkgver"
+  ./configure --prefix=/usr --sysconfdir=/etc --disable-md2man --disable-xxhash --disable-idn \
+    --disable-openssl --disable-lz4 --disable-zstd --disable-acl-support \
+    --with-included-popt --with-included-zlib
+  make
+}
+package() {
+  cd "rsync-$pkgver"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
