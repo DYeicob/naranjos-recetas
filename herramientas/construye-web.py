@@ -16,7 +16,8 @@ ISO = "naranjos-%s-x86_64.iso" % VER
 
 PAGINAS = [("index.html", "Inicio", "Home"), ("instalar.html", "Instalar", "Install"), ("manual.html", "Manual", "Manual"),
            ("preguntas.html", "Preguntas", "Questions"), ("novedades.html", "Novedades", "News"),
-           ("estado.html", "Estado", "Status"), ("licencias.html", "Licencias", "Licences")]
+           ("estado.html", "Estado", "Status"), ("privacidad.html", "Privacidad", "Privacy"),
+           ("licencias.html", "Licencias", "Licences")]
 
 
 def nav(activa):
@@ -233,7 +234,7 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 Mira el apartado 23, «Problemas frecuentes», del [manual](manual.html) (también [en PDF](naranjos-manual.pdf)) y cuéntanos qué te ha pasado en [GitHub](%s/issues), con el modelo de tu equipo. Mira también la página de [estado](estado.html): ahí está lo que todavía no funciona o no se ha probado.""" % GH,
                         """## If something goes wrong
 
-See "Common problems" (section 23) in the [manual](manual-en.html) (also [as a PDF](naranjos-manual-en.pdf)) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page: it lists what does not work yet or has not been tested.""" % GH))
+See "Common problems" (section 23) in the [manual](manual-en.html) (also [as a PDF](naranjos-manual-en.pdf)) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page (and [privacy](privacidad.html) for what leaves your computer): it lists what does not work yet or has not been tested.""" % GH))
     pagina("instalar.html", "Instalar", "Install", "\n".join(partes), clase="pasos")
 
 
@@ -354,6 +355,9 @@ Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM
 ### ¿Puedo tenerlo junto a Windows?
 Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.
 
+### ¿Envía datos míos? ¿Hay telemetría?
+No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en [Privacidad](privacidad.html).
+
 ## Usarlo cada día
 
 ### ¿Cómo instalo programas?
@@ -400,7 +404,9 @@ En [GitHub](%s/issues), con el **modelo de tu equipo**, lo que hacías, lo que e
 - **Probar la ISO en un PC real** desde un USB y contar qué tal: es lo que más falta.
 - **Traducir:** NaranjOS está en 17 idiomas, pero salvo el gallego no los ha revisado un hablante nativo. La guía está en `/usr/share/doc/naranjos/traducir.md`.
 - **Contar errores y pedir lo que echas en falta** (accesibilidad, impresión…).
-- **Aportar recetas** de programas libres: el repositorio es público.""" % GH
+- **Aportar recetas** de programas libres: el repositorio es público.
+
+La guía completa está en [`CONTRIBUTING.md`](https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md). Para un fallo de **seguridad**, no uses una *issue* pública: sigue [`SECURITY.md`](https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md).""" % GH
     en = """# Frequently asked questions and help
 
 The questions that come up most, with the short answer and where the long one is. The [manual](manual-en.html) covers everything in detail.
@@ -418,6 +424,9 @@ There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Appl
 
 ### Can I have it next to Windows?
 Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.
+
+### Does it send my data? Is there telemetry?
+There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the [Privacy](privacidad.html) page.
 
 ## Using it every day
 
@@ -465,7 +474,9 @@ On [GitHub](%s/issues), with your **computer's model**, what you were doing, wha
 - **Test the ISO on a real PC** from a USB stick and tell us how it went: it is what is missing most.
 - **Translate:** NaranjOS is in 17 languages, but except for Galician no native speaker has reviewed them. The guide is in `/usr/share/doc/naranjos/traducir.md`.
 - **Report bugs and ask for what you miss** (accessibility, printing…).
-- **Contribute recipes** for free software: the repository is public.""" % GH
+- **Contribute recipes** for free software: the repository is public.
+
+The full guide is in [`CONTRIBUTING.md`](https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md). For a **security** problem, do not use a public issue: follow [`SECURITY.md`](https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md).""" % GH
     pagina("preguntas.html", "Preguntas frecuentes y ayuda", "Frequently asked questions and help", es_en(es, en))
 
 
@@ -477,6 +488,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 
 ## 7 de diciembre de 2026
 
+- **Privacidad, seguridad y colaboración:** nueva página de [Privacidad](privacidad.html) (todo lo que NaranjOS hace con Internet y cómo evitarlo), `SECURITY.md` (cómo avisar de un fallo de seguridad), `CONTRIBUTING.md` (cómo ayudar, con una receta de ejemplo) y un `README.md` nuevo que lleva a cada cosa. El manual gana el apartado 11.6 y enlaces a la web.
 - **Manual más completo:** apartados nuevos sobre desinstalar NaranjOS, accesibilidad, qué programa usar para qué, restablecer el equipo, portátiles (touchpad, brillo, batería), fecha y hora, contraseña olvidada y modo de rescate. Esta web estrena las páginas de preguntas frecuentes y de novedades.
 - **Manual de 25 capítulos** (español e inglés, con PDF): discos y USB, copias de seguridad, juegos y NVIDIA, y cuentas y contraseñas.
 - **Programas nuevos:** `ntfs-3g` (herramientas para discos de Windows), `rsync` (copiar carpetas) y `restic` (copias de seguridad cifradas).
@@ -498,6 +510,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 ## 7 December 2026
 
+- **Privacy, security and contributing:** a new [Privacy](privacidad.html) page (everything NaranjOS does with the Internet and how to avoid it), `SECURITY.md` (how to report a security problem), `CONTRIBUTING.md` (how to help, with an example recipe) and a new `README.md` pointing to everything. The manual gains section 11.6 and links to the website.
 - **A more complete manual:** new sections on uninstalling NaranjOS, accessibility, which program to use for what, resetting the computer, laptops (touchpad, brightness, battery), date and time, a forgotten password and rescue mode. This website gains the frequently-asked-questions and news pages.
 - **A 25-chapter manual** (Spanish and English, with a PDF): disks and USB sticks, backups, games and NVIDIA, and accounts and passwords.
 - **New programs:** `ntfs-3g` (tools for Windows disks), `rsync` (copying folders) and `restic` (encrypted backups).
@@ -514,6 +527,12 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 - **NaranjOS 0.1 "Semilla":** the first public version. A Hyprland desktop with seven citrus themes, `zumo`, system snapshots, security with `peel`, hibernation, 17 languages and the ISO with an installer."""
     pagina("novedades.html", "Novedades", "News", es_en(es, en))
+
+
+# ---------------------------------------------------------------- privacidad
+def pagina_privacidad():
+    es, en = (R / "PRIVACIDAD.md").read_text(encoding="utf-8").split("<!--EN-->")
+    pagina("privacidad.html", "Privacidad", "Privacy", es_en(es.strip(), en.strip()))
 
 
 # ---------------------------------------------------------------- licencias
@@ -535,5 +554,6 @@ pagina_estado()
 pagina_manual()
 pagina_preguntas()
 pagina_novedades()
+pagina_privacidad()
 pagina_licencias()
 print("web: docs/ al día")

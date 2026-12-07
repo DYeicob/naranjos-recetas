@@ -29,6 +29,8 @@ What makes it different:
 
 Terminal commands look like this: `zumo busca firefox`. Keyboard shortcuts look like this: **Super + Enter**. The **Super** key is the Windows key (on a Mac, Cmd). If in doubt, **Super + K** shows all the shortcuts and `naranjos ayuda` all the commands.
 
+**What is tested and what is not.** This is the first release and comes with no warranty. The *Status* page of the website (https://dyeicob.github.io/naranjos-recetas/estado.html) says what has been tested and what has not (for example, the install image has not yet been tested on a real PC). The most repeated questions are in *Frequently asked questions* (https://dyeicob.github.io/naranjos-recetas/preguntas.html) and what changes in each version, in *News* (https://dyeicob.github.io/naranjos-recetas/novedades.html).
+
 ## 2. Installing NaranjOS
 
 > **Careful:** installing an operating system can erase data. The installer warns you before touching anything and asks you to type `SI` (yes), but back up anything important first.
@@ -557,6 +559,21 @@ The installed system is encrypted with LUKS2: the disk password is asked for at 
 
 `naranjos-ciber` lists the learning and auditing tools available on your computer: nmap, tcpdump, John the Ripper, Hydra, aircrack-ng, gobuster, ffuf and sqlmap (Wireshark, graphical, is installed from the recommended apps); Lynis is used by peel's audit. **Use it only on your own computers or with explicit permission: it is the law.**
 
+### 11.6 What leaves your computer (privacy)
+
+NaranjOS has no accounts or ads and **includes no telemetry program at all**: it sends no usage statistics or error reports. The only things it does on its own with the Internet are these:
+
+| What | Who it connects to | When |
+|---|---|---|
+| The time | `es.pool.ntp.org` (as backup, Cloudflare and Google) | When you connect and every so often |
+| Website names (encrypted DNS) | Cloudflare and, as backup, Quad9 | When you open a website or a network program |
+| Updating with `zumo` | GitHub (the NaranjOS repository) and Flathub | Only when you run it |
+| Antivirus signatures | `database.clamav.net` | A few minutes after boot and every 6 hours |
+| The bar's weather | Open-Meteo, only with the coordinates of the city you pick | Every 30 minutes; with no city picked it connects to nothing |
+| Local AI (`naranjos-ia`) | GitHub and Ollama's model server, only when downloading | Only if you install it; what you type does not leave your computer |
+
+Dictation works offline. The VPN and Tailscale only connect if you turn them on. **Your files, passwords, keys and histories are sent nowhere.** Any service you connect to sees your IP address. The full table, with how to avoid each connection, is on the website (https://dyeicob.github.io/naranjos-recetas/privacidad.html) and in `PRIVACIDAD.md` in the repository.
+
 ## 12. Network, WiFi and Bluetooth
 
 - **WiFi:** the network icon in the bar (or Super + Ctrl + W) opens the WiFi menu: choose the network with the arrow keys and press Enter.
@@ -970,6 +987,8 @@ The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** 
 
 If none of this solves the problem, tell us at https://github.com/DYeicob/naranjos-recetas/issues with your computer's model and what you see.
 
+If your problem is not here, see *Frequently asked questions and help* on the website (https://dyeicob.github.io/naranjos-recetas/preguntas.html) and, if it is still unsolved, report it on GitHub with your computer's model (section 25). For a **security** problem, do not use a public issue: follow `SECURITY.md` in the repository.
+
 ## 24. Quick reference
 
 ### 24.1 The `naranjos` command
@@ -1055,3 +1074,9 @@ NaranjOS is free software made with the free software of other projects, each un
 - **Code and releases:** https://github.com/DYeicob/naranjos-recetas
 - **Bugs and questions:** https://github.com/DYeicob/naranjos-recetas/issues
 - **Translate NaranjOS:** `/usr/share/doc/naranjos/traducir.md`
+- **Frequently asked questions:** https://dyeicob.github.io/naranjos-recetas/preguntas.html
+- **News:** https://dyeicob.github.io/naranjos-recetas/novedades.html
+- **What works and what is missing:** https://dyeicob.github.io/naranjos-recetas/estado.html
+- **Privacy (what leaves your computer):** https://dyeicob.github.io/naranjos-recetas/privacidad.html
+- **Report a security problem:** `SECURITY.md` in the repository
+- **Contribute (test, translate, write recipes):** `CONTRIBUTING.md` in the repository

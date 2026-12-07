@@ -10,7 +10,7 @@
 <script src="idioma.js"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a class="activa" href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a class="activa" href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
 <main id="contenido" class="texto">
 <div data-es>
 <h1 id="preguntas-frecuentes-y-ayuda">Preguntas frecuentes y ayuda</h1>
@@ -24,6 +24,8 @@
 <p>Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua.</p>
 <h3 id="puedo-tenerlo-junto-a-windows">¿Puedo tenerlo junto a Windows?</h3>
 <p>Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.</p>
+<h3 id="envia-datos-mios-hay-telemetria">¿Envía datos míos? ¿Hay telemetría?</h3>
+<p>No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en <a href="privacidad.html">Privacidad</a>.</p>
 <h2 id="usarlo-cada-dia">Usarlo cada día</h2>
 <h3 id="como-instalo-programas">¿Cómo instalo programas?</h3>
 <p><code>zumo instala &lt;nombre&gt;</code> busca en el repositorio de NaranjOS y en Flathub. Con <strong>Super + Mayús + A</strong> sale una lista de apps recomendadas, y un <code>.deb</code>, un <code>.AppImage</code> o un <code>.flatpakref</code> se instala con doble clic. El apartado 8.6 del manual dice qué programa usar para cada tarea.</p>
@@ -58,6 +60,7 @@
 <li><strong>Contar errores y pedir lo que echas en falta</strong> (accesibilidad, impresión…).</li>
 <li><strong>Aportar recetas</strong> de programas libres: el repositorio es público.</li>
 </ul>
+<p>La guía completa está en <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. Para un fallo de <strong>seguridad</strong>, no uses una <em>issue</em> pública: sigue <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md"><code>SECURITY.md</code></a>.</p>
 </div>
 <div data-en>
 <h1 id="frequently-asked-questions-and-help">Frequently asked questions and help</h1>
@@ -71,6 +74,8 @@
 <p>There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version.</p>
 <h3 id="can-i-have-it-next-to-windows">Can I have it next to Windows?</h3>
 <p>Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.</p>
+<h3 id="does-it-send-my-data-is-there-telemetry">Does it send my data? Is there telemetry?</h3>
+<p>There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the <a href="privacidad.html">Privacy</a> page.</p>
 <h2 id="using-it-every-day">Using it every day</h2>
 <h3 id="how-do-i-install-programs">How do I install programs?</h3>
 <p><code>zumo instala &lt;name&gt;</code> searches the NaranjOS repository and Flathub. <strong>Super + Shift + A</strong> shows a list of recommended apps, and a <code>.deb</code>, <code>.AppImage</code> or <code>.flatpakref</code> installs with a double-click. Section 8.6 of the manual says which program to use for each task.</p>
@@ -105,6 +110,7 @@
 <li><strong>Report bugs and ask for what you miss</strong> (accessibility, printing…).</li>
 <li><strong>Contribute recipes</strong> for free software: the repository is public.</li>
 </ul>
+<p>The full guide is in <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. For a <strong>security</strong> problem, do not use a public issue: follow <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md"><code>SECURITY.md</code></a>.</p>
 </div>
 </main>
 <footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>

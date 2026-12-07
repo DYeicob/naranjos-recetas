@@ -10,7 +10,7 @@
 <script src="idioma.js"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
 <main id="contenido" class="texto">
 <p><a href="manual-en.html">English version</a> · <a class="boton-pdf" href="naranjos-manual.pdf">Descargar el manual en PDF</a></p>
 <h1 id="manual-de-naranjos-01-semilla">Manual de NaranjOS 0.1 «Semilla»</h1>
@@ -39,6 +39,7 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 </ul>
 <h3 id="como-leer-este-manual">Cómo leer este manual</h3>
 <p>Las órdenes de terminal van en este formato: <code>zumo busca firefox</code>. Los atajos de teclado, así: <strong>Super + Enter</strong>. La tecla <strong>Super</strong> es la de Windows (en un Mac, Cmd). Si dudas, <strong>Super + K</strong> muestra todos los atajos y <code>naranjos ayuda</code> todas las órdenes.</p>
+<p><strong>Qué está probado y qué no.</strong> Es la primera versión y se ofrece sin garantía. La página <em>Estado</em> de la web (https://dyeicob.github.io/naranjos-recetas/estado.html) dice qué se ha probado y qué no (por ejemplo, la imagen de instalación aún no se ha probado en un PC real). Las dudas más repetidas están en <em>Preguntas frecuentes</em> (https://dyeicob.github.io/naranjos-recetas/preguntas.html) y lo que cambia en cada versión, en <em>Novedades</em> (https://dyeicob.github.io/naranjos-recetas/novedades.html).</p>
 <h2 id="2-instalar-naranjos">2. Instalar NaranjOS</h2>
 <blockquote>
 <p><strong>Cuidado:</strong> instalar un sistema operativo puede borrar datos. El instalador te avisa antes de tocar nada y te pide escribir <code>SI</code>, pero haz antes una copia de lo importante.</p>
@@ -1100,6 +1101,50 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p>El sistema instalado va cifrado con LUKS2: la contraseña del disco se pide al arrancar. Con Secure Boot, el arranque de NaranjOS pasa por el <em>shim</em> firmado por Microsoft y por tu propia clave (MOK), y el kernel va firmado: un kernel sin firmar no arranca. Más en el apartado 18.</p>
 <h3 id="115-el-kit-de-ciberseguridad">11.5 El kit de ciberseguridad</h3>
 <p><code>naranjos-ciber</code> lista las herramientas para aprender y auditar que hay en tu equipo: nmap, tcpdump, John the Ripper, Hydra, aircrack-ng, gobuster, ffuf y sqlmap (Wireshark, gráfico, se instala desde las apps recomendadas); Lynis lo usa la auditoría de peel. <strong>Úsalo solo en tus propios equipos o con permiso expreso: es la ley.</strong></p>
+<h3 id="116-que-sale-de-tu-equipo-privacidad">11.6 Qué sale de tu equipo (privacidad)</h3>
+<p>NaranjOS no tiene cuentas ni publicidad y <strong>no incluye ningún programa de telemetría</strong>: no envía estadísticas de uso ni informes de errores. Lo único que hace por su cuenta con Internet es esto:</p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>A quién se conecta</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La hora</td>
+<td><code>es.pool.ntp.org</code> (de reserva, Cloudflare y Google)</td>
+<td>Al conectarte y cada cierto tiempo</td>
+</tr>
+<tr>
+<td>Los nombres de las webs (DNS cifrado)</td>
+<td>Cloudflare y, de reserva, Quad9</td>
+<td>Al abrir una web o un programa de red</td>
+</tr>
+<tr>
+<td>Actualizar con <code>zumo</code></td>
+<td>GitHub (el repositorio de NaranjOS) y Flathub</td>
+<td>Solo cuando tú lo ejecutas</td>
+</tr>
+<tr>
+<td>Firmas del antivirus</td>
+<td><code>database.clamav.net</code></td>
+<td>Unos minutos tras arrancar y cada 6 horas</td>
+</tr>
+<tr>
+<td>El tiempo de la barra</td>
+<td>Open-Meteo, solo con las coordenadas de la ciudad que elijas</td>
+<td>Cada 30 minutos; sin ciudad elegida no se conecta</td>
+</tr>
+<tr>
+<td>La IA local (<code>naranjos-ia</code>)</td>
+<td>GitHub y el servidor de modelos de Ollama, solo al descargar</td>
+<td>Solo si la instalas; lo que escribes no sale de tu equipo</td>
+</tr>
+</tbody>
+</table>
+<p>El dictado funciona sin Internet. La VPN y Tailscale solo se conectan si tú los activas. <strong>Tus ficheros, contraseñas, claves e historiales no se envían a ningún sitio.</strong> Cualquier servicio al que te conectes ve tu dirección IP. La tabla completa, con cómo evitar cada conexión, está en la web (https://dyeicob.github.io/naranjos-recetas/privacidad.html) y en <code>PRIVACIDAD.md</code> del repositorio.</p>
 <h2 id="12-red-wifi-y-bluetooth">12. Red, WiFi y Bluetooth</h2>
 <ul>
 <li><strong>WiFi:</strong> el icono de red de la barra (o Super + Ctrl + W) abre el menú de WiFi: elige la red con las flechas y pulsa Enter.</li>
@@ -1526,6 +1571,7 @@ sudo cryptsetup close naranjos
 <li><strong>Quiero quitar NaranjOS y recuperar el disco:</strong> apartado 2.7.</li>
 </ul>
 <p>Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob/naranjos-recetas/issues con el modelo de tu equipo y lo que ves.</p>
+<p>Si tu problema no está aquí, mira <em>Preguntas frecuentes y ayuda</em> en la web (https://dyeicob.github.io/naranjos-recetas/preguntas.html) y, si sigue sin resolverse, cuéntalo en GitHub con el modelo de tu equipo (apartado 25). Para un fallo de <strong>seguridad</strong>, no uses una <em>issue</em> pública: sigue <code>SECURITY.md</code> del repositorio.</p>
 <h2 id="24-referencia-rapida">24. Referencia rápida</h2>
 <h3 id="241-la-orden-naranjos">24.1 La orden <code>naranjos</code></h3>
 <p><code>naranjos</code> abre el menú; <code>naranjos &lt;tema&gt; …</code> llama a cada herramienta (con Tab se completan). Las principales:</p>
@@ -1719,6 +1765,12 @@ sudo cryptsetup close naranjos
 <li><strong>Código y versiones:</strong> https://github.com/DYeicob/naranjos-recetas</li>
 <li><strong>Errores y dudas:</strong> https://github.com/DYeicob/naranjos-recetas/issues</li>
 <li><strong>Traducir NaranjOS:</strong> <code>/usr/share/doc/naranjos/traducir.md</code></li>
+<li><strong>Preguntas frecuentes:</strong> https://dyeicob.github.io/naranjos-recetas/preguntas.html</li>
+<li><strong>Novedades:</strong> https://dyeicob.github.io/naranjos-recetas/novedades.html</li>
+<li><strong>Qué funciona y qué falta:</strong> https://dyeicob.github.io/naranjos-recetas/estado.html</li>
+<li><strong>Privacidad (qué sale de tu equipo):</strong> https://dyeicob.github.io/naranjos-recetas/privacidad.html</li>
+<li><strong>Avisar de un fallo de seguridad:</strong> <code>SECURITY.md</code> en el repositorio</li>
+<li><strong>Colaborar (probar, traducir, escribir recetas):</strong> <code>CONTRIBUTING.md</code> en el repositorio</li>
 </ul>
 </main>
 <footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad — NaranjOS</title>
+<link rel="icon" href="img/logo-64.png" type="image/png">
+<meta name="theme-color" content="#17130f">
+<link rel="stylesheet" href="estilo.css">
+<script src="idioma.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a class="activa" href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
+<main id="contenido" class="texto">
+<div data-es>
+<h1 id="privacidad-que-sale-de-tu-equipo">Privacidad: qué sale de tu equipo</h1>
+<p>NaranjOS no tiene cuentas, no tiene publicidad y <strong>no incluye ningún programa de telemetría</strong>: no envía estadísticas de uso ni informes de errores. Su código es público, así que puedes comprobarlo. Lo que sigue es todo lo que NaranjOS hace por su cuenta con Internet, para que sepas qué ve cada servicio. Los programas que instales (Firefox, Steam, Discord…) tienen sus propias condiciones.</p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>A quién se conecta</th>
+<th>Qué recibe</th>
+<th>Cuándo</th>
+<th>Cómo evitarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>La hora</strong></td>
+<td><code>es.pool.ntp.org</code> (de reserva, <code>time.cloudflare.com</code> y <code>time1.google.com</code>)</td>
+<td>Tu dirección IP</td>
+<td>Al conectarte y cada cierto tiempo</td>
+<td><code>sudo systemctl disable --now systemd-timesyncd</code> (la hora deja de ajustarse sola)</td>
+</tr>
+<tr>
+<td><strong>Los nombres de las webs</strong> (DNS)</td>
+<td>Cloudflare (<code>1.1.1.1</code>) y, de reserva, Quad9 (<code>9.9.9.9</code>)</td>
+<td>Los nombres de los sitios que visitas, <strong>cifrados</strong> entre tu equipo y ellos si la red lo permite; ellos sí los ven</td>
+<td>Siempre que abres una web o un programa de red</td>
+<td>Una VPN (apartado 11.2 del manual) o cambiar de servidor DNS. <code>naranjos-peel dns estricto</code> obliga a cifrar</td>
+</tr>
+<tr>
+<td><strong>Actualizar</strong> (<code>zumo</code>)</td>
+<td>GitHub (el repositorio de NaranjOS, <code>releases/download/naranjos-core</code>); Flathub si usas apps de Flathub</td>
+<td>Tu IP y los paquetes que descargas</td>
+<td>Cuando ejecutas <code>zumo actualiza</code>, <code>zumo instala</code>…</td>
+<td>No actualizar. El repositorio es público y no pide cuenta</td>
+</tr>
+<tr>
+<td><strong>Aviso de novedades</strong> (barra)</td>
+<td>GitHub</td>
+<td>Tu IP (pregunta si hay cambios en el repositorio de recetas)</td>
+<td>Como mucho cada 6 horas, y solo si tienes clonado <code>~/naranjos-recetas</code></td>
+<td>No tener ese repositorio clonado (el usuario normal no lo tiene)</td>
+</tr>
+<tr>
+<td><strong>Antivirus</strong> (ClamAV)</td>
+<td><code>database.clamav.net</code></td>
+<td>Tu IP (descarga las firmas de virus)</td>
+<td>Unos minutos tras arrancar y cada 6 horas</td>
+<td><code>sudo systemctl disable --now naranjos-firmas.timer</code> (las firmas dejan de actualizarse); el cortafuegos no se ve afectado</td>
+</tr>
+<tr>
+<td><strong>El tiempo y el mar</strong> (barra)</td>
+<td>Open-Meteo (<code>api.open-meteo.com</code>, <code>marine-api.open-meteo.com</code>, <code>geocoding-api.open-meteo.com</code>)</td>
+<td>Solo las <strong>coordenadas de la ciudad que elijas</strong> y tu IP</td>
+<td>Cada 30 minutos; <strong>sin ciudad elegida no se conecta a nada</strong></td>
+<td>No elegir ciudad, o quitar el módulo de la barra</td>
+</tr>
+<tr>
+<td><strong>La IA local</strong> (<code>naranjos-ia</code>)</td>
+<td>GitHub (descarga Ollama y opencode) y, al bajar un modelo, el servidor de modelos de Ollama</td>
+<td>Tu IP y lo que descargas; <strong>nada de lo que escribes al chat sale de tu equipo</strong></td>
+<td>Solo si la instalas y la usas. No viene de serie</td>
+<td>No instalarla (<code>naranjos-ia quita</code>)</td>
+</tr>
+<tr>
+<td><strong>El dictado</strong></td>
+<td>Ninguno</td>
+<td>Nada: funciona sin Internet, en tu equipo (whisper.cpp)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>La VPN</strong></td>
+<td>El proveedor cuyo <code>.conf</code> importes (por ejemplo Proton VPN)</td>
+<td>Todo tu tráfico, como con cualquier VPN</td>
+<td>Solo si la conectas</td>
+<td>No conectarla. NaranjOS no trae ninguna cuenta ni proveedor</td>
+</tr>
+<tr>
+<td><strong>Tailscale</strong></td>
+<td>El servicio de Tailscale</td>
+<td>Lo que ese servicio recibe al unir tus equipos</td>
+<td>Solo si lo activas (<code>naranjos-tailscale activa</code>)</td>
+<td>No activarlo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lo-que-no-sale">Lo que NO sale</h2>
+<ul>
+<li><strong>Tus ficheros, contraseñas, claves e historiales.</strong> NaranjOS no los sube a ningún sitio. Las copias de seguridad (apartado 17 del manual) las guardas tú, donde tú quieras.</li>
+<li><strong>Lo que escribes o dictas.</strong> El dictado y la IA local funcionan en tu equipo.</li>
+<li><strong>Quién eres.</strong> No hay cuentas: el repositorio y las descargas no piden registro.</li>
+</ul>
+<h2 id="lo-que-si-puede-verse-desde-fuera">Lo que sí puede verse desde fuera</h2>
+<ul>
+<li><strong>Tu dirección IP</strong> la ve cualquier servicio al que te conectes (la lista de arriba y cualquier web). Una VPN la cambia por la de su servidor, pero entonces es la VPN la que lo ve todo.</li>
+<li><strong>El nombre del equipo</strong> puede verse en la red local si la compartes. NaranjOS tiene desactivados LLMNR y mDNS, así que en una WiFi pública no se anuncia el nombre del equipo.</li>
+<li><strong>El disco está cifrado</strong> (LUKS2): si pierdes el equipo apagado, quien lo encuentre no puede leer el disco sin la contraseña del disco.</li>
+</ul>
+<h2 id="algo-no-cuadra">¿Algo no cuadra?</h2>
+<p>Si ves que NaranjOS se conecta a algo que no sale en esta lista, es un fallo de documentación o de privacidad: cuéntanoslo en <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a> (o, si es grave, por el canal privado de <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md"><code>SECURITY.md</code></a>).</p>
+</div>
+<div data-en>
+<h1 id="privacy-what-leaves-your-computer">Privacy: what leaves your computer</h1>
+<p>NaranjOS has no accounts, no ads and <strong>includes no telemetry program at all</strong>: it sends no usage statistics or error reports. Its code is public, so you can check. What follows is everything NaranjOS does on its own with the Internet, so you know what each service sees. The programs you install (Firefox, Steam, Discord…) have their own terms.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Who it connects to</th>
+<th>What it receives</th>
+<th>When</th>
+<th>How to avoid it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The time</strong></td>
+<td><code>es.pool.ntp.org</code> (as backup, <code>time.cloudflare.com</code> and <code>time1.google.com</code>)</td>
+<td>Your IP address</td>
+<td>When you connect and every so often</td>
+<td><code>sudo systemctl disable --now systemd-timesyncd</code> (the clock stops adjusting itself)</td>
+</tr>
+<tr>
+<td><strong>Website names</strong> (DNS)</td>
+<td>Cloudflare (<code>1.1.1.1</code>) and, as backup, Quad9 (<code>9.9.9.9</code>)</td>
+<td>The names of the sites you visit, <strong>encrypted</strong> between your computer and them when the network allows it; they do see them</td>
+<td>Whenever you open a website or a network program</td>
+<td>A VPN (section 11.2 of the manual) or another DNS server. <code>naranjos-peel dns estricto</code> forces encryption</td>
+</tr>
+<tr>
+<td><strong>Updating</strong> (<code>zumo</code>)</td>
+<td>GitHub (the NaranjOS repository, <code>releases/download/naranjos-core</code>); Flathub if you use Flathub apps</td>
+<td>Your IP and the packages you download</td>
+<td>When you run <code>zumo actualiza</code>, <code>zumo instala</code>…</td>
+<td>Do not update. The repository is public and needs no account</td>
+</tr>
+<tr>
+<td><strong>News notice</strong> (bar)</td>
+<td>GitHub</td>
+<td>Your IP (it asks whether the recipes repository changed)</td>
+<td>At most every 6 hours, and only if you have <code>~/naranjos-recetas</code> cloned</td>
+<td>Not having that repository cloned (a normal user does not)</td>
+</tr>
+<tr>
+<td><strong>Antivirus</strong> (ClamAV)</td>
+<td><code>database.clamav.net</code></td>
+<td>Your IP (it downloads virus signatures)</td>
+<td>A few minutes after boot and every 6 hours</td>
+<td><code>sudo systemctl disable --now naranjos-firmas.timer</code> (signatures stop updating); the firewall is not affected</td>
+</tr>
+<tr>
+<td><strong>Weather and sea</strong> (bar)</td>
+<td>Open-Meteo (<code>api.open-meteo.com</code>, <code>marine-api.open-meteo.com</code>, <code>geocoding-api.open-meteo.com</code>)</td>
+<td>Only the <strong>coordinates of the city you pick</strong> and your IP</td>
+<td>Every 30 minutes; <strong>with no city picked it connects to nothing</strong></td>
+<td>Do not pick a city, or remove the module from the bar</td>
+</tr>
+<tr>
+<td><strong>Local AI</strong> (<code>naranjos-ia</code>)</td>
+<td>GitHub (downloads Ollama and opencode) and, when downloading a model, Ollama's model server</td>
+<td>Your IP and what you download; <strong>nothing you type into the chat leaves your computer</strong></td>
+<td>Only if you install and use it. It does not come by default</td>
+<td>Do not install it (<code>naranjos-ia quita</code>)</td>
+</tr>
+<tr>
+<td><strong>Dictation</strong></td>
+<td>None</td>
+<td>Nothing: it works offline, on your computer (whisper.cpp)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>The VPN</strong></td>
+<td>The provider whose <code>.conf</code> you import (for example Proton VPN)</td>
+<td>All your traffic, as with any VPN</td>
+<td>Only if you connect it</td>
+<td>Do not connect it. NaranjOS ships no account or provider</td>
+</tr>
+<tr>
+<td><strong>Tailscale</strong></td>
+<td>The Tailscale service</td>
+<td>What that service receives when linking your computers</td>
+<td>Only if you turn it on (<code>naranjos-tailscale activa</code>)</td>
+<td>Do not turn it on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-does-not-leave">What does NOT leave</h2>
+<ul>
+<li><strong>Your files, passwords, keys and histories.</strong> NaranjOS uploads them nowhere. Backups (section 17 of the manual) are yours, kept wherever you choose.</li>
+<li><strong>What you type or dictate.</strong> Dictation and local AI run on your computer.</li>
+<li><strong>Who you are.</strong> There are no accounts: the repository and downloads ask for no registration.</li>
+</ul>
+<h2 id="what-can-be-seen-from-outside">What can be seen from outside</h2>
+<ul>
+<li><strong>Your IP address</strong> is seen by any service you connect to (the list above and any website). A VPN swaps it for its server's, but then the VPN sees everything.</li>
+<li><strong>The computer's name</strong> can be seen on the local network if you share it. NaranjOS has LLMNR and mDNS turned off, so on public WiFi the computer's name is not announced.</li>
+<li><strong>The disk is encrypted</strong> (LUKS2): if you lose the computer while off, whoever finds it cannot read the disk without the disk password.</li>
+</ul>
+<h2 id="something-does-not-add-up">Something does not add up?</h2>
+<p>If you see NaranjOS connect to something that is not in this list, it is a documentation or privacy bug: tell us on <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a> (or, if serious, through the private channel in <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md"><code>SECURITY.md</code></a>).</p>
+</div>
+</main>
+<footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
+</body>
+</html>
