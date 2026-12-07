@@ -4,7 +4,9 @@ Recetas (PKGBUILD) de los paquetes de **NaranjOS**, una distribución Linux
 construida desde cero a partir de Linux From Scratch 13.1 (systemd).
 
 Los paquetes se instalan con **zumo**, el gestor de paquetes de NaranjOS
-(por dentro usa el motor de pacman).
+(por dentro usa el motor de pacman). `zumo instala <nombre>` busca en el repositorio y en Flathub, y también instala un `.deb`, un `.AppImage` o un `.flatpakref`.
+
+El **manual completo** de NaranjOS (instalar, usar y entender el sistema) está en la web, en [PDF en español](https://dyeicob.github.io/naranjos-recetas/naranjos-manual.pdf) y [en inglés](https://dyeicob.github.io/naranjos-recetas/naranjos-manual-en.pdf).
 
 | Receta | Qué es |
 |---|---|

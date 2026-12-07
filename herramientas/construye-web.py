@@ -220,19 +220,19 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 1. Entra con tu usuario y tu contraseña.
 2. **Super + Enter** abre una terminal; **Super + H** abre el [manual](manual.html).
 3. Actualiza el sistema con `zumo actualiza`. Antes de cada actualización se hace una foto del sistema.
-4. Para aplicaciones como Firefox, usa Flathub: `flatpak install flathub org.mozilla.firefox` (más en el manual, apartado 9).""",
+4. Instala programas con `zumo instala firefox`: busca en NaranjOS y en Flathub. También puedes hacer doble clic en un `.deb` o un `.AppImage`, o abrir las apps recomendadas con **Super + Mayús + A** (más en el manual, apartado 8).""",
                                       """## First boot
 
 1. Sign in with your user name and password.
 2. **Super + Enter** opens a terminal; **Super + H** opens the [manual](manual.html).
 3. Update the system with `zumo actualiza`. A system snapshot is taken before every update.
-4. For apps such as Firefox, use Flathub: `flatpak install flathub org.mozilla.firefox` (more in the manual, section 9).""") + "</div>")
+4. Install programs with `zumo instala firefox`: it searches NaranjOS and Flathub. You can also double-click a `.deb` or an `.AppImage`, or open the recommended apps with **Super + Shift + A** (more in the manual, section 8).""") + "</div>")
     partes.append(es_en("""## Si algo no va
 
-Mira el apartado 10, «Problemas frecuentes», del [manual](manual.html) y cuéntanos qué te ha pasado en [GitHub](%s/issues), con el modelo de tu equipo. Mira también la página de [estado](estado.html): ahí está lo que todavía no funciona o no se ha probado.""" % GH,
+Mira el apartado 19, «Problemas frecuentes», del [manual](manual.html) (también [en PDF](naranjos-manual.pdf)) y cuéntanos qué te ha pasado en [GitHub](%s/issues), con el modelo de tu equipo. Mira también la página de [estado](estado.html): ahí está lo que todavía no funciona o no se ha probado.""" % GH,
                         """## If something goes wrong
 
-See "Common problems" (section 10) in the [manual](manual.html) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page: it lists what does not work yet or has not been tested.""" % GH))
+See "Common problems" (section 19) in the [manual](manual-en.html) (also [as a PDF](naranjos-manual-en.pdf)) and tell us what happened on [GitHub](%s/issues), with your computer's model. Also check the [status](estado.html) page: it lists what does not work yet or has not been tested.""" % GH))
     pagina("instalar.html", "Instalar", "Install", "\n".join(partes), clase="pasos")
 
 
@@ -247,11 +247,13 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - El sistema instalado se usa a diario en el portátil del autor: escritorio Hyprland, temas, fotos del sistema, `zumo`, seguridad (`peel`), hibernación, escritura en chino (pinyin, Cangjie y Zhuyin), japonés y coreano, y el tiempo y el mar en la barra.
 - La imagen ISO (sesión en vivo, instalador en 17 idiomas, instalación en el espacio libre, Flathub, consola de IA) está probada en **QEMU**; también se han probado sistemas instalados en francés y japonés.
 - El repositorio de paquetes está publicado y firmado; el código fuente de todo, también.
+- Instalar programas con `zumo instala`: del repositorio, de Flathub, o desde un `.deb`, un `.AppImage` o un `.flatpakref` (también con doble clic).
 
 ## Lo que aún no se ha probado
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
 - **Dos monitores** con los escritorios separados por monitor.
+- **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
 - **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
 - Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.
@@ -277,11 +279,13 @@ What works, what has not been tested and what is missing, plainly.
 - The installed system is used daily on the author's laptop: Hyprland desktop, themes, system snapshots, `zumo`, security (`peel`), hibernation, typing in Chinese (Pinyin, Cangjie and Zhuyin), Japanese and Korean, and weather and sea conditions in the bar.
 - The ISO image (live session, installer in 17 languages, install into free space, Flathub, AI console) has been tested in **QEMU**; installed systems in French and Japanese have been tested too.
 - The package repository is published and signed; so is the source code of everything.
+- Installing programs with `zumo instala`: from the repository, from Flathub, or from a `.deb`, an `.AppImage` or a `.flatpakref` (also by double-click).
 
 ## What has not been tested yet
 
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
 - **Two monitors** with per-monitor workspaces.
+- **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
 - **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
 - Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.
@@ -310,7 +314,8 @@ def pagina_manual():
             sys.exit("Falta " + fich)
         cuerpo = md(p.read_text())
         otra = ("manual-en.html", "English version") if lang == "es" else ("manual.html", "Versión en español")
-        cuerpo = '<p><a href="%s">%s</a></p>\n' % otra + cuerpo
+        pdf = ("naranjos-manual.pdf", "Descargar el manual en PDF") if lang == "es" else ("naranjos-manual-en.pdf", "Download the manual as a PDF")
+        cuerpo = '<p><a href="%s">%s</a> · <a class="boton-pdf" href="%s">%s</a></p>\n' % (otra[0], otra[1], pdf[0], pdf[1]) + cuerpo
         html = cuerpo
         # el manual tiene su idioma: la página fija el idioma de la interfaz de ese manual
         pagina(salida, titulo, titulo, html, activa="manual.html", lang=lang)

@@ -81,3 +81,7 @@ footer { display: flex; gap: 1rem; align-items: center; justify-content: center;
 footer p { max-width: 40rem; }
 
 body:not(.en) [data-en], body.en [data-es] { display: none !important; }
+
+/* (7z10) enlace al manual en PDF */
+.boton-pdf { display: inline-block; padding: .3rem .95rem; border: 1px solid var(--acento); border-radius: 999px; font-weight: 650; text-decoration: none; }
+.boton-pdf:hover { background: var(--acento); color: #1a0f05; }

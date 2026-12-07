@@ -12,21 +12,116 @@
 <body>
 <a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a class="activa" href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
 <main id="contenido" class="texto">
-<p><a href="manual-en.html">English version</a></p>
+<p><a href="manual-en.html">English version</a> · <a class="boton-pdf" href="naranjos-manual.pdf">Descargar el manual en PDF</a></p>
 <h1 id="manual-de-naranjos-01-semilla">Manual de NaranjOS 0.1 «Semilla»</h1>
-<p>Bienvenido a NaranjOS. Este manual se abre con <code>naranjos-ayuda</code> o con <strong>Super + H</strong>.
-Para moverte: flechas o espacio para avanzar, <code>/</code> para buscar y <code>q</code> para salir.</p>
-<h2 id="1-primeros-pasos">1. Primeros pasos</h2>
+<p>Bienvenido a NaranjOS. Este manual se abre con <code>naranjos-ayuda</code> o con <strong>Super + H</strong>; en la web hay una versión en PDF para leer o imprimir.
+Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</code> para buscar y <code>q</code> para salir.</p>
+<h2 id="1-que-es-naranjos">1. Qué es NaranjOS</h2>
+<p>NaranjOS es una distribución de Linux construida desde cero, paquete a paquete, a partir de <em>Linux From Scratch</em> 13.1 (con systemd). No es un clon de otra distribución: cada programa se compila y se empaqueta en casa, y el código de todo está publicado.</p>
+<p>Lo que la hace distinta:</p>
+<ul>
+<li><strong>Un escritorio completo y coherente.</strong> Hyprland (ventanas en mosaico), una barra, un lanzador, avisos, bloqueo y un dock, todos con los mismos colores: oscuro y naranja, en siete temas cítricos (naranja, limón, lima, pomelo, sanguina, azahar y brisa), cada uno en versión oscura y clara.</li>
+<li><strong>Una sola orden para gestionarlo todo:</strong> <code>naranjos</code>. Y un gestor de paquetes propio, <strong>zumo</strong>, que instala desde el repositorio de NaranjOS, desde Flathub o desde un fichero que te hayas bajado.</li>
+<li><strong>Seguridad de serie</strong> (NaranjOS peel): cortafuegos, antivirus, protección de USB, DNS cifrado, VPN con <em>kill switch</em>, disco cifrado y Secure Boot.</li>
+<li><strong>Vuelta atrás:</strong> antes de cada actualización se hace una «foto» del sistema; si algo sale mal, se arranca desde la foto.</li>
+<li><strong>17 idiomas.</strong> El sistema, el instalador y las órdenes están traducidos; este manual está en español e inglés.</li>
+<li><strong>Sin cuentas ni dinero.</strong> Nada de lo que trae pide registro ni pago, y nada de lo tuyo sale de tu equipo.</li>
+</ul>
+<blockquote>
+<p><strong>Estado.</strong> NaranjOS 0.1 es la primera versión pública y se ofrece sin garantía. Lo que funciona y lo que aún no se ha probado está en la página «Estado» de la web.</p>
+</blockquote>
+<h3 id="como-leer-este-manual">Cómo leer este manual</h3>
+<p>Las órdenes de terminal van en este formato: <code>zumo busca firefox</code>. Los atajos de teclado, así: <strong>Super + Enter</strong>. La tecla <strong>Super</strong> es la de Windows (en un Mac, Cmd). Si dudas, <strong>Super + K</strong> muestra todos los atajos y <code>naranjos ayuda</code> todas las órdenes.</p>
+<h2 id="2-instalar-naranjos">2. Instalar NaranjOS</h2>
+<blockquote>
+<p><strong>Cuidado:</strong> instalar un sistema operativo puede borrar datos. El instalador te avisa antes de tocar nada y te pide escribir <code>SI</code>, pero haz antes una copia de lo importante.</p>
+</blockquote>
+<h3 id="21-lo-que-necesitas">2.1 Lo que necesitas</h3>
+<ul>
+<li>Un PC <strong>x86_64 con UEFI</strong> (no sirven los equipos con BIOS antigua, ni ARM, ni Apple Silicon).</li>
+<li>Un <strong>USB de 4 GB o más</strong> (se borra entero).</li>
+<li><strong>25 GB libres como mínimo</strong> en el disco donde vayas a instalar.</li>
+<li>Internet, para actualizar y para instalar aplicaciones.</li>
+<li>Secure Boot puede quedarse activado: NaranjOS arranca con él.</li>
+</ul>
+<h3 id="22-descargar-y-comprobar-la-imagen">2.2 Descargar y comprobar la imagen</h3>
+<p>En la página de versiones (<em>Releases</em>) de https://github.com/DYeicob/naranjos-recetas baja, de la versión marcada como <strong>Latest</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-0.1-x86_64.iso</code></td>
+<td>La imagen del sistema (unos 1,8 GB)</td>
+</tr>
+<tr>
+<td><code>naranjos-0.1-x86_64.iso.sha256</code></td>
+<td>Su suma de comprobación</td>
+</tr>
+<tr>
+<td><code>naranjos-0.1-x86_64.iso.sha256.asc</code></td>
+<td>La firma de esa suma</td>
+</tr>
+<tr>
+<td><code>naranjos-0.1-x86_64.paquetes.tsv</code></td>
+<td>La lista de paquetes con su licencia (opcional)</td>
+</tr>
+</tbody>
+</table>
+<p>En la carpeta donde los guardaste, comprueba que la descarga no está dañada:</p>
+<pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
+</code></pre>
+<p>Debe decir <code>OK</code>. Después, comprueba que la suma está firmada por NaranjOS:</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
+gpg --import naranjos-packager.asc
+gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
+</code></pre>
+<p>La huella de la clave de NaranjOS es <code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD</code>. Si es otra, o la comprobación falla, <strong>no uses esa imagen</strong>.</p>
+<h3 id="23-grabar-el-usb">2.3 Grabar el USB</h3>
+<p>Elige bien el dispositivo: se borra por completo.</p>
+<ul>
+<li><strong>Linux:</strong> identifica el USB con <code>lsblk</code> y graba la imagen con la orden de debajo (cambia <code>sdX</code> por tu USB, sin número).</li>
+<li><strong>Windows:</strong> Rufus (https://rufus.ie) en <strong>modo DD</strong>.</li>
+</ul>
+<pre><code>sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+</code></pre>
+<h3 id="24-arrancar-y-probar">2.4 Arrancar y probar</h3>
+<p>Arranca el PC desde el USB (suele ser F12, F9, F11 o Esc nada más encender) y elige <strong>«Probar NaranjOS»</strong>. Es una sesión en vivo: funciona en la memoria y <strong>no se guarda nada</strong>. Sirve para comprobar que tu teclado, tu WiFi y tu pantalla funcionan antes de instalar.</p>
+<h3 id="25-instalar">2.5 Instalar</h3>
+<p>En la sesión en vivo pulsa <strong>Super + Espacio</strong> y elige <strong>«Instalar NaranjOS»</strong>.</p>
+<ul>
+<li>Se puede instalar en <strong>el disco entero</strong> o en <strong>el espacio libre</strong> de un disco, junto a Windows u otro Linux.</li>
+<li>El sistema queda <strong>cifrado</strong> (LUKS2) y en <strong>Btrfs</strong>, que es lo que permite las fotos del sistema.</li>
+<li>El instalador está en 17 idiomas y te avisa antes de borrar nada: hay que escribir <code>SI</code>.</li>
+<li>Con Secure Boot, el instalador crea una <strong>clave propia de tu equipo</strong> (MOK). Puede que en el primer arranque el equipo te pida confirmarla: sigue las indicaciones de la pantalla.</li>
+<li>Copiar el sistema al disco tarda unos minutos (en una máquina virtual de pruebas, menos de dos).</li>
+</ul>
+<h3 id="26-si-ya-tienes-windows-u-otro-linux">2.6 Si ya tienes Windows u otro Linux</h3>
+<ul>
+<li><strong>Windows con BitLocker</strong> (viene activado en muchos portátiles con Windows 11): guarda antes tu clave de recuperación en https://aka.ms/myrecoverykey. NaranjOS no toca ese disco, pero al cambiar el arranque Windows puede pedirte la clave la primera vez que lo inicies.</li>
+<li><strong>Hacer sitio:</strong> reduce el volumen desde Windows («Administración de discos»). Linux no puede reducir un disco con BitLocker.</li>
+<li><strong>El menú de arranque</strong> de NaranjOS enseña NaranjOS, Windows y Ubuntu si los encuentra, estén en el disco que estén. Otras distribuciones (Debian, Fedora…) no salen en ese menú: arráncalas desde el menú de arranque de tu equipo (F12, F11 o Esc).</li>
+</ul>
+<h2 id="3-primeros-pasos">3. Primeros pasos</h2>
 <ol>
-<li>En la pantalla de inicio de sesión de NaranjOS escribe tu usuario y tu contraseña.
-   (Si no está activada, inicia sesión en la consola y escribe <code>start-hyprland</code>.)</li>
+<li>En la pantalla de inicio de sesión escribe tu usuario y tu contraseña. (Si no apareciera, entra en la consola y escribe <code>start-hyprland</code>.)</li>
 <li>Se abre el escritorio.</li>
-<li>Pulsa <strong>Super + Enter</strong> para abrir una terminal o <strong>Super + Espacio</strong> para buscar aplicaciones.</li>
-<li>Para salir: <strong>Super + Escape</strong> y elige «Cerrar sesión».</li>
+<li><strong>Super + Enter</strong> abre una terminal; <strong>Super + Espacio</strong> abre el menú de NaranjOS (escribe para buscar aplicaciones y ajustes).</li>
+<li>Conéctate a internet: pulsa el icono de red de la barra y elige tu WiFi (apartado 12).</li>
+<li>Actualiza el sistema: <code>zumo actualiza</code>. Antes de empezar hace una foto del sistema, por si algo falla.</li>
+<li>Instala lo que necesites, p. ej. <code>zumo instala firefox</code> (apartado 8).</li>
+<li>Para salir: <strong>Super + Escape</strong> y «Cerrar sesión».</li>
 </ol>
-<p>La tecla <strong>Super</strong> es la de Windows.</p>
-<h2 id="2-atajos-de-teclado">2. Atajos de teclado</h2>
-<p>Puedes verlos en cualquier momento con <strong>Super + K</strong>.</p>
+<blockquote>
+<p><strong>Un paseo de cinco minutos:</strong> abre una terminal (Super + Enter) y escribe <code>naranjos</code>. Sale un menú con todo: apariencia, red, seguridad, fotos, aplicaciones… Es la mejor manera de curiosear.</p>
+</blockquote>
+<h2 id="4-atajos-de-teclado">4. Atajos de teclado</h2>
+<p>Se ven en cualquier momento con <strong>Super + K</strong>.</p>
+<h3 id="41-aplicaciones-y-herramientas">4.1 Aplicaciones y herramientas</h3>
 <table>
 <thead>
 <tr>
@@ -37,28 +132,212 @@ Para moverte: flechas o espacio para avanzar, <code>/</code> para buscar y <code
 <tbody>
 <tr>
 <td>Super + Enter</td>
-<td>Abrir la terminal (foot)</td>
+<td>Terminal (foot)</td>
 </tr>
 <tr>
 <td>Super + Espacio</td>
-<td>Lanzador de aplicaciones (fuzzel)</td>
+<td>Menú de NaranjOS: aplicaciones, ajustes, temas… (escribe para buscar)</td>
+</tr>
+<tr>
+<td>Super + Alt + Espacio</td>
+<td>Solo aplicaciones</td>
 </tr>
 <tr>
 <td>Super + B</td>
 <td>Navegador (Firefox)</td>
 </tr>
 <tr>
+<td>Super + E</td>
+<td>Archivos (Thunar)</td>
+</tr>
+<tr>
 <td>Super + K</td>
-<td>Chuleta de atajos</td>
+<td>Lista de atajos</td>
 </tr>
 <tr>
 <td>Super + H</td>
 <td>Este manual</td>
 </tr>
 <tr>
-<td>Super + Shift + B</td>
-<td>Mostrar / ocultar la barra</td>
+<td>Super + Mayús + A</td>
+<td>Apps recomendadas (e instalar otras)</td>
 </tr>
+<tr>
+<td>Super + V</td>
+<td>Historial del portapapeles</td>
+</tr>
+<tr>
+<td>Super + .</td>
+<td>Emojis</td>
+</tr>
+<tr>
+<td>Super + Ctrl + O</td>
+<td>Copiar el texto de una zona de la pantalla</td>
+</tr>
+<tr>
+<td>Super + Ctrl + D</td>
+<td>Dictar (otra vez: escribe lo dicho)</td>
+</tr>
+<tr>
+<td>Super + Ctrl + R</td>
+<td>Nuevo recordatorio</td>
+</tr>
+<tr>
+<td>Super + Ctrl + Q</td>
+<td>Leer un QR de la pantalla</td>
+</tr>
+<tr>
+<td>Super + Ctrl + C</td>
+<td>Mantener despierto (sí / no)</td>
+</tr>
+<tr>
+<td>Super + Ctrl + N</td>
+<td>Luz nocturna</td>
+</tr>
+<tr>
+<td>Super + Alt + K</td>
+<td>Atajos de tmux</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-ventanas">4.2 Ventanas</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super + W</td>
+<td>Cerrar la ventana</td>
+</tr>
+<tr>
+<td>Super + F</td>
+<td>Pantalla completa</td>
+</tr>
+<tr>
+<td>Super + Shift + F</td>
+<td>Maximizar (deja ver la barra)</td>
+</tr>
+<tr>
+<td>Super + T</td>
+<td>Ventana flotante o en mosaico</td>
+</tr>
+<tr>
+<td>Super + J</td>
+<td>Cambiar la división (horizontal / vertical)</td>
+</tr>
+<tr>
+<td>Super + P</td>
+<td>Pseudo-mosaico</td>
+</tr>
+<tr>
+<td>Super + M</td>
+<td>Minimizar · Super + Mayús + M: traer una minimizada</td>
+</tr>
+<tr>
+<td>Super + flechas</td>
+<td>Mover el foco entre ventanas</td>
+</tr>
+<tr>
+<td>Super + Shift + flechas</td>
+<td>Mover la ventana</td>
+</tr>
+<tr>
+<td>Super + clic izquierdo</td>
+<td>Arrastrar la ventana</td>
+</tr>
+<tr>
+<td>Super + clic derecho</td>
+<td>Cambiar el tamaño</td>
+</tr>
+<tr>
+<td>Super + Alt + Inicio</td>
+<td>Guardar el tamaño de las ventanas · Super + Inicio: recuperarlo</td>
+</tr>
+<tr>
+<td>Super + Mayús + Ctrl + ← →</td>
+<td>Llevar la ventana a otra pantalla</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-escritorios">4.3 Escritorios</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super + 1 … 0</td>
+<td>Ir al escritorio 1 … 10</td>
+</tr>
+<tr>
+<td>Super + Shift + 1 … 0</td>
+<td>Mandar la ventana a otro escritorio</td>
+</tr>
+<tr>
+<td>Super + rueda del ratón</td>
+<td>Escritorio siguiente / anterior</td>
+</tr>
+<tr>
+<td>Touchpad, 3 dedos ← →</td>
+<td>Escritorio siguiente / anterior</td>
+</tr>
+<tr>
+<td>Super + S</td>
+<td>Mostrar / ocultar el cajón</td>
+</tr>
+<tr>
+<td>Super + Alt + S</td>
+<td>Guardar la ventana en el cajón</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-capturas-y-grabaciones">4.4 Capturas y grabaciones</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impr o Super + Shift + S</td>
+<td>Capturar una zona</td>
+</tr>
+<tr>
+<td>Shift + Impr</td>
+<td>Capturar toda la pantalla</td>
+</tr>
+<tr>
+<td>Alt + Impr</td>
+<td>Grabar una zona (otra vez: parar)</td>
+</tr>
+<tr>
+<td>Alt + Mayús + Impr</td>
+<td>Grabar toda la pantalla</td>
+</tr>
+<tr>
+<td>Super + Ctrl + M</td>
+<td>Grabar la cámara · Ctrl + Alt + M: la cámara encima de todo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-menus-rapidos">4.5 Menús rápidos</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Super + Ctrl + W</td>
 <td>Menú de WiFi</td>
@@ -70,6 +349,10 @@ Para moverte: flechas o espacio para avanzar, <code>/</code> para buscar y <code
 <tr>
 <td>Super + Ctrl + A</td>
 <td>Mezclador de sonido</td>
+</tr>
+<tr>
+<td>Super + Ctrl + 1…5</td>
+<td>Paneles: red · Bluetooth · sonido · energía · avisos</td>
 </tr>
 <tr>
 <td>Super + Ctrl + S</td>
@@ -88,78 +371,107 @@ Para moverte: flechas o espacio para avanzar, <code>/</code> para buscar y <code
 <td>Idioma</td>
 </tr>
 <tr>
-<td>Super + W</td>
-<td>Cerrar la ventana</td>
+<td>Super + Ctrl + E</td>
+<td>Energía (cargador / batería)</td>
 </tr>
 <tr>
-<td>Super + F</td>
-<td>Pantalla completa</td>
+<td>Super + Ctrl + P</td>
+<td>Pantalla, tamaño del texto y barra</td>
 </tr>
 <tr>
-<td>Super + Shift + F</td>
-<td>Maximizar</td>
+<td>Super + Ctrl + T</td>
+<td>Cambiar de tema cítrico</td>
 </tr>
 <tr>
-<td>Super + T</td>
-<td>Ventana flotante o en mosaico</td>
+<td>Super + Ctrl + Mayús + T</td>
+<td>Modo claro / oscuro</td>
 </tr>
 <tr>
-<td>Super + J</td>
-<td>Cambiar la división de la ventana</td>
+<td>Super + Ctrl + Espacio</td>
+<td>Otro fondo de pantalla</td>
 </tr>
 <tr>
-<td>Super + flechas</td>
-<td>Mover el foco entre ventanas</td>
+<td>Super + Alt + A</td>
+<td>Apariencia (tema y fondo con vista previa, transparencia, esquinas…)</td>
 </tr>
 <tr>
-<td>Super + Shift + flechas</td>
-<td>Mover la ventana</td>
+<td>Super + Ctrl + L</td>
+<td>Disposición: mosaico → desplazable → flotante (Super + Alt + L: al revés)</td>
 </tr>
 <tr>
-<td>Super + clic izquierdo / derecho</td>
-<td>Arrastrar / cambiar el tamaño</td>
+<td>Super + Alt + D</td>
+<td>Dock: mostrar / ocultar</td>
 </tr>
 <tr>
-<td>Super + 1 … 0</td>
-<td>Ir al escritorio 1 … 10</td>
+<td>Super + Ctrl + Alt + E</td>
+<td>Reloj mundial</td>
 </tr>
 <tr>
-<td>Super + Shift + 1 … 0</td>
-<td>Mandar la ventana a otro escritorio</td>
+<td>Super + Mayús + B</td>
+<td>Mostrar / ocultar la barra</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-avisos">4.6 Avisos</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super + ,</td>
+<td>Último aviso · con Ctrl: sus acciones · con Alt: quitarlo · con Ctrl + Alt: no molestar</td>
 </tr>
 <tr>
-<td>Super + S / Super + Alt + S</td>
-<td>Mostrar el cajón / guardar la ventana en él</td>
+<td>Super + Mayús + Alt + ,</td>
+<td>Ver los últimos diez avisos</td>
 </tr>
+</tbody>
+</table>
+<h3 id="47-sistema">4.7 Sistema</h3>
+<table>
+<thead>
 <tr>
-<td>Super + Shift + S o Impr</td>
-<td>Capturar una zona de la pantalla</td>
+<th>Atajo</th>
+<th>Qué hace</th>
 </tr>
-<tr>
-<td>Shift + Impr</td>
-<td>Capturar la pantalla entera</td>
-</tr>
+</thead>
+<tbody>
 <tr>
 <td>Super + L</td>
 <td>Bloquear</td>
 </tr>
 <tr>
 <td>Super + Escape</td>
-<td>Menú del sistema (bloquear, cerrar sesión, suspender, reiniciar, apagar)</td>
+<td>Menú del sistema: bloquear, cerrar sesión, suspender, reiniciar, apagar</td>
 </tr>
 <tr>
 <td>Super + Shift + Escape</td>
-<td>Salir de Hyprland inmediatamente</td>
+<td>Salir de Hyprland al momento</td>
 </tr>
 <tr>
 <td>Super + Shift + R</td>
 <td>Recargar el escritorio</td>
 </tr>
+<tr>
+<td>Fn + teclas de brillo / volumen</td>
+<td>Brillo, volumen y silencio (también con la pantalla bloqueada)</td>
+</tr>
+<tr>
+<td>Ctrl + teclas de brillo</td>
+<td>Luz del teclado</td>
+</tr>
+<tr>
+<td>Las dos Mayús a la vez</td>
+<td>Bloq Mayús</td>
+</tr>
 </tbody>
 </table>
-<h2 id="3-como-funciona-el-escritorio">3. Cómo funciona el escritorio</h2>
-<p>NaranjOS usa <strong>Hyprland</strong>, un gestor de ventanas en mosaico: las ventanas se reparten
-la pantalla solas, sin solaparse. Encima va la capa NaranjOS:</p>
+<h2 id="5-el-escritorio-por-dentro">5. El escritorio por dentro</h2>
+<p>NaranjOS usa <strong>Hyprland</strong>, un gestor de ventanas en mosaico: las ventanas se reparten la pantalla solas, sin solaparse. Si prefieres ventanas flotantes como en un escritorio clásico, hay un <strong>modo escritorio</strong> (menú → Aspecto) con dock.</p>
 <table>
 <thead>
 <tr>
@@ -180,7 +492,7 @@ la pantalla solas, sin solaparse. Encima va la capa NaranjOS:</p>
 <td><code>~/.config/waybar/config.jsonc</code> y <code>style.css</code></td>
 </tr>
 <tr>
-<td>Aspecto de apps GTK</td>
+<td>Aspecto de las apps GTK</td>
 <td>GTK 3</td>
 <td><code>~/.config/gtk-3.0/settings.ini</code></td>
 </tr>
@@ -221,40 +533,84 @@ la pantalla solas, sin solaparse. Encima va la capa NaranjOS:</p>
 </tr>
 </tbody>
 </table>
-<p>La base de NaranjOS está en <code>/usr/share/naranjos/hypr/naranjos.lua</code> y se actualiza con
-el sistema. <strong>No la edites</strong>: pon tus cambios en <code>~/.config/hypr/hyprland.lua</code>, debajo
-de la línea <code>require(...)</code>. Lo que escribas ahí manda sobre la base.</p>
-<p>Tus carpetas personales (Descargas, Documentos, Imágenes, Música y Vídeos) se crean solas al entrar,
-con el nombre en tu idioma, y las aplicaciones las usan para guardar. Están apuntadas en
-<code>~/.config/user-dirs.dirs</code> (puedes cambiarlas ahí).</p>
-<p>Si rompes algo, <code>naranjos-config-usuario --forzar</code> vuelve a poner la configuración
-original de NaranjOS (guarda la tuya con la extensión <code>.anterior</code>).</p>
-<h2 id="4-la-barra-superior">4. La barra superior</h2>
+<p>La base de NaranjOS está en <code>/usr/share/naranjos/hypr/naranjos.lua</code> y se actualiza con el sistema. <strong>No la edites</strong>: pon tus cambios en <code>~/.config/hypr/hyprland.lua</code>, debajo de la línea <code>require(...)</code>. Lo que escribas ahí manda sobre la base.</p>
+<p>Tus carpetas personales (Descargas, Documentos, Imágenes, Música y Vídeos) se crean solas al entrar, con el nombre de tu idioma. Están apuntadas en <code>~/.config/user-dirs.dirs</code>.</p>
+<p><strong>Si rompes algo:</strong> <code>naranjos-config-usuario --forzar</code> vuelve a poner la configuración original de NaranjOS (guarda la tuya con la extensión <code>.anterior</code>), y <code>naranjos-restablece barra</code> (o <code>todo</code>) restablece solo la barra o todo.</p>
+<h3 id="escritorios-por-monitor">Escritorios por monitor</h3>
+<p>Con varios monitores, <code>naranjos-escritorios separados</code> da a cada uno sus propios escritorios y se los queda: Super + 1…0 va a los del monitor donde estás (el primero que NaranjOS conoce usa el 1-10, el segundo el 11-20…). Cada monitor se reconoce por su modelo y número de serie, así que si lo desenchufas o los cambias de orden, ninguno pierde sus escritorios; los del monitor desenchufado pasan a otro y vuelven solos al reconectarlo. <code>naranjos-escritorios estado</code> enseña el reparto, <code>olvida</code> lo borra y <code>compartidos</code> lo deja como siempre.</p>
+<h3 id="ventanas-que-se-acuerdan-de-donde-estaban">Ventanas que se acuerdan de dónde estaban</h3>
+<p>Cada aplicación se vuelve a abrir en el escritorio donde la dejaste (<code>naranjos-ventanas olvida</code> para empezar de cero).</p>
+<h2 id="6-la-barra-superior">6. La barra superior</h2>
 <p>De izquierda a derecha:</p>
 <ul>
-<li><strong>NaranjOS</strong>: abre el lanzador de aplicaciones.</li>
-<li><strong>Escritorios 1–5</strong>: el activo sale en naranja. Pulsa uno para ir a él.</li>
+<li><strong>NaranjOS</strong>: abre el menú.</li>
+<li><strong>Escritorios 1–5</strong>: el activo sale en naranja; pulsa uno para ir a él.</li>
 <li><strong>Ventana activa</strong>: su título.</li>
-<li><strong>Reloj</strong>, en el centro. Al pulsarlo muestra la fecha completa; al pasar el ratón, el calendario.</li>
-<li><strong>Escudo</strong>: la seguridad (naranjos-peel). Naranja = todo bien, amarillo = algo que revisar, rojo = cortafuegos apagado
-  o VPN caída. Con la VPN conectada sale un candado al lado. Clic derecho: conectar o desconectar la VPN.</li>
-<li><strong>Bluetooth</strong>: pulsa para abrir el menú de Bluetooth (bluetui).</li>
-<li><strong>Volumen</strong>: rueda del ratón para subir o bajar, clic para el mezclador (wiremix),
-  clic derecho para silenciar.</li>
-<li><strong>Red</strong>: pulsa para abrir el menú de WiFi (impala): elige la red con las flechas y pulsa Enter.</li>
-<li><strong>Brillo</strong>: sube o baja con la rueda del ratón encima.</li>
+<li><strong>Reloj</strong>, en el centro: al pulsarlo muestra la fecha completa; con el ratón encima, el calendario.</li>
+<li><strong>Escudo</strong>: la seguridad. Naranja = todo bien; amarillo = algo que revisar; rojo = cortafuegos apagado o VPN caída. Con la VPN conectada sale un candado. Clic derecho: conectar o desconectar la VPN.</li>
+<li><strong>Bluetooth</strong>, <strong>volumen</strong> (rueda: sube o baja; clic: mezclador; clic derecho: silenciar), <strong>red</strong> (clic: menú de WiFi), <strong>brillo</strong> (rueda).</li>
 <li><strong>Batería</strong>, <strong>procesador</strong> y <strong>memoria</strong>.</li>
 <li><strong>Botón de apagado</strong>: el menú del sistema.</li>
 </ul>
-<p><strong>Super + Shift + B</strong> la oculta o la vuelve a mostrar.</p>
-<h3 id="sonido-wifi-y-bluetooth">Sonido, WiFi y Bluetooth</h3>
-<p>El sonido lo gestiona <strong>PipeWire</strong>. Las teclas de volumen del portátil funcionan siempre,
-también con la pantalla bloqueada. Desde la terminal: <code>wpctl status</code> muestra los dispositivos
-y <code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%</code> cambia el volumen.</p>
-<p>Los menús de WiFi, Bluetooth y sonido se abren en una ventana flotante. En todos ellos
-te mueves con las flechas, <strong>Enter</strong> elige y <strong>q</strong> o <strong>Esc</strong> cierra; <strong>?</strong> muestra su ayuda.</p>
-<h2 id="5-fondos-de-pantalla">5. Fondos de pantalla</h2>
-<p>Los fondos de NaranjOS están en <code>/usr/share/backgrounds/naranjos/</code>:</p>
+<p>Según lo que actives, también salen: música (clic: pausa; rueda: siguiente o anterior), micrófono, idioma del teclado, novedades de NaranjOS, reloj mundial, el tiempo, el mar, el aviso de portal cautivo y las sesiones remotas.</p>
+<p>Super + Mayús + B la oculta o la muestra. La posición, la transparencia y el tamaño se cambian en Super + Ctrl + P.</p>
+<h2 id="7-aspecto-temas-fondos-y-ventanas">7. Aspecto: temas, fondos y ventanas</h2>
+<p><strong>Super + Alt + A</strong> (o <code>naranjos apariencia</code>) reúne todo: tema y fondo con vista previa, modo claro u oscuro, fuente, tamaño del texto, barra, ventanas opacas, transparentes o de cristal, esquinas, animaciones y pantalla de bloqueo.</p>
+<h3 id="71-temas-citricos">7.1 Temas cítricos</h3>
+<p>Hay siete: <strong>naranja</strong>, <strong>limón</strong>, <strong>lima</strong>, <strong>pomelo</strong>, <strong>sanguina</strong>, <strong>azahar</strong> y <strong>brisa</strong>, cada uno en oscuro y en claro. Un tema cambia a la vez los bordes de las ventanas, la barra, el lanzador, los avisos, la terminal, el bloqueo, las apps GTK, el editor Neovim, btop y el fondo.</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-tema</code></td>
+<td>Tema puesto y lista</td>
+</tr>
+<tr>
+<td><code>naranjos-tema pon lima</code></td>
+<td>Cambia de tema</td>
+</tr>
+<tr>
+<td><code>naranjos-tema siguiente</code></td>
+<td>Pasa al siguiente</td>
+</tr>
+<tr>
+<td><code>naranjos-tema menu</code></td>
+<td>Elegirlo en un menú (Super + Ctrl + T)</td>
+</tr>
+<tr>
+<td><code>naranjos-tema modo claro</code> / <code>oscuro</code></td>
+<td>El mismo cítrico en claro u oscuro (Super + Ctrl + Mayús + T)</td>
+</tr>
+<tr>
+<td><code>naranjos-tema fondo</code></td>
+<td>Otro fondo del tema (Super + Ctrl + Espacio)</td>
+</tr>
+<tr>
+<td><code>naranjos-tema crea "Mi tema" 8a2be2</code></td>
+<td>Un tema tuyo a partir de un color (oscuro y claro)</td>
+</tr>
+<tr>
+<td><code>naranjos-tema vscode</code></td>
+<td>Los temas de NaranjOS en VS Code / VSCodium</td>
+</tr>
+<tr>
+<td><code>naranjos-tema flatpak</code></td>
+<td>El tema dentro de tus aplicaciones Flatpak</td>
+</tr>
+<tr>
+<td><code>naranjos-tema revisa</code></td>
+<td>Qué ficheros tuyos de <code>~/.config</code> no siguen el tema</td>
+</tr>
+</tbody>
+</table>
+<p>Tus temas se guardan en <code>~/.local/share/naranjos/temas</code>.</p>
+<h3 id="72-fondos-de-pantalla">7.2 Fondos de pantalla</h3>
+<p>Los fondos están en <code>/usr/share/backgrounds/naranjos/</code> (siete dibujos, cada uno en la versión de cada cítrico, y uno para el bloqueo):</p>
 <table>
 <thead>
 <tr>
@@ -264,66 +620,134 @@ te mueves con las flechas, <strong>Enter</strong> elige y <strong>q</strong> o <
 </thead>
 <tbody>
 <tr>
-<td><code>naranjos-01.jpg</code></td>
+<td><code>naranjos-01</code></td>
 <td>Pincelada (por defecto)</td>
 </tr>
 <tr>
-<td><code>naranjos-02.jpg</code></td>
+<td><code>naranjos-02</code></td>
 <td>Órbita</td>
 </tr>
 <tr>
-<td><code>naranjos-03.jpg</code></td>
+<td><code>naranjos-03</code></td>
 <td>Gajo</td>
 </tr>
 <tr>
-<td><code>naranjos-04.jpg</code></td>
+<td><code>naranjos-04</code></td>
 <td>Onda</td>
 </tr>
 <tr>
-<td><code>naranjos-05.jpg</code></td>
+<td><code>naranjos-05</code></td>
 <td>Tinta</td>
 </tr>
 <tr>
-<td><code>naranjos-06.jpg</code></td>
+<td><code>naranjos-06</code></td>
 <td>Topográfico</td>
 </tr>
 <tr>
-<td><code>naranjos-07.jpg</code></td>
+<td><code>naranjos-07</code></td>
 <td>Huerto</td>
 </tr>
 <tr>
-<td><code>naranjos-bloqueo.jpg</code></td>
+<td><code>naranjos-bloqueo</code></td>
 <td>Pantalla de bloqueo</td>
 </tr>
 </tbody>
 </table>
-<p>Para cambiarlo, edita la línea <code>path</code> de <code>~/.config/hypr/hyprpaper.conf</code> y vuelve a entrar en Hyprland.
-<code>path</code> también puede ser la carpeta entera: con <code>timeout = 600</code> el fondo cambia solo cada 10 minutos.</p>
-<h2 id="6-inactividad">6. Inactividad</h2>
+<p>Se cambia con Super + Ctrl + Espacio o desde Apariencia. <code>naranjos-fondo</code> es el programa que lo pone y lo vuelve a poner si se cae; en una máquina virtual sin gráficos 3D usa por sí solo una alternativa. También hay <strong>fondo en movimiento</strong>: <code>naranjos-fondo-video activa</code> (se pausa solo cuando una ventana a pantalla completa lo tapa).</p>
+<h3 id="73-disposicion-dock-y-modo-escritorio">7.3 Disposición, dock y modo escritorio</h3>
 <ul>
-<li>A los 2,5 minutos baja el brillo.</li>
-<li>A los 5 minutos se bloquea la sesión.</li>
-<li>A los 5,5 minutos se apaga la pantalla.</li>
+<li><strong>Disposición</strong> (Super + Ctrl + L): cada escritorio puede ir en mosaico, desplazable o flotante.</li>
+<li><strong>Modo escritorio</strong> (menú → Aspecto): todo flotante y con dock, como un escritorio clásico.</li>
+<li><strong>Dock</strong> (Super + Alt + D): apps fijadas, abiertas y el menú. Clic derecho en un icono para fijarlo. Super + M minimiza; Super + Mayús + M trae una ventana minimizada.</li>
+<li><strong>Barras de título</strong> en las ventanas flotantes: <code>naranjos-barras</code>.</li>
 </ul>
-<p>Se cambia en <code>~/.config/hypr/hypridle.conf</code>.</p>
-<h2 id="7-capturas-de-pantalla">7. Capturas de pantalla</h2>
-<p>Se guardan en <code>Capturas</code>, dentro de tu carpeta de imágenes (<code>~/Imágenes/Capturas</code>), y además se copian al portapapeles, listas para pegar.</p>
-<h2 id="8-la-terminal-zsh">8. La terminal: zsh</h2>
-<p>zsh es la shell de NaranjOS. El prompt es así:</p>
-<pre><code>yeicob@naranjos ~/proyecto (main) ❯
+<h3 id="74-pantalla-fuente-y-luz-nocturna">7.4 Pantalla, fuente y luz nocturna</h3>
+<ul>
+<li><strong>Pantalla</strong> (Super + Ctrl + P): tamaño del texto, escala de cada monitor, posición y transparencia de la barra. <code>naranjos-pantalla espejo</code> duplica la pantalla.</li>
+<li><strong>Fuente:</strong> <code>naranjos-pantalla fuente "Nombre"</code>.</li>
+<li><strong>Luz nocturna:</strong> Super + Ctrl + N.</li>
+<li>El brillo de monitores externos se controla por DDC/CI con las mismas teclas.</li>
+</ul>
+<h2 id="8-instalar-programas">8. Instalar programas</h2>
+<p>Hay tres sitios de donde salen los programas en NaranjOS, y <strong>zumo los junta todos en una sola orden</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repositorio de NaranjOS</strong></td>
+<td>Herramientas de terminal, librerías, el sistema, programas libres compilados en casa</td>
+</tr>
+<tr>
+<td><strong>Flathub</strong></td>
+<td>Aplicaciones con ventana de todo tipo: Firefox, LibreOffice, GIMP, Spotify, Discord, Steam, VS Code…</td>
+</tr>
+<tr>
+<td><strong>Un fichero que te has bajado</strong></td>
+<td><code>.deb</code>, <code>.AppImage</code>, <code>.flatpakref</code> o <code>.pkg.tar.zst</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-la-forma-facil-zumo-instala">8.1 La forma fácil: <code>zumo instala</code></h3>
+<pre><code>zumo instala firefox
 </code></pre>
+<p>zumo busca primero en el repositorio de NaranjOS. Si no lo tiene, lo busca en Flathub y, si hay varias opciones, te las enseña numeradas y te deja elegir:</p>
+<pre><code>«vscode» no está en el repositorio de NaranjOS. Lo busco en Flathub…
+¿Cuál instalo? (1-3, Enter = ninguno)
+</code></pre>
+<p>Puedes dar varios nombres a la vez: <code>zumo instala git neovim gimp</code>. Las aplicaciones de Flathub se instalan en tu usuario (no hace falta contraseña) y salen en el lanzador al volver a entrar en la sesión; hasta entonces se abren con <code>flatpak run &lt;id&gt;</code>.</p>
+<p>Para buscar sin instalar: <code>zumo busca editor</code> (busca en NaranjOS y en Flathub). Para quitar: <code>zumo quita &lt;nombre&gt;</code>, que sabe si es un paquete, una app de Flathub o un AppImage.</p>
+<h3 id="82-con-clics-apps-recomendadas">8.2 Con clics: apps recomendadas</h3>
+<p><strong>Super + Mayús + A</strong> (o <code>naranjos-apps</code>) abre una lista de aplicaciones recomendadas: Obsidian, LibreOffice, ONLYOFFICE, Kdenlive, OBS Studio, GIMP, Inkscape, Krita, VLC, Signal, KeePassXC, Telegram, Discord, Spotify, Steam, Lutris, Heroic, RetroArch, GNOME Boxes, VS Code, VSCodium, Wireshark, Chromium y más. Un círculo lleno (●) marca las ya instaladas; elegir una instalada la quita.</p>
+<p>La primera entrada de la lista es <strong>«Buscar otra aplicación…»</strong>: escribes el nombre y zumo la busca (en NaranjOS y en Flathub) y la instala.</p>
+<h3 id="83-con-doble-clic-ficheros-que-te-bajas">8.3 Con doble clic: ficheros que te bajas</h3>
+<p>Si te bajas un instalador de una web, no hace falta abrir la terminal:</p>
 <ul>
-<li>Entre paréntesis sale la rama de git, si estás dentro de un repositorio.</li>
-<li>El símbolo ❯ se pone <strong>rojo</strong> si el último comando falló.</li>
-<li>Las sugerencias en gris salen de tu historial: <strong>flecha derecha</strong> las acepta.</li>
-<li><strong>Flecha arriba</strong> busca en el historial lo que ya hayas empezado a escribir.</li>
-<li><strong>Tab</strong> abre un menú de autocompletado por el que te mueves con las flechas.</li>
+<li><strong>Doble clic</strong> en un <code>.deb</code>, un <code>.AppImage</code> o un <code>.flatpakref</code> abre una ventana de «Instalar aplicaciones» que lo instala con zumo.</li>
+<li>O abre <strong>«Instalar aplicaciones»</strong> desde el menú, escribe el nombre del programa (o la ruta del fichero) y listo.</li>
+<li>O, en la terminal: <code>zumo instala ~/Descargas/el-fichero.deb</code>.</li>
 </ul>
-<p>Tus alias y ajustes van en <code>~/.zshrc</code>. La base está en <code>/etc/zsh/zshrc</code>.</p>
-<p>Copiar y pegar desde la terminal: <code>wl-copy &lt; fichero</code> y <code>wl-paste &gt; fichero</code>.</p>
-<h2 id="9-la-tienda-flatpak-y-flathub">9. La tienda: Flatpak y Flathub</h2>
-<p>Las aplicaciones gráficas (Firefox, LibreOffice, GIMP, Spotify, Discord…) se instalan desde
-<strong>Flathub</strong>, que ya viene configurado:</p>
+<p>Qué hace zumo con cada tipo de fichero:</p>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Qué ocurre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.deb</code> (Debian, Ubuntu)</td>
+<td>zumo lo <strong>convierte en un paquete de NaranjOS</strong> y lo instala; se quita con <code>zumo quita</code>. Avisa si le faltan librerías</td>
+</tr>
+<tr>
+<td><code>.AppImage</code></td>
+<td>Se guarda en <code>~/Aplicaciones</code> y sale en el lanzador. Se quita con <code>zumo quita</code></td>
+</tr>
+<tr>
+<td><code>.flatpakref</code> o <code>.flatpak</code></td>
+<td>Se instala con Flatpak</td>
+</tr>
+<tr>
+<td><code>.pkg.tar.zst</code></td>
+<td>Se instala como paquete de NaranjOS</td>
+</tr>
+<tr>
+<td><code>.rpm</code>, <code>.tar.gz</code>, <code>.zip</code></td>
+<td>No son instaladores directos: zumo te dice qué hacer (mirar si está en el repositorio o en Flathub, o si trae un <code>.deb</code> o un <code>.AppImage</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Sobre los <code>.deb</code>.</strong> NaranjOS no es Debian: zumo extrae los ficheros del <code>.deb</code> y los empaqueta de nuevo, pero <strong>no ejecuta sus scripts de instalación, no instala sus programas con setuid y no resuelve las dependencias por ti</strong>. Muchos programas (VS Code, Chrome, Discord…) funcionan bien así; si alguno pide una librería que falta, zumo te la nombra y puedes buscarla con <code>zumo busca</code>. Instala <code>.deb</code> solo de fuentes de confianza: es software que no ha pasado por NaranjOS.</p>
+<p><strong>Ejemplo real: VS Code.</strong> El <code>.deb</code> de Microsoft se instala con <code>zumo instala ~/Descargas/code_….deb</code>. Si prefieres no depender de un <code>.deb</code>, hay una versión de Flathub (<code>zumo instala vscode</code>) y otra libre sin telemetría, VSCodium. VS Code es software propietario: NaranjOS no lo incluye en su repositorio.</p>
+</blockquote>
+<h3 id="84-flatpak-y-flathub">8.4 Flatpak y Flathub</h3>
+<p>Flathub ya está configurado. Si prefieres la orden de Flatpak, también funciona:</p>
 <table>
 <thead>
 <tr>
@@ -342,11 +766,11 @@ te mueves con las flechas, <strong>Enter</strong> elige y <strong>q</strong> o <
 </tr>
 <tr>
 <td><code>flatpak update</code></td>
-<td>Actualizar todas las aplicaciones</td>
+<td>Actualizar todas</td>
 </tr>
 <tr>
 <td><code>flatpak uninstall &lt;id&gt;</code></td>
-<td>Desinstalar</td>
+<td>Quitar</td>
 </tr>
 <tr>
 <td><code>flatpak list --app</code></td>
@@ -354,10 +778,12 @@ te mueves con las flechas, <strong>Enter</strong> elige y <strong>q</strong> o <
 </tr>
 </tbody>
 </table>
-<p>Las aplicaciones instaladas aparecen en el lanzador (Super + Espacio) al volver a iniciar sesión.
-Para compartir pantalla (Meet, Discord…) la app te deja elegir: haz clic en la pantalla que
-quieras compartir (sale un marco naranja).</p>
-<h2 id="9b-zumo-el-gestor-de-paquetes">9b. zumo, el gestor de paquetes</h2>
+<p>Las apps de Flatpak van aisladas del resto del sistema. <code>naranjos-tema flatpak</code> les aplica el tema de NaranjOS. Para compartir pantalla (Meet, Discord…) la app te deja elegir: haz clic en la pantalla que quieras compartir (sale un marco naranja).</p>
+<h3 id="85-aplicaciones-que-naranjos-instala-la-primera-vez-que-las-abres">8.5 Aplicaciones que NaranjOS instala la primera vez que las abres</h3>
+<p>Algunas herramientas (gratis y sin cuenta) se descargan de Flathub al abrirlas por primera vez: <code>naranjos-extra pdf</code> (firmar y escribir en PDF con Xournal++), <code>naranjos-extra disco</code> (mapa del disco) y <code>naranjos-extra juegos</code> (RetroArch); <code>naranjos-contrasenas</code> (KeePassXC); <code>naranjos-apps juegos</code> (Steam, RetroArch, Lutris y Heroic). Las web apps (<code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code>) dan ventana propia a una web; también hay accesos directos a servicios (Microsoft 365, Slack…) en el menú → Utilidades.</p>
+<h2 id="9-zumo-el-gestor-de-paquetes">9. zumo: el gestor de paquetes</h2>
+<p><strong>zumo</strong> es el gestor de paquetes de NaranjOS. Por dentro usa el motor de pacman, así que es rápido y comprueba las firmas de todo lo que instala. Cada orden tiene también su nombre en inglés (<code>install</code>, <code>remove</code>, <code>update</code>…).</p>
+<h3 id="91-referencia-de-ordenes">9.1 Referencia de órdenes</h3>
 <table>
 <thead>
 <tr>
@@ -367,40 +793,121 @@ quieras compartir (sale un marco naranja).</p>
 </thead>
 <tbody>
 <tr>
-<td><code>zumo busca &lt;texto&gt;</code></td>
-<td>Buscar programas</td>
+<td><code>zumo instala &lt;algo…&gt;</code></td>
+<td>Instala del repositorio, de Flathub o un fichero (<code>install</code>, <code>i</code>)</td>
 </tr>
 <tr>
-<td><code>zumo instala &lt;paquete&gt;</code></td>
-<td>Instalar</td>
-</tr>
-<tr>
-<td><code>zumo quita &lt;paquete&gt;</code></td>
-<td>Desinstalar</td>
+<td><code>zumo quita &lt;algo…&gt;</code></td>
+<td>Desinstala (y lo que ya no haga falta) (<code>remove</code>, <code>rm</code>)</td>
 </tr>
 <tr>
 <td><code>zumo actualiza</code></td>
-<td>Actualizar todo el sistema</td>
+<td>Actualiza todo el sistema y las apps de Flathub (<code>update</code>, <code>up</code>)</td>
+</tr>
+<tr>
+<td><code>zumo limpia</code></td>
+<td>Quita huérfanos y vacía la caché antigua (<code>clean</code>)</td>
+</tr>
+<tr>
+<td><code>zumo busca &lt;texto&gt;</code></td>
+<td>Busca en NaranjOS y en Flathub (<code>search</code>, <code>s</code>)</td>
 </tr>
 <tr>
 <td><code>zumo info &lt;paquete&gt;</code></td>
 <td>Información de un paquete</td>
 </tr>
 <tr>
-<td><code>zumo limpia</code></td>
-<td>Quitar lo que sobra</td>
+<td><code>zumo lista</code></td>
+<td>Paquetes instalados (<code>list</code>, <code>ls</code>)</td>
 </tr>
 <tr>
-<td><code>zumo ayuda</code></td>
-<td>Todas las órdenes</td>
+<td><code>zumo archivos &lt;paquete&gt;</code></td>
+<td>Ficheros que instaló un paquete (<code>files</code>)</td>
+</tr>
+<tr>
+<td><code>zumo de &lt;fichero&gt;</code></td>
+<td>Qué paquete instaló un fichero (<code>owns</code>)</td>
+</tr>
+<tr>
+<td><code>zumo huerfanos</code></td>
+<td>Dependencias que ya nadie usa (<code>orphans</code>)</td>
+</tr>
+<tr>
+<td><code>zumo licencia &lt;paquete&gt;</code></td>
+<td>Licencia de un paquete (<code>license</code>)</td>
+</tr>
+<tr>
+<td><code>zumo fuentes &lt;paquete&gt;</code></td>
+<td>Baja su código fuente: receta, parches y original (<code>source</code>)</td>
+</tr>
+<tr>
+<td><code>zumo local &lt;fichero&gt;</code></td>
+<td>Instala un <code>.pkg.tar.zst</code> (<code>install-file</code>)</td>
+</tr>
+<tr>
+<td><code>zumo exprime &lt;receta&gt;</code></td>
+<td>Para quien crea paquetes: construye, firma y añade al repositorio (<code>build</code>)</td>
+</tr>
+<tr>
+<td><code>zumo ayuda</code> / <code>zumo version</code></td>
+<td>Ayuda / versión de zumo y de pacman</td>
 </tr>
 </tbody>
 </table>
-<h2 id="9c-seguridad-naranjos-peel">9c. Seguridad: NaranjOS peel</h2>
-<p><code>naranjos-peel</code> es el centro de seguridad de NaranjOS (<strong>Super + Ctrl + S</strong> o el escudo de la barra).
-De serie: cortafuegos con toda la entrada cerrada, antivirus que vigila tus descargas, detector de
-rootkits diario, protección USB (lo desconocido no funciona hasta que lo permites con <strong>Super + Ctrl + U</strong>), DNS cifrado (Quad9), MAC aleatoria en la WiFi y
-kernel endurecido. El escudo se pone amarillo si hay algo a medias y rojo si el cortafuegos está apagado.</p>
+<h3 id="92-como-se-organiza-el-repositorio">9.2 Cómo se organiza el repositorio</h3>
+<p>El repositorio de NaranjOS se llama <code>naranjos-core</code> y está publicado en GitHub (junto a las fuentes de todo lo que lleva). Se configura en <code>/etc/pacman.conf</code>: los paquetes tienen que estar firmados con la clave de NaranjOS (<code>SigLevel = Required</code>), salvo los ficheros locales que tú mismo instales.</p>
+<h3 id="93-crear-tus-propios-paquetes">9.3 Crear tus propios paquetes</h3>
+<p>Una receta es un fichero <code>PKGBUILD</code> (el formato de makepkg). Las de NaranjOS están en https://github.com/DYeicob/naranjos-recetas. Para compilar una: clónalo en <code>~/naranjos-recetas</code> y <code>zumo exprime -i &lt;receta&gt;</code> (construye, firma, añade al repositorio local y la instala). El texto completo de licencia de cada paquete está en <code>LICENCIAS.md</code>.</p>
+<h2 id="10-actualizar-y-volver-atras">10. Actualizar y volver atrás</h2>
+<h3 id="101-actualizar">10.1 Actualizar</h3>
+<pre><code>zumo actualiza
+</code></pre>
+<p>Actualiza el sistema entero y las apps de Flathub. Antes de empezar hace una <strong>foto del sistema</strong> y comprueba que quede espacio. Si cambia el kernel, el GRUB o el shim, el menú de arranque se rehace solo. <code>naranjos actualiza</code> hace lo mismo con otro aspecto. La barra avisa cuando hay novedades de NaranjOS.</p>
+<h3 id="102-las-fotos-del-sistema">10.2 Las fotos del sistema</h3>
+<p>Las fotos son instantáneas de Btrfs: guardan cómo estaba la raíz del sistema (con <code>/boot</code> y <code>/etc</code>) y ocupan muy poco. <strong>No</strong> entran <code>/home</code> (tus ficheros), los registros ni la caché de paquetes.</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fotos</code></td>
+<td>Estado</td>
+</tr>
+<tr>
+<td><code>sudo fotos lista</code></td>
+<td>Las fotos que hay</td>
+</tr>
+<tr>
+<td><code>sudo fotos crea "motivo"</code></td>
+<td>Hace una foto ahora</td>
+</tr>
+<tr>
+<td><code>sudo fotos borra &lt;n&gt;</code></td>
+<td>Borra fotos</td>
+</tr>
+<tr>
+<td><code>sudo fotos vuelve &lt;n&gt;</code></td>
+<td>Vuelve a la foto n (al reiniciar; antes guarda una foto de cómo estaba)</td>
+</tr>
+</tbody>
+</table>
+<p>Se guardan las cinco últimas fotos automáticas; las que haces tú no se borran solas.</p>
+<p><strong>Si una actualización rompe algo:</strong> reinicia, abre en el menú de arranque «Fotos de NaranjOS», elige la foto anterior y arranca tal cual: no se toca nada. Si el sistema funciona bien así, <code>sudo fotos vuelve &lt;n&gt;</code> la convierte en el sistema de verdad.</p>
+<h2 id="11-seguridad">11. Seguridad</h2>
+<h3 id="111-naranjos-peel">11.1 NaranjOS peel</h3>
+<p><code>naranjos-peel</code> es el centro de seguridad (<strong>Super + Ctrl + S</strong> o el escudo de la barra). De serie incluye:</p>
+<ul>
+<li><strong>Cortafuegos</strong> con toda la entrada cerrada.</li>
+<li><strong>Antivirus</strong> (ClamAV) que vigila tus descargas.</li>
+<li><strong>Detector de rootkits</strong> diario y comprobación de integridad del sistema.</li>
+<li><strong>Protección USB</strong>: lo desconocido no funciona hasta que lo permites con <strong>Super + Ctrl + U</strong>; NaranjOS lo recuerda.</li>
+<li><strong>DNS cifrado</strong> (Cloudflare, con Quad9 de reserva), <strong>MAC aleatoria</strong> en la WiFi y <strong>kernel endurecido</strong>.</li>
+<li><strong>AppArmor</strong> y avisos de seguridad.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -423,7 +930,7 @@ kernel endurecido. El escudo se pone amarillo si hay algo a medias y rojo si el 
 </tr>
 <tr>
 <td><code>naranjos-peel portal</code></td>
-<td>WiFi de hotel/tren con página de acceso (<code>portal fin</code> al acabar)</td>
+<td>WiFi de hotel o tren con página de acceso (<code>portal fin</code> al acabar)</td>
 </tr>
 <tr>
 <td><code>naranjos-peel antivirus</code></td>
@@ -435,20 +942,82 @@ kernel endurecido. El escudo se pone amarillo si hay algo a medias y rojo si el 
 </tr>
 </tbody>
 </table>
-<h3 id="vpn-gratis">VPN (gratis)</h3>
-<p>NaranjOS trae su propia VPN sobre WireGuard, con <strong>kill switch</strong>: mientras está conectada, si el túnel
-se cae no sale nada a Internet. Para tenerla gratis con Proton VPN (0 €, sin tarjeta):</p>
+<p>Guía completa: <code>less /usr/share/doc/naranjos/peel.md</code>. Si el antivirus señala algo que sabes que es seguro: <code>naranjos-peel antivirus cuarentena</code> (lista), <code>… restaura &lt;nombre&gt;</code>, <code>… vacia</code>.</p>
+<h3 id="112-vpn-gratis-con-kill-switch">11.2 VPN gratis, con kill switch</h3>
+<p>NaranjOS trae su propia VPN sobre WireGuard, con <strong>kill switch</strong>: mientras está conectada, si el túnel se cae no sale nada a Internet. Para tenerla gratis con Proton VPN (0 €, sin tarjeta):</p>
 <ol>
 <li>Crea una cuenta gratuita en https://account.protonvpn.com</li>
 <li>Downloads → WireGuard configuration → plataforma «GNU/Linux» → un servidor gratuito → Create, y descarga el <code>.conf</code>.</li>
 <li><code>naranjos-peel vpn importa ~/Descargas/&lt;fichero&gt;.conf proton</code></li>
-<li><strong>Super + Ctrl + V</strong> (o <code>naranjos-peel vpn conecta</code>) para conectar y desconectar.</li>
+<li><strong>Super + Ctrl + V</strong> (o <code>naranjos-peel vpn conecta</code>) conecta y desconecta.</li>
 </ol>
-<p>Sirve cualquier fichero de WireGuard (de otro proveedor o de tu router). <code>naranjos-peel vpn arranque si</code>
-la conecta sola al encender.</p>
-<p>Guía completa: <code>less /usr/share/doc/naranjos/peel.md</code></p>
-<h2 id="9d-idioma">9d. Idioma</h2>
-<p>NaranjOS se puede usar en varios idiomas. Pulsa <strong>Super + Ctrl + I</strong> y elige el tuyo, o en una terminal:</p>
+<p>Sirve cualquier fichero de WireGuard (de otro proveedor o de tu router). <code>naranjos-peel vpn arranque si</code> la conecta sola al encender.</p>
+<h3 id="113-contrasenas-llaves-y-huella">11.3 Contraseñas, llaves y huella</h3>
+<ul>
+<li><strong>Contraseñas:</strong> <code>naranjos-contrasenas</code> abre KeePassXC (una base cifrada en tu disco, sin cuentas; la primera vez lo instala).</li>
+<li><strong>Llave de seguridad FIDO2:</strong> <code>naranjos-llave registra</code> y <code>sudo naranjos-llave activa</code> para usarla en <code>sudo</code> y en el bloqueo.</li>
+<li><strong>Huella dactilar</strong> (si tu equipo tiene lector): <code>naranjos-huella guarda</code> y <code>sudo naranjos-huella activa</code>.</li>
+<li><strong>Tailscale:</strong> <code>naranjos-tailscale activa</code> une tus equipos en una red privada (gratis).</li>
+</ul>
+<h3 id="114-disco-cifrado-y-secure-boot">11.4 Disco cifrado y Secure Boot</h3>
+<p>El sistema instalado va cifrado con LUKS2: la contraseña del disco se pide al arrancar. Con Secure Boot, el arranque de NaranjOS pasa por el <em>shim</em> firmado por Microsoft y por tu propia clave (MOK), y el kernel va firmado: un kernel sin firmar no arranca. Más en el apartado 18.</p>
+<h3 id="115-el-kit-de-ciberseguridad">11.5 El kit de ciberseguridad</h3>
+<p><code>naranjos-ciber</code> lista las herramientas para aprender y auditar que hay en tu equipo: nmap, tcpdump, John the Ripper, Hydra, aircrack-ng, gobuster, ffuf y sqlmap (Wireshark, gráfico, se instala desde las apps recomendadas); Lynis lo usa la auditoría de peel. <strong>Úsalo solo en tus propios equipos o con permiso expreso: es la ley.</strong></p>
+<h2 id="12-red-wifi-y-bluetooth">12. Red, WiFi y Bluetooth</h2>
+<ul>
+<li><strong>WiFi:</strong> el icono de red de la barra (o Super + Ctrl + W) abre el menú de WiFi: elige la red con las flechas y pulsa Enter.</li>
+<li><strong>Bluetooth:</strong> Super + Ctrl + B (o el icono de la barra).</li>
+<li><strong>Redes por defecto:</strong> NaranjOS usa iwd y systemd-networkd. Si prefieres NetworkManager: <code>sudo naranjos-red usa networkmanager</code> (trae tus WiFi guardadas; si en 40 s no hay conexión, vuelve solo a iwd). Para volver: <code>sudo naranjos-red usa iwd</code>.</li>
+<li><strong>Panel de red</strong> (<code>naranjos red</code>): WiFi cercanas, estado, ping, test de velocidad, tráfico en directo, DNS (Cloudflare, Quad9, Google, Mullvad), compartir tu WiFi por QR, banda de 2,4 o 5 GHz, WiFi de empresa y portal cautivo (con aviso en la barra).</li>
+<li><strong>WiFi con página de acceso</strong> (hotel, tren…): <code>naranjos-peel portal</code>.</li>
+<li><strong>Test de velocidad</strong> de la red o del disco: <code>naranjos velocidad</code>.</li>
+</ul>
+<p>En todos los menús te mueves con las flechas, <strong>Enter</strong> elige y <strong>q</strong> o <strong>Esc</strong> cierra; <strong>?</strong> muestra su ayuda.</p>
+<h2 id="13-sonido-energia-e-inactividad">13. Sonido, energía e inactividad</h2>
+<h3 id="131-sonido">13.1 Sonido</h3>
+<p>Lo gestiona <strong>PipeWire</strong>. Las teclas de volumen funcionan siempre, también con la pantalla bloqueada. Super + Ctrl + A abre el mezclador. Desde la terminal: <code>wpctl status</code> muestra los dispositivos y <code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%</code> cambia el volumen.</p>
+<h3 id="132-energia">13.2 Energía</h3>
+<p><code>naranjos-energia</code> (Super + Ctrl + E) elige un perfil distinto con el cargador y con la batería, y lo aplica solo al enchufar y desenchufar. NaranjOS comprime la memoria (zram) y, si un programa se la come toda, <code>systemd-oomd</code> lo cierra para que el sistema siga vivo.</p>
+<h3 id="133-inactividad">13.3 Inactividad</h3>
+<ul>
+<li>A los 2,5 minutos baja el brillo.</li>
+<li>A los 4 minutos arranca el salvapantallas (cualquier tecla lo quita).</li>
+<li>A los 5 minutos se bloquea la sesión.</li>
+<li>A los 5,5 minutos se apaga la pantalla.</li>
+</ul>
+<p>Se cambia en <code>~/.config/hypr/hypridle.conf</code>. <strong>Super + Ctrl + C</strong> mantiene el equipo despierto.</p>
+<h3 id="134-hibernar">13.4 Hibernar</h3>
+<p>Hibernar guarda todo en el disco y apaga del todo; al encender vuelves a donde estabas.</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo naranjos-hibernacion activa [--tam GB]</code></td>
+<td>Crea el archivo de hibernación y lo prepara todo</td>
+</tr>
+<tr>
+<td><code>naranjos-hibernacion estado</code></td>
+<td>Dice si está listo y, si no, qué falta</td>
+</tr>
+<tr>
+<td><code>naranjos-hibernacion ahora</code></td>
+<td>Hiberna ahora</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-hibernacion desactiva</code></td>
+<td>Lo quita</td>
+</tr>
+</tbody>
+</table>
+<p>Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. <strong>Con el equipo hibernado, no montes su disco desde otro sistema</strong> (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada.</p>
+<h2 id="14-idioma-y-escritura">14. Idioma y escritura</h2>
+<h3 id="141-cambiar-de-idioma">14.1 Cambiar de idioma</h3>
+<p>NaranjOS está en 17 idiomas: español, inglés, gallego, catalán, euskera, portugués (Portugal y Brasil), francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano. Pulsa <strong>Super + Ctrl + I</strong> y elige el tuyo, o en una terminal:</p>
 <table>
 <thead>
 <tr>
@@ -459,7 +1028,7 @@ la conecta sola al encender.</p>
 <tbody>
 <tr>
 <td><code>naranjos-idioma</code></td>
-<td>Idioma actual y lista de idiomas (★ = NaranjOS ya traducido)</td>
+<td>Idioma actual y lista (★ = NaranjOS ya traducido)</td>
 </tr>
 <tr>
 <td><code>naranjos-idioma en</code></td>
@@ -467,91 +1036,251 @@ la conecta sola al encender.</p>
 </tr>
 <tr>
 <td><code>naranjos-idioma --sistema en</code></td>
-<td>Cambia el idioma del sistema: pantalla de inicio de sesión y usuarios nuevos</td>
+<td>Cambia el del sistema: pantalla de inicio de sesión y usuarios nuevos</td>
 </tr>
 </tbody>
 </table>
-<p>El cambio se ve al cerrar sesión y volver a entrar. Los programas (Firefox, las apps GTK…) también
-cambian de idioma. ¿Quieres traducir NaranjOS al tuyo? Mira <code>/usr/share/doc/naranjos/traducir.md</code>.</p>
-<h2 id="9e-herramientas-del-dia-a-dia">9e. Herramientas del día a día</h2>
+<p>El cambio se ve al cerrar sesión y volver a entrar. Las apps (Firefox, las GTK…) también cambian. Salvo el gallego, ninguna traducción ha sido revisada aún por un hablante nativo: si ves una errata, o quieres traducir NaranjOS a tu idioma, mira <code>/usr/share/doc/naranjos/traducir.md</code>. El manual y los atajos solo existen en español y en inglés.</p>
+<h3 id="142-escribir-en-chino-japones-y-coreano">14.2 Escribir en chino, japonés y coreano</h3>
+<p><code>naranjos-escritura activa</code> (se aplica al volver a entrar) y <code>naranjos-escritura</code> para elegir método: teclado normal, chino (pinyin, y Cangjie o Zhuyin si están instalados), japonés (anthy) o coreano (hangul). <strong>Ctrl + Espacio</strong> cambia entre tu teclado y el último método usado.</p>
+<h3 id="143-teclado">14.3 Teclado</h3>
+<p>El instalador pone el teclado de tu idioma. Los idiomas con alfabeto cirílico (ruso, ucraniano) arrancan con teclado inglés de EE. UU. (la disposición cirílica se añadirá en una versión posterior).</p>
+<h2 id="15-herramientas-del-dia-a-dia">15. Herramientas del día a día</h2>
 <ul>
 <li><strong>Portapapeles</strong> (Super + V): lo último que copiaste, textos e imágenes. Solo en tu equipo; <code>naranjos-portapapeles borra</code> lo vacía.</li>
 <li><strong>Emojis</strong> (Super + .): busca en español o en inglés; se escribe donde estés.</li>
 <li><strong>Texto de la pantalla</strong> (Super + Ctrl + O): señala una zona y su texto queda en el portapapeles (sin internet).</li>
+<li><strong>QR</strong> (Super + Ctrl + Q): lee un QR de la pantalla y lo copia.</li>
 <li><strong>Dictado</strong> (Super + Ctrl + D): habla y vuelve a pulsar; el texto se escribe solo. Todo en tu equipo (whisper.cpp).</li>
-<li><strong>Grabar la pantalla</strong> (Alt + Impr una zona, Alt + Mayús + Impr todo): se guarda en <code>Vídeos/Grabaciones</code>; el punto rojo de la barra la para.</li>
+<li><strong>Capturas:</strong> se guardan en <code>~/Imágenes/Capturas</code> y además se copian al portapapeles. El aviso tiene «Abrir» y «Editar» (flechas, texto, difuminar).</li>
+<li><strong>Grabar la pantalla</strong> (Alt + Impr, Alt + Mayús + Impr): se guarda en <code>Vídeos/Grabaciones</code>; el punto rojo de la barra la para. <strong>Cámara:</strong> Super + Ctrl + M.</li>
 <li><strong>Recordatorios</strong> (Super + Ctrl + R): <code>naranjos-recuerda "llamar a Ana" a las 18:30</code>, <code>… en 20m</code>, <code>… mañana 9:00</code>.</li>
-<li><strong>El tiempo</strong>: <code>naranjos-tiempo ciudad Ourense</code> y sale en la barra (Open-Meteo, gratis y sin cuenta).</li>
-<li><strong>El mar</strong> (viento, rachas, olas, periodo, mareas): <code>naranjos-mar</code> saca la tabla en la terminal; <code>naranjos-mar lugar</code> elige entre lugares de ejemplo de Galicia, <code>naranjos-mar añade</code> guarda el tuyo y <code>naranjos-mar web</code> abre una página con gráficas. Con un lugar elegido sale en la barra. Datos de Open-Meteo.com (CC BY 4.0). <strong>Orientativo:</strong> las mareas y corrientes son de unos 8 km y no sustituyen al parte oficial ni al almanaque náutico.</li>
-<li><strong>Escritorios por monitor</strong>: con varios monitores, <code>naranjos-escritorios separados</code> da a cada uno sus propios escritorios y SE LOS QUEDA (Super + 1…0 va a los de ese monitor; el primero que NaranjOS conoce usa el 1-10, el segundo el 11-20…). Cada monitor se reconoce por su modelo y número de serie, así que si desenchufas uno, o los enchufas en otro orden, ninguno cambia de escritorios; los del monitor desenchufado (con sus ventanas) pasan a otro y vuelven solos al reconectarlo (mientras tanto, Super + rueda del ratón llega a ellos). <code>naranjos-escritorios estado</code> muestra qué escritorios tiene cada monitor, <code>naranjos-escritorios olvida</code> borra ese reparto y <code>naranjos-escritorios compartidos</code> lo deja como siempre.</li>
-<li><strong>Pantalla</strong> (Super + Ctrl + P): tamaño del texto, escala de cada monitor y posición o transparencia de la barra.</li>
-<li><strong>Modo claro / oscuro</strong> (Super + Ctrl + Mayús + T): cada cítrico tiene su versión clara.</li>
-<li><strong>Web apps</strong>: <code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code> (ventana propia, en el menú).</li>
-<li><strong>Restablecer</strong>: <code>naranjos-restablece barra</code> (o <code>todo</code>) vuelve a la configuración de NaranjOS y guarda la tuya como copia.</li>
-<li><strong>Llave de seguridad</strong>: <code>naranjos-llave registra</code> y <code>sudo naranjos-llave activa</code> para usar una llave FIDO2 en sudo y el bloqueo.</li>
-<li><strong>Ventanas</strong>: cada aplicación se vuelve a abrir en el escritorio donde la dejaste (<code>naranjos-ventanas olvida</code> para empezar de cero).</li>
-<li><strong>Complementos</strong>: <code>naranjos-complementos instala &lt;url-git&gt;</code> añade atajos u órdenes de otros (te enseña lo que trae antes).</li>
-<li><strong>Programar</strong>: <code>nvim</code> (Neovim con los colores del tema), <code>lazygit</code>, <code>lazydocker</code>, <code>btop</code> y <code>mise</code> (versiones de lenguajes).</li>
+<li><strong>El tiempo:</strong> <code>naranjos-tiempo ciudad Ourense</code> y sale en la barra (Open-Meteo, gratis y sin cuenta).</li>
+<li><strong>El mar</strong> (viento, rachas, olas, periodo y mareas): <code>naranjos-mar</code> saca la tabla; <code>naranjos-mar lugar</code> elige entre lugares de ejemplo de Galicia, <code>naranjos-mar añade</code> guarda el tuyo y <code>naranjos-mar web</code> abre una página con gráficas. Datos de Open-Meteo.com (CC BY 4.0). <strong>Orientativo:</strong> las mareas y corrientes son de unos 8 km y no sustituyen al parte oficial ni al almanaque náutico.</li>
+<li><strong>Reloj mundial</strong> (Super + Ctrl + Alt + E): clic derecho en el reloj de la barra para añadir ciudades.</li>
+<li><strong>Recortar vídeo:</strong> <code>naranjos-recorta video.mp4 1:20 3:05</code> (sin perder calidad).</li>
+<li><strong>Presentaciones:</strong> <code>naranjos-diapos charla.md</code> convierte un Markdown (diapositivas separadas por <code>---</code>) en una presentación con los colores del tema (Ctrl + P → PDF).</li>
+<li><strong>Mantener despierto</strong> (Super + Ctrl + C) y <strong>luz nocturna</strong> (Super + Ctrl + N).</li>
+<li><strong>Web apps:</strong> <code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code> (ventana propia, en el menú).</li>
+<li><strong>Complementos:</strong> <code>naranjos-complementos instala &lt;url-git&gt;</code> añade atajos u órdenes de otros (te enseña lo que trae antes de instalarlo).</li>
+<li><strong>Sincronizar carpetas entre equipos</strong> sin nube ni cuentas: <code>naranjos-sincroniza activa</code> (Syncthing).</li>
+<li><strong>IA local (opcional):</strong> <code>naranjos-ia instala</code> descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie. La consola de IA baja con <strong>Super + º</strong>.</li>
 </ul>
-<h2 id="9f-mas-herramientas">9f. Más herramientas</h2>
+<h2 id="16-la-terminal-y-programar">16. La terminal y programar</h2>
+<h3 id="161-la-terminal-zsh">16.1 La terminal: zsh</h3>
+<p>El prompt es así:</p>
+<pre><code>yeicob@naranjos ~/proyecto (main) ❯
+</code></pre>
 <ul>
-<li><strong>Apps recomendadas</strong> (Super + Mayús + A): Obsidian, LibreOffice, Kdenlive, GIMP, Steam, máquinas virtuales… con un clic.</li>
-<li><strong>Mantener despierto</strong> (Super + Ctrl + C) y <strong>salvapantallas</strong> (a los 4 minutos; cualquier tecla lo quita).</li>
-<li><strong>Tu propio tema</strong>: <code>naranjos-tema crea "Mi tema" 8a2be2</code> (oscuro y claro); se guarda en <code>~/.local/share/naranjos/temas</code>.</li>
-<li><strong>Fuente</strong>: <code>naranjos-pantalla fuente "Nombre"</code> (o Super + Ctrl + P → Cambiar la fuente).</li>
-<li><strong>Terminal</strong>: <code>cd</code> aprende tus carpetas (zoxide), Ctrl + R busca en el historial (fzf), <code>ls</code>/<code>ll</code>/<code>lt</code> con iconos (eza),
-  <code>ver fichero</code> (bat), <code>rg</code> y <code>fd</code> para buscar; y <code>comprime</code>, <code>descomprime</code>, <code>convierte</code>, <code>video-ligero</code>, <code>usb-iso</code>, <code>formatea-usb</code>.</li>
-<li><strong>Contenedores</strong>: Podman sin root (la orden <code>docker</code> también vale) y <code>lazydocker</code> para verlos.</li>
-<li><strong>Tailscale</strong>: <code>naranjos-tailscale activa</code> une tus equipos en una red privada (gratis).</li>
-<li><strong>Arranque</strong>: la naranja de NaranjOS mientras arranca; <code>sudo naranjos-inicio bonito</code> entra solo y te pide la contraseña en la
-  pantalla de bloqueo. En el menú de arranque, «modo texto» enseña los mensajes si algo falla.</li>
+<li>Entre paréntesis sale la rama de git, si estás dentro de un repositorio.</li>
+<li>El símbolo ❯ se pone <strong>rojo</strong> si el último comando falló.</li>
+<li>Las sugerencias en gris salen de tu historial: <strong>flecha derecha</strong> las acepta.</li>
+<li><strong>Flecha arriba</strong> busca en el historial lo que ya hayas empezado a escribir.</li>
+<li><strong>Tab</strong> abre un menú de autocompletado por el que te mueves con las flechas.</li>
 </ul>
-<h2 id="10-problemas-frecuentes">10. Problemas frecuentes</h2>
+<p>Tus alias y ajustes van en <code>~/.zshrc</code> (la base está en <code>/etc/zsh/zshrc</code>). Copiar y pegar desde la terminal: <code>wl-copy &lt; fichero</code> y <code>wl-paste &gt; fichero</code>.</p>
+<h3 id="162-herramientas-incluidas">16.2 Herramientas incluidas</h3>
+<p><code>cd</code> aprende tus carpetas (zoxide) · <strong>Ctrl + R</strong> busca en el historial (fzf) · <code>ls</code>, <code>ll</code> y <code>lt</code> con iconos (eza) · <code>ver fichero</code> (bat) · <code>rg</code> y <code>fd</code> para buscar · y los ayudantes <code>comprime</code>, <code>descomprime</code>, <code>convierte</code>, <code>video-ligero</code>, <code>usb-iso</code> y <code>formatea-usb</code>. Para ver qué ocupa el disco: <code>naranjos disco</code>.</p>
+<h3 id="163-programar">16.3 Programar</h3>
 <ul>
-<li><strong>No se abre nada al pulsar un atajo:</strong> abre una terminal con Super + Enter y mira si
-  el programa existe con <code>which &lt;programa&gt;</code>.</li>
-<li><strong>La pantalla sale con un aviso rojo arriba:</strong> hay un error en tu <code>hyprland.lua</code>. El aviso
-  dice la línea. Corrígela; Hyprland recarga solo al guardar (o pulsa Super + Shift + R).</li>
-<li><strong>Tras actualizar quedan pocos atajos:</strong> pulsa Super + Shift + R para recargar el escritorio.</li>
-<li><strong>Volver a la consola sin cerrar Hyprland:</strong> Ctrl + Alt + <strong>Fn</strong> + F2 (en los portátiles
-  MSI las teclas F necesitan Fn). Para volver: Ctrl + Alt + Fn + F1.</li>
+<li><strong>Editor:</strong> <code>nvim</code> (Neovim con los colores del tema) y temas para VS Code/VSCodium (<code>naranjos-tema vscode</code>).</li>
+<li><strong>Git:</strong> <code>naranjos-git</code> te pregunta tu nombre y correo (sin iniciar sesión en ningún sitio); <code>lazygit</code> es una interfaz de terminal.</li>
+<li><strong>Lenguajes:</strong> <code>mise</code> instala y cambia versiones de lenguajes; también están <code>gcc</code>, <code>go</code>, <code>rust</code>, <code>python</code> y <code>cmake</code>, <code>meson</code> y <code>ninja</code>.</li>
+<li><strong>Contenedores:</strong> Podman sin root (la orden <code>docker</code> también vale) y <code>lazydocker</code> para verlos.</li>
+<li><strong>Máquinas virtuales:</strong> QEMU/KVM y, desde las apps recomendadas, GNOME Boxes.</li>
+<li><strong>Monitor del sistema:</strong> <code>btop</code>.</li>
+<li><strong>tmux:</strong> con prefijo <strong>Ctrl + a</strong> y los colores de NaranjOS (chuleta: Super + Alt + K).</li>
+</ul>
+<h2 id="17-trabajar-con-otros-equipos">17. Trabajar con otros equipos</h2>
+<ul>
+<li><strong>SSH:</strong> <code>naranjos-ssh</code> enseña cómo está. <code>sudo naranjos-ssh servidor activa</code> deja entrar a tu equipo <strong>solo con clave</strong> (nunca con contraseña). <code>naranjos-ssh agente activa</code> activa el agente de claves (escribes la frase de la clave una vez por sesión).</li>
+<li><strong>Programas de otro equipo:</strong> <code>naranjos-remoto</code> abre aquí sus programas por SSH (waypipe).</li>
+<li><strong>Red privada entre tus equipos:</strong> <code>naranjos-tailscale activa</code>.</li>
+<li><strong>Sincronizar carpetas:</strong> <code>naranjos-sincroniza activa</code>.</li>
+<li><strong>Escritorio remoto:</strong> Remmina (RDP, VNC, SSH) desde las apps recomendadas.</li>
+</ul>
+<h2 id="18-el-arranque">18. El arranque</h2>
+<h3 id="181-como-arranca-naranjos">18.1 Cómo arranca NaranjOS</h3>
+<p>La cadena de arranque es propia: firmware → <em>shim</em> (firmado por Microsoft) → GRUB de NaranjOS (firmado con tu MOK) → kernel (firmado). NaranjOS solo escribe en su carpeta <code>EFI/naranjos</code> de la partición EFI y guarda una copia de la EFI entera la primera vez.</p>
+<p>El menú de arranque enseña los kernels de NaranjOS, las <strong>«Fotos de NaranjOS»</strong> (el sistema como estaba antes de cada actualización), Windows y Ubuntu si están, y un acceso al firmware. En el menú de arranque, «modo texto» enseña los mensajes si algo falla.</p>
+<h3 id="182-ordenes">18.2 Órdenes</h3>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos-arranque estado</code></td>
+<td>Cómo está todo el arranque</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-arranque menu</code></td>
+<td>Rehace el menú de arranque</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-arranque instala</code></td>
+<td>Instala la cadena de arranque</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-arranque kernel</code></td>
+<td>Elige el kernel por defecto (<code>naranjos kernel</code>)</td>
+</tr>
+<tr>
+<td><code>sudo naranjos-inicio bonito</code></td>
+<td>Entra solo y te pide la contraseña en la pantalla de bloqueo</td>
+</tr>
+</tbody>
+</table>
+<p>zumo lo rehace solo cuando cambia un kernel, el GRUB o el shim. La pantalla de arranque lleva la naranja de NaranjOS (Plymouth).</p>
+<h3 id="183-si-hay-otras-distribuciones">18.3 Si hay otras distribuciones</h3>
+<p>Windows y Ubuntu salen en el menú; Debian, Fedora y otras no (su shim solo confía en lo firmado por Canonical): arráncalas desde el menú de arranque del equipo (F12, F11 o Esc).</p>
+<h2 id="19-problemas-frecuentes">19. Problemas frecuentes</h2>
+<ul>
+<li><strong>No se abre nada al pulsar un atajo:</strong> abre una terminal con Super + Enter y mira si el programa existe con <code>which &lt;programa&gt;</code>.</li>
+<li><strong>Aviso rojo arriba de la pantalla:</strong> hay un error en tu <code>hyprland.lua</code>. El aviso dice la línea. Corrígela; Hyprland recarga solo al guardar (o Super + Shift + R).</li>
+<li><strong>Tras actualizar quedan pocos atajos:</strong> Super + Shift + R recarga el escritorio.</li>
+<li><strong>Algo se rompió tras actualizar:</strong> reinicia y arranca desde una «Foto de NaranjOS» (apartado 10).</li>
+<li><strong>Un programa instalado desde Flathub no sale en el lanzador:</strong> cierra la sesión y vuelve a entrar. Mientras, <code>flatpak run &lt;id&gt;</code>.</li>
+<li><strong>Un <code>.deb</code> instalado con zumo no abre:</strong> mira qué librería dice que falta y busca quién la trae: <code>zumo busca &lt;librería&gt;</code>.</li>
+<li><strong>Volver a la consola sin cerrar Hyprland:</strong> Ctrl + Alt + <strong>Fn</strong> + F2 (en muchos portátiles las teclas F necesitan Fn). Para volver: Ctrl + Alt + Fn + F1.</li>
 <li><strong>No puedo apagar desde el menú:</strong> comprueba que polkit funciona con <code>systemctl status polkit</code>.</li>
-<li><strong>No suena nada:</strong> <code>wpctl status</code> debe mostrar tu tarjeta. Si no aparece, cierra sesión y vuelve
-  a entrar (el sonido arranca con la sesión). Comprueba también que no esté en silencio.</li>
-<li><strong>Enchufo un USB (ratón, memoria…) y no funciona:</strong> está bloqueado por seguridad. Pulsa <strong>Super + Ctrl + U</strong>
-  y permítelo; NaranjOS lo recordará.</li>
+<li><strong>No suena nada:</strong> <code>wpctl status</code> debe mostrar tu tarjeta. Si no aparece, cierra sesión y vuelve a entrar. Comprueba también que no esté en silencio.</li>
+<li><strong>Enchufo un USB (ratón, memoria…) y no funciona:</strong> está bloqueado por seguridad. Super + Ctrl + U lo permite; NaranjOS lo recordará.</li>
 <li><strong>Una WiFi pública no carga su página de acceso:</strong> <code>naranjos-peel portal</code> (y luego <code>naranjos-peel portal fin</code>).</li>
-<li><strong>La pantalla de inicio de sesión no aparece o falla:</strong> pulsa Ctrl + Alt + Fn + F2, inicia sesión
-  ahí y desactívala con <code>sudo systemctl disable greetd</code>.</li>
+<li><strong>La pantalla de inicio de sesión no aparece o falla:</strong> Ctrl + Alt + Fn + F2, inicia sesión ahí y desactívala con <code>sudo systemctl disable greetd</code>.</li>
+<li><strong>Un programa se cuelga:</strong> un aviso te lo dice, con «Ver por qué».</li>
+<li><strong>El fondo no se ve (máquina virtual):</strong> NaranjOS usa una alternativa sin 3D; si sigue sin verse, mira <code>~/.cache/naranjos/fondo.log</code>.</li>
+<li><strong>Quiero volver a la configuración de fábrica del escritorio:</strong> <code>naranjos-config-usuario --forzar</code> (guarda lo tuyo como <code>.anterior</code>).</li>
 </ul>
-<h2 id="11-lo-que-viene">11. Lo que viene</h2>
+<p>Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob/naranjos-recetas/issues con el modelo de tu equipo y lo que ves.</p>
+<h2 id="20-referencia-rapida">20. Referencia rápida</h2>
+<h3 id="201-la-orden-naranjos">20.1 La orden <code>naranjos</code></h3>
+<p><code>naranjos</code> abre el menú; <code>naranjos &lt;tema&gt; …</code> llama a cada herramienta (con Tab se completan). Las principales:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>naranjos apariencia</code> · <code>tema</code> · <code>fondo</code> · <code>fuente</code> · <code>pantalla</code></td>
+<td>Todo el aspecto</td>
+</tr>
+<tr>
+<td><code>naranjos disposicion</code> · <code>dock</code> · <code>barras</code> · <code>escritorios</code></td>
+<td>Ventanas y escritorios</td>
+</tr>
+<tr>
+<td><code>naranjos red</code> · <code>bluetooth</code> · <code>sonido</code> · <code>energia</code> · <code>notificaciones</code></td>
+<td>Conexiones y energía</td>
+</tr>
+<tr>
+<td><code>naranjos captura</code> · <code>camara</code> · <code>qr</code> · <code>recorta</code> · <code>diapos</code> · <code>dictado</code></td>
+<td>Captura, vídeo y texto</td>
+</tr>
+<tr>
+<td><code>naranjos reloj</code> · <code>tiempo</code> · <code>mar</code> · <code>recordatorio</code></td>
+<td>Reloj, tiempo y mar</td>
+</tr>
+<tr>
+<td><code>naranjos apps</code> · <code>webapp</code> · <code>plugin</code> · <code>ia</code></td>
+<td>Aplicaciones y complementos</td>
+</tr>
+<tr>
+<td><code>naranjos ssh</code> · <code>remoto</code> · <code>sincroniza</code></td>
+<td>Otros equipos</td>
+</tr>
+<tr>
+<td><code>naranjos seguridad</code> · <code>huella</code> · <code>contrasenas</code></td>
+<td>Seguridad</td>
+</tr>
+<tr>
+<td><code>naranjos fotos</code> · <code>kernel</code> · <code>actualiza</code></td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td><code>naranjos atajos</code> · <code>ayuda</code> · <code>version</code></td>
+<td>Ayuda</td>
+</tr>
+</tbody>
+</table>
+<h3 id="202-donde-estan-las-cosas">20.2 Dónde están las cosas</h3>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tu configuración</td>
+<td><code>~/.config/…</code></td>
+</tr>
+<tr>
+<td>Base de la configuración de NaranjOS (no editar)</td>
+<td><code>/usr/share/naranjos/…</code></td>
+</tr>
+<tr>
+<td>Temas</td>
+<td><code>/usr/share/naranjos/temas</code> (los tuyos: <code>~/.local/share/naranjos/temas</code>)</td>
+</tr>
+<tr>
+<td>Fondos</td>
+<td><code>/usr/share/backgrounds/naranjos/</code></td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td><code>/usr/share/doc/naranjos/</code> (<code>peel.md</code>, <code>traducir.md</code>, este manual)</td>
+</tr>
+<tr>
+<td>Aplicaciones AppImage</td>
+<td><code>~/Aplicaciones</code></td>
+</tr>
+<tr>
+<td>Capturas y grabaciones</td>
+<td><code>~/Imágenes/Capturas</code>, <code>~/Vídeos/Grabaciones</code></td>
+</tr>
+<tr>
+<td>Registro del fondo</td>
+<td><code>~/.cache/naranjos/fondo.log</code></td>
+</tr>
+<tr>
+<td>Repositorio de paquetes</td>
+<td><code>/srv/zumo/naranjos-core</code> y GitHub</td>
+</tr>
+</tbody>
+</table>
+<h3 id="203-glosario">20.3 Glosario</h3>
 <ul>
-<li>Bandeja de iconos en la barra.</li>
-<li>zumo en varios idiomas.</li>
-<li>Instalador de la ISO.</li>
-<li>Driver de NVIDIA para la gráfica dedicada.</li>
+<li><strong>Super:</strong> la tecla de Windows.</li>
+<li><strong>Hyprland:</strong> el gestor de ventanas en mosaico del escritorio.</li>
+<li><strong>zumo:</strong> el gestor de paquetes de NaranjOS.</li>
+<li><strong>Receta (PKGBUILD):</strong> el fichero que dice cómo compilar y empaquetar un programa.</li>
+<li><strong>Flatpak / Flathub:</strong> formato de aplicaciones aisladas y la tienda de donde se bajan.</li>
+<li><strong>AppImage:</strong> una aplicación en un solo fichero que se ejecuta sin instalar.</li>
+<li><strong>Foto del sistema:</strong> una instantánea de Btrfs para volver atrás.</li>
+<li><strong>Btrfs:</strong> el sistema de ficheros de NaranjOS; permite las fotos.</li>
+<li><strong>LUKS2:</strong> el cifrado del disco.</li>
+<li><strong>Secure Boot:</strong> el arranque que solo acepta código firmado.</li>
+<li><strong>MOK:</strong> la clave propia de tu equipo con la que se firma tu kernel.</li>
+<li><strong>Shim:</strong> el primer programa del arranque, firmado por Microsoft.</li>
+<li><strong>Kill switch:</strong> si la VPN se cae, se corta todo Internet en vez de salir sin protección.</li>
+<li><strong>Portal cautivo:</strong> la página de acceso de una WiFi de hotel o tren.</li>
+<li><strong>peel:</strong> el centro de seguridad de NaranjOS.</li>
 </ul>
-<h2 id="9g-novedades-de-la-fase-6q-todo-lo-de-omarchy-45">9g. Novedades de la fase 6q (todo lo de Omarchy 4.5)</h2>
+<h2 id="21-licencias-y-ayuda">21. Licencias y ayuda</h2>
+<p>NaranjOS es software libre hecho con el software libre de otros proyectos, cada uno con su licencia. Las recetas y las herramientas de NaranjOS son GPL-3.0-or-later; el arte (logo y fondos) es CC BY-SA 4.0. La lista completa de paquetes, lo que no es libre y dónde está el código fuente de cada uno están en <code>LICENCIAS.md</code> (también en la web). NaranjOS no tiene garantía de ningún tipo.</p>
 <ul>
-<li><strong>La orden única:</strong> <code>naranjos</code> abre el menú; <code>naranjos ayuda</code> enseña todas las órdenes (con Tab se completan). Ejemplos: <code>naranjos tema pon lima</code>, <code>naranjos red</code>, <code>naranjos reloj añade</code>, <code>naranjos actualiza</code>.</li>
-<li><strong>Apariencia</strong> (Super + Alt + A): tema y fondo con vista previa, modo claro u oscuro, fuente, tamaño del texto, barra, ventanas opacas, transparentes o de cristal, esquinas, animaciones y la pantalla de bloqueo.</li>
-<li><strong>Disposiciones</strong> (Super + Ctrl + L): cada escritorio puede ir en mosaico, desplazable o flotante. <strong>Modo escritorio</strong> (menú → Aspecto): todo flotante y con dock, como un escritorio clásico.</li>
-<li><strong>Dock</strong> (Super + Alt + D): apps fijadas, abiertas y el menú. Clic derecho en un icono para fijarlo. <strong>Super + M</strong> minimiza; <strong>Super + Mayús + M</strong> trae una ventana minimizada.</li>
-<li><strong>Paneles rápidos</strong> (Super + Ctrl + 1…5): red, Bluetooth, sonido, energía y avisos.</li>
-<li><strong>Red con NetworkManager:</strong> <code>sudo naranjos-red usa networkmanager</code> (trae tus WiFi guardadas; si no hay conexión en 40 s, vuelve sola a iwd). El panel de red tiene WiFi cercanas, estado, ping, test de velocidad, tráfico en directo, DNS (Cloudflare, Quad9, Google, Mullvad), compartir la WiFi por QR, banda 2,4/5 GHz, WiFi de empresa y portal cautivo (aviso en la barra). Para volver: <code>sudo naranjos-red usa iwd</code>.</li>
-<li><strong>Avisos:</strong> Super + , abre el último; Ctrl para sus acciones; Alt lo quita; Ctrl + Alt: no molestar (también con la campana de la barra); Super + Mayús + Alt + , enseña los últimos diez.</li>
-<li><strong>Barra:</strong> música (clic: pausa; rueda: siguiente/anterior), micrófono, idioma del teclado, novedades de NaranjOS, reloj mundial (clic derecho para añadir ciudades), portal cautivo, sesiones remotas y semana del año en el reloj.</li>
-<li><strong>Capturas:</strong> al hacer una, el aviso tiene «Abrir» y «Editar» (flechas, texto, difuminar). <strong>QR:</strong> Super + Ctrl + Q lee un QR de la pantalla y lo copia (sin guardarlo en el historial).</li>
-<li><strong>Cámara:</strong> Super + Ctrl + M graba la cámara; Super + Ctrl + Alt + M la pone en una ventanita encima de todo para tus grabaciones de pantalla.</li>
-<li><strong>Vídeo y presentaciones:</strong> <code>naranjos-recorta video.mp4 1:20 3:05</code> recorta sin perder calidad; <code>naranjos-diapos charla.md</code> convierte un Markdown (diapositivas separadas por <code>---</code>) en una presentación con los colores del tema (Ctrl + P → PDF).</li>
-<li><strong>Reloj mundial:</strong> Super + Ctrl + Alt + E.</li>
-<li><strong>Energía:</strong> perfil distinto con cargador y con batería (Super + Ctrl + E); se aplica solo al enchufar y desenchufar.</li>
-<li><strong>Sistema:</strong> memoria comprimida (zram), systemd-oomd (si un programa se come la memoria, se cierra él solo), aviso cuando un programa se cuelga con «Ver por qué», aviso de poco espacio antes de actualizar, test de velocidad del disco y de la red, kernel por defecto (<code>sudo naranjos-arranque kernel</code>), las dos Mayús = Bloq Mayús, luz del teclado con Ctrl + brillo, brillo de monitores externos (DDC/CI) y duplicar la pantalla (<code>naranjos-pantalla espejo</code>).</li>
-<li><strong>SSH:</strong> <code>sudo naranjos-ssh servidor activa</code> (solo con clave, nunca con contraseña) y <code>naranjos-ssh agente activa</code>. <strong>Otro equipo:</strong> <code>naranjos-remoto</code> abre sus programas aquí por SSH (waypipe).</li>
-<li><strong>tmux:</strong> con prefijo Ctrl + a y los colores de NaranjOS (chuleta: Super + Alt + K).</li>
-<li><strong>Juegos:</strong> <code>naranjos-apps juegos</code> (Steam, RetroArch, Lutris y Heroic). <strong>Webs de servicios:</strong> menú → Utilidades (Microsoft 365, Slack, WhatsApp…; solo el acceso directo).</li>
-<li><strong>Huella dactilar</strong> (si tu equipo tiene lector): <code>naranjos-huella guarda</code> y <code>sudo naranjos-huella activa</code>.</li>
-<li><strong>IA local (opcional):</strong> <code>naranjos-ia instala</code> descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie.</li>
+<li><strong>Web:</strong> https://dyeicob.github.io/naranjos-recetas/</li>
+<li><strong>Código y versiones:</strong> https://github.com/DYeicob/naranjos-recetas</li>
+<li><strong>Errores y dudas:</strong> https://github.com/DYeicob/naranjos-recetas/issues</li>
+<li><strong>Traducir NaranjOS:</strong> <code>/usr/share/doc/naranjos/traducir.md</code></li>
 </ul>
 </main>
 <footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
