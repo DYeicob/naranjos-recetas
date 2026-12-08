@@ -36,7 +36,7 @@ GO
 package() {
   cd "ipp-usb-$pkgver"
   install -Dm755 ipp-usb "$pkgdir/usr/bin/ipp-usb"
-  install -Dm644 systemd-udev/ipp-usb.rules "$pkgdir/usr/lib/udev/rules.d/71-ipp-usb.rules"
+  install -Dm644 systemd-udev/71-ipp-usb.rules "$pkgdir/usr/lib/udev/rules.d/71-ipp-usb.rules"
   sed 's|/sbin/ipp-usb|/usr/bin/ipp-usb|' systemd-udev/ipp-usb.service > ipp-usb.service
   grep -q '/usr/bin/ipp-usb' ipp-usb.service || { echo "No pude poner la ruta de ipp-usb"; return 1; }
   install -Dm644 ipp-usb.service "$pkgdir/usr/lib/systemd/system/ipp-usb.service"
