@@ -5556,3 +5556,19 @@ msgstr ""
 #: 7z14
 msgid "Prueba:"
 msgstr ""
+
+#: 7z15
+msgid "no tengo un controlador para esta impresora. Mira el manual (apartado 15.1) o cuéntalo en GitHub con el modelo."
+msgstr ""
+
+#: 7z15
+msgid "con controlador"
+msgstr ""
+
+#: 7z15
+msgid "no pude añadirla."
+msgstr ""
+
+#: 7z15
+msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1)."
+msgstr ""

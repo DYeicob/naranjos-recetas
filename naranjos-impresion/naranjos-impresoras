@@ -2,7 +2,7 @@
 # naranjos-impresoras — imprimir en NaranjOS sin complicaciones (CUPS por dentro; sin controladores ni cuentas)
 #   naranjos-impresoras                    estado: impresoras, la de por defecto y los trabajos
 #   naranjos-impresoras busca              impresoras USB que NaranjOS ve (ipp-usb)
-#   naranjos-impresoras añade-usb          añade las impresoras USB que ve
+#   naranjos-impresoras añade-usb          añade las impresoras USB que ve (con o sin IPP)
 #   naranjos-impresoras añade-red DIRECCIÓN  añade una impresora de red (IP, nombre o ipp://…)
 #   naranjos-impresoras prueba [cola]      imprime una página de prueba
 #   naranjos-impresoras predeterminada COLA  la impresora que se usa si no eliges otra
@@ -13,6 +13,9 @@ set -uo pipefail
 . /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Y=$'\e[1;33m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; Y=; Z=; }
 LPADMIN=/usr/sbin/lpadmin
+LPINFO=/usr/sbin/lpinfo
+# administrar impresoras pide ser root: con sudo se evita que CUPS pida la contraseña a medias
+adm(){ if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi; }
 die(){ printf '%s✘%s %s\n' "$R" "$Z" "$1" >&2; exit 1; }
 ok(){ printf '%s✔%s %s\n' "$G" "$Z" "$1"; }
 aviso(){ printf '%s!%s %s\n' "$Y" "$Z" "$1"; }
@@ -36,7 +39,7 @@ papel(){
 
 ajusta(){ # ajusta COLA: papel de este equipo (si se sabe)
   local p; p=$(papel)
-  [ -n "$p" ] && "$LPADMIN" -p "$1" -o "media=$p" >/dev/null 2>&1 || true
+  [ -n "$p" ] && adm "$LPADMIN" -p "$1" -o "media=$p" >/dev/null 2>&1 || true
 }
 
 estado(){
@@ -62,6 +65,21 @@ usb_lista(){ # imprime «puerto<TAB>modelo» de cada impresora USB que ve ipp-us
   ipp-usb status 2>/dev/null | awk '/^ *[0-9]+\. /{ port=$4; m=$0; sub(/^[^"]*"/,"",m); sub(/"[ \t]*$/,"",m); if (port ~ /^[0-9]+$/) print port "\t" m }'
 }
 
+usb_directo(){ # imprime «URI<TAB>fabricante modelo» de cada impresora USB que ve CUPS (usb://…)
+  adm "$LPINFO" -v 2>/dev/null | awk '$1=="direct" && $2 ~ /^usb:\/\//{print $2}' | while read -r u; do
+    m=${u#usb://}; m=${m%%\?*}; m=$(printf '%b' "${m//%/\\x}"); printf '%s\t%s\n' "$u" "${m/\// }"
+  done
+}
+
+controlador(){ # controlador (PPD) para un modelo: «Brother HL-1110 series» → drv:///brlaser.drv/br1110.ppd
+  local m="$1" l id
+  l=$(adm "$LPINFO" -m 2>/dev/null)
+  for id in "$m" "${m% series}"; do
+    printf '%s\n' "$l" | grep -iF -- "$id" | grep -vi 'everywhere\|driverless' | head -n1 | awk '{print $1}' | grep . && return 0
+  done
+  return 1
+}
+
 anade_usb(){
   necesita_cups
   command -v ipp-usb >/dev/null || die "$(_ 'Falta ipp-usb. Instálalo con: zumo instala naranjos-impresion')"
@@ -70,15 +88,32 @@ anade_usb(){
     [ -n "$puerto" ] || continue
     cola=$(nombre "$modelo"); [ -n "$cola" ] || cola="USB_$puerto"
     if lpstat -p "$cola" >/dev/null 2>&1; then aviso "$modelo: $(_ 'ya está añadida') ($cola)"; continue; fi
-    if "$LPADMIN" -p "$cola" -E -v "ipp://localhost:$puerto/ipp/print" -m everywhere -D "$modelo" >/dev/null 2>&1; then
+    if adm "$LPADMIN" -p "$cola" -E -v "ipp://localhost:$puerto/ipp/print" -m everywhere -D "$modelo" >/dev/null 2>&1; then
       ajusta "$cola"; ok "$modelo → $cola"; n=$((n+1))
-      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && "$LPADMIN" -d "$cola" >/dev/null 2>&1
+      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && adm "$LPADMIN" -d "$cola" >/dev/null 2>&1
     else
       aviso "$modelo: $(_ 'no pude añadirla. Esta impresora puede no hablar IPP por USB; mira el manual (apartado 15.1).')"
     fi
   done < <(usb_lista)
-  if [ "$n" -eq 0 ] && [ -z "$(usb_lista)" ]; then
-    aviso "$(_ 'No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, puede que no admita impresión sin controlador.')"
+  # las que no hablan IPP por USB (por ejemplo muchas láser Brother): CUPS las ve por su cuenta y se elige un controlador
+  local uri m ppd
+  while IFS=$'\t' read -r uri modelo; do
+    [ -n "$uri" ] || continue
+    if lpstat -v 2>/dev/null | grep -qF -- "$uri"; then aviso "$modelo: $(_ 'ya está añadida')"; n=$((n+1)); continue; fi
+    cola=$(nombre "$modelo"); [ -n "$cola" ] || cola="USB"
+    ppd=$(controlador "$modelo")
+    if [ -z "$ppd" ]; then
+      aviso "$modelo: $(_ 'no tengo un controlador para esta impresora. Mira el manual (apartado 15.1) o cuéntalo en GitHub con el modelo.')"; continue
+    fi
+    if adm "$LPADMIN" -p "$cola" -E -v "$uri" -m "$ppd" -D "$modelo" >/dev/null 2>&1; then
+      ajusta "$cola"; ok "$modelo → $cola ($(_ 'con controlador'))"; n=$((n+1))
+      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && adm "$LPADMIN" -d "$cola" >/dev/null 2>&1
+    else
+      aviso "$modelo: $(_ 'no pude añadirla.') ($ppd)"
+    fi
+  done < <(usb_directo)
+  if [ "$n" -eq 0 ] && [ -z "$(usb_lista)" ] && [ -z "$(usb_directo)" ]; then
+    aviso "$(_ 'No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1).')"
   fi
 }
 
@@ -94,9 +129,9 @@ anade_red(){
   cola=$(nombre "$(printf '%s' "$d" | sed 's#^[a-z]*://##; s#/.*##')"); cola="Red_${cola}"
   local u
   for u in "${uris[@]}"; do
-    if "$LPADMIN" -p "$cola" -E -v "$u" -m everywhere >/dev/null 2>&1; then
+    if adm "$LPADMIN" -p "$cola" -E -v "$u" -m everywhere >/dev/null 2>&1; then
       ajusta "$cola"; ok "$u → $cola"
-      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && "$LPADMIN" -d "$cola" >/dev/null 2>&1
+      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && adm "$LPADMIN" -d "$cola" >/dev/null 2>&1
       return 0
     fi
   done
@@ -119,9 +154,9 @@ case "${1:-estado}" in
   añade-red|anade-red|add-net) shift; anade_red "${1:-}" ;;
   prueba|test) shift; prueba "${1:-}" ;;
   predeterminada|default) necesita_cups; [ -n "${2:-}" ] || die "$(_ 'Uso:') naranjos-impresoras predeterminada <cola>"
-                          "$LPADMIN" -d "$2" && ok "$(_ 'Impresora por defecto:') $2" ;;
+                          adm "$LPADMIN" -d "$2" && ok "$(_ 'Impresora por defecto:') $2" ;;
   quita|borra|remove) necesita_cups; [ -n "${2:-}" ] || die "$(_ 'Uso:') naranjos-impresoras quita <cola>"
-                      "$LPADMIN" -x "$2" && ok "$(_ 'Impresora borrada:') $2" ;;
+                      adm "$LPADMIN" -x "$2" && ok "$(_ 'Impresora borrada:') $2" ;;
   cancela|cancel) necesita_cups; if [ -n "${2:-}" ]; then cancel "$2"; else cancel -a; fi && ok "$(_ 'Hecho.')" ;;
   web) xdg-open http://localhost:631/ >/dev/null 2>&1 & ;;
   -h|--help|ayuda|help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;

@@ -268,7 +268,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Revisión de las traducciones:** NaranjOS está en 17 idiomas (español, inglés, gallego, catalán, euskera, portugués de Portugal y de Brasil, francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano), pero salvo el gallego aún no las ha revisado un hablante nativo: habrá erratas. El manual y los atajos solo están en español e inglés.
 - **Teclado ruso y ucraniano:** el instalador los deja con teclado inglés; la disposición cirílica se añade después.
 - **Instalación rápida:** copiar el sistema al disco tarda unos minutos.
-- **Impresoras:** se pueden usar (paquete `naranjos-impresion`, apartado 15.1 del manual) pero está **sin probar con impresoras reales**: solo con una impresora simulada. Sin descubrimiento automático de impresoras de red (se añaden por IP). **Escáneres:** aún no hay servicio de escaneo.
+- **Impresoras:** se pueden usar (paquete `naranjos-impresion`, apartado 15.1 del manual): las modernas (IPP) y muchas láser Brother (`brlaser`). **Sin probar aún con impresoras reales** (solo con una simulada y con el controlador compilado). Sin descubrimiento automático de impresoras de red (se añaden por IP). **Escáneres:** aún no hay servicio de escaneo.
 - **Accesibilidad:** no hay lector de pantalla, lupa, teclado en pantalla ni ajuste del tamaño del cursor (sí hay texto más grande, escala, temas claros y menos animaciones: apartado 7.5 del manual).
 - **Programas de Windows:** no hay Wine en el sistema; con Steam Play (Proton), Bottles o Lutris, de Flathub, se pueden probar (el manual lo explica).
 - **Solo x86_64 con UEFI:** no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.
@@ -306,7 +306,7 @@ What works, what has not been tested and what is missing, plainly.
 - **Translation review:** NaranjOS is in 17 languages (Spanish, English, Galician, Catalan, Basque, Portuguese (Portugal and Brazil), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Japanese, Chinese and Korean), but except for Galician no native speaker has reviewed them yet: expect typos. The manual and the shortcuts are only in Spanish and English.
 - **Russian and Ukrainian keyboards:** the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.
 - **Fast install:** copying the system to disk takes a few minutes.
-- **Printers:** they can be used (package `naranjos-impresion`, section 15.1 of the manual) but this is **untested with real printers**: only with a simulated one. Network printers are not discovered automatically (add them by IP). **Scanners:** there is no scanning service yet.
+- **Printers:** they can be used (package `naranjos-impresion`, section 15.1 of the manual): modern ones (IPP) and many Brother lasers (`brlaser`). **Not yet tested with real printers** (only a simulated one and the compiled driver). Network printers are not discovered automatically (add them by IP). **Scanners:** there is no scanning service yet.
 - **Accessibility:** there is no screen reader, magnifier, on-screen keyboard or cursor-size setting (there is bigger text, scaling, light themes and fewer animations: section 7.5 of the manual).
 - **Windows programs:** there is no Wine in the system; Steam Play (Proton), Bottles or Lutris, from Flathub, can be tried (the manual explains how).
 - **x86_64 with UEFI only:** no ARM or Apple Silicon version, and no old-BIOS support.
@@ -370,7 +370,7 @@ Sí, desde Flathub (gratis y sin cuenta). Steam y los juegos todavía no se han 
 No hay Wine en el sistema. Se pueden probar con Steam Play (Proton), Bottles o Lutris, de Flathub, con una máquina virtual o con doble arranque (apartado 18).
 
 ### ¿Puedo imprimir o escanear?
-Imprimir, sí (nuevo, sin probar aún con impresoras reales): `zumo instala naranjos-impresion` y después `naranjos-impresoras añade-usb` o `naranjos-impresoras añade-red <IP>` (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP). Escanear, todavía no. Si tu impresora es muy antigua, guarda el documento como PDF y úsalo desde otro equipo.
+Imprimir, sí (nuevo, sin probar aún con impresoras reales): `zumo instala naranjos-impresion` y después `naranjos-impresoras añade-usb` o `naranjos-impresoras añade-red <IP>` (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP), y con muchas láser Brother (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) gracias al controlador `brlaser`. Otras marcas que exigen su propio controlador (HP con HPLIP, Canon…) aún no. Escanear, todavía no. Si tu impresora no funciona, guarda el documento como PDF y úsalo desde otro equipo.
 
 ### ¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?
 No hay que reinstalar: `zumo actualiza` pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10).
@@ -440,7 +440,7 @@ Yes, from Flathub (free, no account). Steam and games have not yet been tested i
 There is no Wine in the system. You can try Steam Play (Proton), Bottles or Lutris from Flathub, a virtual machine or dual boot (section 18).
 
 ### Can I print or scan?
-Printing, yes (new, not yet tested with real printers): `zumo install naranjos-impresion` and then `naranjos-impresoras añade-usb` or `naranjos-impresoras añade-red <IP>` (section 15.1 of the manual). It works with modern printers, which need no driver (IPP). Scanning, not yet. If your printer is very old, save the document as a PDF and use it from another computer.
+Printing, yes (new, not yet tested with real printers): `zumo install naranjos-impresion` and then `naranjos-impresoras añade-usb` or `naranjos-impresoras añade-red <IP>` (section 15.1 of the manual). It works with modern printers, which need no driver (IPP), and with many Brother lasers (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) thanks to the `brlaser` driver. Other brands that require their own driver (HP with HPLIP, Canon…) do not work yet. Scanning, not yet. If your printer does not work, save the document as a PDF and use it from another computer.
 
 ### How do I update? Do I have to reinstall for a new version?
 No reinstalling: `zumo actualiza` brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10).
@@ -488,7 +488,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 
 ## 8 de diciembre de 2026
 
-- **Imprimir (nuevo, sin probar con impresoras reales):** `zumo instala naranjos-impresion` trae CUPS, los filtros de impresión, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras` (`añade-usb`, `añade-red`, `prueba`…). Sin controladores, sin cuentas y sin buscar impresoras por la red (no hay mDNS). Los programas GTK ya enseñan tus impresoras en «Imprimir». Escáneres: aún no.
+- **Imprimir (nuevo, sin probar con impresoras reales):** `zumo instala naranjos-impresion` trae CUPS, los filtros de impresión, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras` (`añade-usb`, `añade-red`, `prueba`…). Sin cuentas y sin buscar impresoras por la red (no hay mDNS): las modernas no necesitan controlador (IPP) y para muchas láser Brother (HL-1110…) va incluido `brlaser`. Los programas GTK ya enseñan tus impresoras en «Imprimir». Escáneres: aún no.
 
 ## 7 de diciembre de 2026
 
@@ -514,7 +514,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 ## 8 December 2026
 
-- **Printing (new, untested with real printers):** `zumo install naranjos-impresion` brings CUPS, the print filters, Ghostscript and `ipp-usb`, plus the `naranjos-impresoras` helper (`añade-usb`, `añade-red`, `prueba`…). No drivers, no accounts and no network discovery (there is no mDNS). GTK programs now show your printers in “Print”. Scanners: not yet.
+- **Printing (new, untested with real printers):** `zumo install naranjos-impresion` brings CUPS, the print filters, Ghostscript and `ipp-usb`, plus the `naranjos-impresoras` helper (`añade-usb`, `añade-red`, `prueba`…). No accounts and no network discovery (there is no mDNS): modern printers need no driver (IPP) and the `brlaser` driver is included for many Brother lasers (HL-1110…). GTK programs now show your printers in “Print”. Scanners: not yet.
 
 ## 7 December 2026
 

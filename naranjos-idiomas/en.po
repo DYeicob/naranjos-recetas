@@ -5749,3 +5749,19 @@ msgstr "USB printer: connect it, turn it on and:"
 #: 7z14
 msgid "Prueba:"
 msgstr "Test:"
+
+#: 7z15
+msgid "no tengo un controlador para esta impresora. Mira el manual (apartado 15.1) o cuéntalo en GitHub con el modelo."
+msgstr "I have no driver for this printer. See the manual (section 15.1) or report it on GitHub with the model."
+
+#: 7z15
+msgid "con controlador"
+msgstr "with driver"
+
+#: 7z15
+msgid "no pude añadirla."
+msgstr "I could not add it."
+
+#: 7z15
+msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1)."
+msgstr "I see no USB printer. Connect it, turn it on and wait a few seconds; if it does not show up, see the manual (section 15.1)."

@@ -63,6 +63,7 @@ del repositorio `naranjos-core`.
 | `bluez` | 5.87-1 | GPL-2.0-only AND LGPL-2.1-or-later |
 | `boost` | 1.92.0-1 | BSL-1.0 |
 | `brightnessctl` | 0.5.1-1 | MIT |
+| `brlaser` | 6-1 | GPL-2.0-or-later |
 | `brotli` | 1.2.0-1 | MIT |
 | `btop` | 1.4.8-1 | Apache-2.0 |
 | `btrfs-progs` | 6.19.1-1 | GPL-2.0-only · LGPL-2.1-only |
@@ -342,17 +343,17 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.17.0-13 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.17.0-14 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.4.0-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-ganchos` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-idiomas` | 0.1.27-4 | GPL-3.0-or-later |
-| `naranjos-impresion` | 0.1.0-1 | GPL-3.0-or-later |
+| `naranjos-idiomas` | 0.1.27-5 | GPL-3.0-or-later |
+| `naranjos-impresion` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-18 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-19 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |

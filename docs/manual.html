@@ -1271,7 +1271,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p>NaranjOS no trae impresión de serie (casi nadie la usa todos los días); se instala cuando la necesitas:</p>
 <pre><code>zumo instala naranjos-impresion
 </code></pre>
-<p>Trae CUPS (el servicio de impresión), los filtros, Ghostscript e <code>ipp-usb</code>, y el ayudante <code>naranjos-impresoras</code>. <strong>No necesita controladores ni cuentas</strong>: funciona con las impresoras modernas (casi todas las de los últimos años), que hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.</p>
+<p>Trae CUPS (el servicio de impresión), los filtros, Ghostscript, <code>ipp-usb</code>, el controlador <code>brlaser</code> (para muchas láser Brother) y el ayudante <code>naranjos-impresoras</code>. <strong>No necesita cuentas</strong>, y las impresoras modernas (casi todas las de los últimos años) hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.</p>
 <table>
 <thead>
 <tr>
@@ -1319,7 +1319,8 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <ul>
 <li><strong>Sin probar con impresoras reales.</strong> Se ha comprobado con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.</li>
 <li><strong>No busca impresoras por la red</strong> (no hay mDNS/Avahi, por privacidad y sencillez): se añaden por IP. La IP de la impresora suele salir en su pantalla o en su página de prueba de red.</li>
-<li><strong>Impresoras antiguas</strong> (las que necesitan controlador propio, por ejemplo láser baratas de los años 2000) no funcionarán. Alternativa: guardar como PDF y usar otro equipo.</li>
+<li><strong>Impresoras USB sin IPP:</strong> <code>naranjos-impresoras añade-usb</code> también las busca (las ve CUPS) y les pone un controlador si lo tiene. Con <code>brlaser</code> van muchas láser <strong>Brother</strong> (HL-1110, HL-1200, HL-2xxx, HL-L2xxx, DCP-7xxx, MFC-7xxx…; lista en https://github.com/pdewacht/brlaser). Pedirá la contraseña de administrador (<code>sudo</code>).</li>
+<li><strong>Impresoras de otras marcas que necesitan su propio controlador</strong> (por ejemplo muchas HP con HPLIP o Canon con controlador cerrado) aún no funcionan. Alternativa: guardar como PDF y usar otro equipo.</li>
 <li><strong>Papel:</strong> se pone A4 o Carta según el país del sistema.</li>
 <li><strong>Privacidad:</strong> la impresión es local. Nada sale de tu equipo salvo el trabajo hacia tu impresora (ver 11.6).</li>
 <li><strong>Escáneres:</strong> aún no.</li>

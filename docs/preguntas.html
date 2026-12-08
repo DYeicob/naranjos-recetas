@@ -34,7 +34,7 @@
 <h3 id="puedo-ejecutar-programas-de-windows">¿Puedo ejecutar programas de Windows?</h3>
 <p>No hay Wine en el sistema. Se pueden probar con Steam Play (Proton), Bottles o Lutris, de Flathub, con una máquina virtual o con doble arranque (apartado 18).</p>
 <h3 id="puedo-imprimir-o-escanear">¿Puedo imprimir o escanear?</h3>
-<p>Imprimir, sí (nuevo, sin probar aún con impresoras reales): <code>zumo instala naranjos-impresion</code> y después <code>naranjos-impresoras añade-usb</code> o <code>naranjos-impresoras añade-red &lt;IP&gt;</code> (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP). Escanear, todavía no. Si tu impresora es muy antigua, guarda el documento como PDF y úsalo desde otro equipo.</p>
+<p>Imprimir, sí (nuevo, sin probar aún con impresoras reales): <code>zumo instala naranjos-impresion</code> y después <code>naranjos-impresoras añade-usb</code> o <code>naranjos-impresoras añade-red &lt;IP&gt;</code> (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP), y con muchas láser Brother (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) gracias al controlador <code>brlaser</code>. Otras marcas que exigen su propio controlador (HP con HPLIP, Canon…) aún no. Escanear, todavía no. Si tu impresora no funciona, guarda el documento como PDF y úsalo desde otro equipo.</p>
 <h3 id="como-actualizo-tengo-que-reinstalar-para-una-version-nueva">¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?</h3>
 <p>No hay que reinstalar: <code>zumo actualiza</code> pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10).</p>
 <h3 id="una-actualizacion-rompio-algo-como-vuelvo-atras">Una actualización rompió algo, ¿cómo vuelvo atrás?</h3>
@@ -84,7 +84,7 @@
 <h3 id="can-i-run-windows-programs">Can I run Windows programs?</h3>
 <p>There is no Wine in the system. You can try Steam Play (Proton), Bottles or Lutris from Flathub, a virtual machine or dual boot (section 18).</p>
 <h3 id="can-i-print-or-scan">Can I print or scan?</h3>
-<p>Printing, yes (new, not yet tested with real printers): <code>zumo install naranjos-impresion</code> and then <code>naranjos-impresoras añade-usb</code> or <code>naranjos-impresoras añade-red &lt;IP&gt;</code> (section 15.1 of the manual). It works with modern printers, which need no driver (IPP). Scanning, not yet. If your printer is very old, save the document as a PDF and use it from another computer.</p>
+<p>Printing, yes (new, not yet tested with real printers): <code>zumo install naranjos-impresion</code> and then <code>naranjos-impresoras añade-usb</code> or <code>naranjos-impresoras añade-red &lt;IP&gt;</code> (section 15.1 of the manual). It works with modern printers, which need no driver (IPP), and with many Brother lasers (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) thanks to the <code>brlaser</code> driver. Other brands that require their own driver (HP with HPLIP, Canon…) do not work yet. Scanning, not yet. If your printer does not work, save the document as a PDF and use it from another computer.</p>
 <h3 id="how-do-i-update-do-i-have-to-reinstall-for-a-new-version">How do I update? Do I have to reinstall for a new version?</h3>
 <p>No reinstalling: <code>zumo actualiza</code> brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10).</p>
 <h3 id="an-update-broke-something-how-do-i-go-back">An update broke something, how do I go back?</h3>

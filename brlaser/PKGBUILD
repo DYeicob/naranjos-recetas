@@ -1,0 +1,24 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z15.sh
+pkgname=brlaser
+pkgver=6
+pkgrel=1
+pkgdesc='brlaser: controlador de CUPS para impresoras láser Brother (HL-1110, HL-1200, DCP-7xxx…)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-or-later')
+depends=('cups' 'libcups')
+makedepends=('cmake')
+source=('https://github.com/pdewacht/brlaser/archive/v6/brlaser-6.tar.gz')
+sha256sums=('fe7c117eb7e837b6a1751f61a813c218f68a5d8fc40f3403f6a4b1cf5a4758dd')
+build() {
+  cd "brlaser-$pkgver"
+  cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
+  make rastertobrlaser
+}
+package() {
+  cd "brlaser-$pkgver"
+  make DESTDIR="$pkgdir" install
+  grep -q . "$pkgdir/usr/lib/cups/filter/rastertobrlaser" || { echo "No se instaló el filtro rastertobrlaser en /usr/lib/cups/filter"; return 1; }
+  [ -f "$pkgdir/usr/share/cups/drv/brlaser.drv" ] || { echo "No se instaló brlaser.drv en /usr/share/cups/drv"; return 1; }
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

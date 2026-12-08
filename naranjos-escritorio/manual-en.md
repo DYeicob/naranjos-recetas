@@ -689,7 +689,7 @@ NaranjOS does not ship printing by default (hardly anyone uses it every day); yo
 zumo install naranjos-impresion
 ```
 
-It brings CUPS (the printing service), the filters, Ghostscript and `ipp-usb`, and the `naranjos-impresoras` helper. **It needs no drivers or accounts**: it works with modern printers (almost all recent ones), which speak “driverless” IPP. CUPS uses nothing until you print.
+It brings CUPS (the printing service), the filters, Ghostscript, `ipp-usb`, the `brlaser` driver (for many Brother lasers) and the `naranjos-impresoras` helper. **It needs no accounts**, and modern printers (almost all recent ones) speak “driverless” IPP. CUPS uses nothing until you print.
 
 | What you want | Command |
 |---|---|
@@ -708,7 +708,8 @@ What you should know:
 
 - **Not tested with real printers.** It has been checked with a simulated printer (text, PDF and images). If something fails with yours, report it on GitHub with the printer model: that is exactly what is needed.
 - **It does not look for printers on the network** (there is no mDNS/Avahi, for privacy and simplicity): add them by IP. A printer's IP usually shows on its screen or on its network test page.
-- **Old printers** (those that need their own driver, such as cheap lasers from the 2000s) will not work. Alternative: save as PDF and use another computer.
+- **USB printers without IPP:** `naranjos-impresoras añade-usb` also looks for them (CUPS sees them) and gives them a driver if there is one. `brlaser` covers many **Brother** lasers (HL-1110, HL-1200, HL-2xxx, HL-L2xxx, DCP-7xxx, MFC-7xxx…; list at https://github.com/pdewacht/brlaser). It will ask for the administrator password (`sudo`).
+- **Printers of other brands that need their own driver** (for example many HP with HPLIP or Canon with a closed driver) do not work yet. Alternative: save as PDF and use another computer.
 - **Paper:** A4 or Letter is set according to the system's country.
 - **Privacy:** printing is local. Nothing leaves your computer except the job to your printer (see 11.6).
 - **Scanners:** not yet.

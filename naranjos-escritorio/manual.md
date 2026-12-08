@@ -689,7 +689,7 @@ NaranjOS no trae impresión de serie (casi nadie la usa todos los días); se ins
 zumo instala naranjos-impresion
 ```
 
-Trae CUPS (el servicio de impresión), los filtros, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras`. **No necesita controladores ni cuentas**: funciona con las impresoras modernas (casi todas las de los últimos años), que hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.
+Trae CUPS (el servicio de impresión), los filtros, Ghostscript, `ipp-usb`, el controlador `brlaser` (para muchas láser Brother) y el ayudante `naranjos-impresoras`. **No necesita cuentas**, y las impresoras modernas (casi todas las de los últimos años) hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.
 
 | Qué quieres | Orden |
 |---|---|
@@ -708,7 +708,8 @@ Lo que debes saber:
 
 - **Sin probar con impresoras reales.** Se ha comprobado con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.
 - **No busca impresoras por la red** (no hay mDNS/Avahi, por privacidad y sencillez): se añaden por IP. La IP de la impresora suele salir en su pantalla o en su página de prueba de red.
-- **Impresoras antiguas** (las que necesitan controlador propio, por ejemplo láser baratas de los años 2000) no funcionarán. Alternativa: guardar como PDF y usar otro equipo.
+- **Impresoras USB sin IPP:** `naranjos-impresoras añade-usb` también las busca (las ve CUPS) y les pone un controlador si lo tiene. Con `brlaser` van muchas láser **Brother** (HL-1110, HL-1200, HL-2xxx, HL-L2xxx, DCP-7xxx, MFC-7xxx…; lista en https://github.com/pdewacht/brlaser). Pedirá la contraseña de administrador (`sudo`).
+- **Impresoras de otras marcas que necesitan su propio controlador** (por ejemplo muchas HP con HPLIP o Canon con controlador cerrado) aún no funcionan. Alternativa: guardar como PDF y usar otro equipo.
 - **Papel:** se pone A4 o Carta según el país del sistema.
 - **Privacidad:** la impresión es local. Nada sale de tu equipo salvo el trabajo hacia tu impresora (ver 11.6).
 - **Escáneres:** aún no.

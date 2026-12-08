@@ -1,15 +1,15 @@
 # Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
 pkgname=naranjos-impresion
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 install=naranjos-impresion.install
-pkgdesc='Imprimir en NaranjOS: CUPS, filtros, Ghostscript, impresoras USB (ipp-usb) y naranjos-impresoras'
+pkgdesc='Imprimir en NaranjOS: CUPS, filtros, Ghostscript, ipp-usb, brlaser (láser Brother) y naranjos-impresoras'
 arch=('any')
 url='https://github.com/DYeicob/naranjos-recetas'
 license=('GPL-3.0-or-later')
-depends=('cups' 'cups-filters' 'libcupsfilters' 'libppd' 'ghostscript' 'ipp-usb' 'ttf-dejavu' 'naranjos-idiomas')
+depends=('cups' 'cups-filters' 'libcupsfilters' 'libppd' 'ghostscript' 'ipp-usb' 'brlaser' 'ttf-dejavu' 'naranjos-idiomas')
 source=('naranjos-impresoras')
-sha256sums=('0bd3cd0e79a0bf550a145b99526be7dd939ecae8e33f32aa5ea6b48b5aedaf58')
+sha256sums=('8e85e50b94bfaec18ee965f3f861f156a3d3eeae8ed2172d93545c5381b04f34')
 package() {
   install -Dm755 naranjos-impresoras "$pkgdir/usr/bin/naranjos-impresoras"
 }
