@@ -1,0 +1,31 @@
+# textos traducibles (dominio «naranjos»); si aún no está naranjos-idiomas, en español
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+cups_cuentas() {
+  # el usuario de CUPS y el grupo de administradores de impresoras (NaranjOS no trae systemd-sysusers)
+  getent group lp >/dev/null || groupadd -r lp
+  getent group lpadmin >/dev/null || groupadd -r lpadmin
+  getent passwd lp >/dev/null || useradd -r -g lp -d /var/spool/lpd -s /bin/false -c "Impresion (CUPS)" lp
+  # cupsd no arranca si SystemGroup nombra un grupo que no existe
+  getent group wheel >/dev/null || sed -i 's/^SystemGroup .*/SystemGroup root lpadmin/' /etc/cups/cups-files.conf 2>/dev/null || true
+}
+pre_install() { cups_cuentas; }
+post_install() {
+  cups_cuentas
+  systemd-tmpfiles --create /usr/lib/tmpfiles.d/cups.conf >/dev/null 2>&1 || mkdir -p /var/spool/cups/tmp /var/cache/cups /var/log/cups /run/cups
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  # el servicio solo arranca cuando se imprime (activación por socket): no gasta nada mientras tanto
+  systemctl enable cups.socket cups.path >/dev/null 2>&1 || true
+  systemctl start cups.socket cups.path >/dev/null 2>&1 || true
+  echo "  ✔ $(_ 'CUPS instalado: arranca solo al imprimir')"
+  echo "  $(_ 'Añade tu impresora con: naranjos-impresoras (paquete naranjos-impresion)')"
+}
+post_upgrade() {
+  cups_cuentas
+  systemd-tmpfiles --create /usr/lib/tmpfiles.d/cups.conf >/dev/null 2>&1 || true
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl try-restart cups.service >/dev/null 2>&1 || true
+  return 0
+}
+pre_remove() {
+  systemctl disable --now cups.socket cups.path cups.service >/dev/null 2>&1 || true
+}

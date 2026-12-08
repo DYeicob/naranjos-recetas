@@ -32,7 +32,7 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 </blockquote>
 <h3 id="what-naranjos-does-not-have-yet">What NaranjOS does not have yet</h3>
 <ul>
-<li><strong>Printers and scanners:</strong> there is no printing or scanning service yet. To get a document on paper, save it as a PDF (almost every program can when printing) and use it from another computer.</li>
+<li><strong>Printers:</strong> they can be used, but as a separate install and <strong>not yet tested with real printers</strong> (section 15.1). <strong>Scanners:</strong> there is no scanning service yet.</li>
 <li><strong>Wine (Windows programs):</strong> it does not ship with the system; section 18 has alternatives.</li>
 <li><strong>Docker:</strong> NaranjOS uses Podman, which is compatible (section 20.3).</li>
 <li><strong>Other PCs:</strong> there is only a version for 64-bit PCs with UEFI.</li>
@@ -1267,6 +1267,63 @@ Which one should I install? (1-3, Enter = none)
 <li><strong>Sync folders between computers</strong> with no cloud and no accounts: <code>naranjos-sincroniza activa</code> (Syncthing).</li>
 <li><strong>Local AI (optional):</strong> <code>naranjos-ia instala</code> downloads Ollama in your user account only; free, no accounts and nothing leaves your computer. NaranjOS does not ship it by default. The AI console drops down with <strong>Super + º</strong>.</li>
 </ul>
+<h3 id="151-printing">15.1 Printing</h3>
+<p>NaranjOS does not ship printing by default (hardly anyone uses it every day); you install it when you need it:</p>
+<pre><code>zumo install naranjos-impresion
+</code></pre>
+<p>It brings CUPS (the printing service), the filters, Ghostscript and <code>ipp-usb</code>, and the <code>naranjos-impresoras</code> helper. <strong>It needs no drivers or accounts</strong>: it works with modern printers (almost all recent ones), which speak “driverless” IPP. CUPS uses nothing until you print.</p>
+<table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See printers, the default one and the jobs</td>
+<td><code>naranjos-impresoras</code></td>
+</tr>
+<tr>
+<td><strong>USB</strong> printer: connect it, turn it on and</td>
+<td><code>naranjos-impresoras añade-usb</code></td>
+</tr>
+<tr>
+<td><strong>Network</strong> printer (by IP or name)</td>
+<td><code>naranjos-impresoras añade-red 192.168.1.50</code></td>
+</tr>
+<tr>
+<td>Test page</td>
+<td><code>naranjos-impresoras prueba</code></td>
+</tr>
+<tr>
+<td>Choose the default printer</td>
+<td><code>naranjos-impresoras predeterminada NAME</code></td>
+</tr>
+<tr>
+<td>Cancel jobs</td>
+<td><code>naranjos-impresoras cancela</code></td>
+</tr>
+<tr>
+<td>Remove a printer</td>
+<td><code>naranjos-impresoras quita NAME</code></td>
+</tr>
+<tr>
+<td>CUPS panel in the browser</td>
+<td><code>naranjos-impresoras web</code></td>
+</tr>
+</tbody>
+</table>
+<p>Then, in any program: <strong>Ctrl + P</strong>. GTK programs (Firefox, document viewers…) show your printers in the print dialog.</p>
+<p>What you should know:</p>
+<ul>
+<li><strong>Not tested with real printers.</strong> It has been checked with a simulated printer (text, PDF and images). If something fails with yours, report it on GitHub with the printer model: that is exactly what is needed.</li>
+<li><strong>It does not look for printers on the network</strong> (there is no mDNS/Avahi, for privacy and simplicity): add them by IP. A printer's IP usually shows on its screen or on its network test page.</li>
+<li><strong>Old printers</strong> (those that need their own driver, such as cheap lasers from the 2000s) will not work. Alternative: save as PDF and use another computer.</li>
+<li><strong>Paper:</strong> A4 or Letter is set according to the system's country.</li>
+<li><strong>Privacy:</strong> printing is local. Nothing leaves your computer except the job to your printer (see 11.6).</li>
+<li><strong>Scanners:</strong> not yet.</li>
+</ul>
 <h2 id="16-disks-usb-sticks-and-files">16. Disks, USB sticks and files</h2>
 <h3 id="161-seeing-and-opening-your-disks">16.1 Seeing and opening your disks</h3>
 <p>The file manager is Thunar (<strong>Super + E</strong>). Connected disks and USB sticks appear in its left column: click to open them and press the eject icon before unplugging. In the terminal, <code>discos</code> lists what is connected, with size and name (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>
@@ -1555,7 +1612,7 @@ sudo cryptsetup close naranjos
 <li>
 <p><strong>A Windows (NTFS) disk will not open or is read-only:</strong> Windows left it marked "in use"; shut Windows down with Shift + Shut down or turn off "fast startup" (section 16.3).</p>
 </li>
-<li><strong>I cannot print:</strong> NaranjOS does not have a printing service yet (section 1).</li>
+<li><strong>I cannot print:</strong> install the service with <code>zumo install naranjos-impresion</code> and add your printer (section 15.1). Meanwhile, save the document as a PDF and use it from another computer.</li>
 <li><strong>The computer has an NVIDIA card and the desktop is slow or has no 3D:</strong> <code>naranjos-graficos</code> tells you which driver each card uses; if the NVIDIA has none, run <code>naranjos-graficos nvidia</code> (section 18).</li>
 <li><strong>After updating, "El kernel … aún no tiene el driver de NVIDIA" appears:</strong> do not reboot yet and run <code>zumo actualiza</code> again later (section 18.3).</li>
 <li><strong>Steam does not open with the NVIDIA card on a laptop with two graphics cards:</strong> section 18.4.</li>

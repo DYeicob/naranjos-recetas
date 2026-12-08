@@ -1,0 +1,24 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=ghostscript
+pkgver=10.08.0
+pkgrel=1
+pkgdesc='Ghostscript: convierte PDF y PostScript para imprimir'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('AGPL-3.0-or-later')
+depends=('libcups' 'fontconfig' 'freetype2' 'libpng' 'zlib' 'expat' 'bzip2')
+makedepends=()
+source=('https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.xz')
+sha256sums=('c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf')
+build() {
+  cd "ghostscript-$pkgver"
+  ./configure --prefix=/usr --libdir=/usr/lib --without-x --disable-gtk --disable-dbus --without-libpaper \
+    --without-tesseract --enable-cups --without-pdftoraster
+  make
+}
+package() {
+  cd "ghostscript-$pkgver"
+  make DESTDIR="$pkgdir" install
+  rm -rf "$pkgdir"/usr/share/doc
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

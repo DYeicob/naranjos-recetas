@@ -1,0 +1,56 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=ipp-usb
+pkgver=0.9.34
+pkgrel=1
+pkgdesc='Impresoras USB modernas como impresoras IPP (sin controlador)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('BSD-2-Clause')
+depends=('libusb' 'systemd' 'libcap')
+makedepends=('go')
+source=('https://github.com/OpenPrinting/ipp-usb/archive/0.9.34/ipp-usb-0.9.34.tar.gz')
+sha256sums=('4f0ada8593fda3f4239a50fcf24a625842143039de97708281e7b8c0cdff201a')
+backup=('etc/ipp-usb/ipp-usb.conf')
+build() {
+  cd "ipp-usb-$pkgver"
+  rm -f dnssd_avahi.go
+  cat > dnssd_nop.go << 'GO'
+package main
+
+// NaranjOS: sin Avahi. El anuncio DNS-SD queda apagado (dns-sd = disable en ipp-usb.conf).
+type dnssdSysdep struct {
+	statusChan chan DNSSdStatus
+}
+
+func newDnssdSysdep(log *Logger, instance string, services DNSSdServices) *dnssdSysdep {
+	return &dnssdSysdep{statusChan: make(chan DNSSdStatus, 10)}
+}
+
+func (sysdep *dnssdSysdep) Halt() {}
+
+func (sysdep *dnssdSysdep) Chan() <-chan DNSSdStatus { return sysdep.statusChan }
+GO
+  export CGO_ENABLED=1 GOTOOLCHAIN=local GOFLAGS=-mod=vendor GOCACHE="$srcdir/gocache"
+  go build -ldflags "-s -w" -tags nethttpomithttp2 -o ipp-usb .
+}
+package() {
+  cd "ipp-usb-$pkgver"
+  install -Dm755 ipp-usb "$pkgdir/usr/bin/ipp-usb"
+  install -Dm644 systemd-udev/ipp-usb.rules "$pkgdir/usr/lib/udev/rules.d/71-ipp-usb.rules"
+  sed 's|/sbin/ipp-usb|/usr/bin/ipp-usb|' systemd-udev/ipp-usb.service > ipp-usb.service
+  grep -q '/usr/bin/ipp-usb' ipp-usb.service || { echo "No pude poner la ruta de ipp-usb"; return 1; }
+  install -Dm644 ipp-usb.service "$pkgdir/usr/lib/systemd/system/ipp-usb.service"
+  sed 's|^\( *dns-sd *= *\)enable|\1disable|' ipp-usb.conf > ipp-usb.conf.naranjos
+  grep -q 'dns-sd = disable' ipp-usb.conf.naranjos || { echo "No pude apagar dns-sd"; return 1; }
+  install -Dm644 ipp-usb.conf.naranjos "$pkgdir/etc/ipp-usb/ipp-usb.conf"
+  install -d "$pkgdir/usr/share/ipp-usb/quirks"
+  install -m644 ipp-usb-quirks/* "$pkgdir/usr/share/ipp-usb/quirks/"
+  gzip -c ipp-usb.8 | install -Dm644 /dev/stdin "$pkgdir/usr/share/man/man8/ipp-usb.8.gz"
+  install -Dm644 /dev/stdin "$pkgdir/usr/lib/tmpfiles.d/ipp-usb.conf" << 'TF'
+d /var/ipp-usb 0755 root root -
+d /var/ipp-usb/dev 0755 root root -
+d /var/ipp-usb/lock 0755 root root -
+d /var/log/ipp-usb 0755 root root -
+TF
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

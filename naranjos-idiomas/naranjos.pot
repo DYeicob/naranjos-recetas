@@ -5539,3 +5539,115 @@ msgstr ""
 #: 7z8
 msgid "Nombre del programa a instalar (o ruta de un fichero .deb / .AppImage): "
 msgstr ""
+
+#: 7z14
+msgid "(ninguna todavía)"
+msgstr ""
+
+#: 7z14
+msgid "El servicio de impresión (CUPS) no responde. Mira: systemctl status cups.socket"
+msgstr ""
+
+#: 7z14
+msgid "Falta ipp-usb. Instálalo con: zumo instala naranjos-impresion"
+msgstr ""
+
+#: 7z14
+msgid "Falta la página de prueba:"
+msgstr ""
+
+#: 7z14
+msgid "Hecho."
+msgstr ""
+
+#: 7z14
+msgid "Impresora USB:"
+msgstr ""
+
+#: 7z14
+msgid "Impresora borrada:"
+msgstr ""
+
+#: 7z14
+msgid "Impresora por defecto:"
+msgstr ""
+
+#: 7z14
+msgid "Impresoras"
+msgstr ""
+
+#: 7z14
+msgid "No hay servicio de impresión. Instálalo con: zumo instala naranjos-impresion"
+msgstr ""
+
+#: 7z14
+msgid "No pude añadir esa impresora: comprueba que está encendida, en la misma red y que admite IPP (casi todas las de los últimos años). Si no, mira el manual (apartado 15.1)."
+msgstr ""
+
+#: 7z14
+msgid "No pude imprimir. ¿Hay una impresora por defecto? (naranjos-impresoras)"
+msgstr ""
+
+#: 7z14
+msgid "No pude imprimir."
+msgstr ""
+
+#: 7z14
+msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, puede que no admita impresión sin controlador."
+msgstr ""
+
+#: 7z14
+msgid "Orden desconocida:"
+msgstr ""
+
+#: 7z14
+msgid "Página de prueba enviada. Mira el estado con: naranjos-impresoras"
+msgstr ""
+
+#: 7z14
+msgid "Solo admito direcciones ipp:// o ipps:// (o una IP o un nombre, que pruebo con las dos)."
+msgstr ""
+
+#: 7z14
+msgid "Trabajos"
+msgstr ""
+
+#: 7z14
+msgid "impresora de red:"
+msgstr ""
+
+#: 7z14
+msgid "ipp-usb no está funcionando: conecta la impresora por USB y enciéndela, y vuelve a probar."
+msgstr ""
+
+#: 7z14
+msgid "no pude añadirla. Esta impresora puede no hablar IPP por USB; mira el manual (apartado 15.1)."
+msgstr ""
+
+#: 7z14
+msgid "ya está añadida"
+msgstr ""
+
+#: 7z14
+msgid "CUPS instalado: arranca solo al imprimir"
+msgstr ""
+
+#: 7z14
+msgid "Añade tu impresora con: naranjos-impresoras (paquete naranjos-impresion)"
+msgstr ""
+
+#: 7z14
+msgid "Impresión lista (CUPS, filtros, Ghostscript e ipp-usb)"
+msgstr ""
+
+#: 7z14
+msgid "Impresora de red:"
+msgstr ""
+
+#: 7z14
+msgid "Impresora USB: conéctala, enciéndela y:"
+msgstr ""
+
+#: 7z14
+msgid "Prueba:"
+msgstr ""

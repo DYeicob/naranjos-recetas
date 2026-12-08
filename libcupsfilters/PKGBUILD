@@ -1,0 +1,29 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=libcupsfilters
+pkgver=2.2.1
+pkgrel=1
+pkgdesc='Biblioteca de los filtros de impresión de OpenPrinting'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('Apache-2.0')
+depends=('libcups' 'pdfio' 'lcms2' 'libjpeg-turbo' 'libpng' 'fontconfig' 'freetype2' 'zlib' 'ghostscript')
+makedepends=()
+source=('https://github.com/OpenPrinting/libcupsfilters/releases/download/2.2.1/libcupsfilters-2.2.1.tar.xz')
+sha256sums=('0a22b849d5068c4c86b20fbb4192d3faa3dabcc9ee844c8fd73710ed821d4860')
+build() {
+  cd "libcupsfilters-$pkgver"
+  sed -i 's|^  // Open the temp file with pdfio$|  fflush(temp_fp);\n  // Open the temp file with pdfio|' cupsfilters/pdf.c
+  grep -q 'fflush(temp_fp)' cupsfilters/pdf.c || { echo "El parche de pdf.c no se aplicó"; return 1; }
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static --disable-nls \
+    --disable-exif --disable-dbus --without-tiff --without-jpegxl --disable-mutool --with-gs-path=/usr/bin/gs \
+    --with-cups-rundir=/run/cups
+  make
+}
+package() {
+  cd "libcupsfilters-$pkgver"
+  make DESTDIR="$pkgdir" install
+  rm -f "$pkgdir"/usr/lib/*.la
+  rm -rf "$pkgdir"/usr/share/doc
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 NOTICE  "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

@@ -5637,3 +5637,115 @@ msgstr "App name"
 #: 7z8
 msgid "Nombre del programa a instalar (o ruta de un fichero .deb / .AppImage): "
 msgstr "Name of the program to install (or path to a .deb / .AppImage file): "
+
+#: 7z14
+msgid "(ninguna todavía)"
+msgstr "(none yet)"
+
+#: 7z14
+msgid "El servicio de impresión (CUPS) no responde. Mira: systemctl status cups.socket"
+msgstr "The printing service (CUPS) is not responding. Check: systemctl status cups.socket"
+
+#: 7z14
+msgid "Falta ipp-usb. Instálalo con: zumo instala naranjos-impresion"
+msgstr "ipp-usb is missing. Install it with: zumo install naranjos-impresion"
+
+#: 7z14
+msgid "Falta la página de prueba:"
+msgstr "The test page is missing:"
+
+#: 7z14
+msgid "Hecho."
+msgstr "Done."
+
+#: 7z14
+msgid "Impresora USB:"
+msgstr "USB printer:"
+
+#: 7z14
+msgid "Impresora borrada:"
+msgstr "Printer removed:"
+
+#: 7z14
+msgid "Impresora por defecto:"
+msgstr "Default printer:"
+
+#: 7z14
+msgid "Impresoras"
+msgstr "Printers"
+
+#: 7z14
+msgid "No hay servicio de impresión. Instálalo con: zumo instala naranjos-impresion"
+msgstr "There is no printing service. Install it with: zumo install naranjos-impresion"
+
+#: 7z14
+msgid "No pude añadir esa impresora: comprueba que está encendida, en la misma red y que admite IPP (casi todas las de los últimos años). Si no, mira el manual (apartado 15.1)."
+msgstr "I could not add that printer: check that it is on, on the same network and that it supports IPP (almost all recent ones do). If not, see the manual (section 15.1)."
+
+#: 7z14
+msgid "No pude imprimir. ¿Hay una impresora por defecto? (naranjos-impresoras)"
+msgstr "I could not print. Is there a default printer? (naranjos-impresoras)"
+
+#: 7z14
+msgid "No pude imprimir."
+msgstr "I could not print."
+
+#: 7z14
+msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, puede que no admita impresión sin controlador."
+msgstr "I see no USB printer. Connect it, turn it on and wait a few seconds; if it does not show up, it may not support driverless printing."
+
+#: 7z14
+msgid "Orden desconocida:"
+msgstr "Unknown command:"
+
+#: 7z14
+msgid "Página de prueba enviada. Mira el estado con: naranjos-impresoras"
+msgstr "Test page sent. Check the status with: naranjos-impresoras"
+
+#: 7z14
+msgid "Solo admito direcciones ipp:// o ipps:// (o una IP o un nombre, que pruebo con las dos)."
+msgstr "I only accept ipp:// or ipps:// addresses (or an IP or a name, which I try with both)."
+
+#: 7z14
+msgid "Trabajos"
+msgstr "Jobs"
+
+#: 7z14
+msgid "impresora de red:"
+msgstr "network printer:"
+
+#: 7z14
+msgid "ipp-usb no está funcionando: conecta la impresora por USB y enciéndela, y vuelve a probar."
+msgstr "ipp-usb is not running: connect the printer by USB, turn it on and try again."
+
+#: 7z14
+msgid "no pude añadirla. Esta impresora puede no hablar IPP por USB; mira el manual (apartado 15.1)."
+msgstr "I could not add it. This printer may not speak IPP over USB; see the manual (section 15.1)."
+
+#: 7z14
+msgid "ya está añadida"
+msgstr "already added"
+
+#: 7z14
+msgid "CUPS instalado: arranca solo al imprimir"
+msgstr "CUPS installed: it starts by itself when you print"
+
+#: 7z14
+msgid "Añade tu impresora con: naranjos-impresoras (paquete naranjos-impresion)"
+msgstr "Add your printer with: naranjos-impresoras (package naranjos-impresion)"
+
+#: 7z14
+msgid "Impresión lista (CUPS, filtros, Ghostscript e ipp-usb)"
+msgstr "Printing ready (CUPS, filters, Ghostscript and ipp-usb)"
+
+#: 7z14
+msgid "Impresora de red:"
+msgstr "Network printer:"
+
+#: 7z14
+msgid "Impresora USB: conéctala, enciéndela y:"
+msgstr "USB printer: connect it, turn it on and:"
+
+#: 7z14
+msgid "Prueba:"
+msgstr "Test:"

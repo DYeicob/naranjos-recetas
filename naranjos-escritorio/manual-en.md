@@ -20,7 +20,7 @@ What makes it different:
 
 ### What NaranjOS does not have yet
 
-- **Printers and scanners:** there is no printing or scanning service yet. To get a document on paper, save it as a PDF (almost every program can when printing) and use it from another computer.
+- **Printers:** they can be used, but as a separate install and **not yet tested with real printers** (section 15.1). **Scanners:** there is no scanning service yet.
 - **Wine (Windows programs):** it does not ship with the system; section 18 has alternatives.
 - **Docker:** NaranjOS uses Podman, which is compatible (section 20.3).
 - **Other PCs:** there is only a version for 64-bit PCs with UEFI.
@@ -681,6 +681,38 @@ The installer sets the keyboard of your language. Languages with a Cyrillic alph
 - **Sync folders between computers** with no cloud and no accounts: `naranjos-sincroniza activa` (Syncthing).
 - **Local AI (optional):** `naranjos-ia instala` downloads Ollama in your user account only; free, no accounts and nothing leaves your computer. NaranjOS does not ship it by default. The AI console drops down with **Super + º**.
 
+### 15.1 Printing
+
+NaranjOS does not ship printing by default (hardly anyone uses it every day); you install it when you need it:
+
+```
+zumo install naranjos-impresion
+```
+
+It brings CUPS (the printing service), the filters, Ghostscript and `ipp-usb`, and the `naranjos-impresoras` helper. **It needs no drivers or accounts**: it works with modern printers (almost all recent ones), which speak “driverless” IPP. CUPS uses nothing until you print.
+
+| What you want | Command |
+|---|---|
+| See printers, the default one and the jobs | `naranjos-impresoras` |
+| **USB** printer: connect it, turn it on and | `naranjos-impresoras añade-usb` |
+| **Network** printer (by IP or name) | `naranjos-impresoras añade-red 192.168.1.50` |
+| Test page | `naranjos-impresoras prueba` |
+| Choose the default printer | `naranjos-impresoras predeterminada NAME` |
+| Cancel jobs | `naranjos-impresoras cancela` |
+| Remove a printer | `naranjos-impresoras quita NAME` |
+| CUPS panel in the browser | `naranjos-impresoras web` |
+
+Then, in any program: **Ctrl + P**. GTK programs (Firefox, document viewers…) show your printers in the print dialog.
+
+What you should know:
+
+- **Not tested with real printers.** It has been checked with a simulated printer (text, PDF and images). If something fails with yours, report it on GitHub with the printer model: that is exactly what is needed.
+- **It does not look for printers on the network** (there is no mDNS/Avahi, for privacy and simplicity): add them by IP. A printer's IP usually shows on its screen or on its network test page.
+- **Old printers** (those that need their own driver, such as cheap lasers from the 2000s) will not work. Alternative: save as PDF and use another computer.
+- **Paper:** A4 or Letter is set according to the system's country.
+- **Privacy:** printing is local. Nothing leaves your computer except the job to your printer (see 11.6).
+- **Scanners:** not yet.
+
 ## 16. Disks, USB sticks and files
 
 ### 16.1 Seeing and opening your disks
@@ -973,7 +1005,7 @@ The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** 
 - **I want the desktop's factory settings back:** `naranjos-config-usuario --forzar` (it keeps yours as `.anterior`).
 
 - **A Windows (NTFS) disk will not open or is read-only:** Windows left it marked "in use"; shut Windows down with Shift + Shut down or turn off "fast startup" (section 16.3).
-- **I cannot print:** NaranjOS does not have a printing service yet (section 1).
+- **I cannot print:** install the service with `zumo install naranjos-impresion` and add your printer (section 15.1). Meanwhile, save the document as a PDF and use it from another computer.
 - **The computer has an NVIDIA card and the desktop is slow or has no 3D:** `naranjos-graficos` tells you which driver each card uses; if the NVIDIA has none, run `naranjos-graficos nvidia` (section 18).
 - **After updating, "El kernel … aún no tiene el driver de NVIDIA" appears:** do not reboot yet and run `zumo actualiza` again later (section 18.3).
 - **Steam does not open with the NVIDIA card on a laptop with two graphics cards:** section 18.4.

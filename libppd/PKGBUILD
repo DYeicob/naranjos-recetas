@@ -1,0 +1,27 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=libppd
+pkgver=2.1.1
+pkgrel=1
+pkgdesc='Biblioteca para leer ficheros PPD de impresoras'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('Apache-2.0')
+depends=('libcups' 'libcupsfilters' 'zlib' 'ghostscript')
+makedepends=()
+source=('https://github.com/OpenPrinting/libppd/releases/download/2.1.1/libppd-2.1.1.tar.xz')
+sha256sums=('3fa341cc03964046d2bf6b161d80c1b4b2e20609f38d860bcaa11cb70c1285e4')
+build() {
+  cd "libppd-$pkgver"
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static --disable-nls \
+    --enable-ghostscript --enable-gs-ps2write --with-gs-path=/usr/bin/gs --disable-mutool --disable-pdftocairo \
+    --disable-acroread --with-pdftops=gs --with-cups-rundir=/run/cups
+  make
+}
+package() {
+  cd "libppd-$pkgver"
+  make DESTDIR="$pkgdir" install
+  rm -f "$pkgdir"/usr/lib/*.la
+  rm -rf "$pkgdir"/usr/share/doc
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 NOTICE  "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

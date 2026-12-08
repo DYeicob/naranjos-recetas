@@ -1,0 +1,47 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=cups
+pkgver=2.4.20
+pkgrel=1
+pkgdesc='CUPS: el servicio de impresión (cupsd, lp, lpadmin, lpstat…)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('Apache-2.0')
+depends=('libcups=2.4.20' 'linux-pam' 'systemd' 'openssl' 'zlib' 'libusb')
+makedepends=()
+source=('https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz')
+sha256sums=('ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff')
+install=cups.install
+backup=('etc/cups/cupsd.conf' 'etc/cups/cups-files.conf' 'etc/cups/snmp.conf' 'etc/pam.d/cups')
+build() {
+  cd "cups-$pkgver"
+  # sin DNS-SD, cups_enum_dests usa data.num_local y data.local_dests: se añaden a _cups_getdata_t (igual que en libcups)
+  sed -i '/^typedef struct _cups_getdata_s/,/^} _cups_getdata_t;/{/^  int[[:space:]]*num_dests;/a\  int\t\tnum_local;\t\t/* Number of local cupsd queues */\n  cups_dest_t\t*local_dests;\t\t/* Local cupsd queues */
+}' cups/dest.c
+  [ "$(grep -c '^  int[[:space:]]*num_local;' cups/dest.c)" = 2 ] || { echo "El parche de dest.c no se aplicó"; return 1; }
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --with-rundir=/run/cups \
+    --with-tls=openssl --without-dnssd --disable-dbus --enable-libusb --with-systemd=/usr/lib/systemd/system \
+    --with-system-groups="root wheel lpadmin" --with-cups-user=lp --with-cups-group=lp --with-pam-module=unix
+  make
+}
+package() {
+  cd "cups-$pkgver"
+  # el dueño «lp» y el grupo «lp» no existen todavía al compilar: se instala como root y tmpfiles/cups.install lo arreglan
+  make DESTDIR="$pkgdir" CUPS_USER=root CUPS_GROUP=root CUPS_PRIMARY_SYSTEM_GROUP=root install
+  cd "$pkgdir"
+  # lo que da libcups, o es de ejecución (/run, /var), o no hace falta
+  rm -rf run var usr/include usr/lib/pkgconfig usr/lib/libcups.* usr/lib/libcupsimage.* usr/bin/cups-config
+  rm -f usr/lib/systemd/system/cups-lpd.socket usr/lib/systemd/system/cups-lpd@.service usr/lib/cups/daemon/cups-lpd
+  # sin Avahi no hay nada que explorar: la lista de impresoras no mira la red
+  sed -i 's/^Browsing .*/Browsing No/' etc/cups/cupsd.conf
+  grep -q '^Browsing No' etc/cups/cupsd.conf || { echo "No pude poner Browsing No"; return 1; }
+  install -Dm644 /dev/stdin usr/lib/tmpfiles.d/cups.conf << 'TF'
+# NaranjOS · carpetas de CUPS (el usuario lp y el grupo lp los crea cups.install)
+d /var/spool/cups 0710 root lp -
+d /var/spool/cups/tmp 1770 root lp -
+d /var/cache/cups 0770 root lp -
+d /var/log/cups 0755 root lp -
+d /run/cups 0755 root lp -
+TF
+  install -Dm644 "$srcdir/cups-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/cups-$pkgver/NOTICE"  "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

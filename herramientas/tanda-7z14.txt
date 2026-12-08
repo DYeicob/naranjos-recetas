@@ -1,0 +1,13 @@
+pdfio
+libcups
+ghostscript
+cups
+libcupsfilters
+libppd
+cups-filters
+ipp-usb
+naranjos-impresion
+gtk3
+naranjos-idiomas
+naranjos-escritorio
+naranjos-licencias

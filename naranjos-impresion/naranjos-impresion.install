@@ -1,0 +1,10 @@
+# textos traducibles (dominio «naranjos»); si aún no está naranjos-idiomas, en español
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+post_install() {
+  udevadm control --reload >/dev/null 2>&1 || true
+  echo "  ✔ $(_ 'Impresión lista (CUPS, filtros, Ghostscript e ipp-usb)')"
+  echo "  $(_ 'Impresora de red:') naranjos-impresoras añade-red <IP>"
+  echo "  $(_ 'Impresora USB: conéctala, enciéndela y:') naranjos-impresoras añade-usb"
+  echo "  $(_ 'Prueba:') naranjos-impresoras prueba"
+}
+post_upgrade() { udevadm control --reload >/dev/null 2>&1 || true; }

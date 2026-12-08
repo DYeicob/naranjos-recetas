@@ -1,0 +1,25 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z14.sh
+pkgname=pdfio
+pkgver=1.6.7
+pkgrel=1
+pkgdesc='Biblioteca para leer y escribir ficheros PDF (la usan los filtros de impresión)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('Apache-2.0')
+depends=('zlib' 'libpng')
+makedepends=()
+source=('https://github.com/michaelrsweet/pdfio/releases/download/v1.6.7/pdfio-1.6.7.tar.gz')
+sha256sums=('4ca478ed8399ec0176b7cb849fd9c368305f357a985d44301d669170496e432a')
+build() {
+  cd "pdfio-$pkgver"
+  ./configure --prefix=/usr --libdir=/usr/lib --enable-shared
+  make
+}
+package() {
+  cd "pdfio-$pkgver"
+  make DESTDIR="$pkgdir" install
+  rm -f "$pkgdir"/usr/lib/libpdfio.a
+  rm -rf "$pkgdir"/usr/share/doc
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 NOTICE  "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

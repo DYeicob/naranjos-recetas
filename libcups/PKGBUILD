@@ -1,12 +1,12 @@
 # Receta de NaranjOS — generada por naranjos-tanda-7z.sh
 pkgname=libcups
 pkgver=2.4.20
-pkgrel=1
-pkgdesc='Biblioteca cliente de CUPS (libcups.so.2), sin TLS ni servidor de impresión'
+pkgrel=2
+pkgdesc='Biblioteca cliente de CUPS (libcups.so.2), con TLS (OpenSSL) y sin servidor de impresión'
 arch=('x86_64')
 url='https://github.com/DYeicob/naranjos-recetas'
 license=('Apache-2.0')
-depends=('zlib')
+depends=('zlib' 'openssl')
 makedepends=()
 source=('https://github.com/OpenPrinting/cups/releases/download/v2.4.20/cups-2.4.20-source.tar.gz')
 sha256sums=('ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff')
@@ -17,7 +17,7 @@ build() {
 }' cups/dest.c
   [ "$(grep -c '^  int[[:space:]]*num_local;' cups/dest.c)" = 2 ] || { echo "El parche de dest.c no se aplicó"; return 1; }
   ./configure --prefix=/usr --libdir=/usr/lib --with-rundir=/run/cups \
-    --with-tls=no --disable-dbus --disable-pam --without-dnssd --disable-libusb
+    --with-tls=openssl --disable-dbus --disable-pam --without-dnssd --disable-libusb
   make libs
 }
 package() {

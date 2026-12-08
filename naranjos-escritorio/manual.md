@@ -20,7 +20,7 @@ Lo que la hace distinta:
 
 ### Lo que NaranjOS todavía no tiene
 
-- **Impresoras y escáneres:** aún no hay servicio de impresión ni de escaneo. Para sacar un documento en papel, guárdalo como PDF (casi todos los programas lo permiten al imprimir) y úsalo desde otro equipo.
+- **Impresoras:** se pueden usar, pero con una instalación aparte y **sin probar aún con impresoras reales** (apartado 15.1). **Escáneres:** aún no hay servicio de escaneo.
 - **Wine (programas de Windows):** no viene en el sistema; en el apartado 18 hay alternativas.
 - **Docker:** NaranjOS usa Podman, que es compatible (apartado 20.3).
 - **Otros PC:** solo hay versión para PC de 64 bits con UEFI.
@@ -681,6 +681,38 @@ El instalador pone el teclado de tu idioma. Los idiomas con alfabeto cirílico (
 - **Sincronizar carpetas entre equipos** sin nube ni cuentas: `naranjos-sincroniza activa` (Syncthing).
 - **IA local (opcional):** `naranjos-ia instala` descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie. La consola de IA baja con **Super + º**.
 
+### 15.1 Imprimir
+
+NaranjOS no trae impresión de serie (casi nadie la usa todos los días); se instala cuando la necesitas:
+
+```
+zumo instala naranjos-impresion
+```
+
+Trae CUPS (el servicio de impresión), los filtros, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras`. **No necesita controladores ni cuentas**: funciona con las impresoras modernas (casi todas las de los últimos años), que hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.
+
+| Qué quieres | Orden |
+|---|---|
+| Ver impresoras, la de por defecto y los trabajos | `naranjos-impresoras` |
+| Impresora **USB**: conéctala, enciéndela y | `naranjos-impresoras añade-usb` |
+| Impresora de **red** (por IP o nombre) | `naranjos-impresoras añade-red 192.168.1.50` |
+| Página de prueba | `naranjos-impresoras prueba` |
+| Elegir la impresora por defecto | `naranjos-impresoras predeterminada NOMBRE` |
+| Cancelar trabajos | `naranjos-impresoras cancela` |
+| Quitar una impresora | `naranjos-impresoras quita NOMBRE` |
+| Panel de CUPS en el navegador | `naranjos-impresoras web` |
+
+Después, en cualquier programa: **Ctrl + P**. Los programas GTK (Firefox, visores de documentos…) enseñan tus impresoras en el diálogo de imprimir.
+
+Lo que debes saber:
+
+- **Sin probar con impresoras reales.** Se ha comprobado con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.
+- **No busca impresoras por la red** (no hay mDNS/Avahi, por privacidad y sencillez): se añaden por IP. La IP de la impresora suele salir en su pantalla o en su página de prueba de red.
+- **Impresoras antiguas** (las que necesitan controlador propio, por ejemplo láser baratas de los años 2000) no funcionarán. Alternativa: guardar como PDF y usar otro equipo.
+- **Papel:** se pone A4 o Carta según el país del sistema.
+- **Privacidad:** la impresión es local. Nada sale de tu equipo salvo el trabajo hacia tu impresora (ver 11.6).
+- **Escáneres:** aún no.
+
 ## 16. Discos, USB y archivos
 
 ### 16.1 Ver y abrir tus discos
@@ -973,7 +1005,7 @@ Primero lo más simple: reinicia y, en el menú de arranque, abre **«Fotos de N
 - **Quiero volver a la configuración de fábrica del escritorio:** `naranjos-config-usuario --forzar` (guarda lo tuyo como `.anterior`).
 
 - **Un disco de Windows (NTFS) no se abre o está en solo lectura:** Windows lo dejó marcado como «en uso»; apaga Windows con Mayús + Apagar o desactiva el «inicio rápido» (apartado 16.3).
-- **No puedo imprimir:** NaranjOS aún no tiene servicio de impresión (apartado 1).
+- **No puedo imprimir:** instala el servicio con `zumo instala naranjos-impresion` y añade tu impresora (apartado 15.1). Mientras tanto, guarda el documento como PDF y úsalo desde otro equipo.
 - **El equipo tiene una NVIDIA y el escritorio va lento o sin 3D:** `naranjos-graficos` dice qué controlador usa cada gráfica; si la NVIDIA no tiene, `naranjos-graficos nvidia` (apartado 18).
 - **Tras actualizar sale «El kernel … aún no tiene el driver de NVIDIA»:** no reinicies todavía y vuelve a lanzar `zumo actualiza` más tarde (apartado 18.3).
 - **Steam no abre con la NVIDIA en un portátil con dos gráficas:** apartado 18.4.

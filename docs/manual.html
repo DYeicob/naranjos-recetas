@@ -32,7 +32,7 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 </blockquote>
 <h3 id="lo-que-naranjos-todavia-no-tiene">Lo que NaranjOS todavía no tiene</h3>
 <ul>
-<li><strong>Impresoras y escáneres:</strong> aún no hay servicio de impresión ni de escaneo. Para sacar un documento en papel, guárdalo como PDF (casi todos los programas lo permiten al imprimir) y úsalo desde otro equipo.</li>
+<li><strong>Impresoras:</strong> se pueden usar, pero con una instalación aparte y <strong>sin probar aún con impresoras reales</strong> (apartado 15.1). <strong>Escáneres:</strong> aún no hay servicio de escaneo.</li>
 <li><strong>Wine (programas de Windows):</strong> no viene en el sistema; en el apartado 18 hay alternativas.</li>
 <li><strong>Docker:</strong> NaranjOS usa Podman, que es compatible (apartado 20.3).</li>
 <li><strong>Otros PC:</strong> solo hay versión para PC de 64 bits con UEFI.</li>
@@ -1267,6 +1267,63 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Sincronizar carpetas entre equipos</strong> sin nube ni cuentas: <code>naranjos-sincroniza activa</code> (Syncthing).</li>
 <li><strong>IA local (opcional):</strong> <code>naranjos-ia instala</code> descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie. La consola de IA baja con <strong>Super + º</strong>.</li>
 </ul>
+<h3 id="151-imprimir">15.1 Imprimir</h3>
+<p>NaranjOS no trae impresión de serie (casi nadie la usa todos los días); se instala cuando la necesitas:</p>
+<pre><code>zumo instala naranjos-impresion
+</code></pre>
+<p>Trae CUPS (el servicio de impresión), los filtros, Ghostscript e <code>ipp-usb</code>, y el ayudante <code>naranjos-impresoras</code>. <strong>No necesita controladores ni cuentas</strong>: funciona con las impresoras modernas (casi todas las de los últimos años), que hablan IPP «sin controlador». CUPS no gasta nada hasta que imprimes.</p>
+<table>
+<thead>
+<tr>
+<th>Qué quieres</th>
+<th>Orden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver impresoras, la de por defecto y los trabajos</td>
+<td><code>naranjos-impresoras</code></td>
+</tr>
+<tr>
+<td>Impresora <strong>USB</strong>: conéctala, enciéndela y</td>
+<td><code>naranjos-impresoras añade-usb</code></td>
+</tr>
+<tr>
+<td>Impresora de <strong>red</strong> (por IP o nombre)</td>
+<td><code>naranjos-impresoras añade-red 192.168.1.50</code></td>
+</tr>
+<tr>
+<td>Página de prueba</td>
+<td><code>naranjos-impresoras prueba</code></td>
+</tr>
+<tr>
+<td>Elegir la impresora por defecto</td>
+<td><code>naranjos-impresoras predeterminada NOMBRE</code></td>
+</tr>
+<tr>
+<td>Cancelar trabajos</td>
+<td><code>naranjos-impresoras cancela</code></td>
+</tr>
+<tr>
+<td>Quitar una impresora</td>
+<td><code>naranjos-impresoras quita NOMBRE</code></td>
+</tr>
+<tr>
+<td>Panel de CUPS en el navegador</td>
+<td><code>naranjos-impresoras web</code></td>
+</tr>
+</tbody>
+</table>
+<p>Después, en cualquier programa: <strong>Ctrl + P</strong>. Los programas GTK (Firefox, visores de documentos…) enseñan tus impresoras en el diálogo de imprimir.</p>
+<p>Lo que debes saber:</p>
+<ul>
+<li><strong>Sin probar con impresoras reales.</strong> Se ha comprobado con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.</li>
+<li><strong>No busca impresoras por la red</strong> (no hay mDNS/Avahi, por privacidad y sencillez): se añaden por IP. La IP de la impresora suele salir en su pantalla o en su página de prueba de red.</li>
+<li><strong>Impresoras antiguas</strong> (las que necesitan controlador propio, por ejemplo láser baratas de los años 2000) no funcionarán. Alternativa: guardar como PDF y usar otro equipo.</li>
+<li><strong>Papel:</strong> se pone A4 o Carta según el país del sistema.</li>
+<li><strong>Privacidad:</strong> la impresión es local. Nada sale de tu equipo salvo el trabajo hacia tu impresora (ver 11.6).</li>
+<li><strong>Escáneres:</strong> aún no.</li>
+</ul>
 <h2 id="16-discos-usb-y-archivos">16. Discos, USB y archivos</h2>
 <h3 id="161-ver-y-abrir-tus-discos">16.1 Ver y abrir tus discos</h3>
 <p>El gestor de archivos es Thunar (<strong>Super + E</strong>). Los discos y USB conectados salen en su columna izquierda: haz clic para abrirlos y pulsa el icono de expulsar antes de desenchufarlos. En la terminal, <code>discos</code> lista lo que hay conectado, con tamaño y nombre (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>
@@ -1555,7 +1612,7 @@ sudo cryptsetup close naranjos
 <li>
 <p><strong>Un disco de Windows (NTFS) no se abre o está en solo lectura:</strong> Windows lo dejó marcado como «en uso»; apaga Windows con Mayús + Apagar o desactiva el «inicio rápido» (apartado 16.3).</p>
 </li>
-<li><strong>No puedo imprimir:</strong> NaranjOS aún no tiene servicio de impresión (apartado 1).</li>
+<li><strong>No puedo imprimir:</strong> instala el servicio con <code>zumo instala naranjos-impresion</code> y añade tu impresora (apartado 15.1). Mientras tanto, guarda el documento como PDF y úsalo desde otro equipo.</li>
 <li><strong>El equipo tiene una NVIDIA y el escritorio va lento o sin 3D:</strong> <code>naranjos-graficos</code> dice qué controlador usa cada gráfica; si la NVIDIA no tiene, <code>naranjos-graficos nvidia</code> (apartado 18).</li>
 <li><strong>Tras actualizar sale «El kernel … aún no tiene el driver de NVIDIA»:</strong> no reinicies todavía y vuelve a lanzar <code>zumo actualiza</code> más tarde (apartado 18.3).</li>
 <li><strong>Steam no abre con la NVIDIA en un portátil con dos gráficas:</strong> apartado 18.4.</li>

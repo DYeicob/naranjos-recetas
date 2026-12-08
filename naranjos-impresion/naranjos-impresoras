@@ -1,0 +1,129 @@
+#!/bin/bash
+# naranjos-impresoras — imprimir en NaranjOS sin complicaciones (CUPS por dentro; sin controladores ni cuentas)
+#   naranjos-impresoras                    estado: impresoras, la de por defecto y los trabajos
+#   naranjos-impresoras busca              impresoras USB que NaranjOS ve (ipp-usb)
+#   naranjos-impresoras añade-usb          añade las impresoras USB que ve
+#   naranjos-impresoras añade-red DIRECCIÓN  añade una impresora de red (IP, nombre o ipp://…)
+#   naranjos-impresoras prueba [cola]      imprime una página de prueba
+#   naranjos-impresoras predeterminada COLA  la impresora que se usa si no eliges otra
+#   naranjos-impresoras quita COLA         borra la impresora
+#   naranjos-impresoras cancela [trabajo]  cancela un trabajo (o todos)
+#   naranjos-impresoras web                abre el panel de CUPS (http://localhost:631)
+set -uo pipefail
+. /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Y=$'\e[1;33m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; Y=; Z=; }
+LPADMIN=/usr/sbin/lpadmin
+die(){ printf '%s✘%s %s\n' "$R" "$Z" "$1" >&2; exit 1; }
+ok(){ printf '%s✔%s %s\n' "$G" "$Z" "$1"; }
+aviso(){ printf '%s!%s %s\n' "$Y" "$Z" "$1"; }
+
+necesita_cups(){
+  command -v lpstat >/dev/null || die "$(_ 'No hay servicio de impresión. Instálalo con: zumo instala naranjos-impresion')"
+  lpstat -r >/dev/null 2>&1 || {
+    systemctl start cups.socket >/dev/null 2>&1 || sudo systemctl start cups.socket >/dev/null 2>&1 || true
+    sleep 1; lpstat -r >/dev/null 2>&1 || die "$(_ 'El servicio de impresión (CUPS) no responde. Mira: systemctl status cups.socket')"
+  }
+}
+
+# nombre de cola válido: letras, números y guion bajo
+nombre(){ printf '%s' "$1" | tr -c 'A-Za-z0-9\n' '_' | sed -e 's/__*/_/g' -e 's/^_//' -e 's/_$//' | cut -c1-40; }
+
+# papel de este equipo: A4 casi en todas partes menos EE. UU., Canadá y algún país más
+papel(){
+  local h; h=$(locale -k LC_PAPER 2>/dev/null | sed -n 's/^height=//p' | head -n1)
+  case "$h" in 297) echo iso_a4_210x297mm ;; 279|280) echo na_letter_8.5x11in ;; esac
+}
+
+ajusta(){ # ajusta COLA: papel de este equipo (si se sabe)
+  local p; p=$(papel)
+  [ -n "$p" ] && "$LPADMIN" -p "$1" -o "media=$p" >/dev/null 2>&1 || true
+}
+
+estado(){
+  necesita_cups
+  printf '%s%s%s\n' "$O" "$(_ 'Impresoras')" "$Z"
+  if [ -z "$(lpstat -p 2>/dev/null)" ]; then
+    echo "  $(_ '(ninguna todavía)')"
+    echo "  $(_ 'Impresora USB:') naranjos-impresoras añade-usb   ·   $(_ 'impresora de red:') naranjos-impresoras añade-red <IP>"
+  else
+    lpstat -p -d 2>/dev/null | sed 's/^/  /'
+    local t; t=$(lpstat -o 2>/dev/null)
+    [ -n "$t" ] && { printf '%s%s%s\n' "$O" "$(_ 'Trabajos')" "$Z"; echo "$t" | sed 's/^/  /'; }
+  fi
+}
+
+busca(){
+  command -v ipp-usb >/dev/null || die "$(_ 'Falta ipp-usb. Instálalo con: zumo instala naranjos-impresion')"
+  local s; s=$(ipp-usb status 2>&1) || { aviso "$(_ 'ipp-usb no está funcionando: conecta la impresora por USB y enciéndela, y vuelve a probar.')"; return 1; }
+  printf '%s\n' "$s"
+}
+
+usb_lista(){ # imprime «puerto<TAB>modelo» de cada impresora USB que ve ipp-usb
+  ipp-usb status 2>/dev/null | awk '/^ *[0-9]+\. /{ port=$4; m=$0; sub(/^[^"]*"/,"",m); sub(/"[ \t]*$/,"",m); if (port ~ /^[0-9]+$/) print port "\t" m }'
+}
+
+anade_usb(){
+  necesita_cups
+  command -v ipp-usb >/dev/null || die "$(_ 'Falta ipp-usb. Instálalo con: zumo instala naranjos-impresion')"
+  local n=0 puerto modelo cola
+  while IFS=$'\t' read -r puerto modelo; do
+    [ -n "$puerto" ] || continue
+    cola=$(nombre "$modelo"); [ -n "$cola" ] || cola="USB_$puerto"
+    if lpstat -p "$cola" >/dev/null 2>&1; then aviso "$modelo: $(_ 'ya está añadida') ($cola)"; continue; fi
+    if "$LPADMIN" -p "$cola" -E -v "ipp://localhost:$puerto/ipp/print" -m everywhere -D "$modelo" >/dev/null 2>&1; then
+      ajusta "$cola"; ok "$modelo → $cola"; n=$((n+1))
+      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && "$LPADMIN" -d "$cola" >/dev/null 2>&1
+    else
+      aviso "$modelo: $(_ 'no pude añadirla. Esta impresora puede no hablar IPP por USB; mira el manual (apartado 15.1).')"
+    fi
+  done < <(usb_lista)
+  if [ "$n" -eq 0 ] && [ -z "$(usb_lista)" ]; then
+    aviso "$(_ 'No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, puede que no admita impresión sin controlador.')"
+  fi
+}
+
+anade_red(){
+  necesita_cups
+  local d="${1:-}"; [ -n "$d" ] || die "$(_ 'Uso:') naranjos-impresoras añade-red <IP | nombre | ipp://…>"
+  local uris=() cola
+  case "$d" in
+    ipp://*|ipps://*) uris=("$d") ;;
+    *://*) die "$(_ 'Solo admito direcciones ipp:// o ipps:// (o una IP o un nombre, que pruebo con las dos).')" ;;
+    *) uris=("ipp://$d/ipp/print" "ipps://$d/ipp/print") ;;
+  esac
+  cola=$(nombre "$(printf '%s' "$d" | sed 's#^[a-z]*://##; s#/.*##')"); cola="Red_${cola}"
+  local u
+  for u in "${uris[@]}"; do
+    if "$LPADMIN" -p "$cola" -E -v "$u" -m everywhere >/dev/null 2>&1; then
+      ajusta "$cola"; ok "$u → $cola"
+      [ -z "$(lpstat -d 2>/dev/null | sed -n 's/^system default destination: //p')" ] && "$LPADMIN" -d "$cola" >/dev/null 2>&1
+      return 0
+    fi
+  done
+  die "$(_ 'No pude añadir esa impresora: comprueba que está encendida, en la misma red y que admite IPP (casi todas las de los últimos años). Si no, mira el manual (apartado 15.1).')"
+}
+
+prueba(){
+  necesita_cups
+  local c="${1:-}" f=/usr/share/cups/data/default-testpage.pdf
+  [ -f "$f" ] || die "$(_ 'Falta la página de prueba:') $f"
+  if [ -n "$c" ]; then lp -d "$c" "$f" || die "$(_ 'No pude imprimir.')"
+  else lp "$f" || die "$(_ 'No pude imprimir. ¿Hay una impresora por defecto? (naranjos-impresoras)')"; fi
+  ok "$(_ 'Página de prueba enviada. Mira el estado con: naranjos-impresoras')"
+}
+
+case "${1:-estado}" in
+  estado|status) estado ;;
+  busca|usb) busca ;;
+  añade-usb|anade-usb|add-usb) anade_usb ;;
+  añade-red|anade-red|add-net) shift; anade_red "${1:-}" ;;
+  prueba|test) shift; prueba "${1:-}" ;;
+  predeterminada|default) necesita_cups; [ -n "${2:-}" ] || die "$(_ 'Uso:') naranjos-impresoras predeterminada <cola>"
+                          "$LPADMIN" -d "$2" && ok "$(_ 'Impresora por defecto:') $2" ;;
+  quita|borra|remove) necesita_cups; [ -n "${2:-}" ] || die "$(_ 'Uso:') naranjos-impresoras quita <cola>"
+                      "$LPADMIN" -x "$2" && ok "$(_ 'Impresora borrada:') $2" ;;
+  cancela|cancel) necesita_cups; if [ -n "${2:-}" ]; then cancel "$2"; else cancel -a; fi && ok "$(_ 'Hecho.')" ;;
+  web) xdg-open http://localhost:631/ >/dev/null 2>&1 & ;;
+  -h|--help|ayuda|help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "$(_ 'Orden desconocida:') $1  ($(_ 'mira:') naranjos-impresoras ayuda)" ;;
+esac

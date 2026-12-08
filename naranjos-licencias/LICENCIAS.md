@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-07 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-08 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -78,6 +78,8 @@ del repositorio `naranjos-core`.
 | `corrosion` | 0.6.1-1 | MIT |
 | `crun` | 1.31-1 | GPL-2.0-or-later · LGPL-2.1-or-later |
 | `cryptsetup` | 2.8.7-1 | GPL-2.0-or-later · LGPL-2.1-or-later |
+| `cups` | 2.4.20-1 | Apache-2.0 |
+| `cups-filters` | 2.0.1-1 | Apache-2.0 |
 | `curl` | 8.23.0-1 | curl |
 | `dbus` | 1.16.2-1 | AFL-2.1 · GPL-2.0-or-later |
 | `dconf` | 0.49.0-1 | LGPL-2.1-or-later |
@@ -127,6 +129,7 @@ del repositorio `naranjos-core`.
 | `gdbm` | 1.26-1 | GPL-3.0-or-later |
 | `gdk-pixbuf2` | 2.44.7-1 | LGPL-2.1-or-later |
 | `gettext` | 1.0-1 | GPL-3.0-or-later · LGPL-2.1-or-later |
+| `ghostscript` | 10.08.0-1 | AGPL-3.0-or-later |
 | `giflib` | 6.1.3-1 | MIT |
 | `git` | 2.55.0-1 | GPL-2.0-only |
 | `github-cli` | 2.106.1-1 | MIT |
@@ -152,7 +155,7 @@ del repositorio `naranjos-core`.
 | `gst-plugins-base` | 1.28.6-1 | LGPL-2.1-or-later |
 | `gstreamer` | 1.28.6-1 | LGPL-2.1-or-later |
 | `gtk-layer-shell` | 0.10.1-1 | LGPL-3.0-or-later AND GPL-3.0-or-later AND MIT |
-| `gtk3` | 3.24.52-1 | LGPL-2.1-or-later |
+| `gtk3` | 3.24.52-2 | LGPL-2.1-or-later |
 | `gtkmm3` | 3.24.11-1 | LGPL-2.1-or-later |
 | `gvfs` | 1.60.2-1 | LGPL-2.0-or-later |
 | `gzip` | 1.14-1 | GPL-3.0-or-later |
@@ -182,6 +185,7 @@ del repositorio `naranjos-core`.
 | `iniparser` | 4.3.2-1 | MIT |
 | `intel-ucode` | 20260812-1 | LicenseRef-Intel-Microcode |
 | `intltool` | 0.51.0-1 | GPL-2.0-or-later |
+| `ipp-usb` | 0.9.34-1 | BSD-2-Clause |
 | `iproute2` | 7.1.0-1 | GPL-2.0-or-later |
 | `iso-codes` | 4.20.1-1 | LGPL-2.1-or-later |
 | `iwd` | 3.12-1 | LGPL-2.1-or-later |
@@ -210,7 +214,8 @@ del repositorio `naranjos-core`.
 | `libcap` | 2.78-1 | BSD-3-Clause · GPL-2.0-only |
 | `libcbor` | 0.15.0-1 | MIT |
 | `libchewing` | 0.12.0-1 | LGPL-2.1-or-later |
-| `libcups` | 2.4.20-1 | Apache-2.0 |
+| `libcups` | 2.4.20-2 | Apache-2.0 |
+| `libcupsfilters` | 2.2.1-1 | Apache-2.0 |
 | `libdbusmenu-gtk3` | 16.04.0-1 | LGPL-3.0-only OR LGPL-2.1-only |
 | `libdisplay-info` | 0.4.0-1 | MIT |
 | `libdrm` | 2.4.134-1 | MIT |
@@ -252,6 +257,7 @@ del repositorio `naranjos-core`.
 | `libpipeline` | 1.5.8-1 | GPL-3.0-or-later |
 | `libplacebo` | 7.387.0-1 | LGPL-2.1-or-later |
 | `libpng` | 1.6.58-1 | libpng-2.0 |
+| `libppd` | 2.1.1-1 | Apache-2.0 |
 | `libpsl` | 0.23.3-1 | MIT |
 | `librsvg` | 2.62.3-1 | LGPL-2.1-or-later |
 | `libseccomp` | 2.6.1-1 | LGPL-2.1-only |
@@ -336,16 +342,17 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.17.0-12 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.17.0-13 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.4.0-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-ganchos` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-idiomas` | 0.1.27-3 | GPL-3.0-or-later |
+| `naranjos-idiomas` | 0.1.27-4 | GPL-3.0-or-later |
+| `naranjos-impresion` | 0.1.0-1 | GPL-3.0-or-later |
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-17 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-18 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -385,6 +392,7 @@ del repositorio `naranjos-core`.
 | `passt` | 2026_10_02.cba3570-1 | GPL-2.0-or-later · BSD-3-Clause |
 | `patch` | 2.8-1 | GPL-3.0-or-later |
 | `pcre2` | 10.47-1 | BSD-3-Clause |
+| `pdfio` | 1.6.7-1 | Apache-2.0 |
 | `perl` | 5.44.0-1 | GPL-1.0-or-later · Artistic-1.0-Perl |
 | `perl-xml-parser` | 2.47-1 | Artistic-1.0-Perl OR GPL-1.0-or-later |
 | `pinentry` | 1.3.3-1 | GPL-2.0-or-later |
