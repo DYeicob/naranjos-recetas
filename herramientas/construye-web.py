@@ -221,13 +221,13 @@ In the live session press **Super + Space** (Super is the Windows key) and choos
 
 1. Entra con tu usuario y tu contraseña.
 2. **Super + Enter** abre una terminal; **Super + H** abre el [manual](manual.html).
-3. Actualiza el sistema con `zumo actualiza`. Antes de cada actualización se hace una foto del sistema.
+3. Actualiza el sistema con `zumo actualiza`. Antes de cada actualización se hace una foto del sistema. **No te lo saltes:** la imagen ISO puede ser más antigua que el sistema actual y esto trae lo nuevo (también el manual).
 4. Instala programas con `zumo instala firefox`: busca en NaranjOS y en Flathub. También puedes hacer doble clic en un `.deb` o un `.AppImage`, o abrir las apps recomendadas con **Super + Mayús + A** (más en el manual, apartado 8).""",
                                       """## First boot
 
 1. Sign in with your user name and password.
 2. **Super + Enter** opens a terminal; **Super + H** opens the [manual](manual.html).
-3. Update the system with `zumo actualiza`. A system snapshot is taken before every update.
+3. Update the system with `zumo actualiza`. A system snapshot is taken before every update. **Do not skip it:** the ISO image may be older than the current system and this brings what is new (the manual too).
 4. Install programs with `zumo instala firefox`: it searches NaranjOS and Flathub. You can also double-click a `.deb` or an `.AppImage`, or open the recommended apps with **Super + Shift + A** (more in the manual, section 8).""") + "</div>")
     partes.append(es_en("""## Si algo no va
 
@@ -250,6 +250,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - La imagen ISO (sesión en vivo, instalador en 17 idiomas, instalación en el espacio libre, Flathub, consola de IA) está probada en **QEMU**; también se han probado sistemas instalados en francés y japonés.
 - El repositorio de paquetes está publicado y firmado; el código fuente de todo, también.
 - Instalar programas con `zumo instala`: del repositorio, de Flathub, o desde un `.deb`, un `.AppImage` o un `.flatpakref` (también con doble clic).
+- **Imprimir:** probado con una impresora real, una Brother HL-1110 por USB (controlador `brlaser`).
 
 ## Lo que aún no se ha probado
 
@@ -268,10 +269,19 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Revisión de las traducciones:** NaranjOS está en 17 idiomas (español, inglés, gallego, catalán, euskera, portugués de Portugal y de Brasil, francés, alemán, italiano, neerlandés, polaco, ruso, ucraniano, japonés, chino y coreano), pero salvo el gallego aún no las ha revisado un hablante nativo: habrá erratas. El manual y los atajos solo están en español e inglés.
 - **Teclado ruso y ucraniano:** el instalador los deja con teclado inglés; la disposición cirílica se añade después.
 - **Instalación rápida:** copiar el sistema al disco tarda unos minutos.
-- **Impresoras:** se pueden usar (paquete `naranjos-impresion`, apartado 15.1 del manual): las modernas (IPP) y muchas láser Brother (`brlaser`). **Sin probar aún con impresoras reales** (solo con una simulada y con el controlador compilado). Sin descubrimiento automático de impresoras de red (se añaden por IP). **Escáneres:** aún no hay servicio de escaneo.
+- **Impresoras:** se pueden usar (paquete `naranjos-impresion`, apartado 15.1 del manual): las modernas (IPP) y muchas láser Brother (`brlaser`). **Probado con una Brother HL-1110 por USB** (`brlaser`); el resto de modelos, sin probar. Las HP (HPLIP), las Canon y otras con controlador propio aún no funcionan. Sin descubrimiento automático de impresoras de red (se añaden por IP). **Escáneres:** aún no hay servicio de escaneo.
 - **Accesibilidad:** no hay lector de pantalla, lupa, teclado en pantalla ni ajuste del tamaño del cursor (sí hay texto más grande, escala, temas claros y menos animaciones: apartado 7.5 del manual).
 - **Programas de Windows:** no hay Wine en el sistema; con Steam Play (Proton), Bottles o Lutris, de Flathub, se pueden probar (el manual lo explica).
 - **Solo x86_64 con UEFI:** no hay versión para ARM ni para Apple Silicon, ni para BIOS antigua.
+
+## Si vas a usarlo como tu sistema principal
+
+1. **Prueba primero** la sesión en vivo desde el USB, sin instalar nada.
+2. **No borres tu sistema actual** de golpe: instálalo en el espacio libre, junto a Windows u otro Linux, y cámbiate del todo cuando compruebes que te sirve.
+3. **Comprueba lo que te importa** en la lista de arriba: escáner, accesibilidad, programas de Windows, juegos, tu impresora, programas de banco o de empresa.
+4. **Nada más instalar, actualiza:** `zumo actualiza` (la imagen ISO puede ser más antigua que el sistema actual).
+5. **Haz copias de seguridad** con restic o rsync (apartado 17 del manual) antes de confiar en él.
+6. Si vienes de Windows o macOS, mira el apartado 3.1 del manual; para el día a día (Office, videollamadas, compartir pantalla), el 15.2.
 
 ## Importante
 
@@ -288,6 +298,7 @@ What works, what has not been tested and what is missing, plainly.
 - The ISO image (live session, installer in 17 languages, install into free space, Flathub, AI console) has been tested in **QEMU**; installed systems in French and Japanese have been tested too.
 - The package repository is published and signed; so is the source code of everything.
 - Installing programs with `zumo instala`: from the repository, from Flathub, or from a `.deb`, an `.AppImage` or a `.flatpakref` (also by double-click).
+- **Printing:** tested with a real printer, a Brother HL-1110 over USB (`brlaser` driver).
 
 ## What has not been tested yet
 
@@ -306,10 +317,19 @@ What works, what has not been tested and what is missing, plainly.
 - **Translation review:** NaranjOS is in 17 languages (Spanish, English, Galician, Catalan, Basque, Portuguese (Portugal and Brazil), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Japanese, Chinese and Korean), but except for Galician no native speaker has reviewed them yet: expect typos. The manual and the shortcuts are only in Spanish and English.
 - **Russian and Ukrainian keyboards:** the installer leaves them on the US English keyboard; the Cyrillic layout is added afterwards.
 - **Fast install:** copying the system to disk takes a few minutes.
-- **Printers:** they can be used (package `naranjos-impresion`, section 15.1 of the manual): modern ones (IPP) and many Brother lasers (`brlaser`). **Not yet tested with real printers** (only a simulated one and the compiled driver). Network printers are not discovered automatically (add them by IP). **Scanners:** there is no scanning service yet.
+- **Printers:** they can be used (package `naranjos-impresion`, section 15.1 of the manual): modern ones (IPP) and many Brother lasers (`brlaser`). **Tested with a Brother HL-1110 over USB** (`brlaser`); other models, not tested. HP (HPLIP), Canon and other printers with their own driver do not work yet. Network printers are not discovered automatically (add them by IP). **Scanners:** there is no scanning service yet.
 - **Accessibility:** there is no screen reader, magnifier, on-screen keyboard or cursor-size setting (there is bigger text, scaling, light themes and fewer animations: section 7.5 of the manual).
 - **Windows programs:** there is no Wine in the system; Steam Play (Proton), Bottles or Lutris, from Flathub, can be tried (the manual explains how).
 - **x86_64 with UEFI only:** no ARM or Apple Silicon version, and no old-BIOS support.
+
+## If you want to use it as your main system
+
+1. **Try it first** with the live session from the USB stick, without installing anything.
+2. **Do not wipe your current system** straight away: install it in the free space, next to Windows or another Linux, and switch over completely once you have checked it suits you.
+3. **Check what matters to you** in the list above: scanner, accessibility, Windows programs, games, your printer, bank or company programs.
+4. **Update right after installing:** `zumo actualiza` (the ISO image may be older than the current system).
+5. **Make backups** with restic or rsync (section 17 of the manual) before you rely on it.
+6. If you come from Windows or macOS, see section 3.1 of the manual; for everyday use (Office, video calls, screen sharing), section 15.2.
 
 ## Important
 
@@ -347,7 +367,7 @@ Las dudas que más se repiten, con la respuesta corta y dónde está la larga. E
 Es un sistema operativo Linux hecho desde cero, con un escritorio moderno (Hyprland), oscuro y con acentos naranja. Es **libre y gratis**, sin cuentas ni publicidad. Lo que pida una cuenta o dinero queda fuera, por decisión del proyecto.
 
 ### ¿Puedo usarlo como mi único sistema?
-Es la primera versión (0.1 «Semilla») y se ofrece **sin garantía**. Se usa a diario en el portátil del autor, pero la imagen de instalación solo se ha probado en máquinas virtuales (QEMU), no en un PC real desde un USB. Haz una copia de lo importante antes de instalar y mira la página de [estado](estado.html): ahí está lo que falta, como las impresoras.
+Es la primera versión (0.1 «Semilla») y se ofrece **sin garantía**. Se usa a diario en el portátil del autor, pero la imagen de instalación solo se ha probado en máquinas virtuales (QEMU), no en un PC real desde un USB. Haz una copia de lo importante antes de instalar y mira la página de [estado](estado.html): ahí está lo que falta (escáneres, accesibilidad, Wine…). Si algo de eso te importa mucho, instálalo junto a tu sistema actual en vez de borrarlo, y cámbiate del todo cuando compruebes que te sirve.
 
 ### ¿Funcionará en mi equipo?
 Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua.
@@ -370,10 +390,19 @@ Sí, desde Flathub (gratis y sin cuenta). Steam y los juegos todavía no se han 
 No hay Wine en el sistema. Se pueden probar con Steam Play (Proton), Bottles o Lutris, de Flathub, con una máquina virtual o con doble arranque (apartado 18).
 
 ### ¿Puedo imprimir o escanear?
-Imprimir, sí (nuevo, sin probar aún con impresoras reales): `zumo instala naranjos-impresion` y después `naranjos-impresoras añade-usb` o `naranjos-impresoras añade-red <IP>` (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP), y con muchas láser Brother (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) gracias al controlador `brlaser`. Otras marcas que exigen su propio controlador (HP con HPLIP, Canon…) aún no. Escanear, todavía no. Si tu impresora no funciona, guarda el documento como PDF y úsalo desde otro equipo.
+Imprimir, sí (nuevo; probado con una Brother HL-1110, el resto de modelos sin probar): `zumo instala naranjos-impresion` y después `naranjos-impresoras añade-usb` o `naranjos-impresoras añade-red <IP>` (apartado 15.1 del manual). Funciona con las impresoras modernas, que no necesitan controlador (IPP), y con muchas láser Brother (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) gracias al controlador `brlaser`. Otras marcas que exigen su propio controlador (HP con HPLIP, Canon…) aún no. Escanear, todavía no. Si tu impresora no funciona, guarda el documento como PDF y úsalo desde otro equipo.
+
+### Vengo de Windows o macOS, ¿por dónde empiezo?
+Prueba la sesión en vivo, instálalo junto a tu sistema actual y mira el apartado 3.1 del manual: trae la tabla de equivalencias (Word → LibreOffice, Photoshop → GIMP…), cómo traer tus ficheros, marcadores y contraseñas, y lo que no puedo prometerte (Adobe, Microsoft Office de escritorio, juegos con anti-trampas, AutoFirma y programas de banco).
+
+### ¿Puedo hacer videollamadas y compartir pantalla?
+Sí, desde el navegador (Meet, Jitsi, Teams, Zoom web…) y con programas como Discord, Signal o Telegram. NaranjOS trae el portal de pantalla de Wayland para compartir pantalla, pero **no se ha probado con cada servicio**; el apartado 15.2 del manual explica cómo comprobar la cámara y el sonido y qué hacer si algo no va.
+
+### ¿Puedo abrir y editar documentos de Word, Excel y PowerPoint?
+Con LibreOffice, sí (`.docx`, `.xlsx`, `.pptx`); en documentos muy trabajados el aspecto puede cambiar un poco, así que antes de entregar algo importante guárdalo también como PDF. Microsoft 365 y Google Docs funcionan en el navegador (apartado 15.2).
 
 ### ¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?
-No hay que reinstalar: `zumo actualiza` pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10).
+No hay que reinstalar: `zumo actualiza` pone al día todo (kernel, escritorio, herramientas y apps), siempre con una foto del sistema antes (apartado 10). Si instalaste desde la imagen ISO, hazlo nada más instalar (apartado 2.8 del manual).
 
 ### Una actualización rompió algo, ¿cómo vuelvo atrás?
 Reinicia, abre «Fotos de NaranjOS» en el menú de arranque y arranca la foto anterior. Las fotos **no incluyen tus ficheros** (`/home`): para eso hacen falta copias de seguridad (apartado 17).
@@ -417,7 +446,7 @@ The questions that come up most, with the short answer and where the long one is
 It is a Linux operating system built from scratch, with a modern desktop (Hyprland), dark with orange accents. It is **free software and free of charge**, with no accounts and no ads. Anything that needs an account or money is out, by project decision.
 
 ### Can I use it as my only system?
-This is the first version (0.1 "Semilla") and is offered **without warranty**. It is used daily on the author's laptop, but the installation image has only been tested in virtual machines (QEMU), not on a real PC from a USB stick. Back up anything important before installing and check the [status](estado.html) page: it lists what is missing, such as printers.
+This is the first version (0.1 "Semilla") and is offered **without warranty**. It is used daily on the author's laptop, but the installation image has only been tested in virtual machines (QEMU), not on a real PC from a USB stick. Back up anything important before installing and check the [status](estado.html) page: it lists what is missing (scanners, accessibility, Wine…). If any of that matters a lot to you, install it next to your current system instead of wiping it, and switch over completely once you have checked it suits you.
 
 ### Will it work on my computer?
 There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version.
@@ -440,10 +469,19 @@ Yes, from Flathub (free, no account). Steam and games have not yet been tested i
 There is no Wine in the system. You can try Steam Play (Proton), Bottles or Lutris from Flathub, a virtual machine or dual boot (section 18).
 
 ### Can I print or scan?
-Printing, yes (new, not yet tested with real printers): `zumo install naranjos-impresion` and then `naranjos-impresoras añade-usb` or `naranjos-impresoras añade-red <IP>` (section 15.1 of the manual). It works with modern printers, which need no driver (IPP), and with many Brother lasers (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) thanks to the `brlaser` driver. Other brands that require their own driver (HP with HPLIP, Canon…) do not work yet. Scanning, not yet. If your printer does not work, save the document as a PDF and use it from another computer.
+Printing, yes (new; tested with a Brother HL-1110, other models not tested): `zumo install naranjos-impresion` and then `naranjos-impresoras añade-usb` or `naranjos-impresoras añade-red <IP>` (section 15.1 of the manual). It works with modern printers, which need no driver (IPP), and with many Brother lasers (HL-1110, HL-1200, DCP-7xxx, MFC-7xxx…) thanks to the `brlaser` driver. Other brands that require their own driver (HP with HPLIP, Canon…) do not work yet. Scanning, not yet. If your printer does not work, save the document as a PDF and use it from another computer.
+
+### I come from Windows or macOS, where do I start?
+Try the live session, install it next to your current system and read section 3.1 of the manual: it has the equivalents table (Word → LibreOffice, Photoshop → GIMP…), how to bring over your files, bookmarks and passwords, and what I cannot promise (Adobe, desktop Microsoft Office, games with anti-cheat, AutoFirma and bank programs).
+
+### Can I make video calls and share my screen?
+Yes, from the browser (Meet, Jitsi, Teams, Zoom web…) and with programs such as Discord, Signal or Telegram. NaranjOS ships the Wayland screen portal for screen sharing, but **it has not been tested with every service**; section 15.2 of the manual explains how to check the camera and sound and what to do if something does not work.
+
+### Can I open and edit Word, Excel and PowerPoint documents?
+With LibreOffice, yes (`.docx`, `.xlsx`, `.pptx`); in heavily worked documents the look may change a little, so before handing in something important save it as a PDF too. Microsoft 365 and Google Docs work in the browser (section 15.2).
 
 ### How do I update? Do I have to reinstall for a new version?
-No reinstalling: `zumo actualiza` brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10).
+No reinstalling: `zumo actualiza` brings everything up to date (kernel, desktop, tools and apps), always with a system snapshot first (section 10). If you installed from the ISO image, do it right after installing (section 2.8 of the manual).
 
 ### An update broke something, how do I go back?
 Restart, open "Fotos de NaranjOS" in the boot menu and boot the previous snapshot. Snapshots **do not include your files** (`/home`): for that you need backups (section 17).
@@ -488,7 +526,8 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 
 ## 8 de diciembre de 2026
 
-- **Imprimir (nuevo, sin probar con impresoras reales):** `zumo instala naranjos-impresion` trae CUPS, los filtros de impresión, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras` (`añade-usb`, `añade-red`, `prueba`…). Sin cuentas y sin buscar impresoras por la red (no hay mDNS): las modernas no necesitan controlador (IPP) y para muchas láser Brother (HL-1110…) va incluido `brlaser`. Los programas GTK ya enseñan tus impresoras en «Imprimir». Escáneres: aún no.
+- **Documentación para el día a día:** tabla «Qué funciona y qué no» al principio del manual, «Después de instalar: actualiza» (2.8), «Si vienes de Windows o macOS» (3.1) y «Trabajar a diario: documentos, videollamadas y compartir pantalla» (15.2); en la web, una guía para quien lo quiera como sistema principal (página *Estado*) y preguntas nuevas.
+- **Imprimir (nuevo; probado con una Brother HL-1110):** `zumo instala naranjos-impresion` trae CUPS, los filtros de impresión, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras` (`añade-usb`, `añade-red`, `prueba`…). Sin cuentas y sin buscar impresoras por la red (no hay mDNS): las modernas no necesitan controlador (IPP) y para muchas láser Brother (HL-1110…) va incluido `brlaser`. Los programas GTK ya enseñan tus impresoras en «Imprimir». Escáneres: aún no.
 
 ## 7 de diciembre de 2026
 
@@ -514,7 +553,8 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 ## 8 December 2026
 
-- **Printing (new, untested with real printers):** `zumo install naranjos-impresion` brings CUPS, the print filters, Ghostscript and `ipp-usb`, plus the `naranjos-impresoras` helper (`añade-usb`, `añade-red`, `prueba`…). No accounts and no network discovery (there is no mDNS): modern printers need no driver (IPP) and the `brlaser` driver is included for many Brother lasers (HL-1110…). GTK programs now show your printers in “Print”. Scanners: not yet.
+- **Documentation for everyday use:** a “What works and what does not” table at the start of the manual, “After installing: update” (2.8), “If you come from Windows or macOS” (3.1) and “Working every day: documents, video calls and screen sharing” (15.2); on the website, a guide for those who want it as their main system (*Status* page) and new questions.
+- **Printing (new; tested with a Brother HL-1110):** `zumo install naranjos-impresion` brings CUPS, the print filters, Ghostscript and `ipp-usb`, plus the `naranjos-impresoras` helper (`añade-usb`, `añade-red`, `prueba`…). No accounts and no network discovery (there is no mDNS): modern printers need no driver (IPP) and the `brlaser` driver is included for many Brother lasers (HL-1110…). GTK programs now show your printers in “Print”. Scanners: not yet.
 
 ## 7 December 2026
 

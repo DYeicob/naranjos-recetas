@@ -30,13 +30,83 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 <blockquote>
 <p><strong>Estado.</strong> NaranjOS 0.1 es la primera versión pública y se ofrece sin garantía. Lo que funciona y lo que aún no se ha probado está en la página «Estado» de la web.</p>
 </blockquote>
-<h3 id="lo-que-naranjos-todavia-no-tiene">Lo que NaranjOS todavía no tiene</h3>
-<ul>
-<li><strong>Impresoras:</strong> se pueden usar, pero con una instalación aparte y <strong>sin probar aún con impresoras reales</strong> (apartado 15.1). <strong>Escáneres:</strong> aún no hay servicio de escaneo.</li>
-<li><strong>Wine (programas de Windows):</strong> no viene en el sistema; en el apartado 18 hay alternativas.</li>
-<li><strong>Docker:</strong> NaranjOS usa Podman, que es compatible (apartado 20.3).</li>
-<li><strong>Otros PC:</strong> solo hay versión para PC de 64 bits con UEFI.</li>
-</ul>
+<h3 id="que-funciona-y-que-no-de-un-vistazo">Qué funciona y qué no, de un vistazo</h3>
+<p>Si vas a usar NaranjOS como tu sistema de todos los días, lee esta tabla antes de instalar. Es la versión corta de la página <em>Estado</em> de la web.</p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escritorio, temas, atajos, barra, dock</td>
+<td><strong>Funciona</strong>; se usa a diario en el portátil del autor</td>
+</tr>
+<tr>
+<td>Instalar desde la ISO</td>
+<td>Probado en máquinas virtuales (QEMU) y con sistemas instalados en francés y japonés. <strong>No probado desde un USB en un PC real</strong></td>
+</tr>
+<tr>
+<td>Actualizar y volver atrás (fotos del sistema)</td>
+<td><strong>Funciona</strong></td>
+</tr>
+<tr>
+<td>Seguridad (peel, disco cifrado, Secure Boot)</td>
+<td><strong>Funciona</strong>; con Secure Boot el instalador crea una clave propia de tu equipo (apartado 2.5)</td>
+</tr>
+<tr>
+<td>Programas (repositorio, Flathub, <code>.deb</code>, AppImage)</td>
+<td><strong>Funciona</strong>. Que un <code>.deb</code> o AppImage arranque depende de las librerías que traiga o le falten</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>17, pero salvo el gallego no los ha revisado un hablante nativo. El manual solo está en español e inglés</td>
+</tr>
+<tr>
+<td>Impresoras modernas (IPP) y láser Brother (<code>brlaser</code>)</td>
+<td><strong>Funciona</strong>: probado con una Brother HL-1110 por USB. Con otros modelos, sin probar</td>
+</tr>
+<tr>
+<td>Impresoras HP (HPLIP), Canon y otras con controlador propio</td>
+<td><strong>No funcionan</strong> todavía</td>
+</tr>
+<tr>
+<td>Escáneres</td>
+<td><strong>No hay</strong> servicio de escaneo</td>
+</tr>
+<tr>
+<td>Steam y juegos</td>
+<td>La NVIDIA se ha probado en el portátil del autor; Steam y los juegos, <strong>sin probar a fondo</strong> (apartado 18)</td>
+</tr>
+<tr>
+<td>Programas de Windows</td>
+<td><strong>No hay Wine</strong>; hay alternativas (apartado 18.5)</td>
+</tr>
+<tr>
+<td>Accesibilidad</td>
+<td>Texto grande, escala, temas claros y menos animaciones. <strong>No hay</strong> lector de pantalla, lupa, teclado en pantalla ni tamaño de cursor (apartado 7.5)</td>
+</tr>
+<tr>
+<td>Copias de seguridad (restic, rsync) y discos NTFS</td>
+<td>Recetas nuevas, <strong>sin usar a fondo</strong></td>
+</tr>
+<tr>
+<td>Dos monitores, hibernar con mucha memoria, modo de rescate, desinstalar junto a Windows</td>
+<td>Explicados en el manual, <strong>sin probar en un PC real</strong></td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>NaranjOS usa Podman, que es compatible (apartado 20.3)</td>
+</tr>
+<tr>
+<td>Otros equipos</td>
+<td>Solo PC de 64 bits (x86_64) con UEFI; no ARM, ni Apple Silicon, ni BIOS antigua</td>
+</tr>
+</tbody>
+</table>
+<p>Si algo de «no funciona» o «sin probar» te importa mucho, <strong>no borres tu sistema actual</strong>: instala NaranjOS junto a él (apartado 2.6) y cámbiate del todo cuando hayas comprobado que te sirve.</p>
 <h3 id="como-leer-este-manual">Cómo leer este manual</h3>
 <p>Las órdenes de terminal van en este formato: <code>zumo busca firefox</code>. Los atajos de teclado, así: <strong>Super + Enter</strong>. La tecla <strong>Super</strong> es la de Windows (en un Mac, Cmd). Si dudas, <strong>Super + K</strong> muestra todos los atajos y <code>naranjos ayuda</code> todas las órdenes.</p>
 <p><strong>Qué está probado y qué no.</strong> Es la primera versión y se ofrece sin garantía. La página <em>Estado</em> de la web (https://dyeicob.github.io/naranjos-recetas/estado.html) dice qué se ha probado y qué no (por ejemplo, la imagen de instalación aún no se ha probado en un PC real). Las dudas más repetidas están en <em>Preguntas frecuentes</em> (https://dyeicob.github.io/naranjos-recetas/preguntas.html) y lo que cambia en cada versión, en <em>Novedades</em> (https://dyeicob.github.io/naranjos-recetas/novedades.html).</p>
@@ -126,6 +196,14 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <blockquote>
 <p><strong>Sin probar a fondo.</strong> Este procedimiento se ha comprobado leyendo cómo instala NaranjOS (qué particiones crea y dónde escribe el arranque), no desinstalando en un equipo real. Si lo haces, cuéntanos qué tal fue.</p>
 </blockquote>
+<h3 id="28-despues-de-instalar-actualiza">2.8 Después de instalar: actualiza</h3>
+<p>La imagen ISO se rehace solo para las versiones nuevas del sistema, así que la que bajaste puede ser más antigua que lo que describe este manual. Lo nuevo no hace falta reinstalarlo: llega con una orden.</p>
+<ol>
+<li>Conéctate a internet (apartado 12).</li>
+<li><code>zumo actualiza</code>. Pone al día el sistema, el escritorio y el manual, y antes hace una foto del sistema (apartado 10.2).</li>
+<li>Reinicia si te lo pide.</li>
+</ol>
+<p>Algunos programas <strong>no vienen en la imagen</strong> y se instalan cuando los necesitas: <code>zumo instala naranjos-impresion</code> (impresoras, apartado 15.1), <code>ntfs-3g</code> (discos de Windows, 16.3), <code>rsync</code> y <code>restic</code> (copias de seguridad, apartado 17).</p>
 <h2 id="3-primeros-pasos">3. Primeros pasos</h2>
 <ol>
 <li>En la pantalla de inicio de sesión escribe tu usuario y tu contraseña. (Si no apareciera, entra en la consola y escribe <code>start-hyprland</code>.)</li>
@@ -139,6 +217,65 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <blockquote>
 <p><strong>Un paseo de cinco minutos:</strong> abre una terminal (Super + Enter) y escribe <code>naranjos</code>. Sale un menú con todo: apariencia, red, seguridad, fotos, aplicaciones… Es la mejor manera de curiosear.</p>
 </blockquote>
+<h3 id="31-si-vienes-de-windows-o-macos">3.1 Si vienes de Windows o macOS</h3>
+<p><strong>Cambios que notarás el primer día.</strong> La tecla <strong>Super</strong> es la de Windows (en un Mac, Cmd) y abre el menú con <strong>Super + Espacio</strong>. Las ventanas van en mosaico; <strong>Super + K</strong> enseña todos los atajos. Los programas no se bajan de páginas web: se instalan con <code>zumo instala</code> o con <strong>Super + Mayús + A</strong> (apartado 8). Y el sistema se actualiza con una sola orden, <code>zumo actualiza</code>.</p>
+<p><strong>Equivalencias.</strong> Casi todo tiene su programa, gratis y sin cuenta (más en 8.6):</p>
+<table>
+<thead>
+<tr>
+<th>En Windows o macOS</th>
+<th>En NaranjOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Word, Excel, PowerPoint</td>
+<td>LibreOffice (Writer, Calc, Impress); ONLYOFFICE si necesitas más compatibilidad</td>
+</tr>
+<tr>
+<td>Edge, Chrome, Safari</td>
+<td>Firefox (Super + B)</td>
+</tr>
+<tr>
+<td>Explorador de archivos, Finder</td>
+<td>Thunar (Super + E)</td>
+</tr>
+<tr>
+<td>Photoshop</td>
+<td>GIMP (retoque) o Krita (pintura)</td>
+</tr>
+<tr>
+<td>Illustrator</td>
+<td>Inkscape</td>
+</tr>
+<tr>
+<td>Premiere, Final Cut</td>
+<td>Kdenlive</td>
+</tr>
+<tr>
+<td>Outlook, Mail</td>
+<td>Thunderbird, de Flathub (<code>zumo busca thunderbird</code>)</td>
+</tr>
+<tr>
+<td>Administrador de contraseñas del navegador</td>
+<td>KeePassXC (<code>naranjos-contrasenas</code>)</td>
+</tr>
+<tr>
+<td>Windows Defender</td>
+<td>NaranjOS peel (apartado 11.1), de serie</td>
+</tr>
+<tr>
+<td>Restaurar sistema, Time Machine</td>
+<td>Fotos del sistema (apartado 10.2) y copias con restic (apartado 17)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Traer tus cosas.</strong>
+- <strong>Ficheros:</strong> desde un disco o USB externo (apartado 16.2 dice qué formatos entiende), desde la partición de Windows si tienes doble arranque (apartado 16.3: apaga Windows con Mayús + Apagar), o por la red con <strong>LocalSend</strong> o <code>naranjos-sincroniza</code> (apartado 21).
+- <strong>Marcadores, historial y contraseñas del navegador:</strong> Firefox puede importarlos desde otros navegadores (en sus Ajustes, «Importar datos»). Si usabas un gestor de contraseñas, exporta a CSV y ábrelo en KeePassXC; <strong>borra el CSV después</strong>, porque lleva tus contraseñas en claro.
+- <strong>Servicios en la nube</strong> (OneDrive, Google Drive, iCloud): se usan desde el navegador. NaranjOS no trae sus programas de escritorio.</p>
+<p><strong>Lo que no puedo prometerte.</strong> Adobe Creative Cloud y la versión de escritorio de Microsoft Office no existen para Linux (Microsoft 365 y Google Docs funcionan en el navegador). Los juegos con anti-trampas a nivel de sistema no suelen funcionar (apartado 18). <strong>AutoFirma y el certificado digital español, y los programas propios de bancos o de empresas</strong>, no se han probado: si dependes de ellos, mantén Windows en doble arranque (apartado 2.6) o en una máquina virtual (apartado 18.5).</p>
+<p><strong>Un camino prudente.</strong> Prueba primero la sesión en vivo (apartado 2.4) sin instalar nada. Luego instálalo junto a Windows, usa NaranjOS una o dos semanas y vuelve a Windows solo para lo que no te sirva. Cuando ya no lo necesites, desinstalar es el apartado 2.7.</p>
 <h2 id="4-atajos-de-teclado">4. Atajos de teclado</h2>
 <p>Se ven en cualquier momento con <strong>Super + K</strong>.</p>
 <h3 id="41-aplicaciones-y-herramientas">4.1 Aplicaciones y herramientas</h3>
@@ -1317,7 +1454,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p>Después, en cualquier programa: <strong>Ctrl + P</strong>. Los programas GTK (Firefox, visores de documentos…) enseñan tus impresoras en el diálogo de imprimir.</p>
 <p>Lo que debes saber:</p>
 <ul>
-<li><strong>Sin probar con impresoras reales.</strong> Se ha comprobado con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.</li>
+<li><strong>Probado con una impresora real:</strong> una Brother HL-1110 por USB, con <code>brlaser</code>. Con el resto de modelos se ha probado solo con una impresora simulada (texto, PDF e imágenes). Si algo falla con la tuya, cuéntalo en GitHub con el modelo de la impresora: es justo lo que hace falta.</li>
 <li><strong>No busca impresoras por la red</strong> (no hay mDNS/Avahi, por privacidad y sencillez): se añaden por IP. La IP de la impresora suele salir en su pantalla o en su página de prueba de red.</li>
 <li><strong>Impresoras USB sin IPP:</strong> <code>naranjos-impresoras añade-usb</code> también las busca (las ve CUPS) y les pone un controlador si lo tiene. Con <code>brlaser</code> van muchas láser <strong>Brother</strong> (HL-1110, HL-1200, HL-2xxx, HL-L2xxx, DCP-7xxx, MFC-7xxx…; lista en https://github.com/pdewacht/brlaser). Pedirá la contraseña de administrador (<code>sudo</code>).</li>
 <li><strong>Impresoras de otras marcas que necesitan su propio controlador</strong> (por ejemplo muchas HP con HPLIP o Canon con controlador cerrado) aún no funcionan. Alternativa: guardar como PDF y usar otro equipo.</li>
@@ -1325,6 +1462,12 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Privacidad:</strong> la impresión es local. Nada sale de tu equipo salvo el trabajo hacia tu impresora (ver 11.6).</li>
 <li><strong>Escáneres:</strong> aún no.</li>
 </ul>
+<h3 id="152-trabajar-a-diario-documentos-videollamadas-y-compartir-pantalla">15.2 Trabajar a diario: documentos, videollamadas y compartir pantalla</h3>
+<p><strong>Documentos de Office.</strong> LibreOffice abre y guarda <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code> (<code>zumo instala libreoffice</code>). Para lo corriente va bien; en documentos muy trabajados (macros, formatos complejos, fuentes de Microsoft, que NaranjOS no trae) el aspecto puede cambiar un poco. Antes de entregar algo importante, <strong>guárdalo también como PDF</strong> y míralo. Microsoft 365 y Google Docs funcionan en el navegador. Para rellenar o firmar un PDF, Xournal++ (apartado 8.6).</p>
+<p><strong>Videollamadas.</strong> Desde el navegador (Meet, Jitsi, Teams, Zoom web…) funcionan con la cámara y el micrófono del equipo; el navegador te pregunta el permiso. El sonido lo gestiona PipeWire (apartado 13.1): <code>wpctl status</code> debe mostrar tu micrófono y tus altavoces, y Super + Ctrl + A abre el mezclador. Para ver si el sistema detecta tu cámara: <code>ls /dev/video*</code>. Programas de escritorio: Discord, Signal y Telegram (apartado 8.6); para otros, <code>zumo busca zoom</code> o <code>zumo busca teams</code>.</p>
+<p><strong>Compartir pantalla.</strong> NaranjOS trae el portal de pantalla de Wayland (<code>xdg-desktop-portal-wlr</code>), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). <strong>No se ha probado con cada servicio</strong>: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).</p>
+<p><strong>Imprimir y escanear.</strong> Imprimir: apartado 15.1. Escanear aún no se puede con un escáner; una salida práctica es fotografiar el papel con el móvil y pasarlo con LocalSend.</p>
+<p><strong>Trabajar en equipo.</strong> Git y las herramientas de programación están en el apartado 20; el acceso a otros equipos, en el 21.</p>
 <h2 id="16-discos-usb-y-archivos">16. Discos, USB y archivos</h2>
 <h3 id="161-ver-y-abrir-tus-discos">16.1 Ver y abrir tus discos</h3>
 <p>El gestor de archivos es Thunar (<strong>Super + E</strong>). Los discos y USB conectados salen en su columna izquierda: haz clic para abrirlos y pulsa el icono de expulsar antes de desenchufarlos. En la terminal, <code>discos</code> lista lo que hay conectado, con tamaño y nombre (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>
@@ -1627,6 +1770,8 @@ sudo cryptsetup close naranjos
 <li><strong>La hora o la zona horaria están mal:</strong> apartado 14.4.</li>
 <li><strong>El touchpad se mueve al revés:</strong> apartado 13.5.</li>
 <li><strong>Quiero quitar NaranjOS y recuperar el disco:</strong> apartado 2.7.</li>
+<li><strong>Instalé desde la ISO y me faltan cosas o este manual no coincide:</strong> <code>zumo actualiza</code> (apartado 2.8).</li>
+<li><strong>En una videollamada no me ven, no me oyen o no puedo compartir pantalla:</strong> apartado 15.2 (y <code>wpctl status</code> para el sonido).</li>
 </ul>
 <p>Si nada de esto resuelve el problema, cuéntanoslo en https://github.com/DYeicob/naranjos-recetas/issues con el modelo de tu equipo y lo que ves.</p>
 <p>Si tu problema no está aquí, mira <em>Preguntas frecuentes y ayuda</em> en la web (https://dyeicob.github.io/naranjos-recetas/preguntas.html) y, si sigue sin resolverse, cuéntalo en GitHub con el modelo de tu equipo (apartado 25). Para un fallo de <strong>seguridad</strong>, no uses una <em>issue</em> pública: sigue <code>SECURITY.md</code> del repositorio.</p>

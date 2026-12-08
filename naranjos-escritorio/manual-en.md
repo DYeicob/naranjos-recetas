@@ -18,12 +18,30 @@ What makes it different:
 
 > **Status.** NaranjOS 0.1 is the first public release and comes without warranty. What works and what has not been tested yet is on the "Status" page of the website.
 
-### What NaranjOS does not have yet
+### What works and what does not, at a glance
 
-- **Printers:** they can be used, but as a separate install and **not yet tested with real printers** (section 15.1). **Scanners:** there is no scanning service yet.
-- **Wine (Windows programs):** it does not ship with the system; section 18 has alternatives.
-- **Docker:** NaranjOS uses Podman, which is compatible (section 20.3).
-- **Other PCs:** there is only a version for 64-bit PCs with UEFI.
+If you plan to use NaranjOS as your everyday system, read this table before installing. It is the short version of the *Status* page of the website.
+
+| Area | Situation |
+|---|---|
+| Desktop, themes, shortcuts, bar, dock | **Works**; used daily on the author's laptop |
+| Installing from the ISO | Tested in virtual machines (QEMU) and with installed systems in French and Japanese. **Not tested from a USB stick on a real PC** |
+| Updating and going back (system snapshots) | **Works** |
+| Security (peel, encrypted disk, Secure Boot) | **Works**; with Secure Boot the installer creates a key of your own for your computer (section 2.5) |
+| Programs (repository, Flathub, `.deb`, AppImage) | **Works**. Whether a `.deb` or AppImage starts depends on the libraries it brings or lacks |
+| Languages | 17, but except for Galician no native speaker has reviewed them. The manual is only in Spanish and English |
+| Modern printers (IPP) and Brother lasers (`brlaser`) | **Works**: tested with a Brother HL-1110 over USB. Other models, not tested |
+| HP (HPLIP), Canon and other printers with their own driver | **Do not work** yet |
+| Scanners | There is **no** scanning service |
+| Steam and games | NVIDIA has been tested on the author's laptop; Steam and games, **not tested in depth** (section 18) |
+| Windows programs | **No Wine**; there are alternatives (section 18.5) |
+| Accessibility | Bigger text, scaling, light themes and fewer animations. **No** screen reader, magnifier, on-screen keyboard or cursor size (section 7.5) |
+| Backups (restic, rsync) and NTFS disks | New recipes, **not used in depth** |
+| Two monitors, hibernating with a lot of memory, rescue mode, uninstalling next to Windows | Explained in the manual, **not tested on a real PC** |
+| Docker | NaranjOS uses Podman, which is compatible (section 20.3) |
+| Other computers | 64-bit PCs (x86_64) with UEFI only; no ARM, no Apple Silicon, no old BIOS |
+
+If something under "does not work" or "not tested" matters a lot to you, **do not wipe your current system**: install NaranjOS next to it (section 2.6) and switch over completely once you have checked that it suits you.
 
 ### How to read this manual
 
@@ -110,6 +128,16 @@ If you installed NaranjOS on a **whole disk**, just format it (from Windows, fro
 
 > **Not tested in depth.** This procedure comes from reading how NaranjOS installs (which partitions it creates and where it writes the boot files), not from uninstalling on a real computer. If you do it, tell us how it went.
 
+### 2.8 After installing: update
+
+The ISO image is rebuilt only for new versions of the system, so the one you downloaded may be older than what this manual describes. You do not have to reinstall to get what is new: it arrives with one command.
+
+1. Connect to the internet (section 12).
+2. `zumo actualiza`. It updates the system, the desktop and the manual, and takes a system snapshot first (section 10.2).
+3. Restart if it asks you to.
+
+Some programs **are not in the image** and are installed when you need them: `zumo instala naranjos-impresion` (printers, section 15.1), `ntfs-3g` (Windows disks, 16.3), `rsync` and `restic` (backups, section 17).
+
 ## 3. First steps
 
 1. At the login screen type your user name and password. (If it does not appear, log in at the console and type `start-hyprland`.)
@@ -121,6 +149,35 @@ If you installed NaranjOS on a **whole disk**, just format it (from Windows, fro
 7. To leave: **Super + Escape** and "Log out".
 
 > **A five-minute tour:** open a terminal (Super + Enter) and type `naranjos`. A menu with everything appears: appearance, network, security, snapshots, applications… It is the best way to look around.
+
+### 3.1 If you come from Windows or macOS
+
+**What you will notice on day one.** The **Super** key is the Windows key (Cmd on a Mac) and **Super + Space** opens the menu. Windows are tiled; **Super + K** shows all the shortcuts. Programs are not downloaded from websites: you install them with `zumo instala` or with **Super + Shift + A** (section 8). And the system is updated with a single command, `zumo actualiza`.
+
+**Equivalents.** Almost everything has a program, free and with no account (more in 8.6):
+
+| On Windows or macOS | On NaranjOS |
+|---|---|
+| Word, Excel, PowerPoint | LibreOffice (Writer, Calc, Impress); ONLYOFFICE if you need more compatibility |
+| Edge, Chrome, Safari | Firefox (Super + B) |
+| File Explorer, Finder | Thunar (Super + E) |
+| Photoshop | GIMP (retouching) or Krita (painting) |
+| Illustrator | Inkscape |
+| Premiere, Final Cut | Kdenlive |
+| Outlook, Mail | Thunderbird, from Flathub (`zumo busca thunderbird`) |
+| Browser password manager | KeePassXC (`naranjos-contrasenas`) |
+| Windows Defender | NaranjOS peel (section 11.1), built in |
+| System Restore, Time Machine | System snapshots (section 10.2) and restic backups (section 17) |
+
+**Bringing your things over.**
+- **Files:** from an external disk or USB stick (section 16.2 says which formats it understands), from the Windows partition if you dual-boot (section 16.3: shut Windows down with Shift + Shut down), or over the network with **LocalSend** or `naranjos-sincroniza` (section 21).
+- **Browser bookmarks, history and passwords:** Firefox can import them from other browsers (in its Settings, “Import data”). If you used a password manager, export to CSV and open it in KeePassXC; **delete the CSV afterwards**, because it holds your passwords in plain text.
+- **Cloud services** (OneDrive, Google Drive, iCloud): use them from the browser. NaranjOS does not ship their desktop programs.
+
+**What I cannot promise.** Adobe Creative Cloud and the desktop version of Microsoft Office do not exist for Linux (Microsoft 365 and Google Docs work in the browser). Games with system-level anti-cheat usually do not work (section 18). **AutoFirma and the Spanish digital certificate, and the proprietary programs of banks or companies**, have not been tested: if you depend on them, keep Windows in a dual boot (section 2.6) or in a virtual machine (section 18.5).
+
+**A prudent path.** Try the live session first (section 2.4) without installing anything. Then install it next to Windows, use NaranjOS for a week or two and go back to Windows only for what does not work for you. When you no longer need it, uninstalling is section 2.7.
+
 
 ## 4. Keyboard shortcuts
 
@@ -706,13 +763,25 @@ Then, in any program: **Ctrl + P**. GTK programs (Firefox, document viewers…) 
 
 What you should know:
 
-- **Not tested with real printers.** It has been checked with a simulated printer (text, PDF and images). If something fails with yours, report it on GitHub with the printer model: that is exactly what is needed.
+- **Tested with one real printer:** a Brother HL-1110 over USB, with `brlaser`. Other models have only been tested with a simulated printer (text, PDF and images). If something fails with yours, report it on GitHub with the printer model: that is exactly what is needed.
 - **It does not look for printers on the network** (there is no mDNS/Avahi, for privacy and simplicity): add them by IP. A printer's IP usually shows on its screen or on its network test page.
 - **USB printers without IPP:** `naranjos-impresoras añade-usb` also looks for them (CUPS sees them) and gives them a driver if there is one. `brlaser` covers many **Brother** lasers (HL-1110, HL-1200, HL-2xxx, HL-L2xxx, DCP-7xxx, MFC-7xxx…; list at https://github.com/pdewacht/brlaser). It will ask for the administrator password (`sudo`).
 - **Printers of other brands that need their own driver** (for example many HP with HPLIP or Canon with a closed driver) do not work yet. Alternative: save as PDF and use another computer.
 - **Paper:** A4 or Letter is set according to the system's country.
 - **Privacy:** printing is local. Nothing leaves your computer except the job to your printer (see 11.6).
 - **Scanners:** not yet.
+
+### 15.2 Working every day: documents, video calls and screen sharing
+
+**Office documents.** LibreOffice opens and saves `.docx`, `.xlsx` and `.pptx` (`zumo instala libreoffice`). For ordinary files it works well; in heavily worked documents (macros, complex layouts, Microsoft fonts, which NaranjOS does not ship) the look may change a little. Before handing in something important, **save it as a PDF too** and look at it. Microsoft 365 and Google Docs work in the browser. To fill in or sign a PDF, Xournal++ (section 8.6).
+
+**Video calls.** From the browser (Meet, Jitsi, Teams, Zoom web…) they work with the computer's camera and microphone; the browser asks for permission. Sound is handled by PipeWire (section 13.1): `wpctl status` should list your microphone and speakers, and Super + Ctrl + A opens the mixer. To see whether the system detects your camera: `ls /dev/video*`. Desktop programs: Discord, Signal and Telegram (section 8.6); for others, `zumo busca zoom` or `zumo busca teams`.
+
+**Screen sharing.** NaranjOS ships the Wayland screen portal (`xdg-desktop-portal-wlr`), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). **It has not been tested with every service**: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).
+
+**Printing and scanning.** Printing: section 15.1. Scanning with a scanner is not possible yet; a practical way out is to photograph the paper with your phone and send it with LocalSend.
+
+**Working in a team.** Git and the programming tools are in section 20; access to other computers, in section 21.
 
 ## 16. Disks, USB sticks and files
 
@@ -1017,6 +1086,8 @@ The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** 
 - **The time or the time zone is wrong:** section 14.4.
 - **The touchpad scrolls the wrong way:** section 13.5.
 - **I want to remove NaranjOS and get the disk back:** section 2.7.
+- **I installed from the ISO and things are missing or this manual does not match:** `zumo actualiza` (section 2.8).
+- **In a video call they cannot see or hear me, or I cannot share my screen:** section 15.2 (and `wpctl status` for sound).
 
 If none of this solves the problem, tell us at https://github.com/DYeicob/naranjos-recetas/issues with your computer's model and what you see.
 
