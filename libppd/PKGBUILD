@@ -14,7 +14,7 @@ build() {
   cd "libppd-$pkgver"
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static --disable-nls \
     --enable-ghostscript --enable-gs-ps2write --with-gs-path=/usr/bin/gs --disable-mutool --disable-pdftocairo \
-    --disable-acroread --with-pdftops=gs --with-cups-rundir=/run/cups
+    --disable-acroread --with-pdftops=gs --with-pdftops-path=/nonexistent/pdftops --with-cups-rundir=/run/cups
   make
 }
 package() {
