@@ -93,7 +93,11 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 <td>Recetas nuevas, <strong>sin usar a fondo</strong></td>
 </tr>
 <tr>
-<td>Dos monitores, hibernar con mucha memoria, modo de rescate, desinstalar junto a Windows</td>
+<td>Hibernar, consola de rescate y videollamada con compartir pantalla</td>
+<td><strong>Probados</strong> en el portátil del autor (8 de diciembre): hibernó y volvió a donde estaba; se llegó a la consola de rescate; y una videollamada con Jitsi en Firefox con cámara, micrófono y pantalla</td>
+</tr>
+<tr>
+<td>Dos monitores, hibernar con mucha memoria, rescatar desde la sesión en vivo, desinstalar junto a Windows</td>
 <td>Explicados en el manual, <strong>sin probar en un PC real</strong></td>
 </tr>
 <tr>
@@ -1333,7 +1337,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </tr>
 </tbody>
 </table>
-<p>Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. <strong>Con el equipo hibernado, no montes su disco desde otro sistema</strong> (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada.</p>
+<p>Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. <strong>Con el equipo hibernado, no montes su disco desde otro sistema</strong> (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada. Probado en el portátil del autor (8 de diciembre): hibernó y volvió a donde estaba.</p>
 <h3 id="135-portatiles-touchpad-brillo-y-bateria">13.5 Portátiles: touchpad, brillo y batería</h3>
 <ul>
 <li><strong>Touchpad:</strong> el desplazamiento es «natural» (como en el móvil: los dedos arrastran el contenido) y el touchpad se ignora mientras escribes. <strong>Tres dedos a izquierda o derecha</strong> cambian de escritorio. Para desactivar el desplazamiento natural, en tu <code>~/.config/hypr/hyprland.lua</code>, debajo de la línea <code>require(...)</code> (apartado 5): <code>hl.config({ input = { touchpad = { natural_scroll = false } } })</code>.</li>
@@ -1465,7 +1469,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <h3 id="152-trabajar-a-diario-documentos-videollamadas-y-compartir-pantalla">15.2 Trabajar a diario: documentos, videollamadas y compartir pantalla</h3>
 <p><strong>Documentos de Office.</strong> LibreOffice abre y guarda <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code> (<code>zumo instala libreoffice</code>). Para lo corriente va bien; en documentos muy trabajados (macros, formatos complejos, fuentes de Microsoft, que NaranjOS no trae) el aspecto puede cambiar un poco. Antes de entregar algo importante, <strong>guárdalo también como PDF</strong> y míralo. Microsoft 365 y Google Docs funcionan en el navegador. Para rellenar o firmar un PDF, Xournal++ (apartado 8.6).</p>
 <p><strong>Videollamadas.</strong> Desde el navegador (Meet, Jitsi, Teams, Zoom web…) funcionan con la cámara y el micrófono del equipo; el navegador te pregunta el permiso. El sonido lo gestiona PipeWire (apartado 13.1): <code>wpctl status</code> debe mostrar tu micrófono y tus altavoces, y Super + Ctrl + A abre el mezclador. Para ver si el sistema detecta tu cámara: <code>ls /dev/video*</code>. Programas de escritorio: Discord, Signal y Telegram (apartado 8.6); para otros, <code>zumo busca zoom</code> o <code>zumo busca teams</code>.</p>
-<p><strong>Compartir pantalla.</strong> NaranjOS trae el portal de pantalla de Wayland (<code>xdg-desktop-portal-wlr</code>), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). <strong>No se ha probado con cada servicio</strong>: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).</p>
+<p><strong>Compartir pantalla.</strong> NaranjOS trae el portal de pantalla de Wayland (<code>xdg-desktop-portal-wlr</code>), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). <strong>Probado el 8 de diciembre con Jitsi en Firefox</strong> (cámara, micrófono y compartir pantalla); <strong>no se ha probado con cada servicio</strong>: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).</p>
 <p><strong>Imprimir y escanear.</strong> Imprimir: apartado 15.1. Escanear aún no se puede con un escáner; una salida práctica es fotografiar el papel con el móvil y pasarlo con LocalSend.</p>
 <p><strong>Trabajar en equipo.</strong> Git y las herramientas de programación están en el apartado 20; el acceso a otros equipos, en el 21.</p>
 <h2 id="16-discos-usb-y-archivos">16. Discos, USB y archivos</h2>
@@ -1732,7 +1736,7 @@ sudo umount /mnt
 sudo cryptsetup close naranjos
 </code></pre>
 <blockquote>
-<p><strong>Sin probar en un equipo real.</strong> Los pasos salen de cómo instala NaranjOS (root bloqueado, consola de rescate sin contraseña, disco cifrado con Btrfs), pero no se han ejecutado en un PC real. Haz una prueba tranquila antes de necesitarlos.</p>
+<p><strong>Probado a medias.</strong> Llegar a la consola de rescate con <code>systemd.unit=rescue.target</code> se probó en el portátil del autor (8 de diciembre). El resto (el cambio de contraseña con <code>passwd</code> y el método desde la sesión en vivo con <code>chroot</code>) sale de cómo instala NaranjOS y no se ha ejecutado en un PC real. Haz una prueba tranquila antes de necesitarlos.</p>
 </blockquote>
 <h2 id="23-problemas-frecuentes">23. Problemas frecuentes</h2>
 <ul>

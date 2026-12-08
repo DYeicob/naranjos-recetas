@@ -93,7 +93,11 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 <td>New recipes, <strong>not used in depth</strong></td>
 </tr>
 <tr>
-<td>Two monitors, hibernating with a lot of memory, rescue mode, uninstalling next to Windows</td>
+<td>Hibernating, the rescue console and a video call with screen sharing</td>
+<td><strong>Tested</strong> on the author's laptop (8 December): it hibernated and came back where it was; the rescue console was reached; and a video call with Jitsi in Firefox with camera, microphone and screen</td>
+</tr>
+<tr>
+<td>Two monitors, hibernating with a lot of memory, rescuing from the live session, uninstalling next to Windows</td>
 <td>Explained in the manual, <strong>not tested on a real PC</strong></td>
 </tr>
 <tr>
@@ -1333,7 +1337,7 @@ Which one should I install? (1-3, Enter = none)
 </tr>
 </tbody>
 </table>
-<p>It needs Btrfs (as NaranjOS installs it) and free space the size of the memory. <strong>While the computer is hibernated, do not mount its disk from another system</strong> (Ubuntu, a USB stick…): it would be damaged. With a lot of memory in use (more than about 8 GB) it can fail; in that case you go back to the session without losing anything.</p>
+<p>It needs Btrfs (as NaranjOS installs it) and free space the size of the memory. <strong>While the computer is hibernated, do not mount its disk from another system</strong> (Ubuntu, a USB stick…): it would be damaged. With a lot of memory in use (more than about 8 GB) it can fail; in that case you go back to the session without losing anything. Tested on the author's laptop (8 December): it hibernated and came back where it was.</p>
 <h3 id="135-laptops-touchpad-brightness-and-battery">13.5 Laptops: touchpad, brightness and battery</h3>
 <ul>
 <li><strong>Touchpad:</strong> scrolling is "natural" (as on a phone: your fingers drag the content) and the touchpad is ignored while you type. <strong>Three fingers left or right</strong> switch desktop. To turn natural scrolling off, in your <code>~/.config/hypr/hyprland.lua</code>, below the <code>require(...)</code> line (section 5): <code>hl.config({ input = { touchpad = { natural_scroll = false } } })</code>.</li>
@@ -1465,7 +1469,7 @@ Which one should I install? (1-3, Enter = none)
 <h3 id="152-working-every-day-documents-video-calls-and-screen-sharing">15.2 Working every day: documents, video calls and screen sharing</h3>
 <p><strong>Office documents.</strong> LibreOffice opens and saves <code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> (<code>zumo instala libreoffice</code>). For ordinary files it works well; in heavily worked documents (macros, complex layouts, Microsoft fonts, which NaranjOS does not ship) the look may change a little. Before handing in something important, <strong>save it as a PDF too</strong> and look at it. Microsoft 365 and Google Docs work in the browser. To fill in or sign a PDF, Xournal++ (section 8.6).</p>
 <p><strong>Video calls.</strong> From the browser (Meet, Jitsi, Teams, Zoom web…) they work with the computer's camera and microphone; the browser asks for permission. Sound is handled by PipeWire (section 13.1): <code>wpctl status</code> should list your microphone and speakers, and Super + Ctrl + A opens the mixer. To see whether the system detects your camera: <code>ls /dev/video*</code>. Desktop programs: Discord, Signal and Telegram (section 8.6); for others, <code>zumo busca zoom</code> or <code>zumo busca teams</code>.</p>
-<p><strong>Screen sharing.</strong> NaranjOS ships the Wayland screen portal (<code>xdg-desktop-portal-wlr</code>), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). <strong>It has not been tested with every service</strong>: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).</p>
+<p><strong>Screen sharing.</strong> NaranjOS ships the Wayland screen portal (<code>xdg-desktop-portal-wlr</code>), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). <strong>Tested on 8 December with Jitsi in Firefox</strong> (camera, microphone and screen sharing); <strong>it has not been tested with every service</strong>: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).</p>
 <p><strong>Printing and scanning.</strong> Printing: section 15.1. Scanning with a scanner is not possible yet; a practical way out is to photograph the paper with your phone and send it with LocalSend.</p>
 <p><strong>Working in a team.</strong> Git and the programming tools are in section 20; access to other computers, in section 21.</p>
 <h2 id="16-disks-usb-sticks-and-files">16. Disks, USB sticks and files</h2>
@@ -1732,7 +1736,7 @@ sudo umount /mnt
 sudo cryptsetup close naranjos
 </code></pre>
 <blockquote>
-<p><strong>Not tested on a real computer.</strong> The steps come from how NaranjOS installs (locked root, a rescue console without a password, an encrypted Btrfs disk), but they have not been run on a real PC. Try them calmly before you need them.</p>
+<p><strong>Partly tested.</strong> Reaching the rescue console with <code>systemd.unit=rescue.target</code> was tested on the author's laptop (8 December). The rest (changing the password with <code>passwd</code> and the method from the live session with <code>chroot</code>) comes from how NaranjOS installs and has not been run on a real PC. Try them calmly before you need them.</p>
 </blockquote>
 <h2 id="23-common-problems">23. Common problems</h2>
 <ul>

@@ -37,7 +37,8 @@ If you plan to use NaranjOS as your everyday system, read this table before inst
 | Windows programs | **No Wine**; there are alternatives (section 18.5) |
 | Accessibility | Bigger text, scaling, light themes and fewer animations. **No** screen reader, magnifier, on-screen keyboard or cursor size (section 7.5) |
 | Backups (restic, rsync) and NTFS disks | New recipes, **not used in depth** |
-| Two monitors, hibernating with a lot of memory, rescue mode, uninstalling next to Windows | Explained in the manual, **not tested on a real PC** |
+| Hibernating, the rescue console and a video call with screen sharing | **Tested** on the author's laptop (8 December): it hibernated and came back where it was; the rescue console was reached; and a video call with Jitsi in Firefox with camera, microphone and screen |
+| Two monitors, hibernating with a lot of memory, rescuing from the live session, uninstalling next to Windows | Explained in the manual, **not tested on a real PC** |
 | Docker | NaranjOS uses Podman, which is compatible (section 20.3) |
 | Other computers | 64-bit PCs (x86_64) with UEFI only; no ARM, no Apple Silicon, no old BIOS |
 
@@ -672,7 +673,7 @@ Hibernating saves everything to disk and powers off completely; when you turn it
 | `naranjos-hibernacion ahora` | Hibernates now |
 | `sudo naranjos-hibernacion desactiva` | Removes it |
 
-It needs Btrfs (as NaranjOS installs it) and free space the size of the memory. **While the computer is hibernated, do not mount its disk from another system** (Ubuntu, a USB stick…): it would be damaged. With a lot of memory in use (more than about 8 GB) it can fail; in that case you go back to the session without losing anything.
+It needs Btrfs (as NaranjOS installs it) and free space the size of the memory. **While the computer is hibernated, do not mount its disk from another system** (Ubuntu, a USB stick…): it would be damaged. With a lot of memory in use (more than about 8 GB) it can fail; in that case you go back to the session without losing anything. Tested on the author's laptop (8 December): it hibernated and came back where it was.
 
 ### 13.5 Laptops: touchpad, brightness and battery
 
@@ -777,7 +778,7 @@ What you should know:
 
 **Video calls.** From the browser (Meet, Jitsi, Teams, Zoom web…) they work with the computer's camera and microphone; the browser asks for permission. Sound is handled by PipeWire (section 13.1): `wpctl status` should list your microphone and speakers, and Super + Ctrl + A opens the mixer. To see whether the system detects your camera: `ls /dev/video*`. Desktop programs: Discord, Signal and Telegram (section 8.6); for others, `zumo busca zoom` or `zumo busca teams`.
 
-**Screen sharing.** NaranjOS ships the Wayland screen portal (`xdg-desktop-portal-wlr`), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). **It has not been tested with every service**: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).
+**Screen sharing.** NaranjOS ships the Wayland screen portal (`xdg-desktop-portal-wlr`), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). **Tested on 8 December with Jitsi in Firefox** (camera, microphone and screen sharing); **it has not been tested with every service**: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).
 
 **Printing and scanning.** Printing: section 15.1. Scanning with a scanner is not possible yet; a practical way out is to photograph the paper with your phone and send it with LocalSend.
 
@@ -1054,7 +1055,7 @@ The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** 
     sudo umount /mnt
     sudo cryptsetup close naranjos
 
-> **Not tested on a real computer.** The steps come from how NaranjOS installs (locked root, a rescue console without a password, an encrypted Btrfs disk), but they have not been run on a real PC. Try them calmly before you need them.
+> **Partly tested.** Reaching the rescue console with `systemd.unit=rescue.target` was tested on the author's laptop (8 December). The rest (changing the password with `passwd` and the method from the live session with `chroot`) comes from how NaranjOS installs and has not been run on a real PC. Try them calmly before you need them.
 
 ## 23. Common problems
 

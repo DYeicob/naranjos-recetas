@@ -251,6 +251,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - El repositorio de paquetes está publicado y firmado; el código fuente de todo, también.
 - Instalar programas con `zumo instala`: del repositorio, de Flathub, o desde un `.deb`, un `.AppImage` o un `.flatpakref` (también con doble clic).
 - **Imprimir:** probado con una impresora real, una Brother HL-1110 por USB (controlador `brlaser`).
+- **Hibernar, consola de rescate y videollamadas:** probados en el portátil del autor el 8 de diciembre: hibernó y volvió a donde estaba; se llegó a la consola de rescate (`systemd.unit=rescue.target`); y una videollamada con Jitsi en Firefox con cámara, micrófono y compartir pantalla.
 
 ## Lo que aún no se ha probado
 
@@ -259,10 +260,10 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
 - **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
-- **Modo de rescate (contraseña de usuario olvidada) y desinstalar NaranjOS junto a Windows:** el manual los explica, pero los pasos salen de cómo instala NaranjOS y no se han ejecutado en un PC real.
+- **Cambiar la contraseña desde el modo de rescate o desde la sesión en vivo (`chroot`) y desinstalar NaranjOS junto a Windows:** el manual los explica, pero esos pasos salen de cómo instala NaranjOS y no se han ejecutado en un PC real (llegar a la consola de rescate sí se probó).
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
 - **Otros Linux** (Debian, Fedora…): no salen en el menú de NaranjOS; se arrancan desde el menú de arranque del equipo.
-- Hibernar con mucha memoria en uso: hace falta un archivo de hibernación tan grande como la memoria.
+- Hibernar con mucha memoria en uso (más de unos 8 GB): hace falta un archivo de hibernación tan grande como la memoria y puede fallar.
 
 ## Lo que falta
 
@@ -299,6 +300,7 @@ What works, what has not been tested and what is missing, plainly.
 - The package repository is published and signed; so is the source code of everything.
 - Installing programs with `zumo instala`: from the repository, from Flathub, or from a `.deb`, an `.AppImage` or a `.flatpakref` (also by double-click).
 - **Printing:** tested with a real printer, a Brother HL-1110 over USB (`brlaser` driver).
+- **Hibernating, the rescue console and video calls:** tested on the author's laptop on 8 December: it hibernated and came back where it was; the rescue console was reached (`systemd.unit=rescue.target`); and a video call with Jitsi in Firefox with camera, microphone and screen sharing.
 
 ## What has not been tested yet
 
@@ -307,10 +309,10 @@ What works, what has not been tested and what is missing, plainly.
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
 - **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.
-- **Rescue mode (forgotten user password) and uninstalling NaranjOS next to Windows:** the manual explains them, but the steps come from how NaranjOS installs and have not been run on a real PC.
+- **Changing the password from rescue mode or from the live session (`chroot`) and uninstalling NaranjOS next to Windows:** the manual explains them, but those steps come from how NaranjOS installs and have not been run on a real PC (reaching the rescue console was tested).
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
 - **Other Linux distributions** (Debian, Fedora…): they are not in the NaranjOS boot menu; start them from the computer's boot menu.
-- Hibernating with a lot of memory in use: the hibernation file needs to be as big as the memory.
+- Hibernating with a lot of memory in use (more than about 8 GB): the hibernation file needs to be as big as the memory and it can fail.
 
 ## What is missing
 
@@ -526,6 +528,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 
 ## 8 de diciembre de 2026
 
+- **Probado en un equipo real:** hibernar, llegar a la consola de rescate y una videollamada con compartir pantalla (el manual y la página *Estado* ya lo dicen).
 - **Documentación para el día a día:** tabla «Qué funciona y qué no» al principio del manual, «Después de instalar: actualiza» (2.8), «Si vienes de Windows o macOS» (3.1) y «Trabajar a diario: documentos, videollamadas y compartir pantalla» (15.2); en la web, una guía para quien lo quiera como sistema principal (página *Estado*) y preguntas nuevas.
 - **Imprimir (nuevo; probado con una Brother HL-1110):** `zumo instala naranjos-impresion` trae CUPS, los filtros de impresión, Ghostscript e `ipp-usb`, y el ayudante `naranjos-impresoras` (`añade-usb`, `añade-red`, `prueba`…). Sin cuentas y sin buscar impresoras por la red (no hay mDNS): las modernas no necesitan controlador (IPP) y para muchas láser Brother (HL-1110…) va incluido `brlaser`. Los programas GTK ya enseñan tus impresoras en «Imprimir». Escáneres: aún no.
 
@@ -553,6 +556,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 ## 8 December 2026
 
+- **Tested on a real computer:** hibernating, reaching the rescue console and a video call with screen sharing (the manual and the *Status* page now say so).
 - **Documentation for everyday use:** a “What works and what does not” table at the start of the manual, “After installing: update” (2.8), “If you come from Windows or macOS” (3.1) and “Working every day: documents, video calls and screen sharing” (15.2); on the website, a guide for those who want it as their main system (*Status* page) and new questions.
 - **Printing (new; tested with a Brother HL-1110):** `zumo install naranjos-impresion` brings CUPS, the print filters, Ghostscript and `ipp-usb`, plus the `naranjos-impresoras` helper (`añade-usb`, `añade-red`, `prueba`…). No accounts and no network discovery (there is no mDNS): modern printers need no driver (IPP) and the `brlaser` driver is included for many Brother lasers (HL-1110…). GTK programs now show your printers in “Print”. Scanners: not yet.
 

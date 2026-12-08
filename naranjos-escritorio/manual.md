@@ -37,7 +37,8 @@ Si vas a usar NaranjOS como tu sistema de todos los días, lee esta tabla antes 
 | Programas de Windows | **No hay Wine**; hay alternativas (apartado 18.5) |
 | Accesibilidad | Texto grande, escala, temas claros y menos animaciones. **No hay** lector de pantalla, lupa, teclado en pantalla ni tamaño de cursor (apartado 7.5) |
 | Copias de seguridad (restic, rsync) y discos NTFS | Recetas nuevas, **sin usar a fondo** |
-| Dos monitores, hibernar con mucha memoria, modo de rescate, desinstalar junto a Windows | Explicados en el manual, **sin probar en un PC real** |
+| Hibernar, consola de rescate y videollamada con compartir pantalla | **Probados** en el portátil del autor (8 de diciembre): hibernó y volvió a donde estaba; se llegó a la consola de rescate; y una videollamada con Jitsi en Firefox con cámara, micrófono y pantalla |
+| Dos monitores, hibernar con mucha memoria, rescatar desde la sesión en vivo, desinstalar junto a Windows | Explicados en el manual, **sin probar en un PC real** |
 | Docker | NaranjOS usa Podman, que es compatible (apartado 20.3) |
 | Otros equipos | Solo PC de 64 bits (x86_64) con UEFI; no ARM, ni Apple Silicon, ni BIOS antigua |
 
@@ -671,7 +672,7 @@ Hibernar guarda todo en el disco y apaga del todo; al encender vuelves a donde e
 | `naranjos-hibernacion ahora` | Hiberna ahora |
 | `sudo naranjos-hibernacion desactiva` | Lo quita |
 
-Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. **Con el equipo hibernado, no montes su disco desde otro sistema** (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada.
+Hace falta Btrfs (como instala NaranjOS) y espacio libre del tamaño de la memoria. **Con el equipo hibernado, no montes su disco desde otro sistema** (Ubuntu, un USB…): se estropearía. Con mucha memoria en uso (más de unos 8 GB) puede fallar; en ese caso vuelves a la sesión sin perder nada. Probado en el portátil del autor (8 de diciembre): hibernó y volvió a donde estaba.
 
 ### 13.5 Portátiles: touchpad, brillo y batería
 
@@ -776,7 +777,7 @@ Lo que debes saber:
 
 **Videollamadas.** Desde el navegador (Meet, Jitsi, Teams, Zoom web…) funcionan con la cámara y el micrófono del equipo; el navegador te pregunta el permiso. El sonido lo gestiona PipeWire (apartado 13.1): `wpctl status` debe mostrar tu micrófono y tus altavoces, y Super + Ctrl + A abre el mezclador. Para ver si el sistema detecta tu cámara: `ls /dev/video*`. Programas de escritorio: Discord, Signal y Telegram (apartado 8.6); para otros, `zumo busca zoom` o `zumo busca teams`.
 
-**Compartir pantalla.** NaranjOS trae el portal de pantalla de Wayland (`xdg-desktop-portal-wlr`), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). **No se ha probado con cada servicio**: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).
+**Compartir pantalla.** NaranjOS trae el portal de pantalla de Wayland (`xdg-desktop-portal-wlr`), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). **Probado el 8 de diciembre con Jitsi en Firefox** (cámara, micrófono y compartir pantalla); **no se ha probado con cada servicio**: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).
 
 **Imprimir y escanear.** Imprimir: apartado 15.1. Escanear aún no se puede con un escáner; una salida práctica es fotografiar el papel con el móvil y pasarlo con LocalSend.
 
@@ -1053,7 +1054,7 @@ Primero lo más simple: reinicia y, en el menú de arranque, abre **«Fotos de N
     sudo umount /mnt
     sudo cryptsetup close naranjos
 
-> **Sin probar en un equipo real.** Los pasos salen de cómo instala NaranjOS (root bloqueado, consola de rescate sin contraseña, disco cifrado con Btrfs), pero no se han ejecutado en un PC real. Haz una prueba tranquila antes de necesitarlos.
+> **Probado a medias.** Llegar a la consola de rescate con `systemd.unit=rescue.target` se probó en el portátil del autor (8 de diciembre). El resto (el cambio de contraseña con `passwd` y el método desde la sesión en vivo con `chroot`) sale de cómo instala NaranjOS y no se ha ejecutado en un PC real. Haz una prueba tranquila antes de necesitarlos.
 
 ## 23. Problemas frecuentes
 
