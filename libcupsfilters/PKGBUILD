@@ -16,7 +16,7 @@ build() {
   grep -q 'fflush(temp_fp)' cupsfilters/pdf.c || { echo "El parche de pdf.c no se aplicó"; return 1; }
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static --disable-nls \
     --disable-exif --disable-dbus --without-tiff --without-jpegxl --disable-mutool --with-gs-path=/usr/bin/gs \
-    --with-cups-rundir=/run/cups
+    --with-cups-rundir=/run/cups --with-pdftoppm-path=/nonexistent/pdftoppm
   make
 }
 package() {
