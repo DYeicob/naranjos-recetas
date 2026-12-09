@@ -105,6 +105,14 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 <td>NaranjOS usa Podman, que es compatible (apartado 20.3)</td>
 </tr>
 <tr>
+<td>Máquinas virtuales (VirtualBox)</td>
+<td><strong>Funciona</strong>: probado con una máquina virtual de Debian. Sin Extension Pack, Guest Additions ni grabación de pantalla (apartado 20.3)</td>
+</tr>
+<tr>
+<td>Bluetooth (cascos y auriculares)</td>
+<td><strong>Funciona</strong>: probado con unos cascos en el portátil del autor (apartado 12)</td>
+</tr>
+<tr>
 <td>Otros equipos</td>
 <td>Solo PC de 64 bits (x86_64) con UEFI; no ARM, ni Apple Silicon, ni BIOS antigua</td>
 </tr>
@@ -829,6 +837,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Luz nocturna:</strong> Super + Ctrl + N.</li>
 <li>El brillo de monitores externos se controla por DDC/CI con las mismas teclas.</li>
 </ul>
+<p><strong>Proyector o segundo monitor.</strong> Enchúfalo por HDMI, DisplayPort o USB-C: Hyprland lo detecta solo. Para dar una charla, <code>naranjos-pantalla espejo</code> enseña lo mismo en las dos pantallas; para trabajar, Super + Ctrl + P deja ajustar la escala y la posición de cada una. Con varios monitores, cada uno puede tener sus propios escritorios (<code>naranjos-escritorios separados</code>, apartado 5). Si la imagen sale con un tamaño raro, cambia la escala de ese monitor en Super + Ctrl + P. <em>Sin probar en un PC real con un proyector.</em></p>
 <h3 id="75-accesibilidad">7.5 Accesibilidad</h3>
 <p>NaranjOS aún no es un sistema pensado para todas las necesidades. Esto es lo que hay hoy, dicho con claridad:</p>
 <ul>
@@ -1290,6 +1299,9 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <ul>
 <li><strong>WiFi:</strong> el icono de red de la barra (o Super + Ctrl + W) abre el menú de WiFi: elige la red con las flechas y pulsa Enter.</li>
 <li><strong>Bluetooth:</strong> Super + Ctrl + B (o el icono de la barra).</li>
+<li><strong>Conectar unos cascos o auriculares:</strong> ponlos en modo de emparejamiento (suele ser mantener pulsado el botón de encendido hasta que la luz parpadee), abre el menú con Super + Ctrl + B, busca dispositivos, elígelos con las flechas y pulsa Enter. Marca el dispositivo como de confianza para que se conecte solo la próxima vez. Después, Super + Ctrl + A abre el mezclador para elegirlos como salida de sonido. Probado con unos cascos en el portátil del autor. Para música, el perfil debe ser <strong>A2DP</strong>; el de llamadas (HSP/HFP) suena peor.</li>
+<li><strong>Si no encuentra el adaptador:</strong> <code>bluetoothctl list</code> debe enseñar uno; si dice <code>No default controller available</code>, arranca el servicio con <code>sudo systemctl enable --now bluetooth</code>.</li>
+<li><strong>Desde la terminal:</strong> <code>bluetoothctl</code>, y dentro <code>power on</code>, <code>scan on</code>, <code>pair &lt;dirección&gt;</code>, <code>trust &lt;dirección&gt;</code> y <code>connect &lt;dirección&gt;</code>.</li>
 <li><strong>Redes por defecto:</strong> NaranjOS usa iwd y systemd-networkd. Si prefieres NetworkManager: <code>sudo naranjos-red usa networkmanager</code> (trae tus WiFi guardadas; si en 40 s no hay conexión, vuelve solo a iwd). Para volver: <code>sudo naranjos-red usa iwd</code>.</li>
 <li><strong>Panel de red</strong> (<code>naranjos red</code>): WiFi cercanas, estado, ping, test de velocidad, tráfico en directo, DNS (Cloudflare, Quad9, Google, Mullvad), compartir tu WiFi por QR, banda de 2,4 o 5 GHz, WiFi de empresa y portal cautivo (con aviso en la barra).</li>
 <li><strong>WiFi con página de acceso</strong> (hotel, tren…): <code>naranjos-peel portal</code>.</li>
@@ -1667,10 +1679,18 @@ sudo passwd ana
 <li><strong>Git:</strong> <code>naranjos-git</code> te pregunta tu nombre y correo (sin iniciar sesión en ningún sitio); <code>lazygit</code> es una interfaz de terminal.</li>
 <li><strong>Lenguajes:</strong> <code>mise</code> instala y cambia versiones de lenguajes; también están <code>gcc</code>, <code>go</code>, <code>rust</code>, <code>python</code> y <code>cmake</code>, <code>meson</code> y <code>ninja</code>.</li>
 <li><strong>Contenedores:</strong> Podman sin root (la orden <code>docker</code> también vale) y <code>lazydocker</code> para verlos.</li>
-<li><strong>Máquinas virtuales:</strong> QEMU/KVM y, desde las apps recomendadas, GNOME Boxes.</li>
+<li><strong>Máquinas virtuales:</strong> QEMU/KVM, GNOME Boxes (desde las apps recomendadas) y <strong>VirtualBox</strong> (<code>zumo instala virtualbox</code>).</li>
 <li><strong>Monitor del sistema:</strong> <code>btop</code>.</li>
-<li><strong>tmux:</strong> con prefijo <strong>Ctrl + a</strong> y los colores de NaranjOS (chuleta: Super + Alt + K).</li>
 </ul>
+<h4 id="virtualbox">VirtualBox</h4>
+<p>VirtualBox 7.2 se instala con <code>zumo instala virtualbox</code>. Es grande (trae Qt). Los módulos del kernel vienen ya compilados para el kernel de NaranjOS y al instalar se firman con la clave de tu equipo (la misma de Secure Boot), así que con Secure Boot activado funcionan sin tocar nada.</p>
+<ol>
+<li>Añádete al grupo: <code>sudo usermod -aG vboxusers $USER</code> y <strong>cierra sesión y vuelve a entrar</strong>.</li>
+<li>Abre <strong>VirtualBox</strong> desde el lanzador, crea una máquina nueva y elige la ISO que quieras instalar. Probado con una máquina virtual de Debian.</li>
+<li>Si al arrancar una máquina sale un error de VMX o <code>VERR_VMX_IN_VMX_ROOT_MODE</code>, es que KVM (QEMU o GNOME Boxes) está usando el procesador: ciérralos y descarga el módulo con <code>sudo modprobe -r kvm_intel</code> (o <code>kvm_amd</code> en procesadores AMD).</li>
+</ol>
+<p>Lo que <strong>no</strong> trae: <em>Extension Pack</em> (USB 2 y 3, escritorio remoto), <em>Guest Additions</em> (se bajan desde el menú Dispositivos de la propia VirtualBox), grabación de pantalla o audio de una máquina, TPM virtual ni 3D del anfitrión. Apaga o guarda las máquinas antes de cerrar sesión: esta VirtualBox no puede detener el cierre de sesión si hay una en marcha. Los módulos están hechos para cada kernel: si tras una actualización del kernel ves el aviso «aún no tiene los módulos de VirtualBox», espera a que llegue el paquete nuevo (<code>zumo actualiza</code>) y, si necesitas VirtualBox hoy, arranca el kernel anterior desde el menú de arranque.
+- <strong>tmux:</strong> con prefijo <strong>Ctrl + a</strong> y los colores de NaranjOS (chuleta: Super + Alt + K).</p>
 <h2 id="21-trabajar-con-otros-equipos">21. Trabajar con otros equipos</h2>
 <ul>
 <li><strong>SSH:</strong> <code>naranjos-ssh</code> enseña cómo está. <code>sudo naranjos-ssh servidor activa</code> deja entrar a tu equipo <strong>solo con clave</strong> (nunca con contraseña). <code>naranjos-ssh agente activa</code> activa el agente de claves (escribes la frase de la clave una vez por sesión).</li>
@@ -1748,6 +1768,8 @@ sudo cryptsetup close naranjos
 <li><strong>Un <code>.deb</code> instalado con zumo no abre:</strong> mira qué librería dice que falta y busca quién la trae: <code>zumo busca &lt;librería&gt;</code>.</li>
 <li><strong>Volver a la consola sin cerrar Hyprland:</strong> Ctrl + Alt + <strong>Fn</strong> + F2 (en muchos portátiles las teclas F necesitan Fn). Para volver: Ctrl + Alt + Fn + F1.</li>
 <li><strong>No puedo apagar desde el menú:</strong> comprueba que polkit funciona con <code>systemctl status polkit</code>.</li>
+<li><strong>Unos cascos Bluetooth no se conectan o suenan mal:</strong> apartado 12 (<code>bluetoothctl list</code> para ver el adaptador; elige el perfil A2DP en el mezclador, Super + Ctrl + A).</li>
+<li><strong>VirtualBox dice que no puede entrar en modo VMX:</strong> apartado 20.3 (descarga <code>kvm_intel</code> o <code>kvm_amd</code>).</li>
 <li><strong>No suena nada:</strong> <code>wpctl status</code> debe mostrar tu tarjeta. Si no aparece, cierra sesión y vuelve a entrar. Comprueba también que no esté en silencio.</li>
 <li><strong>Enchufo un USB (ratón, memoria…) y no funciona:</strong> está bloqueado por seguridad. Super + Ctrl + U lo permite; NaranjOS lo recordará.</li>
 <li><strong>Una WiFi pública no carga su página de acceso:</strong> <code>naranjos-peel portal</code> (y luego <code>naranjos-peel portal fin</code>).</li>

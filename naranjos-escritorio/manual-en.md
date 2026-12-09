@@ -40,6 +40,8 @@ If you plan to use NaranjOS as your everyday system, read this table before inst
 | Hibernating, the rescue console and a video call with screen sharing | **Tested** on the author's laptop (8 December): it hibernated and came back where it was; the rescue console was reached; and a video call with Jitsi in Firefox with camera, microphone and screen |
 | Two monitors, hibernating with a lot of memory, rescuing from the live session, uninstalling next to Windows | Explained in the manual, **not tested on a real PC** |
 | Docker | NaranjOS uses Podman, which is compatible (section 20.3) |
+| Virtual machines (VirtualBox) | **Works**: tested with a Debian virtual machine. No Extension Pack, Guest Additions or screen recording (section 20.3) |
+| Bluetooth (headphones) | **Works**: tested with headphones on the author's laptop (section 12) |
 | Other computers | 64-bit PCs (x86_64) with UEFI only; no ARM, no Apple Silicon, no old BIOS |
 
 If something under "does not work" or "not tested" matters a lot to you, **do not wipe your current system**: install NaranjOS next to it (section 2.6) and switch over completely once you have checked that it suits you.
@@ -389,6 +391,8 @@ Change it with Super + Ctrl + Space or from Appearance. `naranjos-fondo` is the 
 - **Night light:** Super + Ctrl + N.
 - The brightness of external monitors is controlled over DDC/CI with the same keys.
 
+**Projector or second monitor.** Plug it in by HDMI, DisplayPort or USB-C: Hyprland detects it by itself. For a talk, `naranjos-pantalla espejo` shows the same on both screens; to work, Super + Ctrl + P lets you adjust the scale and position of each one. With several monitors, each can have its own desktops (`naranjos-escritorios separados`, section 5). If the picture looks the wrong size, change that monitor's scale in Super + Ctrl + P. *Not tested on a real PC with a projector.*
+
 ### 7.5 Accessibility
 
 NaranjOS is not yet designed for every need. This is what exists today, stated plainly:
@@ -636,6 +640,9 @@ Dictation works offline. The VPN and Tailscale only connect if you turn them on.
 
 - **WiFi:** the network icon in the bar (or Super + Ctrl + W) opens the WiFi menu: choose the network with the arrow keys and press Enter.
 - **Bluetooth:** Super + Ctrl + B (or the bar icon).
+- **Connecting headphones:** put them in pairing mode (usually hold the power button until the light flashes), open the menu with Super + Ctrl + B, search for devices, pick them with the arrow keys and press Enter. Mark the device as trusted so it connects by itself next time. Then Super + Ctrl + A opens the mixer so you can choose them as the sound output. Tested with headphones on the author's laptop. For music the profile should be **A2DP**; the calls profile (HSP/HFP) sounds worse.
+- **If it cannot find the adapter:** `bluetoothctl list` should show one; if it says `No default controller available`, start the service with `sudo systemctl enable --now bluetooth`.
+- **From the terminal:** `bluetoothctl`, then `power on`, `scan on`, `pair <address>`, `trust <address>` and `connect <address>`.
 - **Default networking:** NaranjOS uses iwd and systemd-networkd. If you prefer NetworkManager: `sudo naranjos-red usa networkmanager` (it brings your saved WiFi networks; if there is no connection after 40 s it goes back to iwd by itself). To go back: `sudo naranjos-red usa iwd`.
 - **Network panel** (`naranjos red`): nearby WiFi, status, ping, speed test, live traffic, DNS (Cloudflare, Quad9, Google, Mullvad), sharing your WiFi by QR, 2.4 or 5 GHz band, enterprise WiFi and captive portal (with a notice in the bar).
 - **WiFi with a login page** (hotel, train…): `naranjos-peel portal`.
@@ -998,8 +1005,18 @@ Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Co
 - **Git:** `naranjos-git` asks for your name and email (it does not log in anywhere); `lazygit` is a terminal interface.
 - **Languages:** `mise` installs and switches language versions; `gcc`, `go`, `rust`, `python`, `cmake`, `meson` and `ninja` are there too.
 - **Containers:** rootless Podman (the `docker` command works too) and `lazydocker` to watch them.
-- **Virtual machines:** QEMU/KVM and, from the recommended apps, GNOME Boxes.
+- **Virtual machines:** QEMU/KVM, GNOME Boxes (from the recommended apps) and **VirtualBox** (`zumo instala virtualbox`).
 - **System monitor:** `btop`.
+
+#### VirtualBox
+
+VirtualBox 7.2 is installed with `zumo instala virtualbox`. It is big (it brings Qt). The kernel modules come already built for the NaranjOS kernel and are signed at install time with your computer's key (the same one as Secure Boot), so with Secure Boot on they work without any extra steps.
+
+1. Add yourself to the group: `sudo usermod -aG vboxusers $USER` and **log out and back in**.
+2. Open **VirtualBox** from the launcher, create a new machine and choose the ISO you want to install. Tested with a Debian virtual machine.
+3. If starting a machine gives a VMX error or `VERR_VMX_IN_VMX_ROOT_MODE`, KVM (QEMU or GNOME Boxes) is using the processor: close them and unload the module with `sudo modprobe -r kvm_intel` (or `kvm_amd` on AMD processors).
+
+What it does **not** include: the *Extension Pack* (USB 2 and 3, remote desktop), *Guest Additions* (download them from VirtualBox's own Devices menu), screen or audio recording of a machine, a virtual TPM, or 3D from the host. Shut down or save your machines before logging out: this VirtualBox cannot stop the logout when one is running. The modules are made for each kernel: if after a kernel update you see the warning “does not have the VirtualBox modules yet”, wait for the new package (`zumo actualiza`) and, if you need VirtualBox today, start the previous kernel from the boot menu.
 - **tmux:** with the prefix **Ctrl + a** and the NaranjOS colours (cheat sheet: Super + Alt + K).
 
 ## 21. Working with other computers
@@ -1067,6 +1084,8 @@ The simplest first: restart and, in the boot menu, open **"Fotos de NaranjOS"** 
 - **A `.deb` installed with zumo does not open:** see which library it says is missing and look for who provides it: `zumo busca <library>`.
 - **Going back to the console without closing Hyprland:** Ctrl + Alt + **Fn** + F2 (on many laptops the F keys need Fn). To return: Ctrl + Alt + Fn + F1.
 - **I cannot shut down from the menu:** check that polkit works with `systemctl status polkit`.
+- **Bluetooth headphones do not connect or sound bad:** section 12 (`bluetoothctl list` shows the adapter; choose the A2DP profile in the mixer, Super + Ctrl + A).
+- **VirtualBox says it cannot enter VMX mode:** section 20.3 (unload `kvm_intel` or `kvm_amd`).
 - **No sound:** `wpctl status` should show your card. If it does not, log out and back in. Also check that it is not muted.
 - **I plug in a USB device (mouse, memory stick…) and it does not work:** it is blocked for security. Super + Ctrl + U allows it; NaranjOS will remember it.
 - **A public WiFi does not load its login page:** `naranjos-peel portal` (and then `naranjos-peel portal fin`).

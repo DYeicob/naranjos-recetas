@@ -252,11 +252,13 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - Instalar programas con `zumo instala`: del repositorio, de Flathub, o desde un `.deb`, un `.AppImage` o un `.flatpakref` (también con doble clic).
 - **Imprimir:** probado con una impresora real, una Brother HL-1110 por USB (controlador `brlaser`).
 - **Hibernar, consola de rescate y videollamadas:** probados en el portátil del autor el 8 de diciembre: hibernó y volvió a donde estaba; se llegó a la consola de rescate (`systemd.unit=rescue.target`); y una videollamada con Jitsi en Firefox con cámara, micrófono y compartir pantalla.
+- **VirtualBox:** `zumo instala virtualbox`; probado el 9 de diciembre arrancando una máquina virtual de Debian. Sin *Extension Pack*, *Guest Additions* ni grabación de pantalla.
+- **Bluetooth:** probado con unos cascos (Super + Ctrl + B para emparejar y Super + Ctrl + A para elegir la salida de sonido).
 
 ## Lo que aún no se ha probado
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
-- **Dos monitores** con los escritorios separados por monitor.
+- **Dos monitores** con los escritorios separados por monitor, y **proyectores**.
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
 - **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
@@ -301,11 +303,13 @@ What works, what has not been tested and what is missing, plainly.
 - Installing programs with `zumo instala`: from the repository, from Flathub, or from a `.deb`, an `.AppImage` or a `.flatpakref` (also by double-click).
 - **Printing:** tested with a real printer, a Brother HL-1110 over USB (`brlaser` driver).
 - **Hibernating, the rescue console and video calls:** tested on the author's laptop on 8 December: it hibernated and came back where it was; the rescue console was reached (`systemd.unit=rescue.target`); and a video call with Jitsi in Firefox with camera, microphone and screen sharing.
+- **VirtualBox:** `zumo instala virtualbox`; tested on 9 December by starting a Debian virtual machine. No *Extension Pack*, *Guest Additions* or screen recording.
+- **Bluetooth:** tested with headphones (Super + Ctrl + B to pair and Super + Ctrl + A to choose the sound output).
 
 ## What has not been tested yet
 
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
-- **Two monitors** with per-monitor workspaces.
+- **Two monitors** with per-monitor workspaces, and **projectors**.
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
 - **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.
@@ -526,6 +530,11 @@ def pagina_novedades():
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
 
+## 9 de diciembre de 2026
+
+- **VirtualBox 7.2:** `zumo instala virtualbox`. Trae su interfaz (Qt 6.8), los módulos del kernel ya compilados y firmados con la clave de tu equipo (funciona con Secure Boot) y el grupo `vboxusers` (`sudo usermod -aG vboxusers $USER` y volver a entrar). Probado con una máquina virtual de Debian. Sin *Extension Pack*, *Guest Additions* ni grabación de pantalla; si KVM está en uso hay que descargarlo (`sudo modprobe -r kvm_intel`). Manual, apartado 20.3.
+- **Cascos Bluetooth:** guía en el apartado 12 del manual (probado con unos cascos), y una nota sobre proyectores y segundos monitores en el 7.4.
+
 ## 8 de diciembre de 2026
 
 - **Probado en un equipo real:** hibernar, llegar a la consola de rescate y una videollamada con compartir pantalla (el manual y la página *Estado* ya lo dicen).
@@ -553,6 +562,11 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 9 December 2026
+
+- **VirtualBox 7.2:** `zumo instala virtualbox`. It brings its own interface (Qt 6.8), the kernel modules already built and signed with your computer's key (it works with Secure Boot) and the `vboxusers` group (`sudo usermod -aG vboxusers $USER` and log back in). Tested with a Debian virtual machine. No *Extension Pack*, *Guest Additions* or screen recording; if KVM is in use you have to unload it (`sudo modprobe -r kvm_intel`). Manual, section 20.3.
+- **Bluetooth headphones:** a guide in section 12 of the manual (tested with a pair of headphones), and a note on projectors and second monitors in 7.4.
 
 ## 8 December 2026
 
