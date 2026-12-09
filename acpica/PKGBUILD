@@ -18,7 +18,6 @@ build() {
 package() {
   cd "acpica-R2025_04_04"
   install -Dm755 generate/unix/bin/iasl "$pkgdir/usr/bin/iasl"
-  install -Dm644 changes.txt "$pkgdir/usr/share/licenses/$pkgname/changes.txt"
   install -Dm644 /dev/stdin "$pkgdir/usr/share/licenses/$pkgname/LICENCIA" << 'TXT'
 ACPICA se distribuye con triple licencia (la del código fuente de Intel, GPL-2.0 o BSD de 3 cláusulas).
 El texto completo está en las cabeceras de cada fichero fuente: https://github.com/acpica/acpica
