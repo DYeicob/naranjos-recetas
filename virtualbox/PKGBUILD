@@ -17,6 +17,13 @@ build() {
   cd "VirtualBox-$pkgver"
   # los ajustes de makepkg.conf (-fno-plt…) estropean tanto VirtualBox como sus módulos del kernel
   unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+  # NaranjOS compila Qt sin gestión de sesión (sessionmanager): VirtualBox no podrá
+  # cancelar el cierre de sesión del sistema mientras una VM corre; se quita esa llamada
+  f=src/VBox/Frontends/VirtualBox/src/globals/UICommon.cpp
+  sed -i -e 's|^\( *\)connect(qApp, &QGuiApplication::commitDataRequest,|\1// sin sessionmanager: connect(qApp, \&QGuiApplication::commitDataRequest,|' \
+         -e 's|^\( *\)this, &UICommon::sltHandleCommitDataRequest);|\1// this, \&UICommon::sltHandleCommitDataRequest);|' \
+         -e 's|^\( *\)manager\.cancel();|\1Q_UNUSED(manager);|' "$f"
+  grep -q '^ *// sin sessionmanager' "$f" && grep -q 'Q_UNUSED(manager);' "$f" || { echo "parche sessionmanager no aplicado"; exit 1; }
   cat > LocalConfig.kmk << 'KMK'
 VBOX_WITH_TESTCASES            :=
 VBOX_WITH_TESTSUITE            :=
