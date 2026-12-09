@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-08 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-09 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -41,6 +41,7 @@ del repositorio `naranjos-core`.
 | `aardvark-dns` | 2.1.0-1 | Apache-2.0 |
 | `abseil-cpp` | 20260817.0-1 | Apache-2.0 |
 | `acl` | 2.4.0-1 | LGPL-2.1-or-later · GPL-2.0-or-later |
+| `acpica` | 20250404-1 | GPL-2.0-only · BSD-3-Clause |
 | `adwaita-icon-theme` | 50.0-1 | LGPL-3.0-or-later OR CC-BY-SA-3.0 |
 | `aircrack-ng` | 1.7-1 | GPL-2.0-or-later |
 | `alsa-lib` | 1.2.16.1-1 | LGPL-2.1-or-later |
@@ -303,6 +304,7 @@ del repositorio `naranjos-core`.
 | `libxrender` | 0.9.12-1 | MIT |
 | `libxres` | 1.2.3-1 | MIT |
 | `libxshmfence` | 1.3.3-1 | MIT |
+| `libxslt` | 1.1.45-1 | MIT |
 | `libxss` | 1.2.5-1 | MIT |
 | `libxt` | 1.3.1-1 | MIT |
 | `libxtst` | 1.2.5-1 | MIT |
@@ -353,7 +355,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-21 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-22 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -421,6 +423,8 @@ del repositorio `naranjos-core`.
 | `python-wheel` | 0.48.0-1 | MIT |
 | `python-yaml` | 6.0.3-1 | MIT |
 | `qemu` | 11.1.4-2 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
+| `qt6-base` | 6.8.3-1 | LGPL-3.0-only · GPL-2.0-only · GPL-3.0-only |
+| `qt6-tools` | 6.8.3-1 | LGPL-3.0-only · GPL-2.0-only · GPL-3.0-only |
 | `re2` | 2025.11.05-1 | BSD-3-Clause |
 | `readline` | 8.3-1 | GPL-3.0-or-later |
 | `restic` | 0.19.1-1 | BSD-2-Clause |
@@ -469,6 +473,7 @@ del repositorio `naranjos-core`.
 | `udisks2` | 2.11.2-1 | GPL-2.0-or-later · LGPL-2.0-or-later |
 | `util-linux` | 2.42.2-1 | GPL-2.0-or-later · LGPL-2.1-or-later · BSD-3-Clause |
 | `vim` | 9.2.1025-1 | Vim |
+| `virtualbox` | 7.2.22-1 | GPL-3.0-only · CDDL-1.0 |
 | `vulkan-headers` | 1.4.357.0-1 | Apache-2.0 OR MIT |
 | `vulkan-icd-loader` | 1.4.357.0-1 | Apache-2.0 |
 | `waybar` | 0.16.0-4 | MIT |

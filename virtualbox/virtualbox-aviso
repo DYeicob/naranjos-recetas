@@ -1,0 +1,7 @@
+#!/bin/sh
+# NaranjOS · tras cambiar el kernel: avisa si VirtualBox no tiene módulos para él
+for k in /usr/lib/modules/*-naranjos; do
+  [ -d "$k/kernel" ] || continue
+  [ -d "$k/updates/virtualbox" ] || echo "  ⚠ El kernel $(basename "$k") aún no tiene los módulos de VirtualBox: sube pkgrel en virtualbox/PKGBUILD y lanza la tanda."
+done
+exit 0

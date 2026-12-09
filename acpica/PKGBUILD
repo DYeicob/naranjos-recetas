@@ -1,0 +1,26 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z18.sh
+pkgname=acpica
+pkgver=20250404
+pkgrel=1
+pkgdesc='Compilador de tablas ACPI de Intel (iasl)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-only' 'BSD-3-Clause')
+depends=('glibc')
+makedepends=('bison' 'flex')
+source=('https://github.com/acpica/acpica/archive/refs/tags/R2025_04_04.tar.gz')
+sha256sums=('9991ec103b3660d17715780406ee7409f705cf87ac55e9a32374affe1a6f275a')
+build() {
+  cd "acpica-R2025_04_04"
+  unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+  make iasl -j"$(nproc)" NOWERROR=TRUE CC="gcc -std=gnu17"
+}
+package() {
+  cd "acpica-R2025_04_04"
+  install -Dm755 generate/unix/bin/iasl "$pkgdir/usr/bin/iasl"
+  install -Dm644 changes.txt "$pkgdir/usr/share/licenses/$pkgname/changes.txt"
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/licenses/$pkgname/LICENCIA" << 'TXT'
+ACPICA se distribuye con triple licencia (la del código fuente de Intel, GPL-2.0 o BSD de 3 cláusulas).
+El texto completo está en las cabeceras de cada fichero fuente: https://github.com/acpica/acpica
+TXT
+}

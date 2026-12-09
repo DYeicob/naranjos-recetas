@@ -1,0 +1,34 @@
+# NaranjOS · VirtualBox: grupo vboxusers, firma de los módulos con la MOK de NaranjOS (Secure Boot) y depmod
+PATH=$PATH:/usr/sbin:/sbin
+_firma() {
+  local d k b s h m M=/etc/naranjos/mok
+  for d in /usr/lib/modules/*/updates/virtualbox; do
+    [ -d "$d" ] || continue
+    k=${d#/usr/lib/modules/}; k=${k%%/*}; b=/usr/lib/modules/$k/build; s=$b/scripts/sign-file
+    if [ -r "$M/MOK.priv" ] && [ -r "$M/MOK.pem" ] && [ -x "$s" ]; then
+      h=$(sed -n 's/^CONFIG_MODULE_SIG_HASH="\(.*\)"$/\1/p' "$b/.config" 2>/dev/null); h=${h:-sha512}
+      for m in "$d"/*.ko; do
+        [ -n "$(modinfo -F signer "$m" 2>/dev/null)" ] && continue   # ya firmado
+        "$s" "$h" "$M/MOK.priv" "$M/MOK.pem" "$m" || echo "  ⚠ No pude firmar $m"
+      done
+      echo "  ✔ VirtualBox ($k): módulos firmados con la MOK de NaranjOS"
+    else
+      echo "  ⚠ VirtualBox ($k): no encuentro la MOK (/etc/naranjos/mok) o sign-file. Con Secure Boot los módulos no cargarán."
+    fi
+    depmod "$k"
+  done
+}
+_grupo() { getent group vboxusers >/dev/null || groupadd -r vboxusers; }
+pre_install() { _grupo; }
+post_install() {
+  _grupo; _firma
+  update-desktop-database -q /usr/share/applications 2>/dev/null || true
+  update-mime-database /usr/share/mime >/dev/null 2>&1 || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  modprobe vboxdrv 2>/dev/null && modprobe vboxnetflt 2>/dev/null && modprobe vboxnetadp 2>/dev/null || true
+  echo "  Para usar VirtualBox, añade tu usuario al grupo vboxusers y vuelve a entrar en la sesión:"
+  echo "      sudo usermod -aG vboxusers \$USER"
+}
+post_upgrade() { _grupo; _firma; }
+pre_remove() { modprobe -r vboxnetadp vboxnetflt vboxdrv 2>/dev/null || true; }
+post_remove() { local k; for k in /usr/lib/modules/*-naranjos; do [ -d "$k/kernel" ] && depmod "$(basename "$k")"; done; return 0; }

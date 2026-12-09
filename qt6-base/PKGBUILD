@@ -1,0 +1,40 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z18.sh
+pkgname=qt6-base
+pkgver=6.8.3
+pkgrel=1
+pkgdesc='Qt 6: biblioteca de interfaces gráficas (Core, Gui, Widgets, Network, Sql, DBus, Xml…)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('LGPL-3.0-only' 'GPL-2.0-only' 'GPL-3.0-only')
+depends=('libxkbcommon' 'libxcb' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'xcb-util-wm' 'xcb-util-cursor' 'libx11' 'libxext' 'libxi' 'libxrender' 'mesa' 'libglvnd' 'libdrm' 'fontconfig' 'freetype2' 'harfbuzz' 'glib2' 'dbus' 'at-spi2-core' 'sqlite' 'pcre2' 'zstd' 'zlib' 'libpng' 'libjpeg-turbo' 'openssl' 'shared-mime-info' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'perl' 'python' 'vulkan-headers')
+source=('https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.tar.xz')
+sha256sums=('56001b905601bb9023d399f3ba780d7fa940f3e4861e496a7c490331f49e0b80')
+options=('!lto')
+build() {
+  unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+  cmake -S "qtbase-everywhere-src-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_INSTALL_RPATH=ON \
+    -DINSTALL_BINDIR=lib/qt6/bin -DINSTALL_DOCDIR=share/doc/qt6 -DINSTALL_ARCHDATADIR=lib/qt6 \
+    -DINSTALL_DATADIR=share/qt6 -DINSTALL_INCLUDEDIR=include/qt6 -DINSTALL_MKSPECSDIR=lib/qt6/mkspecs \
+    -DINSTALL_EXAMPLESDIR=share/doc/qt6/examples \
+    -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF -DBUILD_WITH_PCH=OFF \
+    -DFEATURE_system_zlib=ON -DFEATURE_system_png=ON -DFEATURE_system_jpeg=ON -DFEATURE_system_freetype=ON \
+    -DFEATURE_system_harfbuzz=ON -DFEATURE_system_pcre2=ON -DFEATURE_system_sqlite=ON -DFEATURE_zstd=ON \
+    -DFEATURE_system_doubleconversion=OFF -DFEATURE_system_libb2=OFF -DFEATURE_system_md4c=OFF \
+    -DFEATURE_sql_sqlite=ON -DFEATURE_sql_mysql=OFF -DFEATURE_sql_psql=OFF -DFEATURE_sql_odbc=OFF \
+    -DFEATURE_openssl=ON -DFEATURE_openssl_linked=ON -DFEATURE_dbus=ON -DFEATURE_glib=ON -DFEATURE_fontconfig=ON \
+    -DFEATURE_xcb=ON -DFEATURE_xcb_xlib=ON -DFEATURE_xkbcommon=ON -DFEATURE_accessibility=ON \
+    -DFEATURE_icu=OFF -DFEATURE_cups=OFF -DFEATURE_gssapi=OFF -DFEATURE_libproxy=OFF -DFEATURE_sctp=OFF \
+    -DFEATURE_journald=OFF -DFEATURE_syslog=OFF -DFEATURE_gtk3=OFF -DFEATURE_xcb_sm=OFF -DFEATURE_sessionmanager=OFF \
+    -DFEATURE_eglfs=OFF -DFEATURE_linuxfb=OFF -DFEATURE_kms=OFF -DFEATURE_gbm=OFF -DFEATURE_libinput=OFF \
+    -DFEATURE_evdev=OFF -DFEATURE_tslib=OFF -DFEATURE_mtdev=OFF -DFEATURE_vulkan=OFF
+  cmake --build build --parallel "$(nproc)"
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  # fuera rutas de la carpeta de compilación y ficheros de Windows/Android que no pintan nada
+  find "$pkgdir/usr/lib" -type f -name '*.prl' -exec sed -i -e '/^QMAKE_PRL_BUILD_DIR/d' {} +
+  install -d "$pkgdir/usr/share/licenses/$pkgname"
+  cp -a "qtbase-everywhere-src-$pkgver"/LICENSES/. "$pkgdir/usr/share/licenses/$pkgname/"
+}

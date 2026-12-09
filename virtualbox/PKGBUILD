@@ -1,0 +1,103 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z18.sh
+pkgname=virtualbox
+pkgver=7.2.22
+pkgrel=1
+pkgdesc='VirtualBox: máquinas virtuales con ventana de gestión (módulos del kernel firmados)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-3.0-only' 'CDDL-1.0')
+depends=('qt6-base' 'qt6-tools' 'libxml2' 'openssl' 'curl' 'libpng' 'libjpeg-turbo' 'zlib' 'xz' 'libcap' 'alsa-lib' 'dbus' 'libx11' 'libxext' 'libxcursor' 'libxinerama' 'libxrandr' 'libxmu' 'libxt' 'libxkbcommon' 'libxcb' 'shadow' 'kmod' 'shared-mime-info' 'hicolor-icon-theme' 'linux-naranjos')
+makedepends=('linux-naranjos-headers' 'libxslt' 'acpica' 'nasm' 'python' 'perl' 'pkgconf' 'bc')
+source=('https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22.tar.bz2' 'virtualbox-aviso' 'virtualbox-aviso.hook')
+sha256sums=('440a2b3eeb46e7e992961b70ef24f43e95b3c99fa2ab30aac20b963ef9e91ad7' 'SKIP' 'SKIP')
+install=virtualbox.install
+options=('!strip' '!debug' '!lto')
+_kver() { basename "$(ls -d /usr/lib/modules/*-naranjos | sort -V | tail -n1)"; }
+build() {
+  cd "VirtualBox-$pkgver"
+  # los ajustes de makepkg.conf (-fno-plt…) estropean tanto VirtualBox como sus módulos del kernel
+  unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+  cat > LocalConfig.kmk << 'KMK'
+VBOX_WITH_TESTCASES            :=
+VBOX_WITH_TESTSUITE            :=
+VBOX_WITH_VALIDATIONKIT        :=
+VBOX_WITH_ADDITIONS            :=
+VBOX_WITH_ADDITIONS_PACKING    :=
+VBOX_WITH_ORIGIN               :=
+VBOX_WITH_RUNPATH              := /usr/lib/virtualbox
+VBOX_PATH_APP_PRIVATE_ARCH     := /usr/lib/virtualbox
+VBOX_PATH_SHARED_LIBS          := /usr/lib/virtualbox
+VBOX_PATH_APP_PRIVATE          := /usr/share/virtualbox
+VBOX_PATH_APP_DOCS             := /usr/share/doc/virtualbox
+KMK
+  # «makeself» solo lo mira configure (para el instalador de Oracle, que aquí no se usa)
+  ./configure --disable-docs --disable-java --disable-python --disable-kmods --disable-opengl --disable-sdl \
+    --disable-pulse --disable-libvpx --disable-libtpms --disable-devmapper --disable-dxvk --disable-vmmraw \
+    --with-makeself=/usr/bin/echo
+  # shellcheck disable=SC1091
+  source ./env.sh
+  kmk -j"$(nproc)" all
+  # los módulos del kernel, contra los cabeceras de este kernel
+  local k; k=$(_kver)
+  cd out/linux.amd64/release/bin/src
+  make KERN_VER="$k" KERN_DIR="/usr/lib/modules/$k/build" -j"$(nproc)"
+}
+package() {
+  cd "VirtualBox-$pkgver/out/linux.amd64/release/bin"
+  local d="$pkgdir/usr/lib/virtualbox" k; k=$(_kver)
+  install -dm755 "$d"
+  # todo lo de ejecución, sin lo de desarrollo ni los módulos (van aparte)
+  cp -a . "$d/"
+  rm -rf "$d"/src "$d"/sdk "$d"/additions "$d"/testcase "$d"/tools "$d"/*.a "$d"/scripts "$d"/icons "$d"/virtualbox.xml
+  rm -f "$d"/VBox.png "$d"/virtualbox.desktop "$d"/virtualboxvm.desktop "$d"/vbox-img "$d"/vboxdrv.sh
+  # lanzadores
+  install -dm755 "$pkgdir/usr/bin"
+  install -m755 VBox.sh "$pkgdir/usr/bin/VBox"
+  local x
+  for x in VirtualBox VirtualBoxVM VBoxManage VBoxHeadless VBoxBalloonCtrl VBoxAutostart vboxwebsrv; do
+    ln -sf VBox "$pkgdir/usr/bin/$x"
+  done
+  ln -sf VBoxManage "$pkgdir/usr/bin/vboxmanage"
+  ln -sf VirtualBox "$pkgdir/usr/bin/virtualbox"
+  # permisos que exige el arranque «endurecido»
+  chown -R root:root "$d" 2>/dev/null || true
+  chmod 4511 "$d"/VBoxHeadless "$d"/VBoxNetAdpCtl "$d"/VBoxNetDHCP "$d"/VBoxNetNAT "$d"/VBoxVolInfo "$d"/VirtualBoxVM 2>/dev/null || true
+  chmod 4511 "$d"/VBoxSDL 2>/dev/null || true
+  # dónde está instalado (lo lee VBox.sh)
+  install -Dm644 /dev/stdin "$pkgdir/etc/vbox/vbox.cfg" << 'CFG'
+# NaranjOS · VirtualBox
+INSTALL_DIR=/usr/lib/virtualbox
+CFG
+  # acceso a /dev/vboxdrv solo para el grupo vboxusers
+  install -Dm644 /dev/stdin "$pkgdir/usr/lib/udev/rules.d/60-vboxdrv.rules" << 'UDEV'
+KERNEL=="vboxdrv", OWNER="root", GROUP="vboxusers", MODE="0660"
+KERNEL=="vboxdrvu", OWNER="root", GROUP="root", MODE="0666"
+KERNEL=="vboxnetctl", OWNER="root", GROUP="root", MODE="0600"
+SUBSYSTEM=="usb_device", ACTION=="add", RUN+="/usr/lib/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
+SUBSYSTEM=="usb", ACTION=="add", ENV{DEVTYPE}=="usb_device", RUN+="/usr/lib/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
+SUBSYSTEM=="usb_device", ACTION=="remove", RUN+="/usr/lib/virtualbox/VBoxCreateUSBNode.sh --remove $major $minor"
+SUBSYSTEM=="usb", ACTION=="remove", ENV{DEVTYPE}=="usb_device", RUN+="/usr/lib/virtualbox/VBoxCreateUSBNode.sh --remove $major $minor"
+UDEV
+  install -Dm644 /dev/stdin "$pkgdir/usr/lib/modules-load.d/virtualbox.conf" << 'ML'
+vboxdrv
+vboxnetadp
+vboxnetflt
+ML
+  # menú, icono y tipos de fichero
+  [ -f virtualbox.desktop ] && install -Dm644 virtualbox.desktop "$pkgdir/usr/share/applications/virtualbox.desktop"
+  [ -f VBox.png ] && install -Dm644 VBox.png "$pkgdir/usr/share/pixmaps/VBox.png"
+  [ -f virtualbox.xml ] && install -Dm644 virtualbox.xml "$pkgdir/usr/share/mime/packages/virtualbox.xml"
+  [ -d icons ] && cp -a icons "$pkgdir/usr/share/"
+  # módulos del kernel
+  install -d "$pkgdir/usr/lib/modules/$k/updates/virtualbox"
+  find src -name 'vbox*.ko' -exec install -m644 {} "$pkgdir/usr/lib/modules/$k/updates/virtualbox/" \;
+  [ -f "$pkgdir/usr/lib/modules/$k/updates/virtualbox/vboxdrv.ko" ] || { echo "No se compiló vboxdrv.ko"; return 1; }
+  # aviso tras cambiar de kernel
+  install -Dm755 "$srcdir/virtualbox-aviso" "$pkgdir/usr/lib/naranjos/virtualbox-aviso"
+  install -Dm644 "$srcdir/virtualbox-aviso.hook" "$pkgdir/usr/share/libalpm/hooks/90-naranjos-virtualbox.hook"
+  cd "$srcdir/VirtualBox-$pkgver"
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+  install -Dm644 COPYING.CDDL "$pkgdir/usr/share/licenses/$pkgname/COPYING.CDDL"
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
+  install -Dm644 THIRD_PARTY_LICENSES.txt "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_LICENSES.txt"
+}

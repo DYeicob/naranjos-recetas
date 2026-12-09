@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-naranjos
+
+[Action]
+Description = VirtualBox: ¿hay módulos compilados para el kernel nuevo?
+When = PostTransaction
+Exec = /usr/lib/naranjos/virtualbox-aviso
