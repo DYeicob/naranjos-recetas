@@ -424,6 +424,7 @@ del repositorio `naranjos-core`.
 | `python-yaml` | 6.0.3-1 | MIT |
 | `qemu` | 11.1.4-2 | GPL-2.0-only · LGPL-2.1-only · MIT · BSD-2-Clause |
 | `qt6-base` | 6.8.3-1 | LGPL-3.0-only · GPL-2.0-only · GPL-3.0-only |
+| `qt6-scxml` | 6.8.3-1 | LGPL-3.0-only · GPL-2.0-only · GPL-3.0-only |
 | `qt6-tools` | 6.8.3-1 | LGPL-3.0-only · GPL-2.0-only · GPL-3.0-only |
 | `re2` | 2025.11.05-1 | BSD-3-Clause |
 | `readline` | 8.3-1 | GPL-3.0-or-later |

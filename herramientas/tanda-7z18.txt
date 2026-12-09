@@ -2,5 +2,6 @@ libxslt
 acpica
 qt6-base
 qt6-tools
+qt6-scxml
 virtualbox
 naranjos-licencias
