@@ -150,6 +150,7 @@ hl.bind(mainMod .. " + Return",        hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + space",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + ALT + space",   hl.dsp.exec_cmd("fuzzel"))                         -- solo aplicaciones
 hl.bind(mainMod .. " + CTRL + space",  hl.dsp.exec_cmd("naranjos-tema fondo siguiente"))  -- otro fondo
+hl.bind(mainMod .. " + CTRL + SHIFT + space", hl.dsp.exec_cmd("naranjos-apariencia fondo"))  -- elegir fondo con vista previa
 hl.bind(mainMod .. " + CTRL + N",      hl.dsp.exec_cmd("naranjos-noche menu"))            -- luz nocturna
 hl.bind(mainMod .. " + B",             hl.dsp.exec_cmd("naranjos-navegador"))
 hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd("thunar"))                          -- archivos
@@ -515,7 +516,7 @@ hl.window_rule({
 })
 naranjos_carga("espejo")         -- naranjos-pantalla espejo
 
-pcall(dofile, "/usr/share/naranjos/hypr/adornos.lua")   -- barras de título, fondo en movimiento, escritura CJK (naranjos-adornos)
+pcall(dofile, "/usr/share/naranjos/hypr/adornos.lua")   -- barras de título, animación de tema, escritura CJK (naranjos-adornos)
 
 ---- Lo tuyo hecho con las órdenes de NaranjOS -------------------------
 naranjos_carga("ventanas")       -- naranjos-ventanas

@@ -264,6 +264,7 @@ You can see them at any time with **Super + K**.
 | Super + Ctrl + T | Change the citrus theme |
 | Super + Ctrl + Shift + T | Light / dark mode |
 | Super + Ctrl + Space | Another wallpaper |
+| Super + Ctrl + Shift + Space | Choose a wallpaper with preview |
 | Super + Alt + A | Appearance (theme and wallpaper with preview, transparency, corners…) |
 | Super + Ctrl + L | Layout: tiling → scrolling → floating (Super + Alt + L: the other way) |
 | Super + Alt + D | Dock: show / hide |
@@ -362,7 +363,7 @@ Your own themes are saved in `~/.local/share/naranjos/temas`.
 
 ### 7.2 Wallpapers
 
-The wallpapers are in `/usr/share/backgrounds/naranjos/` (seven designs, each in the version of every citrus, plus one for the lock screen):
+The wallpapers are in `/usr/share/backgrounds/naranjos/`: sixteen designs (the first seven in the version of every citrus) plus one for the lock screen. The last nine were made with Gemini (Nano Banana) and are the same in every theme.
 
 | File | Wallpaper |
 |---|---|
@@ -373,9 +374,25 @@ The wallpapers are in `/usr/share/backgrounds/naranjos/` (seven designs, each in
 | `naranjos-05` | Ink |
 | `naranjos-06` | Topographic |
 | `naranjos-07` | Orchard |
+| `naranjos-08` | Silk |
+| `naranjos-09` | Orchard at sunset |
+| `naranjos-10` | Sailboat at sunset |
+| `naranjos-11` | Crystal |
+| `naranjos-12` | Mountains |
+| `naranjos-13` | Dunes |
+| `naranjos-14` | City at night |
+| `naranjos-15` | Cosmos |
+| `naranjos-16` | Orange blossom (light) |
 | `naranjos-bloqueo` | Lock screen |
 
-Change it with Super + Ctrl + Space or from Appearance. `naranjos-fondo` is the program that sets it and sets it again if it crashes; on a virtual machine without 3D graphics it uses an alternative by itself. There is also a **moving wallpaper**: `naranjos-fondo-video activa` (it pauses by itself when a full-screen window covers it).
+**Changing the wallpaper:**
+
+- **Pick one with a preview:** Super + Ctrl + Shift + Space, or `naranjos fondo`, or Appearance (Super + Alt + A). A gallery with thumbnails opens; the current one has a dot.
+- **Next one:** Super + Ctrl + Space (`naranjos-tema fondo`). **A random one:** `naranjos-tema fondo aleatorio`.
+- **Your own:** copy an image (jpg, png or webp) to `~/.local/share/naranjos/fondos/` and it will show up in the gallery. Or set it directly with `naranjos-tema fondo pon /path/image.jpg`.
+- When you change the citrus theme the same design stays, in the colours of the new theme.
+
+`naranjos-fondo` is the program that sets it and sets it again if it crashes; on a virtual machine without 3D graphics it uses an alternative by itself. The moving desktop wallpaper that used to exist was removed: what is animated now is the **screensaver** (section 13.3).
 
 ### 7.3 Layout, dock and desktop mode
 
@@ -662,12 +679,13 @@ It is handled by **PipeWire**. The volume keys always work, also with the screen
 
 ### 13.3 Idle behaviour
 
-- After 2.5 minutes the brightness goes down.
-- After 4 minutes the screensaver starts (any key dismisses it).
+- After 2.5 minutes NaranjOS's **animated screensaver** starts, full screen on every monitor (moving the mouse or pressing a key dismisses it).
 - After 5 minutes the session locks.
 - After 5.5 minutes the screen turns off.
 
-It is changed in `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** keeps the computer awake.
+There are three video screensavers (orchard with fireflies, sea with a sailboat and orange silk) plus the old terminal one. `naranjos-salvapantallas elige` shows them with a preview, `naranjos-salvapantallas pon aleatorio` picks a different one each time, and `naranjos-salvapantallas tiempo 3` changes after how many minutes it starts. Your own videos (mp4, mkv, webm or gif) go in `~/.local/share/naranjos/salvapantallas/` and appear in the list. If the machine cannot play the video, the terminal one runs instead.
+
+The rest is changed in `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** keeps the computer awake.
 
 ### 13.4 Hibernating
 

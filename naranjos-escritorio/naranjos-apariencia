@@ -1,7 +1,7 @@
 #!/bin/bash
 # naranjos-apariencia — todo el aspecto de NaranjOS en un sitio (Super + Alt + A)
 #   naranjos-apariencia [menu]                     el menú «Apariencia»
-#   naranjos-apariencia tema | fondo               elegir con vista previa
+#   naranjos-apariencia tema | fondo               elegir con vista previa (fondos tuyos: ~/.local/share/naranjos/fondos)
 #   naranjos-apariencia transparencia opaca|transparente|cristal
 #   naranjos-apariencia esquinas tema|rectas|redondas
 #   naranjos-apariencia animaciones si|no
@@ -59,9 +59,18 @@ tema(){
 }
 
 fondo(){
-  local f i lista="" ac=()
-  while IFS= read -r f; do ac+=("$f"); lista+="$(basename "${f%.*}")|$f"$'\n'
-  done < <(find /usr/share/backgrounds/naranjos "${XDG_DATA_HOME:-$HOME/.local/share}/naranjos/fondos" -type f \( -name '*.jpg' -o -name '*.png' \) 2>/dev/null | sort)
+  local f b n i dir T act lista="" ac=() usr="${XDG_DATA_HOME:-$HOME/.local/share}/naranjos/fondos" N=/usr/share/backgrounds/naranjos/nombres.tsv
+  # los de NaranjOS con el color del tema puesto (los del 08 en adelante son iguales en todos los temas) y los tuyos
+  T=$(sed -n 's/^FONDO=//p' "$C/tema/colores" 2>/dev/null | tr -d '"'); dir=$(dirname "${T:-/usr/share/backgrounds/naranjos/x}")
+  act=$(sed -nE 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprpaper.conf" 2>/dev/null | head -n1)
+  while IFS= read -r f; do
+    b=$(basename "$f"); [ -r "$dir/$b" ] && f="$dir/$b"
+    n=$(awk -F'\t' -v k="${b%.jpg}" '$1==k{print $2; exit}' "$N" 2>/dev/null); n="${b:9:2} · ${n:-${b%.jpg}}"
+    ac+=("$f"); lista+="$([ "$f" = "$act" ] && echo '● ' || echo '   ')$n|$f"$'\n'
+  done < <(find /usr/share/backgrounds/naranjos -maxdepth 1 -type f -name 'naranjos-[0-9][0-9].jpg' 2>/dev/null | sort)
+  while IFS= read -r f; do
+    ac+=("$f"); lista+="$([ "$f" = "$act" ] && echo '● ' || echo '   ')$(basename "${f%.*}")|$f"$'\n'
+  done < <(find "$usr" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | sort)
   [ ${#ac[@]} -gt 0 ] || die "$(_ 'No encuentro fondos')"
   i=$(printf '%s' "$lista" | galeria "$(_ 'Fondo')") || exit 0
   [ -n "$i" ] && naranjos-tema fondo pon "${ac[$i]}"
@@ -75,9 +84,9 @@ menu(){
     "󱡔  $(_ 'Ventanas: opacas')" "󱡔  $(_ 'Ventanas: transparentes')" "󱡔  $(_ 'Ventanas: cristal')" \
     "󰢡  $(_ 'Esquinas: las del tema')" "󰢡  $(_ 'Esquinas: rectas')" "󰢡  $(_ 'Esquinas: redondas')" \
     "󰐊  $(_ 'Animaciones: sí')" "󰏤  $(_ 'Animaciones: no')" \
-    "󱂬  $(_ 'Dock: mostrar / ocultar')" "󰐃  $(_ 'Dock: fijar una app')" "󰐄  $(_ 'Dock: quitar una app')" "󰖯  $(_ 'Barras de título: sí / no')" "󰕧  $(_ 'Fondo en movimiento: sí / no')" "󰕧  $(_ 'Animación al cambiar de tema: sí / no')" "󰕴  $(_ 'Modo escritorio (flotante + dock)')" "󰕴  $(_ 'Modo mosaico')" \
+    "󱂬  $(_ 'Dock: mostrar / ocultar')" "󰐃  $(_ 'Dock: fijar una app')" "󰐄  $(_ 'Dock: quitar una app')" "󰖯  $(_ 'Barras de título: sí / no')" "󱄄  $(_ 'Salvapantallas animado (elegir)')" "󰸉  $(_ 'Fondo al azar')" "󰕧  $(_ 'Animación al cambiar de tema: sí / no')" "󰕴  $(_ 'Modo escritorio (flotante + dock)')" "󰕴  $(_ 'Modo mosaico')" \
     "󰌾  $(_ 'Pantalla de bloqueo')" "󰏘  $(_ 'Crear mi tema…')" \
-    | fuzzel --dmenu -p "$(_ 'Apariencia') ❯ " --lines 24) || exit 0
+    | fuzzel --dmenu -p "$(_ 'Apariencia') ❯ " --lines 25) || exit 0
   case "$s" in
     *"$(_ 'Tema (con vista previa)')"*) tema ;;
     *"$(_ 'Fondo (con vista previa)')"*) fondo ;;
@@ -96,7 +105,8 @@ menu(){
     *"$(_ 'Dock: fijar una app')"*) naranjos-dock fija ;;
     *"$(_ 'Dock: quitar una app')"*) naranjos-dock quita ;;
     *"$(_ 'Barras de título: sí / no')"*) naranjos-barras alterna ;;
-    *"$(_ 'Fondo en movimiento: sí / no')"*) naranjos-fondo-video alterna ;;
+    *"$(_ 'Salvapantallas animado (elegir)')"*) naranjos-salvapantallas elige ;;
+    *"$(_ 'Fondo al azar')"*) naranjos-tema fondo aleatorio ;;
     *"$(_ 'Animación al cambiar de tema: sí / no')"*) naranjos-fondo-video intro alterna ;;
     *"$(_ 'Modo escritorio (flotante + dock)')"*) naranjos-disposicion escritorio activa ;;
     *"$(_ 'Modo mosaico')"*) naranjos-disposicion escritorio apaga ;;

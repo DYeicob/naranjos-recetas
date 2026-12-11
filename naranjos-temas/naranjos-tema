@@ -6,7 +6,8 @@
 #   naranjos-tema siguiente       pasa al siguiente
 #   naranjos-tema menu            elegirlo en un menú (Super + Ctrl + T)
 #   naranjos-tema revisa          qué ficheros tuyos de ~/.config no siguen el tema
-#   naranjos-tema fondo [siguiente] otro fondo del tema (Super + Ctrl + Espacio)
+#   naranjos-tema fondo [siguiente|aleatorio]  otro fondo (Super + Ctrl + Espacio); fondo pon <imagen> pone una tuya
+#                                   (elegir con vista previa: Super + Ctrl + Mayús + Espacio)
 #   naranjos-tema modo [claro|oscuro]  el mismo cítrico en claro u oscuro (Super + Ctrl + Mayús + T)
 #   naranjos-tema vscode          los temas de NaranjOS en VS Code / VSCodium
 #   naranjos-tema flatpak         el gtk.css del tema dentro de tus aplicaciones Flatpak
@@ -180,7 +181,13 @@ pon(){
   [ "$quieto" = --sin-recargar ] && return 0
   recarga
   pon_cursor "$CURSOR"
-  [ -n "$FONDO" ] && pon_fondo "$FONDO"
+  # si tenías puesto un fondo de NaranjOS (naranjos-NN), se queda el mismo dibujo con los colores del tema nuevo
+  if [ -n "$FONDO" ]; then
+    local act b
+    act=$(sed -nE 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$CONF/hypr/hyprpaper.conf" 2>/dev/null | head -n1); b=$(basename "$act")
+    case "$b" in naranjos-[0-9][0-9].jpg) [ -r "$(dirname "$FONDO")/$b" ] && FONDO="$(dirname "$FONDO")/$b" ;; esac
+    pon_fondo "$FONDO"
+  fi
   command -v naranjos-fondo-video >/dev/null && { setsid -f naranjos-fondo-video tema "$t" >/dev/null 2>&1 || true; }
   command -v notify-send >/dev/null && [ -n "${WAYLAND_DISPLAY:-}" ] && \
     notify-send -a NaranjOS -i naranjos "$(_ 'Tema'): $(nombre "$t")" "$(_ 'Las terminales nuevas ya salen con el tema.')" 2>/dev/null
@@ -188,16 +195,20 @@ pon(){
   revisa >/dev/null || revisa || true
 }
 
-# otro fondo del tema puesto (los naranjos-0N.jpg de su carpeta), en orden
+# otro fondo (los naranjos-NN.jpg de la carpeta del tema), en orden o al azar
 fondo(){
   local t FONDO="" dir act l=() i sig
   t=$(actual); . "$(dir_de "$t")/colores"
   dir=$(dirname "$FONDO")
-  mapfile -t l < <(ls "$dir"/naranjos-0[0-9].jpg 2>/dev/null | sort)
+  mapfile -t l < <(ls "$dir"/naranjos-[0-9][0-9].jpg 2>/dev/null | sort)
   [ ${#l[@]} -gt 0 ] || die "$(_ 'No encuentro fondos en') $dir"
   act=$(sed -nE 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$CONF/hypr/hyprpaper.conf" 2>/dev/null | head -n1)
   sig=${l[0]}
-  for i in "${!l[@]}"; do [ "${l[$i]}" = "$act" ] && sig=${l[$(( (i + 1) % ${#l[@]} ))]}; done
+  if [ "${1:-}" = aleatorio ]; then
+    sig=$(printf '%s\n' "${l[@]}" | grep -vxF "$act" | shuf -n1); [ -n "$sig" ] || sig=${l[0]}
+  else
+    for i in "${!l[@]}"; do [ "${l[$i]}" = "$act" ] && sig=${l[$(( (i + 1) % ${#l[@]} ))]}; done
+  fi
   pon_fondo "$sig" --siempre
   printf '%s✔%s %s %s\n' "$G" "$Z" "$(_ 'Fondo:')" "$(basename "$sig")"
 }
@@ -275,7 +286,12 @@ case "${1:-}" in
   vscode|code)     vscode ;;
   flatpak)         pon_flatpak ;;
   actual|current)  actual ;;
-  fondo|wallpaper) if [ "${2:-}" = pon ] && [ -r "${3:-}" ]; then pon_fondo "$3" --siempre; else fondo; fi ;;
+  fondo|wallpaper)
+    case "${2:-}" in
+      pon|set) [ -r "${3:-}" ] || die "$(_ 'No encuentro la imagen') ${3:-}"; pon_fondo "$3" --siempre ;;
+      aleatorio|random) fondo aleatorio ;;
+      *) fondo ;;
+    esac ;;
   revisa|check)    revisa && printf '%s✔%s %s\n' "$G" "$Z" "$(_ 'Todo sigue el tema.')" ;;
   ayuda|help|-h|--help)
     sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;

@@ -1,14 +1,14 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-7e.sh (NO editar a mano)
 pkgname=naranjos-licencias
 pkgver=20261204
-pkgrel=24
+pkgrel=25
 pkgdesc='Textos de las licencias de todos los paquetes de NaranjOS (/usr/share/licenses) y LICENCIAS.md'
 arch=('any')
 url='https://github.com/DYeicob/naranjos-recetas'
 license=('GPL-3.0-or-later')
 depends=()
 source=('textos.tgz' 'LICENCIAS.md')
-sha256sums=('1dc36a830de19db251c7b050acee51b736a3f100c78bc42c7f248fa55088351f' '041efaeeff014c09d9c2386b501da414d3aa184d2f16823550854d01da11adea')
+sha256sums=('1dc36a830de19db251c7b050acee51b736a3f100c78bc42c7f248fa55088351f' '53cb47cd9663b7cf01b72d6c20520eb7dfd865afc7b5af22b900000626616116')
 noextract=('textos.tgz')
 package() {
   install -dm755 "$pkgdir/usr/share/licenses"

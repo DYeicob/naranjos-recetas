@@ -1,5 +1,5 @@
----- NaranjOS · adornos (paquete naranjos-adornos): barras de título, fondo en movimiento y escritura CJK ----
--- Lo carga naranjos.lua. Cada cosa se activa con su orden: naranjos-barras · naranjos-fondo-video · naranjos-escritura
+---- NaranjOS · adornos (paquete naranjos-adornos): barras de título, animación de tema y escritura CJK ----
+-- Lo carga naranjos.lua. Cada cosa se activa con su orden: naranjos-barras · naranjos-fondo-video (animación de tema) · naranjos-escritura
 local C = ((os and os.getenv and os.getenv("HOME")) or "") .. "/.config/naranjos/"
 local function hay(n)
     if not io then return false end

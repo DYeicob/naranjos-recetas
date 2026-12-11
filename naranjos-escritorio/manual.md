@@ -263,6 +263,7 @@ Se ven en cualquier momento con **Super + K**.
 | Super + Ctrl + T | Cambiar de tema cítrico |
 | Super + Ctrl + Mayús + T | Modo claro / oscuro |
 | Super + Ctrl + Espacio | Otro fondo de pantalla |
+| Super + Ctrl + Mayús + Espacio | Elegir fondo con vista previa |
 | Super + Alt + A | Apariencia (tema y fondo con vista previa, transparencia, esquinas…) |
 | Super + Ctrl + L | Disposición: mosaico → desplazable → flotante (Super + Alt + L: al revés) |
 | Super + Alt + D | Dock: mostrar / ocultar |
@@ -361,7 +362,7 @@ Tus temas se guardan en `~/.local/share/naranjos/temas`.
 
 ### 7.2 Fondos de pantalla
 
-Los fondos están en `/usr/share/backgrounds/naranjos/` (siete dibujos, cada uno en la versión de cada cítrico, y uno para el bloqueo):
+Los fondos están en `/usr/share/backgrounds/naranjos/`: dieciséis dibujos (los siete primeros, en la versión de cada cítrico) y uno para el bloqueo. Los nueve últimos se hicieron con Gemini (Nano Banana) y son iguales en todos los temas.
 
 | Fichero | Fondo |
 |---|---|
@@ -372,9 +373,25 @@ Los fondos están en `/usr/share/backgrounds/naranjos/` (siete dibujos, cada uno
 | `naranjos-05` | Tinta |
 | `naranjos-06` | Topográfico |
 | `naranjos-07` | Huerto |
+| `naranjos-08` | Seda |
+| `naranjos-09` | Atardecer en el huerto |
+| `naranjos-10` | Velero al atardecer |
+| `naranjos-11` | Cristal |
+| `naranjos-12` | Montañas |
+| `naranjos-13` | Dunas |
+| `naranjos-14` | Ciudad de noche |
+| `naranjos-15` | Cosmos |
+| `naranjos-16` | Azahar (claro) |
 | `naranjos-bloqueo` | Pantalla de bloqueo |
 
-Se cambia con Super + Ctrl + Espacio o desde Apariencia. `naranjos-fondo` es el programa que lo pone y lo vuelve a poner si se cae; en una máquina virtual sin gráficos 3D usa por sí solo una alternativa. También hay **fondo en movimiento**: `naranjos-fondo-video activa` (se pausa solo cuando una ventana a pantalla completa lo tapa).
+**Cambiar de fondo:**
+
+- **Elegir con vista previa:** Super + Ctrl + Mayús + Espacio, o `naranjos fondo`, o Apariencia (Super + Alt + A). Sale una galería con miniaturas; el que está puesto lleva un punto.
+- **Pasar al siguiente:** Super + Ctrl + Espacio (`naranjos-tema fondo`). **Uno al azar:** `naranjos-tema fondo aleatorio`.
+- **Uno tuyo:** copia una imagen (jpg, png o webp) a `~/.local/share/naranjos/fondos/` y saldrá en la galería. O ponla directamente con `naranjos-tema fondo pon /ruta/imagen.jpg`.
+- Al cambiar de tema cítrico se queda el mismo dibujo, con los colores del tema nuevo.
+
+`naranjos-fondo` es el programa que lo pone y lo vuelve a poner si se cae; en una máquina virtual sin gráficos 3D usa por sí solo una alternativa. El fondo de escritorio en movimiento que había antes se quitó: lo animado ahora es el **salvapantallas** (apartado 13.3).
 
 ### 7.3 Disposición, dock y modo escritorio
 
@@ -661,12 +678,13 @@ Lo gestiona **PipeWire**. Las teclas de volumen funcionan siempre, también con 
 
 ### 13.3 Inactividad
 
-- A los 2,5 minutos baja el brillo.
-- A los 4 minutos arranca el salvapantallas (cualquier tecla lo quita).
+- A los 2,5 minutos arranca el **salvapantallas animado** de NaranjOS, a pantalla completa en todas las pantallas (mover el ratón o pulsar una tecla lo quita).
 - A los 5 minutos se bloquea la sesión.
 - A los 5,5 minutos se apaga la pantalla.
 
-Se cambia en `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** mantiene el equipo despierto.
+Hay tres salvapantallas en vídeo (huerto con luciérnagas, mar con velero y seda naranja) y el antiguo de la terminal. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas pon aleatorio` pone uno distinto cada vez, y `naranjos-salvapantallas tiempo 3` cambia a los cuántos minutos sale. Tus propios vídeos (mp4, mkv, webm o gif) van en `~/.local/share/naranjos/salvapantallas/` y salen en la lista. Si la máquina no puede reproducir el vídeo, sale el de la terminal.
+
+El resto se cambia en `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** mantiene el equipo despierto.
 
 ### 13.4 Hibernar
 

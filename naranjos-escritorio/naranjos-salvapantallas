@@ -1,6 +1,153 @@
 #!/bin/bash
-# naranjos-salvapantallas — salvapantallas de NaranjOS (gajos que caen con los colores del tema)
-#   naranjos-salvapantallas         lo pone ya (cualquier tecla o mover el ratón lo quita)
-# hypridle lo pone a los 4 minutos sin usar el equipo (antes del bloqueo).
-pgrep -f 'app-id=naranjos-salvapantallas' >/dev/null && exit 0
-exec foot --app-id=naranjos-salvapantallas --override=colors-dark.alpha=1 python3 -I /usr/lib/naranjos/salvapantallas.py
+# naranjos-salvapantallas — salvapantallas animado de NaranjOS (vídeo en bucle a pantalla completa)
+#   naranjos-salvapantallas              lo pone ya (el que tengas elegido; cualquier tecla o clic lo quita)
+#   naranjos-salvapantallas lista        los que hay y cuál está elegido
+#   naranjos-salvapantallas elige        elegir uno con vista previa
+#   naranjos-salvapantallas pon <nombre|aleatorio|terminal|no>
+#   naranjos-salvapantallas prueba <nombre>   verlo ya, sin cambiar tu elección
+#   naranjos-salvapantallas tiempo [minutos]  a los cuántos minutos sin tocar nada sale (sin número: el de ahora)
+# hypridle lo pone solo cuando llevas rato sin usar el equipo (antes del bloqueo y de apagar la pantalla) y lo quita
+# al mover el ratón o pulsar una tecla. Tus propios vídeos (mp4, mkv, webm, gif) van en
+# ~/.local/share/naranjos/salvapantallas/ y salen en la lista. «terminal» es el antiguo, de gajos en la terminal.
+set -uo pipefail
+. /usr/lib/naranjos/naranjos-i18n.sh
+SIS=/usr/share/naranjos/salvapantallas
+USR="${XDG_DATA_HOME:-$HOME/.local/share}/naranjos/salvapantallas"
+C="${XDG_CONFIG_HOME:-$HOME/.config}/naranjos"; E="$C/salvapantallas"
+MIN="${XDG_CACHE_HOME:-$HOME/.cache}/naranjos/miniaturas"
+HI="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hypridle.conf"
+G=$'\e[1;32m'; R=$'\e[1;31m'; Z=$'\e[0m'; [ -t 1 ] || { G=; R=; Z=; }
+die(){ printf '%s✘%s %s\n' "$R" "$Z" "$1" >&2; command -v naranjos-notifica >/dev/null 2>&1 && naranjos-notifica "$(_ 'Salvapantallas')" "$1" 2>/dev/null; exit 1; }
+ok(){ printf '%s✔%s %s\n' "$G" "$Z" "$1"; }
+
+videos(){ # «nombre|ruta» de cada vídeo (los tuyos tapan a los del sistema si se llaman igual)
+  local f n d
+  declare -A v=()
+  for d in "$SIS" "$USR"; do
+    for f in "$d"/*.mp4 "$d"/*.mkv "$d"/*.webm "$d"/*.gif; do
+      [ -f "$f" ] || continue
+      n=${f##*/}; n=${n%.*}; v[$n]=$f
+    done
+  done
+  for n in $(printf '%s\n' "${!v[@]}" | sort); do printf '%s|%s\n' "$n" "${v[$n]}"; done
+}
+bonito(){ # nombre legible (de nombres.tsv) o el mismo nombre
+  local x; x=$(awk -F'\t' -v k="$1" '$1==k{print $2; exit}' "$SIS/nombres.tsv" 2>/dev/null)
+  printf '%s' "${x:-$1}"
+}
+elegido(){ local x; x=$(head -n1 "$E" 2>/dev/null); printf '%s' "${x:-aleatorio}"; }
+ruta(){ videos | awk -F'|' -v k="$1" '$1==k{print $2; exit}'; }
+
+terminal(){ exec foot --app-id=naranjos-salvapantallas --override=colors-dark.alpha=1 python3 -I /usr/lib/naranjos/salvapantallas.py; }
+
+lanza(){ # lanza <vídeo>: una ventana por pantalla; si mpv no puede con el vídeo, el de la terminal
+  local v="$1" m rc fallo=0 t0 pids=() p; local pantallas=()
+  command -v mpv >/dev/null 2>&1 || terminal
+  mapfile -t pantallas < <(hyprctl monitors 2>/dev/null | sed -n 's/^Monitor \([^ ]*\) .*/\1/p')
+  [ ${#pantallas[@]} -gt 0 ] || pantallas=("")
+  brightnessctl -r >/dev/null 2>&1 || true      # si el brillo estaba bajado, que se vea bien
+  t0=$(date +%s)
+  for m in "${pantallas[@]}"; do
+    mpv --fs ${m:+--fs-screen-name="$m"} --loop-file=inf --no-audio --no-osc --osd-level=0 --really-quiet --keep-open=no \
+        --no-input-default-bindings --input-conf="$SIS/input.conf" --no-input-cursor --cursor-autohide=always \
+        --panscan=1.0 --hwdec=auto-safe --wayland-app-id=naranjos-salvapantallas --title=naranjos-salvapantallas "$v" </dev/null >/dev/null 2>&1 &
+    pids+=($!)
+  done
+  for p in "${pids[@]}"; do
+    wait "$p"; rc=$?
+    case $rc in 1|2|3) fallo=1 ;; esac           # 4 = lo cerraron con una señal (hypridle): normal
+  done
+  if [ $fallo = 1 ] && [ $(( $(date +%s) - t0 )) -lt 6 ]; then terminal; fi
+}
+
+poner(){ # poner [nombre]: el elegido, o uno al azar
+  local n="${1:-$(elegido)}" r
+  pgrep -f 'app-id=naranjos-salvapantallas' >/dev/null && exit 0
+  case "$n" in
+    no|ninguno|off) exit 0 ;;
+    terminal) terminal ;;
+    aleatorio|"") n=$(videos | shuf -n1 | cut -d'|' -f1) ;;
+  esac
+  [ -n "$n" ] || terminal
+  r=$(ruta "$n")
+  [ -n "$r" ] || r=$(videos | shuf -n1 | cut -d'|' -f2)
+  [ -n "$r" ] || terminal
+  lanza "$r"
+}
+
+miniatura(){ # miniatura <vídeo> → imagen pequeña (un fotograma)
+  local o; o="$MIN/sp-$(printf '%s' "$1" | md5sum | cut -c1-16).png"
+  [ -s "$o" ] || { mkdir -p "$MIN"; ffmpeg -loglevel error -y -ss 3 -i "$1" -vf "scale=192:-1" -frames:v 1 "$o" </dev/null 2>/dev/null; }
+  [ -s "$o" ] && printf '%s' "$o"
+}
+
+lista(){
+  local a n r; a=$(elegido)
+  printf '%s %s\n' "$([ "$a" = aleatorio ] && echo '●' || echo ' ')" "aleatorio ($(_ 'uno distinto cada vez'))"
+  while IFS='|' read -r n r; do
+    printf '%s %s — %s\n' "$([ "$a" = "$n" ] && echo '●' || echo ' ')" "$n" "$(bonito "$n")"
+  done < <(videos)
+  printf '%s %s\n' "$([ "$a" = terminal ] && echo '●' || echo ' ')" "terminal ($(_ 'gajos en la terminal'))"
+  printf '%s %s\n' "$([ "$a" = no ] && echo '●' || echo ' ')" "no ($(_ 'sin salvapantallas'))"
+  echo "  $(_ 'Tus vídeos'): $USR"
+}
+
+pon(){
+  local n="${1:-}"
+  [ -n "$n" ] || die "$(_ 'Dime cuál:') naranjos-salvapantallas pon <nombre|aleatorio|terminal|no>  ($(_ 'mira:') naranjos-salvapantallas lista)"
+  case "$n" in
+    aleatorio|terminal|no) ;;
+    ninguno|off) n=no ;;
+    *) [ -n "$(ruta "$n")" ] || die "$(_ 'No existe el salvapantallas') «$n» ($(_ 'mira:') naranjos-salvapantallas lista)" ;;
+  esac
+  mkdir -p "$C"; echo "$n" > "$E"
+  ok "$(_ 'Salvapantallas'): $n"
+}
+
+elige(){
+  local n r a ac=() entradas="" i
+  a=$(elegido)
+  ac+=(aleatorio); entradas+="$([ "$a" = aleatorio ] && echo '● ' || echo '   ')$(_ 'Aleatorio')|"$'\n'
+  while IFS='|' read -r n r; do
+    ac+=("$n"); entradas+="$([ "$a" = "$n" ] && echo '● ' || echo '   ')$(bonito "$n")|$r"$'\n'
+  done < <(videos)
+  ac+=(terminal); entradas+="$([ "$a" = terminal ] && echo '● ' || echo '   ')$(_ 'Terminal (gajos)')|"$'\n'
+  ac+=(no);       entradas+="$([ "$a" = no ] && echo '● ' || echo '   ')$(_ 'Ninguno')|"$'\n'
+  local cfg=(); [ -r /usr/share/naranjos/fuzzel-galeria.ini ] && cfg=(--config /usr/share/naranjos/fuzzel-galeria.ini)
+  i=$(printf '%s' "$entradas" | while IFS='|' read -r e im; do
+        mi=""; [ -n "$im" ] && [ -r "$im" ] && mi=$(miniatura "$im")
+        printf '%s\0icon\x1f%s\n' "$e" "$mi"
+      done | fuzzel "${cfg[@]}" --dmenu --index -p "$(_ 'Salvapantallas') ❯ ") || exit 0
+  [ -n "$i" ] || exit 0
+  pon "${ac[$i]}" && case "${ac[$i]}" in no) ;; *) setsid -f "$0" prueba "${ac[$i]}" >/dev/null 2>&1 ;; esac
+}
+
+tiempo(){ # tiempo [minutos]: lee o cambia cuándo sale (en hypridle.conf)
+  local m="${1:-}" seg act
+  [ -r "$HI" ] || die "$(_ 'No encuentro') $HI"
+  act=$(awk '/^listener[[:space:]]*\{/{b=1;buf=""} b{buf=buf $0 "\n"; if($0 ~ /^\}/){ if(buf ~ /naranjos-salvapantallas/ && match(buf,/timeout[[:space:]]*=[[:space:]]*[0-9]+/)){ s=substr(buf,RSTART,RLENGTH); gsub(/[^0-9]/,"",s); print s; exit } b=0 } }' "$HI")
+  if [ -z "$m" ]; then
+    [ -n "$act" ] || die "$(_ 'En hypridle.conf no hay una sección del salvapantallas')"
+    awk -v s="$act" 'BEGIN{printf "%s %.4g %s\n", "'"$(_ 'Sale a los')"'", s/60, "'"$(_ 'minutos sin tocar nada')"'"}'; return 0
+  fi
+  seg=$(awk -v m="${m/,/.}" 'BEGIN{ if (m+0 >= 0.5 && m+0 <= 120) printf "%d", m*60 }')
+  [ -n "$seg" ] || die "$(_ 'Pon un número de minutos (entre 0,5 y 120)')"
+  [ -n "$act" ] || die "$(_ 'En hypridle.conf no hay una sección del salvapantallas')"
+  cp -n "$HI" "$HI.anterior" 2>/dev/null
+  awk -v t="$seg" '/^listener[[:space:]]*\{/{b=1;buf=""} b{buf=buf $0 "\n"; if($0 ~ /^\}/){ if(buf ~ /naranjos-salvapantallas/) sub(/timeout[[:space:]]*=[[:space:]]*[0-9]+/, "timeout = " t, buf); printf "%s", buf; b=0 } next} {print}' "$HI" > "$HI.nuevo" && mv -f "$HI.nuevo" "$HI"
+  pkill -x hypridle 2>/dev/null; sleep 0.3; setsid -f hypridle >/dev/null 2>&1
+  ok "$(_ 'Sale a los') ${m} $(_ 'minutos sin tocar nada')"
+  [ "$seg" -ge 300 ] && echo "  $(_ 'Ojo: a los 5 minutos se bloquea la sesión y el bloqueo tapa el salvapantallas.')"
+  return 0
+}
+
+case "${1:-ya}" in
+  ya|"")          poner ;;
+  lista|list|ls)  lista ;;
+  elige|menu)     elige ;;
+  pon|set)        pon "${2:-}" ;;
+  prueba|test)    poner "${2:-}" ;;
+  tiempo|time)    tiempo "${2:-}" ;;
+  ayuda|help|-h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *)              poner "$1" ;;
+esac
