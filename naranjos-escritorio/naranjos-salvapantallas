@@ -48,7 +48,7 @@ lanza(){ # lanza <vídeo>: una ventana por pantalla; si mpv no puede con el víd
   brightnessctl -r >/dev/null 2>&1 || true      # si el brillo estaba bajado, que se vea bien
   t0=$(date +%s)
   for m in "${pantallas[@]}"; do
-    mpv --fs ${m:+--fs-screen-name="$m"} --loop-file=inf --no-audio --no-osc --osd-level=0 --really-quiet --keep-open=no \
+    mpv --fs ${m:+--fs-screen-name="$m"} --loop-file=inf --no-audio --osd-level=0 --really-quiet --keep-open=no \
         --no-input-default-bindings --input-conf="$SIS/input.conf" --no-input-cursor --cursor-autohide=always \
         --panscan=1.0 --hwdec=auto-safe --wayland-app-id=naranjos-salvapantallas --title=naranjos-salvapantallas "$v" </dev/null >/dev/null 2>&1 &
     pids+=($!)
