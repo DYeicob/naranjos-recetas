@@ -1,0 +1,36 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z20.sh
+pkgname=desktop-file-utils
+pkgver=0.29
+pkgrel=1
+pkgdesc='Herramientas para los ficheros .desktop (update-desktop-database, desktop-file-validate)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-2.0-or-later')
+depends=('glib2')
+makedepends=('meson' 'ninja' 'pkgconf')
+source=('https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.29.tar.xz')
+sha256sums=('661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0')
+build() {
+  cd "desktop-file-utils-$pkgver"
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release
+  meson compile -C build
+}
+package() {
+  cd "desktop-file-utils-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+  # al instalar o quitar un programa (ficheros .desktop del sistema) se rehace el índice solo
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/libalpm/hooks/update-desktop-database.hook" << 'HK'
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/share/applications/*.desktop
+
+[Action]
+Description = Actualizando el índice de programas por tipo de fichero…
+When = PostTransaction
+Exec = /usr/bin/update-desktop-database --quiet
+HK
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
