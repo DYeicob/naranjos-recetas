@@ -87,7 +87,7 @@ lista(){
   while IFS='|' read -r n r; do
     printf '%s %s — %s\n' "$([ "$a" = "$n" ] && echo '●' || echo ' ')" "$n" "$(bonito "$n")"
   done < <(videos)
-  printf '%s %s\n' "$([ "$a" = terminal ] && echo '●' || echo ' ')" "terminal ($(_ 'gajos en la terminal'))"
+  printf '%s %s\n' "$([ "$a" = terminal ] && echo '●' || echo ' ')" "terminal ($(_ 'letrero NaranjOS en la terminal'))"
   printf '%s %s\n' "$([ "$a" = no ] && echo '●' || echo ' ')" "no ($(_ 'sin salvapantallas'))"
   echo "  $(_ 'Tus vídeos'): $USR"
 }
@@ -111,7 +111,7 @@ elige(){
   while IFS='|' read -r n r; do
     ac+=("$n"); entradas+="$([ "$a" = "$n" ] && echo '● ' || echo '   ')$(bonito "$n")|$r"$'\n'
   done < <(videos)
-  ac+=(terminal); entradas+="$([ "$a" = terminal ] && echo '● ' || echo '   ')$(_ 'Terminal (gajos)')|"$'\n'
+  ac+=(terminal); entradas+="$([ "$a" = terminal ] && echo '● ' || echo '   ')$(_ 'Letrero NaranjOS (terminal)')|/usr/share/naranjos/salvapantallas/terminal.png"$'\n'
   ac+=(no);       entradas+="$([ "$a" = no ] && echo '● ' || echo '   ')$(_ 'Ninguno')|"$'\n'
   local cfg=(); [ -r /usr/share/naranjos/fuzzel-galeria.ini ] && cfg=(--config /usr/share/naranjos/fuzzel-galeria.ini)
   i=$(printf '%s' "$entradas" | while IFS='|' read -r e im; do
