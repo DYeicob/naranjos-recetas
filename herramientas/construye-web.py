@@ -43,7 +43,11 @@ def pagina(nombre, titulo_es, titulo_en, cuerpo, activa=None, clase="", lang="es
 <link rel="icon" href="img/logo-64.png" type="image/png">
 <meta name="theme-color" content="#17130f">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="paginas.css">
+<script>document.documentElement.classList.add("js")</script>
 <script src="idioma.js"></script>
+<script src="comun.js" defer></script>
+<script src="paginas.js" defer></script>
 </head>
 <body%s>
 %s

@@ -1,4 +1,4 @@
-// NaranjOS · portada (7z26): fondo de pulpa, rodaja que se pela al bajar, visor del escritorio, terminal con zumo,
+// NaranjOS · portada (7z28): rodaja que se despieza en 3D al bajar, visor del escritorio, terminal con zumo,
 // cifras y selector de descarga. Sin librerías. Todo lo que se mueve solo se para si no se ve o si pides menos movimiento.
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
@@ -19,103 +19,83 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { requestAnimationFrame(listo); }); setTimeout(listo, 900); }
   else listo();
 
-  // ------------------------------------------------------------------ fondo: pulpa de puntos
+  // ------------------------------------------------------------------ rodaja: se despieza en 3D siguiendo el scroll
   (function () {
-    var c = $('#pulpa'); if (!c) return;
-    var g = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 1.5), w = 0, h = 0, pts = [], PASO = 38;
-    var rx = -9999, ry = -9999, sx = -9999, sy = -9999, vivo = false, col = acento();
-    function medida() {
-      w = window.innerWidth; h = window.innerHeight; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); pts = [];
-      for (var y = PASO / 2; y < h + PASO; y += PASO) for (var x = (y / PASO % 2 ? PASO / 2 : 0); x < w + PASO; x += PASO) pts.push([x, y, 0, 0]);
-      pinta();
-    }
-    function pinta() {
-      g.clearRect(0, 0, w, h);
-      var R = 150, R2 = R * R, cerca = [];
-      g.fillStyle = 'rgba(255,240,225,0.075)'; g.beginPath();
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i], dx = p[0] - sx, dy = p[1] - sy, d2 = dx * dx + dy * dy, ox = 0, oy = 0;
-        if (d2 < R2) { var d = Math.sqrt(d2) || 1, f = (1 - d / R); f = f * f * 16; ox = dx / d * f; oy = dy / d * f; cerca.push([p[0] + ox, p[1] + oy, 1 - d / R]); continue; }
-        g.rect(p[0] - 1, p[1] - 1, 2, 2);
-      }
-      g.fill();
-      g.fillStyle = col;
-      for (var k = 0; k < cerca.length; k++) { var q = cerca[k], r = 1 + q[2] * 1.6; g.globalAlpha = .15 + q[2] * .6; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); }
-      g.globalAlpha = 1;
-    }
-    function bucle() {
-      sx += (rx - sx) * .16; sy += (ry - sy) * .16;
-      pinta();
-      if (Math.abs(rx - sx) + Math.abs(ry - sy) > .4 && !document.hidden) requestAnimationFrame(bucle); else vivo = false;
-    }
-    window.addEventListener('resize', medida); medida();
-    if (quieto || !finoPuntero) return;
-    window.addEventListener('pointermove', function (e) {
-      rx = e.clientX; ry = e.clientY; if (sx < -999) { sx = rx; sy = ry; }
-      if (!vivo) { vivo = true; requestAnimationFrame(bucle); }
-    }, { passive: true });
-    document.addEventListener('pointerleave', function () { rx = ry = -9999; sx = sy = -9999; pinta(); });
-    window.naranjosPulpa = function () { col = acento(); pinta(); };
-  })();
-
-  // ------------------------------------------------------------------ botones imán
-  if (finoPuntero && !quieto) $$('.iman').forEach(function (b) {
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px');
-      b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .32).toFixed(1) + 'px');
+    var sec = $('#rodaja'), mundo = $('#r-mundo'), G = $('#r-gajos'); if (!sec || !mundo) return;
+    var piel = $('.r-piel', mundo), blanco = $('.r-blanco', mundo), centro = $('.r-centro', mundo), sombra = $('.r-sombra');
+    var semillas = $$('#r-semillas i'), capas = $$('#capas li'), puntos = $$('.r-puntos i');
+    // los gajos se cortan por las membranas reales de la foto (ángulos medidos en la imagen)
+    var CORTES = [0, 36, 73, 108.2, 142.8, 178.8, 215.2, 251.8, 287.8, 323], gajos = [];
+    function pt(a, r) { return (50 + Math.cos(a) * r).toFixed(2) + '% ' + (50 + Math.sin(a) * r).toFixed(2) + '%'; }
+    CORTES.forEach(function (c, i) {
+      var a0 = c * Math.PI / 180, a1 = (i === CORTES.length - 1 ? 360 : CORTES[i + 1]) * Math.PI / 180;
+      var p = [], k, n = 10, rin = 4.6, rout = 42.2;
+      for (k = 0; k <= n; k++) p.push(pt(a0 + (a1 - a0) * k / n, rout));
+      for (k = n; k >= 0; k--) p.push(pt(a0 + (a1 - a0) * k / n, rin));
+      var g = document.createElement('div'); g.className = 'r-gajo'; g.style.clipPath = 'polygon(' + p.join(',') + ')';
+      var m = (a0 + a1) / 2; G.appendChild(g); gajos.push({ el: g, dx: Math.cos(m), dy: Math.sin(m), i: i });
     });
-    b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
-  });
+    // semillas: x, y (en fracción del tamaño) y giro
+    var SEM = [[.073, -.12, 64], [.122, -.05, 80], [.066, .1, 110], [-.09, -.06, 20], [-.03, .12, 160]];
 
-  // ------------------------------------------------------------------ rodaja: gajos, semillas y capa activa
-  var rodaja = $('#rodaja'), corte = $('#corte');
-  (function () {
-    var G = $('#gajos'), S = $('#semillas'), N = 10, ns = 'http://www.w3.org/2000/svg';
-    for (var i = 0; i < N; i++) {
-      var a0 = (i / N) * Math.PI * 2 + .035, a1 = ((i + 1) / N) * Math.PI * 2 - .035, r0 = 30, r1 = 160, m = (a0 + a1) / 2;
-      var d = 'M' + (Math.cos(a0) * r0).toFixed(1) + ' ' + (Math.sin(a0) * r0).toFixed(1) +
-        ' L' + (Math.cos(a0) * r1).toFixed(1) + ' ' + (Math.sin(a0) * r1).toFixed(1) +
-        ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + (Math.cos(a1) * r1).toFixed(1) + ' ' + (Math.sin(a1) * r1).toFixed(1) +
-        ' L' + (Math.cos(a1) * r0).toFixed(1) + ' ' + (Math.sin(a1) * r0).toFixed(1) + ' Z';
-      var p = document.createElementNS(ns, 'path'); p.setAttribute('d', d);
-      p.style.setProperty('--dx', Math.cos(m).toFixed(3)); p.style.setProperty('--dy', Math.sin(m).toFixed(3));
-      p.style.transitionDelay = (i * 35) + 'ms'; G.appendChild(p);
-      if (i % 2 === 0) {
-        var e = document.createElementNS(ns, 'ellipse'), rs = 62;
-        e.setAttribute('cx', (Math.cos(m) * rs).toFixed(1)); e.setAttribute('cy', (Math.sin(m) * rs).toFixed(1));
-        e.setAttribute('rx', '5'); e.setAttribute('ry', '9'); e.setAttribute('transform', 'rotate(' + (m * 180 / Math.PI + 90).toFixed(1) + ' ' + (Math.cos(m) * rs).toFixed(1) + ' ' + (Math.sin(m) * rs).toFixed(1) + ')');
-        e.style.transitionDelay = (i * 40) + 'ms'; S.appendChild(e);
-      }
-    }
-    var capas = $$('.capas li');
-    rodaja.setAttribute('data-capa', '0'); capas[0].classList.add('activa');
-    if (!('IntersectionObserver' in window)) { capas.forEach(function (l) { l.classList.add('activa'); }); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        capas.forEach(function (l) { l.classList.toggle('activa', l === e.target); });
-        rodaja.setAttribute('data-capa', e.target.getAttribute('data-capa'));
+    function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function tramo(p, a, b) { return lim((p - a) / (b - a)); }
+    function suave(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    var ultimo = -1, ultimaCapa = -1;
+
+    function pinta(p) {
+      if (Math.abs(p - ultimo) < .0004) return; ultimo = p;
+      var S = mundo.offsetWidth;
+      // al final todo vuelve a su sitio: la rodaja entera, otra vez plana
+      var inc = suave(tramo(p, 0, .14)), rc = suave(tramo(p, .9, 1)), queda = 1 - rc;
+      var rx = 56 * inc * queda, rz = -18 + p * 70, esc = 1 - .1 * inc * queda;
+      mundo.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + esc.toFixed(3) + ')';
+      sombra.style.setProperty('--sy', (S * .18 * inc * queda).toFixed(1) + 'px'); sombra.style.setProperty('--sv', (1 - .55 * inc * queda).toFixed(3));
+      sombra.style.setProperty('--ss', (1 + .15 * inc * queda).toFixed(3));
+      function mezcla(o) { return (o + (1 - o) * rc).toFixed(3); }
+      // 0 · la piel se levanta
+      var a = suave(tramo(p, .1, .26)) * queda;
+      piel.style.transform = 'translateZ(' + (S * .3 * a).toFixed(1) + 'px) scale(' + (1 + .07 * a).toFixed(3) + ')';
+      piel.style.opacity = mezcla(1 - .7 * suave(tramo(p, .3, .4)));
+      // 1 · la parte blanca
+      var b = suave(tramo(p, .3, .44)) * queda;
+      blanco.style.transform = 'translateZ(' + (S * .17 * b).toFixed(1) + 'px)';
+      blanco.style.opacity = mezcla(1 - .65 * suave(tramo(p, .5, .58)));
+      // 2 · los gajos se separan
+      var c = suave(tramo(p, .46, .62)) * queda, go = mezcla(1 - .6 * suave(tramo(p, .78, .86)));
+      gajos.forEach(function (g) {
+        var d = S * .13 * c, z = S * (.05 + (g.i % 2) * .05) * c;
+        g.el.style.transform = 'translate3d(' + (g.dx * d).toFixed(1) + 'px,' + (g.dy * d).toFixed(1) + 'px,' + z.toFixed(1) + 'px)';
+        g.el.style.opacity = go;
       });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    capas.forEach(function (l) { io.observe(l); });
-  })();
-
-  // ------------------------------------------------------------------ scroll: progreso de lectura y giro de la rodaja (una sola escucha)
-  (function () {
-    var barra = $('.progreso'), pend = false;
+      // 3 · las semillas suben
+      var s = suave(tramo(p, .6, .74)), sv = 1 - suave(tramo(p, .8, .88));
+      semillas.forEach(function (e, i) {
+        var q = SEM[i], z = S * (.1 + .26 * s + .05 * i * s);
+        e.style.transform = 'translate3d(' + (q[0] * S * (1 + .6 * s)).toFixed(1) + 'px,' + (q[1] * S * (1 + .6 * s)).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateZ(' + (q[2] + 90 * s).toFixed(1) + 'deg) rotateX(' + (-70 * s).toFixed(1) + 'deg)';
+        e.style.opacity = (s * sv).toFixed(3);
+      });
+      // 4 · el centro sube y brilla; luego vuelve
+      var n = suave(tramo(p, .78, .9)) * queda;
+      centro.style.transform = 'translateZ(' + (S * .36 * n).toFixed(1) + 'px) scale(' + (1 + 1.2 * n).toFixed(3) + ')';
+      centro.style.setProperty('--brillo', (n * .9 + .25 * rc).toFixed(3));
+      // textos y puntos
+      var cap = Math.min(4, Math.floor(p * 5.0001));
+      if (cap !== ultimaCapa) { ultimaCapa = cap; capas.forEach(function (l, i) { l.classList.toggle('activa', i === cap); }); }
+      puntos.forEach(function (e, i) { e.style.setProperty('--f', lim(p * 5 - i).toFixed(3)); });
+    }
+    if (quieto) { sec.classList.add('r-quieto'); pinta(.62); capas.forEach(function (l) { l.classList.add('activa'); }); return; }
+    var pend = false, visible = true;
     function cuadro() {
       pend = false;
-      var y = window.scrollY, alto = document.documentElement.scrollHeight - window.innerHeight;
-      barra.style.setProperty('--leido', alto > 0 ? (y / alto).toFixed(4) : 0);
-      if (!quieto && corte) {
-        var r = rodaja.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
-        corte.style.setProperty('--giro', (p * 120 - 20).toFixed(2) + 'deg');
-      }
+      var r = sec.getBoundingClientRect(), largo = r.height - window.innerHeight;
+      pinta(lim(-r.top / Math.max(1, largo)));
     }
-    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(cuadro); } }, { passive: true });
-    window.addEventListener('resize', cuadro); cuadro();
+    function pide() { if (!pend && visible) { pend = true; requestAnimationFrame(cuadro); } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) pide(); }, { rootMargin: '200px 0px' }).observe(sec);
+    window.addEventListener('scroll', pide, { passive: true });
+    window.addEventListener('resize', function () { ultimo = -1; pide(); });
+    cuadro();
   })();
 
   // ------------------------------------------------------------------ aparece al llegar: solo bloques grandes

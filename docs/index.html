@@ -12,6 +12,7 @@
 <link rel="icon" href="img/logo-64.png" type="image/png">
 <link rel="preload" href="fuentes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/logo-512.webp" as="image">
+<link rel="preload" href="img/rodaja.webp" as="image" fetchpriority="low">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="portada.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -59,52 +60,46 @@
 
 <!-- ============================================================ rodaja: scrollytelling -->
 <section class="rodaja" id="rodaja" aria-labelledby="t-rodaja">
-  <h2 id="t-rodaja"><span data-es>Por dentro, como una naranja</span><span data-en>Inside, like an orange</span></h2>
-  <div class="rodaja-fija">
-    <div class="rodaja-texto">
-      <ol class="capas">
-        <li data-capa="0">
+  <div class="r-escenario">
+    <h2 id="t-rodaja" class="r-titulo"><span data-es>Por dentro, como una naranja</span><span data-en>Inside, like an orange</span></h2>
+    <div class="r-mesa" aria-hidden="true">
+      <div class="r-sombra"></div>
+      <div class="r-mundo" id="r-mundo">
+        <div class="r-pieza r-piel"></div>
+        <div class="r-pieza r-blanco"></div>
+        <div class="r-gajos" id="r-gajos"></div>
+        <div class="r-semillas" id="r-semillas"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="r-pieza r-centro"></div>
+      </div>
+    </div>
+    <ol class="capas" id="capas">
+      <li data-capa="0">
           <h3><span data-es>La piel: peel</span><span data-en>The peel: peel</span></h3>
           <p data-es>Cortafuegos, DNS cifrado, VPN, antivirus, protección USB y AppArmor, activados desde el primer arranque.</p>
           <p data-en>Firewall, encrypted DNS, VPN, antivirus, USB protection and AppArmor, on from the first boot.</p>
         </li>
-        <li data-capa="1">
+      <li data-capa="1">
           <h3><span data-es>La parte blanca: cifrado</span><span data-en>The pith: encryption</span></h3>
           <p data-es>Disco cifrado con LUKS2 y Secure Boot con una clave propia de tu equipo.</p>
           <p data-en>LUKS2 disk encryption and Secure Boot with a key of your own.</p>
         </li>
-        <li data-capa="2">
+      <li data-capa="2">
           <h3><span data-es>Los gajos: 487 paquetes</span><span data-en>The segments: 487 packages</span></h3>
           <p data-es>Cada uno compilado a partir de su código y firmado. Los instala zumo, que también busca en Flathub.</p>
           <p data-en>Each one built from its source and signed. zumo installs them, and also searches Flathub.</p>
         </li>
-        <li data-capa="3">
+      <li data-capa="3">
           <h3><span data-es>Las semillas: fotos del sistema</span><span data-en>The seeds: system snapshots</span></h3>
           <p data-es>Antes de cada actualización se guarda una foto en Btrfs. Si algo sale mal, vuelves atrás desde el menú de arranque.</p>
           <p data-en>A Btrfs snapshot before every update. If something breaks, go back from the boot menu.</p>
         </li>
-        <li data-capa="4">
+      <li data-capa="4">
           <h3><span data-es>El centro: desde cero</span><span data-en>The core: from scratch</span></h3>
           <p data-es>Linux From Scratch 13.1 con el kernel 7.3.5, glibc 2.44 y systemd 261. No hereda de ninguna otra distribución.</p>
           <p data-en>Linux From Scratch 13.1 with kernel 7.3.5, glibc 2.44 and systemd 261. Not derived from any other distro.</p>
         </li>
-      </ol>
-    </div>
-    <div class="rodaja-dibujo" aria-hidden="true">
-      <svg viewBox="-200 -200 400 400" id="corte">
-        <defs>
-          <radialGradient id="g-pulpa" r="1">
-            <stop offset="0" stop-color="var(--acento-cla)"/><stop offset=".75" stop-color="var(--acento)"/><stop offset="1" stop-color="var(--acento-osc)"/>
-          </radialGradient>
-        </defs>
-        <circle class="c-piel" r="190"/>
-        <circle class="c-blanco" r="172"/>
-        <g class="c-gajos" id="gajos"></g>
-        <g class="c-semillas" id="semillas"></g>
-        <circle class="c-centro" r="22"/>
-      </svg>
-      <p class="rodaja-pie"><span data-es>Baja para pelarla</span><span data-en>Scroll to peel it</span></p>
-    </div>
+    </ol>
+    <div class="r-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -349,6 +344,7 @@
   <p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span>
   <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p>
 </footer>
+<script src="comun.js"></script>
 <script src="zumo.js"></script>
 <script src="portada.js"></script>
 </body>
