@@ -682,7 +682,7 @@ Lo gestiona **PipeWire**. Las teclas de volumen funcionan siempre, también con 
 - A los 5 minutos se bloquea la sesión.
 - A los 5,5 minutos se apaga la pantalla.
 
-Hay tres salvapantallas en vídeo (huerto con luciérnagas, mar con velero y seda naranja) y el antiguo de la terminal. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas pon aleatorio` pone uno distinto cada vez, y `naranjos-salvapantallas tiempo 3` cambia a los cuántos minutos sale. Tus propios vídeos (mp4, mkv, webm o gif) van en `~/.local/share/naranjos/salvapantallas/` y salen en la lista. Si la máquina no puede reproducir el vídeo, sale el de la terminal.
+Hay tres salvapantallas en vídeo (huerto con luciérnagas, mar con velero y seda naranja) y el letrero de NaranjOS en la terminal. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas pon aleatorio` pone uno distinto cada vez, y `naranjos-salvapantallas tiempo 3` cambia a los cuántos minutos sale. Tus propios vídeos (mp4, mkv, webm o gif) van en `~/.local/share/naranjos/salvapantallas/` y salen en la lista. Si la máquina no puede reproducir el vídeo, sale el de la terminal.
 
 El resto se cambia en `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** mantiene el equipo despierto.
 

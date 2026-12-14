@@ -254,10 +254,12 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Hibernar, consola de rescate y videollamadas:** probados en el portátil del autor el 8 de diciembre: hibernó y volvió a donde estaba; se llegó a la consola de rescate (`systemd.unit=rescue.target`); y una videollamada con Jitsi en Firefox con cámara, micrófono y compartir pantalla.
 - **VirtualBox:** `zumo instala virtualbox`; probado el 9 de diciembre arrancando una máquina virtual de Debian. Sin *Extension Pack*, *Guest Additions* ni grabación de pantalla.
 - **Bluetooth:** probado con unos cascos (Super + Ctrl + B para emparejar y Super + Ctrl + A para elegir la salida de sonido).
+- **Salvapantallas animado y selector de fondos:** probados el 11 de diciembre en una máquina virtual (el huerto con luciérnagas, el letrero de NaranjOS y la galería de fondos).
 
 ## Lo que aún no se ha probado
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
+- **El salvapantallas en un equipo real:** que salga solo a los 2,5 minutos, en varios monitores y con el brillo bien. Si el vídeo no se reproduce, sale el letrero de la terminal.
 - **Dos monitores** con los escritorios separados por monitor, y **proyectores**.
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
@@ -305,10 +307,12 @@ What works, what has not been tested and what is missing, plainly.
 - **Hibernating, the rescue console and video calls:** tested on the author's laptop on 8 December: it hibernated and came back where it was; the rescue console was reached (`systemd.unit=rescue.target`); and a video call with Jitsi in Firefox with camera, microphone and screen sharing.
 - **VirtualBox:** `zumo instala virtualbox`; tested on 9 December by starting a Debian virtual machine. No *Extension Pack*, *Guest Additions* or screen recording.
 - **Bluetooth:** tested with headphones (Super + Ctrl + B to pair and Super + Ctrl + A to choose the sound output).
+- **Animated screensaver and wallpaper picker:** tested on 11 December in a virtual machine (the orchard with fireflies, the NaranjOS sign and the wallpaper gallery).
 
 ## What has not been tested yet
 
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
+- **The screensaver on a real computer:** starting by itself after 2.5 minutes, on several monitors and with the brightness right. If the video cannot play, the terminal sign shows instead.
 - **Two monitors** with per-monitor workspaces, and **projectors**.
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
@@ -530,6 +534,13 @@ def pagina_novedades():
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
 
+## 11 de diciembre de 2026
+
+- **Salvapantallas animado:** a los 2,5 minutos sin tocar nada sale a pantalla completa un vídeo de NaranjOS en bucle: *Huerto con luciérnagas*, *Mar y velero* o *Seda naranja* (o el letrero de siempre en la terminal). Cualquier tecla o el ratón lo quitan. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas tiempo 3` cambia cuándo sale, y puedes añadir tus propios vídeos en `~/.local/share/naranjos/salvapantallas/`.
+- **Fondos nuevos (16 en total):** Seda, Atardecer en el huerto, Velero al atardecer, Cristal, Montañas, Dunas, Ciudad de noche, Cosmos y Azahar (claro), en todos los temas de color.
+- **Elegir fondo:** `naranjos fondo` (o Super + Ctrl + Mayús + Espacio) abre una galería con vista previa; al cambiar de tema se queda el fondo que elegiste. Tus imágenes van en `~/.local/share/naranjos/fondos`.
+- **Se quita el fondo de escritorio en movimiento:** lo animado ahora es el salvapantallas. Quien lo tuviera activo vuelve solo a la imagen (`naranjos-fondo-video apaga`).
+
 ## 9 de diciembre de 2026
 
 - **VirtualBox 7.2:** `zumo instala virtualbox`. Trae su interfaz (Qt 6.8), los módulos del kernel ya compilados y firmados con la clave de tu equipo (funciona con Secure Boot) y el grupo `vboxusers` (`sudo usermod -aG vboxusers $USER` y volver a entrar). Probado con una máquina virtual de Debian. Sin *Extension Pack*, *Guest Additions* ni grabación de pantalla; si KVM está en uso hay que descargarlo (`sudo modprobe -r kvm_intel`). Manual, apartado 20.3.
@@ -562,6 +573,13 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 11 December 2026
+
+- **Animated screensaver:** after 2.5 minutes of inactivity a looping NaranjOS video fills the screen: *Orchard with fireflies*, *Sea and sailboat* or *Orange silk* (or the usual sign in the terminal). Any key or the mouse dismisses it. `naranjos-salvapantallas elige` shows them with a preview, `naranjos-salvapantallas tiempo 3` changes when it starts, and you can add your own videos in `~/.local/share/naranjos/salvapantallas/`.
+- **New wallpapers (16 in total):** Silk, Sunset in the orchard, Sailboat at sunset, Glass, Mountains, Dunes, City at night, Cosmos and Azahar (light), in every colour theme.
+- **Choose a wallpaper:** `naranjos fondo` (or Super + Ctrl + Shift + Space) opens a gallery with previews; when you change theme, the wallpaper you chose stays. Your own images go in `~/.local/share/naranjos/fondos`.
+- **The moving desktop wallpaper is gone:** animation now lives in the screensaver. Anyone who had it on goes back to the image by themselves (`naranjos-fondo-video apaga`).
 
 ## 9 December 2026
 

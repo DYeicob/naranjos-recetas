@@ -5667,3 +5667,99 @@ msgstr ""
 #: 7z15
 msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1)."
 msgstr ""
+
+#: 7z25
+msgid "uno distinto cada vez"
+msgstr ""
+
+#: 7z25
+msgid "letrero NaranjOS en la terminal"
+msgstr ""
+
+#: 7z25
+msgid "sin salvapantallas"
+msgstr ""
+
+#: 7z25
+msgid "Tus vídeos"
+msgstr ""
+
+#: 7z25
+msgid "Dime cuál:"
+msgstr ""
+
+#: 7z25
+msgid "No existe el salvapantallas"
+msgstr ""
+
+#: 7z25
+msgid "Aleatorio"
+msgstr ""
+
+#: 7z25
+msgid "Letrero NaranjOS (terminal)"
+msgstr ""
+
+#: 7z25
+msgid "Ninguno"
+msgstr ""
+
+#: 7z25
+msgid "En hypridle.conf no hay una sección del salvapantallas"
+msgstr ""
+
+#: 7z25
+msgid "Sale a los"
+msgstr ""
+
+#: 7z25
+msgid "minutos sin tocar nada"
+msgstr ""
+
+#: 7z25
+msgid "Pon un número de minutos (entre 0,5 y 120)"
+msgstr ""
+
+#: 7z25
+msgid "Ojo: a los 5 minutos se bloquea la sesión y el bloqueo tapa el salvapantallas."
+msgstr ""
+
+#: 7z25
+msgid "Salvapantallas animado (elegir)"
+msgstr ""
+
+#: 7z25
+msgid "Fondo al azar"
+msgstr ""
+
+#: 7z25
+msgid "Elegir fondo (con vista previa)"
+msgstr ""
+
+#: 7z25
+msgid "Elegir salvapantallas animado"
+msgstr ""
+
+#: 7z25
+msgid "No encuentro la imagen"
+msgstr ""
+
+#: 7z25
+msgid "El fondo de escritorio en movimiento ya no existe en NaranjOS."
+msgstr ""
+
+#: 7z25
+msgid "Para algo animado cuando no usas el equipo:"
+msgstr ""
+
+#: 7z25
+msgid "Para cambiar de fondo:"
+msgstr ""
+
+#: 7z25
+msgid "salvapantallas animado: elegir, probar y cuándo sale"
+msgstr ""
+
+#: 7z25
+msgid "animación al cambiar de tema"
+msgstr ""

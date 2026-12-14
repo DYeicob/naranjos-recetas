@@ -683,7 +683,7 @@ It is handled by **PipeWire**. The volume keys always work, also with the screen
 - After 5 minutes the session locks.
 - After 5.5 minutes the screen turns off.
 
-There are three video screensavers (orchard with fireflies, sea with a sailboat and orange silk) plus the old terminal one. `naranjos-salvapantallas elige` shows them with a preview, `naranjos-salvapantallas pon aleatorio` picks a different one each time, and `naranjos-salvapantallas tiempo 3` changes after how many minutes it starts. Your own videos (mp4, mkv, webm or gif) go in `~/.local/share/naranjos/salvapantallas/` and appear in the list. If the machine cannot play the video, the terminal one runs instead.
+There are three video screensavers (orchard with fireflies, sea with a sailboat and orange silk) plus the NaranjOS sign in the terminal. `naranjos-salvapantallas elige` shows them with a preview, `naranjos-salvapantallas pon aleatorio` picks a different one each time, and `naranjos-salvapantallas tiempo 3` changes after how many minutes it starts. Your own videos (mp4, mkv, webm or gif) go in `~/.local/share/naranjos/salvapantallas/` and appear in the list. If the machine cannot play the video, the terminal one runs instead.
 
 The rest is changed in `~/.config/hypr/hypridle.conf`. **Super + Ctrl + C** keeps the computer awake.
 

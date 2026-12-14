@@ -11,10 +11,10 @@ R = pathlib.Path(".")
 D = R / "docs"
 IDIOMAS = {
     "es": dict(md="naranjos-escritorio/manual.md", pdf="naranjos-manual.pdf", titulo="Manual de NaranjOS", sub="La guía completa: instalar, usar y entender tu sistema",
-               version="NaranjOS 0.1 «Semilla»", indice="Índice", pie="Manual de NaranjOS", fecha="7 de diciembre de 2026", web="dyeicob.github.io/naranjos-recetas",
+               version="NaranjOS 0.1 «Semilla»", indice="Índice", pie="Manual de NaranjOS", fecha="14 de diciembre de 2026", web="dyeicob.github.io/naranjos-recetas",
                licencia="NaranjOS es software libre. Código en github.com/DYeicob/naranjos-recetas · Arte CC BY-SA 4.0 · Sin garantía.", pag="Página"),
     "en": dict(md="naranjos-escritorio/manual-en.md", pdf="naranjos-manual-en.pdf", titulo="NaranjOS Manual", sub="The complete guide: install, use and understand your system",
-               version="NaranjOS 0.1 “Semilla”", indice="Contents", pie="NaranjOS Manual", fecha="7 December 2026", web="dyeicob.github.io/naranjos-recetas",
+               version="NaranjOS 0.1 “Semilla”", indice="Contents", pie="NaranjOS Manual", fecha="14 December 2026", web="dyeicob.github.io/naranjos-recetas",
                licencia="NaranjOS is free software. Code at github.com/DYeicob/naranjos-recetas · Artwork CC BY-SA 4.0 · No warranty.", pag="Page"),
 }
 

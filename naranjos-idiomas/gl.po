@@ -5572,3 +5572,99 @@ msgstr "non puiden engadila."
 #: 7z15
 msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1)."
 msgstr "Non vexo ningunha impresora USB. Conéctaa, acéndea e agarda uns segundos; se non sae, mira o manual (apartado 15.1)."
+
+#: 7z25
+msgid "uno distinto cada vez"
+msgstr "un distinto cada vez"
+
+#: 7z25
+msgid "letrero NaranjOS en la terminal"
+msgstr "letreiro NaranjOS no terminal"
+
+#: 7z25
+msgid "sin salvapantallas"
+msgstr "sen salvapantallas"
+
+#: 7z25
+msgid "Tus vídeos"
+msgstr "Os teus vídeos"
+
+#: 7z25
+msgid "Dime cuál:"
+msgstr "Dime cal:"
+
+#: 7z25
+msgid "No existe el salvapantallas"
+msgstr "Non existe o salvapantallas"
+
+#: 7z25
+msgid "Aleatorio"
+msgstr "Aleatorio"
+
+#: 7z25
+msgid "Letrero NaranjOS (terminal)"
+msgstr "Letreiro NaranjOS (terminal)"
+
+#: 7z25
+msgid "Ninguno"
+msgstr "Ningún"
+
+#: 7z25
+msgid "En hypridle.conf no hay una sección del salvapantallas"
+msgstr "En hypridle.conf non hai unha sección do salvapantallas"
+
+#: 7z25
+msgid "Sale a los"
+msgstr "Sae aos"
+
+#: 7z25
+msgid "minutos sin tocar nada"
+msgstr "minutos sen tocar nada"
+
+#: 7z25
+msgid "Pon un número de minutos (entre 0,5 y 120)"
+msgstr "Pon un número de minutos (entre 0,5 e 120)"
+
+#: 7z25
+msgid "Ojo: a los 5 minutos se bloquea la sesión y el bloqueo tapa el salvapantallas."
+msgstr "Ollo: aos 5 minutos bloquéase a sesión e o bloqueo tapa o salvapantallas."
+
+#: 7z25
+msgid "Salvapantallas animado (elegir)"
+msgstr "Salvapantallas animado (elixir)"
+
+#: 7z25
+msgid "Fondo al azar"
+msgstr "Fondo ao chou"
+
+#: 7z25
+msgid "Elegir fondo (con vista previa)"
+msgstr "Elixir fondo (con vista previa)"
+
+#: 7z25
+msgid "Elegir salvapantallas animado"
+msgstr "Elixir salvapantallas animado"
+
+#: 7z25
+msgid "No encuentro la imagen"
+msgstr "Non atopo a imaxe"
+
+#: 7z25
+msgid "El fondo de escritorio en movimiento ya no existe en NaranjOS."
+msgstr "O fondo de escritorio en movemento xa non existe en NaranjOS."
+
+#: 7z25
+msgid "Para algo animado cuando no usas el equipo:"
+msgstr "Para algo animado cando non usas o equipo:"
+
+#: 7z25
+msgid "Para cambiar de fondo:"
+msgstr "Para cambiar de fondo:"
+
+#: 7z25
+msgid "salvapantallas animado: elegir, probar y cuándo sale"
+msgstr "salvapantallas animado: elixir, probar e cando sae"
+
+#: 7z25
+msgid "animación al cambiar de tema"
+msgstr "animación ao cambiar de tema"

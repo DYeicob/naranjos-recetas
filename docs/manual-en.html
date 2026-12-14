@@ -560,6 +560,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <td>Another wallpaper</td>
 </tr>
 <tr>
+<td>Super + Ctrl + Shift + Space</td>
+<td>Choose a wallpaper with preview</td>
+</tr>
+<tr>
 <td>Super + Alt + A</td>
 <td>Appearance (theme and wallpaper with preview, transparency, corners…)</td>
 </tr>
@@ -779,7 +783,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </table>
 <p>Your own themes are saved in <code>~/.local/share/naranjos/temas</code>.</p>
 <h3 id="72-wallpapers">7.2 Wallpapers</h3>
-<p>The wallpapers are in <code>/usr/share/backgrounds/naranjos/</code> (seven designs, each in the version of every citrus, plus one for the lock screen):</p>
+<p>The wallpapers are in <code>/usr/share/backgrounds/naranjos/</code>: sixteen designs (the first seven in the version of every citrus) plus one for the lock screen. The last nine were made with Gemini (Nano Banana) and are the same in every theme.</p>
 <table>
 <thead>
 <tr>
@@ -817,12 +821,55 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <td>Orchard</td>
 </tr>
 <tr>
+<td><code>naranjos-08</code></td>
+<td>Silk</td>
+</tr>
+<tr>
+<td><code>naranjos-09</code></td>
+<td>Orchard at sunset</td>
+</tr>
+<tr>
+<td><code>naranjos-10</code></td>
+<td>Sailboat at sunset</td>
+</tr>
+<tr>
+<td><code>naranjos-11</code></td>
+<td>Crystal</td>
+</tr>
+<tr>
+<td><code>naranjos-12</code></td>
+<td>Mountains</td>
+</tr>
+<tr>
+<td><code>naranjos-13</code></td>
+<td>Dunes</td>
+</tr>
+<tr>
+<td><code>naranjos-14</code></td>
+<td>City at night</td>
+</tr>
+<tr>
+<td><code>naranjos-15</code></td>
+<td>Cosmos</td>
+</tr>
+<tr>
+<td><code>naranjos-16</code></td>
+<td>Orange blossom (light)</td>
+</tr>
+<tr>
 <td><code>naranjos-bloqueo</code></td>
 <td>Lock screen</td>
 </tr>
 </tbody>
 </table>
-<p>Change it with Super + Ctrl + Space or from Appearance. <code>naranjos-fondo</code> is the program that sets it and sets it again if it crashes; on a virtual machine without 3D graphics it uses an alternative by itself. There is also a <strong>moving wallpaper</strong>: <code>naranjos-fondo-video activa</code> (it pauses by itself when a full-screen window covers it).</p>
+<p><strong>Changing the wallpaper:</strong></p>
+<ul>
+<li><strong>Pick one with a preview:</strong> Super + Ctrl + Shift + Space, or <code>naranjos fondo</code>, or Appearance (Super + Alt + A). A gallery with thumbnails opens; the current one has a dot.</li>
+<li><strong>Next one:</strong> Super + Ctrl + Space (<code>naranjos-tema fondo</code>). <strong>A random one:</strong> <code>naranjos-tema fondo aleatorio</code>.</li>
+<li><strong>Your own:</strong> copy an image (jpg, png or webp) to <code>~/.local/share/naranjos/fondos/</code> and it will show up in the gallery. Or set it directly with <code>naranjos-tema fondo pon /path/image.jpg</code>.</li>
+<li>When you change the citrus theme the same design stays, in the colours of the new theme.</li>
+</ul>
+<p><code>naranjos-fondo</code> is the program that sets it and sets it again if it crashes; on a virtual machine without 3D graphics it uses an alternative by itself. The moving desktop wallpaper that used to exist was removed: what is animated now is the <strong>screensaver</strong> (section 13.3).</p>
 <h3 id="73-layout-dock-and-desktop-mode">7.3 Layout, dock and desktop mode</h3>
 <ul>
 <li><strong>Layout</strong> (Super + Ctrl + L): each workspace can be tiling, scrolling or floating.</li>
@@ -1315,12 +1362,12 @@ Which one should I install? (1-3, Enter = none)
 <p><code>naranjos-energia</code> (Super + Ctrl + E) chooses a different profile with the charger and on battery, and applies it by itself when you plug or unplug. NaranjOS compresses memory (zram) and, if a program eats all of it, <code>systemd-oomd</code> closes it so the system stays alive.</p>
 <h3 id="133-idle-behaviour">13.3 Idle behaviour</h3>
 <ul>
-<li>After 2.5 minutes the brightness goes down.</li>
-<li>After 4 minutes the screensaver starts (any key dismisses it).</li>
+<li>After 2.5 minutes NaranjOS's <strong>animated screensaver</strong> starts, full screen on every monitor (moving the mouse or pressing a key dismisses it).</li>
 <li>After 5 minutes the session locks.</li>
 <li>After 5.5 minutes the screen turns off.</li>
 </ul>
-<p>It is changed in <code>~/.config/hypr/hypridle.conf</code>. <strong>Super + Ctrl + C</strong> keeps the computer awake.</p>
+<p>There are three video screensavers (orchard with fireflies, sea with a sailboat and orange silk) plus the NaranjOS sign in the terminal. <code>naranjos-salvapantallas elige</code> shows them with a preview, <code>naranjos-salvapantallas pon aleatorio</code> picks a different one each time, and <code>naranjos-salvapantallas tiempo 3</code> changes after how many minutes it starts. Your own videos (mp4, mkv, webm or gif) go in <code>~/.local/share/naranjos/salvapantallas/</code> and appear in the list. If the machine cannot play the video, the terminal one runs instead.</p>
+<p>The rest is changed in <code>~/.config/hypr/hypridle.conf</code>. <strong>Super + Ctrl + C</strong> keeps the computer awake.</p>
 <h3 id="134-hibernating">13.4 Hibernating</h3>
 <p>Hibernating saves everything to disk and powers off completely; when you turn it on again you are back where you were.</p>
 <table>

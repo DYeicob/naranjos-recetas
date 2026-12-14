@@ -560,6 +560,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <td>Otro fondo de pantalla</td>
 </tr>
 <tr>
+<td>Super + Ctrl + Mayús + Espacio</td>
+<td>Elegir fondo con vista previa</td>
+</tr>
+<tr>
 <td>Super + Alt + A</td>
 <td>Apariencia (tema y fondo con vista previa, transparencia, esquinas…)</td>
 </tr>
@@ -779,7 +783,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </table>
 <p>Tus temas se guardan en <code>~/.local/share/naranjos/temas</code>.</p>
 <h3 id="72-fondos-de-pantalla">7.2 Fondos de pantalla</h3>
-<p>Los fondos están en <code>/usr/share/backgrounds/naranjos/</code> (siete dibujos, cada uno en la versión de cada cítrico, y uno para el bloqueo):</p>
+<p>Los fondos están en <code>/usr/share/backgrounds/naranjos/</code>: dieciséis dibujos (los siete primeros, en la versión de cada cítrico) y uno para el bloqueo. Los nueve últimos se hicieron con Gemini (Nano Banana) y son iguales en todos los temas.</p>
 <table>
 <thead>
 <tr>
@@ -817,12 +821,55 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <td>Huerto</td>
 </tr>
 <tr>
+<td><code>naranjos-08</code></td>
+<td>Seda</td>
+</tr>
+<tr>
+<td><code>naranjos-09</code></td>
+<td>Atardecer en el huerto</td>
+</tr>
+<tr>
+<td><code>naranjos-10</code></td>
+<td>Velero al atardecer</td>
+</tr>
+<tr>
+<td><code>naranjos-11</code></td>
+<td>Cristal</td>
+</tr>
+<tr>
+<td><code>naranjos-12</code></td>
+<td>Montañas</td>
+</tr>
+<tr>
+<td><code>naranjos-13</code></td>
+<td>Dunas</td>
+</tr>
+<tr>
+<td><code>naranjos-14</code></td>
+<td>Ciudad de noche</td>
+</tr>
+<tr>
+<td><code>naranjos-15</code></td>
+<td>Cosmos</td>
+</tr>
+<tr>
+<td><code>naranjos-16</code></td>
+<td>Azahar (claro)</td>
+</tr>
+<tr>
 <td><code>naranjos-bloqueo</code></td>
 <td>Pantalla de bloqueo</td>
 </tr>
 </tbody>
 </table>
-<p>Se cambia con Super + Ctrl + Espacio o desde Apariencia. <code>naranjos-fondo</code> es el programa que lo pone y lo vuelve a poner si se cae; en una máquina virtual sin gráficos 3D usa por sí solo una alternativa. También hay <strong>fondo en movimiento</strong>: <code>naranjos-fondo-video activa</code> (se pausa solo cuando una ventana a pantalla completa lo tapa).</p>
+<p><strong>Cambiar de fondo:</strong></p>
+<ul>
+<li><strong>Elegir con vista previa:</strong> Super + Ctrl + Mayús + Espacio, o <code>naranjos fondo</code>, o Apariencia (Super + Alt + A). Sale una galería con miniaturas; el que está puesto lleva un punto.</li>
+<li><strong>Pasar al siguiente:</strong> Super + Ctrl + Espacio (<code>naranjos-tema fondo</code>). <strong>Uno al azar:</strong> <code>naranjos-tema fondo aleatorio</code>.</li>
+<li><strong>Uno tuyo:</strong> copia una imagen (jpg, png o webp) a <code>~/.local/share/naranjos/fondos/</code> y saldrá en la galería. O ponla directamente con <code>naranjos-tema fondo pon /ruta/imagen.jpg</code>.</li>
+<li>Al cambiar de tema cítrico se queda el mismo dibujo, con los colores del tema nuevo.</li>
+</ul>
+<p><code>naranjos-fondo</code> es el programa que lo pone y lo vuelve a poner si se cae; en una máquina virtual sin gráficos 3D usa por sí solo una alternativa. El fondo de escritorio en movimiento que había antes se quitó: lo animado ahora es el <strong>salvapantallas</strong> (apartado 13.3).</p>
 <h3 id="73-disposicion-dock-y-modo-escritorio">7.3 Disposición, dock y modo escritorio</h3>
 <ul>
 <li><strong>Disposición</strong> (Super + Ctrl + L): cada escritorio puede ir en mosaico, desplazable o flotante.</li>
@@ -1315,12 +1362,12 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p><code>naranjos-energia</code> (Super + Ctrl + E) elige un perfil distinto con el cargador y con la batería, y lo aplica solo al enchufar y desenchufar. NaranjOS comprime la memoria (zram) y, si un programa se la come toda, <code>systemd-oomd</code> lo cierra para que el sistema siga vivo.</p>
 <h3 id="133-inactividad">13.3 Inactividad</h3>
 <ul>
-<li>A los 2,5 minutos baja el brillo.</li>
-<li>A los 4 minutos arranca el salvapantallas (cualquier tecla lo quita).</li>
+<li>A los 2,5 minutos arranca el <strong>salvapantallas animado</strong> de NaranjOS, a pantalla completa en todas las pantallas (mover el ratón o pulsar una tecla lo quita).</li>
 <li>A los 5 minutos se bloquea la sesión.</li>
 <li>A los 5,5 minutos se apaga la pantalla.</li>
 </ul>
-<p>Se cambia en <code>~/.config/hypr/hypridle.conf</code>. <strong>Super + Ctrl + C</strong> mantiene el equipo despierto.</p>
+<p>Hay tres salvapantallas en vídeo (huerto con luciérnagas, mar con velero y seda naranja) y el letrero de NaranjOS en la terminal. <code>naranjos-salvapantallas elige</code> los enseña con vista previa, <code>naranjos-salvapantallas pon aleatorio</code> pone uno distinto cada vez, y <code>naranjos-salvapantallas tiempo 3</code> cambia a los cuántos minutos sale. Tus propios vídeos (mp4, mkv, webm o gif) van en <code>~/.local/share/naranjos/salvapantallas/</code> y salen en la lista. Si la máquina no puede reproducir el vídeo, sale el de la terminal.</p>
+<p>El resto se cambia en <code>~/.config/hypr/hypridle.conf</code>. <strong>Super + Ctrl + C</strong> mantiene el equipo despierto.</p>
 <h3 id="134-hibernar">13.4 Hibernar</h3>
 <p>Hibernar guarda todo en el disco y apaga del todo; al encender vuelves a donde estabas.</p>
 <table>

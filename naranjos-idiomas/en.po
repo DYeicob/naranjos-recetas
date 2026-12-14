@@ -5765,3 +5765,99 @@ msgstr "I could not add it."
 #: 7z15
 msgid "No veo ninguna impresora USB. Conéctala, enciéndela y espera unos segundos; si no sale, mira el manual (apartado 15.1)."
 msgstr "I see no USB printer. Connect it, turn it on and wait a few seconds; if it does not show up, see the manual (section 15.1)."
+
+#: 7z25
+msgid "uno distinto cada vez"
+msgstr "a different one each time"
+
+#: 7z25
+msgid "letrero NaranjOS en la terminal"
+msgstr "NaranjOS sign in the terminal"
+
+#: 7z25
+msgid "sin salvapantallas"
+msgstr "no screensaver"
+
+#: 7z25
+msgid "Tus vídeos"
+msgstr "Your videos"
+
+#: 7z25
+msgid "Dime cuál:"
+msgstr "Tell me which one:"
+
+#: 7z25
+msgid "No existe el salvapantallas"
+msgstr "There is no such screensaver"
+
+#: 7z25
+msgid "Aleatorio"
+msgstr "Random"
+
+#: 7z25
+msgid "Letrero NaranjOS (terminal)"
+msgstr "NaranjOS sign (terminal)"
+
+#: 7z25
+msgid "Ninguno"
+msgstr "None"
+
+#: 7z25
+msgid "En hypridle.conf no hay una sección del salvapantallas"
+msgstr "There is no screensaver section in hypridle.conf"
+
+#: 7z25
+msgid "Sale a los"
+msgstr "Starts after"
+
+#: 7z25
+msgid "minutos sin tocar nada"
+msgstr "minutes without touching anything"
+
+#: 7z25
+msgid "Pon un número de minutos (entre 0,5 y 120)"
+msgstr "Give a number of minutes (between 0.5 and 120)"
+
+#: 7z25
+msgid "Ojo: a los 5 minutos se bloquea la sesión y el bloqueo tapa el salvapantallas."
+msgstr "Careful: the session locks after 5 minutes and the lock screen covers the screensaver."
+
+#: 7z25
+msgid "Salvapantallas animado (elegir)"
+msgstr "Animated screensaver (choose)"
+
+#: 7z25
+msgid "Fondo al azar"
+msgstr "Random wallpaper"
+
+#: 7z25
+msgid "Elegir fondo (con vista previa)"
+msgstr "Choose wallpaper (with preview)"
+
+#: 7z25
+msgid "Elegir salvapantallas animado"
+msgstr "Choose animated screensaver"
+
+#: 7z25
+msgid "No encuentro la imagen"
+msgstr "I can't find the image"
+
+#: 7z25
+msgid "El fondo de escritorio en movimiento ya no existe en NaranjOS."
+msgstr "The animated desktop wallpaper no longer exists in NaranjOS."
+
+#: 7z25
+msgid "Para algo animado cuando no usas el equipo:"
+msgstr "For something animated when you are not using the computer:"
+
+#: 7z25
+msgid "Para cambiar de fondo:"
+msgstr "To change the wallpaper:"
+
+#: 7z25
+msgid "salvapantallas animado: elegir, probar y cuándo sale"
+msgstr "animated screensaver: choose, test and when it starts"
+
+#: 7z25
+msgid "animación al cambiar de tema"
+msgstr "animation when changing theme"
