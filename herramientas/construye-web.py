@@ -541,6 +541,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 ## 14 de diciembre de 2026
 
 - **El logo toma el color de tu tema:** la fruta del logo de la barra y de la pantalla de bloqueo se vuelve lima, limón, pomelo, sanguina o brisa según el tema. El del arranque, la ISO y los iconos sigue naranja, porque es la marca de NaranjOS. Los temas que crees tú usan el naranja.
+- **Los 16 fondos cambian de color con el tema:** los nueve nuevos (del 08 al 16) ya se recolorean como los demás.
 - **Web nueva:** la portada enseña NaranjOS por dentro con una rodaja que se despieza al bajar, deja probar `zumo` en una terminal simulada con el catálogo real y prepara la descarga con su suma SHA256. Las demás páginas tienen índice que sigue la lectura, buscador de preguntas, línea de tiempo en estas novedades y el estado por colores.
 - **Arranque medido:** 11,2 s desde que pulsas el botón hasta el inicio de sesión en el portátil del autor (4,1 s son del firmware del equipo).
 
@@ -587,6 +588,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 ## 14 December 2026
 
 - **The logo takes your theme's colour:** the fruit in the logo on the bar and the lock screen turns lime, lemon, grapefruit, blood orange or breeze with the theme. The boot logo, the ISO and the icons stay orange, because that is the NaranjOS brand. Themes you create use the orange one.
+- **All 16 wallpapers change colour with the theme:** the nine new ones (08 to 16) are now recoloured like the rest.
 - **New website:** the home page shows NaranjOS inside with an orange slice that comes apart as you scroll, lets you try `zumo` in a simulated terminal with the real catalogue and prepares the download with its SHA256 sum. The other pages have a contents list that follows your reading, a search box for the questions, a timeline in this news page and a colour-coded status.
 - **Boot time measured:** 11.2 s from pressing the button to the login screen on the author's laptop (4.1 s of it is the computer's firmware).
 
