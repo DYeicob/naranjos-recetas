@@ -1010,7 +1010,7 @@ El prompt es así:
 - **Flecha arriba** busca en el historial lo que ya hayas empezado a escribir.
 - **Tab** abre un menú de autocompletado por el que te mueves con las flechas.
 
-Tus alias y ajustes van en `~/.zshrc` (la base está en `/etc/zsh/zshrc`). Copiar y pegar desde la terminal: `wl-copy < fichero` y `wl-paste > fichero`.
+Tus alias y ajustes van en `~/.zshrc` (la base está en `/etc/zsh/zshrc`). Copiar y pegar desde la terminal: `wl-copy < fichero` y `wl-paste > fichero`. En la terminal, **Ctrl + Mayús + C** copia lo seleccionado, **Ctrl + Mayús + V** pega y **Ctrl + Mayús + A** copia todo su texto (el historial incluido) al portapapeles.
 
 ### 20.2 Herramientas incluidas
 

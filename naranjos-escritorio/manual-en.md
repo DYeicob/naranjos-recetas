@@ -1011,7 +1011,7 @@ The prompt looks like this:
 - **Up arrow** searches the history for what you have already started typing.
 - **Tab** opens a completion menu you move through with the arrow keys.
 
-Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Copy and paste from the terminal: `wl-copy < file` and `wl-paste > file`.
+Your aliases and settings go in `~/.zshrc` (the base is in `/etc/zsh/zshrc`). Copy and paste from the terminal: `wl-copy < file` and `wl-paste > file`. In the terminal, **Ctrl + Shift + C** copies the selection, **Ctrl + Shift + V** pastes and **Ctrl + Shift + A** copies all its text (history included) to the clipboard.
 
 ### 20.2 Included tools
 

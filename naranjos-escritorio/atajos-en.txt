@@ -1,5 +1,6 @@
 ── APPLICATIONS ─────────────────────────────────────────
 Super + Enter             Open the terminal
+Ctrl + Shift + A          In the terminal: copy all its text
 Super + Space             NaranjOS menu (apps, settings, themes…; type to search)
 Super + Alt + Space       Applications only
 Super + Ctrl + Space      Next wallpaper

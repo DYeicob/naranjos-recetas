@@ -37,3 +37,4 @@ e366114f9211b2cc0e0d8c8c930f53dd385bc68db50ef5737b9178f832fc0933  fuzzel.ini
 891ec9f815286bfc14ab3cb001dab9e4c1446bd43e48325e3a9ea8293d71233c  .config/hypr/hypridle.conf
 79ef8809cdafc5b27f5fea33ec316e626deffcc9a3dfe55def99259bd75e7ac0  .config/hypr/hyprlock.conf
 6534376e933f8ab90b7ff9bcf06ae5af6320ddab5936e4275f229ec9a3dd1436  .config/waybar/config.jsonc
+c524c4c108059407018597578f80d3530cff5fc4f24d9b825a4c1f279641f129  .config/foot/foot.ini

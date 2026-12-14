@@ -1,5 +1,6 @@
 ── APLICACIONES ─────────────────────────────────────────
 Super + Enter             Abrir la terminal
+Ctrl + Mayús + A          En la terminal: copiar todo su texto
 Super + Espacio           Menú de NaranjOS (aplicaciones, ajustes, temas…; escribe para buscar)
 Super + Alt + Espacio     Solo aplicaciones
 Super + Ctrl + Espacio    Otro fondo de pantalla
