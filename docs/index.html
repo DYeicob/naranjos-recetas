@@ -63,6 +63,7 @@
   <div class="r-escenario">
     <h2 id="t-rodaja" class="r-titulo"><span data-es>Por dentro, como una naranja</span><span data-en>Inside, like an orange</span></h2>
     <div class="r-mesa" aria-hidden="true">
+      <div class="r-halo"></div>
       <div class="r-sombra"></div>
       <div class="r-mundo" id="r-mundo">
         <div class="r-pieza r-piel"></div>
@@ -71,6 +72,7 @@
         <div class="r-semillas" id="r-semillas"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="r-pieza r-centro"></div>
       </div>
+      <canvas class="r-zumo" id="r-zumo"></canvas>
     </div>
     <ol class="capas" id="capas">
       <li data-capa="0">
@@ -84,7 +86,7 @@
           <p data-en>LUKS2 disk encryption and Secure Boot with a key of your own.</p>
         </li>
       <li data-capa="2">
-          <h3><span data-es>Los gajos: 487 paquetes</span><span data-en>The segments: 487 packages</span></h3>
+          <h3><span data-es>Los gajos: <span class="r-num">487</span> paquetes</span><span data-en>The segments: <span class="r-num">487</span> packages</span></h3>
           <p data-es>Cada uno compilado a partir de su código y firmado. Los instala zumo, que también busca en Flathub.</p>
           <p data-en>Each one built from its source and signed. zumo installs them, and also searches Flathub.</p>
         </li>
@@ -239,7 +241,7 @@
       </div>
       <div class="cifra" data-medida="arranque">
         <b class="num" data-n=""><span class="valor">—</span><small>s</small></b>
-        <span data-es>desde el encendido hasta la pantalla de inicio de sesión</span><span data-en>from power on to the login screen</span>
+        <span data-es>desde que pulsas el botón hasta la pantalla de inicio de sesión, en el portátil del autor (4,1 s son del firmware del equipo)</span><span data-en>from pressing the power button to the login screen, on the author's laptop (4.1 s of it is the computer's firmware)</span>
         <em class="pendiente"><span data-es>Medida pendiente</span><span data-en>Not measured yet</span></em>
       </div>
     </div>

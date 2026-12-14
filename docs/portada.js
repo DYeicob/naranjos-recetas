@@ -41,15 +41,70 @@ document.addEventListener('DOMContentLoaded', function () {
     function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     function tramo(p, a, b) { return lim((p - a) / (b - a)); }
     function suave(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    var ultimo = -1, ultimaCapa = -1;
+    var ultimo = -1, ultimaCapa = -1, ultimoP = 0;
+    var mesa = $('.r-mesa'), base = { rx: 0, rz: -18, esc: 1 }, cur = { x: 0, y: 0, sx: 0, sy: 0 }, curVivo = false;
+    function aplica() {
+      mundo.style.transform = 'rotateX(' + (base.rx + cur.sy * 7).toFixed(2) + 'deg) rotateY(' + (cur.sx * 9).toFixed(2) + 'deg) rotateZ(' + base.rz.toFixed(2) + 'deg) scale(' + base.esc.toFixed(3) + ')';
+    }
+    // el cursor inclina un poco la naranja (solo con ratón)
+    if (finoPuntero && !quieto) {
+      mesa.style.pointerEvents = 'auto';
+      sec.addEventListener('pointermove', function (e) {
+        var r = mesa.getBoundingClientRect(); cur.x = (e.clientX - r.left) / r.width - .5; cur.y = (e.clientY - r.top) / r.height - .5;
+        if (!curVivo) { curVivo = true; requestAnimationFrame(sigue); }
+      });
+      sec.addEventListener('pointerleave', function () { cur.x = cur.y = 0; if (!curVivo) { curVivo = true; requestAnimationFrame(sigue); } });
+    }
+    function sigue() {
+      cur.sx += (cur.x - cur.sx) * .1; cur.sy += (cur.y - cur.sy) * .1; aplica();
+      if (Math.abs(cur.x - cur.sx) + Math.abs(cur.y - cur.sy) > .001) requestAnimationFrame(sigue); else curVivo = false;
+    }
+    // 0 → 487 cuando se separan los gajos
+    function cuenta487() {
+      $$('.r-num', sec).forEach(function (el) {
+        var t0 = performance.now();
+        (function f(a) { var q = Math.min(1, (a - t0) / 900); el.textContent = Math.round(487 * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(f); })(t0);
+      });
+    }
+    // gotas de zumo, semillas y chispas en un lienzo encima (solo vive mientras hay partículas)
+    var lz = $('#r-zumo'), gz = lz.getContext('2d'), gotas = [], zumoVivo = false, dprZ = Math.min(window.devicePixelRatio || 1, 2);
+    function salpica(n, fuerza, tipo) {
+      if (quieto) return;
+      var W = lz.clientWidth, H = lz.clientHeight; lz.width = Math.round(W * dprZ); lz.height = Math.round(H * dprZ); gz.setTransform(dprZ, 0, 0, dprZ, 0, 0);
+      var S = mundo.offsetWidth, cx = W / 2, cy = H / 2, aplana = Math.cos(base.rx * Math.PI / 180), col = getComputedStyle(document.documentElement);
+      var c1 = col.getPropertyValue('--acento').trim(), c2 = col.getPropertyValue('--acento-cla').trim();
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2, r = tipo === 0 ? S * (.18 + Math.random() * .25) : tipo === 3 ? S * .5 : S * (.05 + Math.random() * .15);
+        var v = (2 + Math.random() * 5) * fuerza;
+        gotas.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * aplana - (tipo === 1 || tipo === 2 ? S * .18 : 0),
+          vx: Math.cos(a) * v, vy: Math.sin(a) * v * aplana - (tipo === 0 ? 3.5 : tipo === 2 ? 2.5 : 2) * fuerza * (.6 + Math.random()),
+          t: 0, vida: 50 + Math.random() * 40, tam: tipo === 1 ? 2.5 + Math.random() * 2 : 1.2 + Math.random() * (tipo === 0 ? 3.8 : 2.2),
+          c: tipo === 1 ? '#fff3dc' : tipo === 2 ? (Math.random() < .5 ? '#fffaf0' : c2) : (Math.random() < .6 ? c1 : c2), g: tipo === 2 ? .02 : .16, chispa: tipo === 2 });
+      }
+      if (!zumoVivo) { zumoVivo = true; requestAnimationFrame(zumo); }
+    }
+    function zumo() {
+      var W = lz.clientWidth, H = lz.clientHeight; gz.clearRect(0, 0, W, H);
+      for (var i = gotas.length - 1; i >= 0; i--) {
+        var d = gotas[i]; d.t++; d.vy += d.g; d.vx *= .985; d.x += d.vx; d.y += d.vy;
+        var vida = 1 - d.t / d.vida; if (vida <= 0) { gotas.splice(i, 1); continue; }
+        gz.globalAlpha = Math.min(1, vida * 1.6); gz.fillStyle = d.c;
+        if (d.chispa) { gz.shadowColor = d.c; gz.shadowBlur = 8; gz.fillRect(d.x - d.tam / 2, d.y - d.tam / 2, d.tam, d.tam); gz.shadowBlur = 0; continue; }
+        var vel = Math.sqrt(d.vx * d.vx + d.vy * d.vy), ang = Math.atan2(d.vy, d.vx);
+        gz.beginPath(); gz.ellipse(d.x, d.y, d.tam * (1 + vel * .12), d.tam, ang, 0, Math.PI * 2); gz.fill();
+      }
+      gz.globalAlpha = 1;
+      if (gotas.length && !document.hidden) requestAnimationFrame(zumo); else { zumoVivo = false; gz.clearRect(0, 0, W, H); gotas.length = 0; }
+    }
 
     function pinta(p) {
       if (Math.abs(p - ultimo) < .0004) return; ultimo = p;
       var S = mundo.offsetWidth;
       // al final todo vuelve a su sitio: la rodaja entera, otra vez plana
       var inc = suave(tramo(p, 0, .14)), rc = suave(tramo(p, .9, 1)), queda = 1 - rc;
-      var rx = 56 * inc * queda, rz = -18 + p * 70, esc = 1 - .1 * inc * queda;
-      mundo.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + esc.toFixed(3) + ')';
+      base.rx = 56 * inc * queda; base.rz = -18 + p * 70; base.esc = 1 - .1 * inc * queda; aplica();
+      mundo.style.setProperty('--luz-ang', (120 + base.rz * 2).toFixed(1) + 'deg');
+      mundo.style.setProperty('--luz', (.08 + .3 * inc * queda).toFixed(3));
       sombra.style.setProperty('--sy', (S * .18 * inc * queda).toFixed(1) + 'px'); sombra.style.setProperty('--sv', (1 - .55 * inc * queda).toFixed(3));
       sombra.style.setProperty('--ss', (1 + .15 * inc * queda).toFixed(3));
       function mezcla(o) { return (o + (1 - o) * rc).toFixed(3); }
@@ -79,9 +134,24 @@ document.addEventListener('DOMContentLoaded', function () {
       var n = suave(tramo(p, .78, .9)) * queda;
       centro.style.transform = 'translateZ(' + (S * .36 * n).toFixed(1) + 'px) scale(' + (1 + 1.2 * n).toFixed(3) + ')';
       centro.style.setProperty('--brillo', (n * .9 + .25 * rc).toFixed(3));
+      // luz por detrás: crece mientras la naranja está abierta
+      var abierta = Math.max(b, c * .9, n);
+      mesa.style.setProperty('--halo', (.18 + .5 * abierta + .35 * Math.sin(rc * Math.PI)).toFixed(3));
+      mesa.style.setProperty('--halo-esc', (1 + .25 * abierta + .2 * Math.sin(rc * Math.PI)).toFixed(3));
+      // al llegar a cada paso (bajando), un gesto: zumo, semillas, chispas
+      if (p > ultimoP + .0001) {
+        if (ultimoP < .5 && p >= .5) salpica(90, .9, 0);
+        if (ultimoP < .64 && p >= .64) salpica(26, .35, 1);
+        if (ultimoP < .84 && p >= .84) salpica(60, .25, 2);
+        if (ultimoP < .985 && p >= .985) salpica(70, 1.05, 3);
+      }
+      ultimoP = p;
       // textos y puntos
       var cap = Math.min(4, Math.floor(p * 5.0001));
-      if (cap !== ultimaCapa) { ultimaCapa = cap; capas.forEach(function (l, i) { l.classList.toggle('activa', i === cap); }); }
+      if (cap !== ultimaCapa) {
+        if (cap === 2 && ultimaCapa < 2) cuenta487();
+        ultimaCapa = cap; capas.forEach(function (l, i) { l.classList.toggle('activa', i === cap); });
+      }
       puntos.forEach(function (e, i) { e.style.setProperty('--f', lim(p * 5 - i).toFixed(3)); });
     }
     if (quieto) { sec.classList.add('r-quieto'); pinta(.62); capas.forEach(function (l) { l.classList.add('activa'); }); return; }
@@ -420,10 +490,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // ------------------------------------------------------------------ cifras: pestañas y recuento
   (function () {
     // Medidas reales del portátil del autor; null = aún sin medir (la tarjeta lo dice).
-    var MEDIDAS = { ram: null, arranque: null };
+    var MEDIDAS = { ram: null, arranque: 11.2 };   // arranque: systemd-analyze del 14/12/2026 (11,176 s)
     $$('[data-medida]').forEach(function (c) {
       var v = MEDIDAS[c.getAttribute('data-medida')];
-      if (v == null) c.classList.add('sin-medir'); else $('.num', c).setAttribute('data-n', v);
+      if (v == null) c.classList.add('sin-medir'); else { $('.num', c).setAttribute('data-n', v); if (v % 1) $('.num', c).setAttribute('data-dec', '1'); }
     });
     var tabs = $$('.pestanas [role=tab]');
     function abre(b, foco) {
