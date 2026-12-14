@@ -343,7 +343,7 @@ Super + Mayús + B la oculta o la muestra. La posición, la transparencia y el t
 
 ### 7.1 Temas cítricos
 
-Hay siete: **naranja**, **limón**, **lima**, **pomelo**, **sanguina**, **azahar** y **brisa**, cada uno en oscuro y en claro. Un tema cambia a la vez los bordes de las ventanas, la barra, el lanzador, los avisos, la terminal, el bloqueo, las apps GTK, el editor Neovim, btop y el fondo.
+Hay siete: **naranja**, **limón**, **lima**, **pomelo**, **sanguina**, **azahar** y **brisa**, cada uno en oscuro y en claro. Un tema cambia a la vez los bordes de las ventanas, la barra, el lanzador, los avisos, la terminal, el bloqueo, las apps GTK, el editor Neovim, btop, el fondo y el color de la fruta del logo en la barra y en el bloqueo (el logo del arranque sigue naranja: es la marca de NaranjOS).
 
 | Orden | Qué hace |
 |---|---|

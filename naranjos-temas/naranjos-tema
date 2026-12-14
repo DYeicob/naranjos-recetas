@@ -168,6 +168,7 @@ pon(){
   [ -n "$t" ] || die "$(_ 'Dime qué tema:') naranjos-tema pon <tema>   ($(_ 'mira:') naranjos-tema lista)"
   t=$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]' | sed 's/ó/o/g; s/á/a/g')
   existe "$t" || die "$(_ 'No existe el tema') «$t» ($(_ 'mira:') naranjos-tema lista)"
+  asegura_logo "$t"
   local FONDO="" CLARO=0 CURSOR=NaranjOS ICONOS=""
   # shellcheck disable=SC1090
   . "$(dir_de "$t")/colores"
@@ -256,6 +257,23 @@ borra_mio(){
   rm -rf -- "${MIOS:?}/$id" "${MIOS:?}/$id-claro"; printf '%s✔%s %s\n' "$G" "$Z" "$(_ 'Tema borrado')"
 }
 
+# (7z30) el logo con la fruta del color del tema; los temas tuyos usan el naranja
+asegura_logo(){
+  local d; d=$(dir_de "$1")
+  [ -w "$d" ] || return 0
+  [ -e "$d/logo-256.png" ] || ln -sf /usr/share/naranjos/logo/naranjos-logo-256.png "$d/logo-256.png"
+  [ -e "$d/logo-48.png" ] || ln -sf /usr/share/naranjos/logo/naranjos-logo-plano-48.png "$d/logo-48.png"
+  grep -q '^[$]logo' "$d/hyprlock.conf" 2>/dev/null || printf '$logo = %s/logo-256.png\n' "$d" >> "$d/hyprlock.conf"
+}
+# «naranjos-tema logo [48|256]»: la ruta del logo del tema puesto (la usa la barra)
+logo(){
+  local n=48 f; [ "${1:-48}" = 256 ] && n=256
+  f="$ENLACE/logo-$n.png"
+  if [ -r "$f" ]; then printf '%s\n' "$f"
+  elif [ "$n" = 256 ]; then printf '%s\n' /usr/share/naranjos/logo/naranjos-logo-256.png
+  else printf '%s\n' /usr/share/naranjos/logo/naranjos-logo-plano-48.png; fi
+}
+
 siguiente(){
   local a i n=${#ORDEN[@]}; a=$(actual)
   for i in "${!ORDEN[@]}"; do [ "${ORDEN[$i]}" = "$a" ] && { pon "${ORDEN[$(( (i + 1) % n ))]}"; return; }; done
@@ -285,6 +303,7 @@ case "${1:-}" in
   borra|delete)    shift; borra_mio "$@" ;;
   vscode|code)     vscode ;;
   flatpak)         pon_flatpak ;;
+  logo)            shift; logo "${1:-48}" ;;
   actual|current)  actual ;;
   fondo|wallpaper)
     case "${2:-}" in

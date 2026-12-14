@@ -538,6 +538,12 @@ def pagina_novedades():
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
 
+## 14 de diciembre de 2026
+
+- **El logo toma el color de tu tema:** la fruta del logo de la barra y de la pantalla de bloqueo se vuelve lima, limón, pomelo, sanguina o brisa según el tema. El del arranque, la ISO y los iconos sigue naranja, porque es la marca de NaranjOS. Los temas que crees tú usan el naranja.
+- **Web nueva:** la portada enseña NaranjOS por dentro con una rodaja que se despieza al bajar, deja probar `zumo` en una terminal simulada con el catálogo real y prepara la descarga con su suma SHA256. Las demás páginas tienen índice que sigue la lectura, buscador de preguntas, línea de tiempo en estas novedades y el estado por colores.
+- **Arranque medido:** 11,2 s desde que pulsas el botón hasta el inicio de sesión en el portátil del autor (4,1 s son del firmware del equipo).
+
 ## 11 de diciembre de 2026
 
 - **Salvapantallas animado:** a los 2,5 minutos sin tocar nada sale a pantalla completa un vídeo de NaranjOS en bucle: *Huerto con luciérnagas*, *Mar y velero* o *Seda naranja* (o el letrero de siempre en la terminal). Cualquier tecla o el ratón lo quitan. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas tiempo 3` cambia cuándo sale, y puedes añadir tus propios vídeos en `~/.local/share/naranjos/salvapantallas/`.
@@ -577,6 +583,12 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 14 December 2026
+
+- **The logo takes your theme's colour:** the fruit in the logo on the bar and the lock screen turns lime, lemon, grapefruit, blood orange or breeze with the theme. The boot logo, the ISO and the icons stay orange, because that is the NaranjOS brand. Themes you create use the orange one.
+- **New website:** the home page shows NaranjOS inside with an orange slice that comes apart as you scroll, lets you try `zumo` in a simulated terminal with the real catalogue and prepares the download with its SHA256 sum. The other pages have a contents list that follows your reading, a search box for the questions, a timeline in this news page and a colour-coded status.
+- **Boot time measured:** 11.2 s from pressing the button to the login screen on the author's laptop (4.1 s of it is the computer's firmware).
 
 ## 11 December 2026
 

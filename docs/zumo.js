@@ -113,7 +113,8 @@
   function hex(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (k) { return parseInt(h.substr(k, 2), 16) / 255; }); }
   var pal = [hex('#c9420c'), hex('#ff8700'), hex('#ffb02e')], meta = pal.map(function (c) { return c.slice(); });
   window.naranjosZumo = {
-    colores: function (a, b, c) { meta = [hex(a), hex(b), hex(c)]; if (quieto) { pal = meta; pinta(0); } }
+    colores: function (a, b, c) { meta = [hex(a), hex(b), hex(c)]; if (quieto) { pal = meta; pinta(0); } },
+    logo: function (u) { if (img.src.slice(-u.length) !== u) img.src = u; }   // (7z30) el logo del tema cítrico
   };
 
   var aspecto = 1, px = 1;

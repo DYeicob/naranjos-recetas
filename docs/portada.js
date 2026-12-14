@@ -311,6 +311,11 @@ document.addEventListener('DOMContentLoaded', function () {
     ponFondo('img/fondo-' + tema + '.webp');
     $$('#galeria button').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
     if (window.naranjosZumo) window.naranjosZumo.colores(c[0], c[1], c[2]);
+    // (7z30) la fruta del logo toma el color del tema (el logo del menú y la pestaña se quedan naranja: es la marca)
+    var sufijo = tema === 'naranja' ? '' : '-' + tema;
+    if (window.naranjosZumo && window.naranjosZumo.logo) window.naranjosZumo.logo('img/logo-512' + sufijo + '.webp');
+    var plano = $('.logo-plano'); if (plano) plano.src = 'img/logo-512' + sufijo + '.webp';
+    var barra = $('.m-barra img'); if (barra) barra.src = 'img/logo-64' + sufijo + '.png';
     if (window.naranjosPulpa) window.naranjosPulpa();
     try { localStorage.setItem('naranjos-tema', tema); } catch (e) {}
     if (eco) orden('naranjos-tema pon ' + tema, ['<span class="ok">✔</span> ' + t('Tema ', 'Theme ') + NOMBRES[tema][ingles() ? 1 : 0]]);

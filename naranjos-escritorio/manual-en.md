@@ -344,7 +344,7 @@ Super + Shift + B hides or shows it. Its position, transparency and size are cha
 
 ### 7.1 Citrus themes
 
-There are seven: **orange** (naranja), **lemon** (limón), **lime** (lima), **grapefruit** (pomelo), **blood orange** (sanguina), **orange blossom** (azahar) and **breeze** (brisa), each in dark and light. A theme changes at once the window borders, the bar, the launcher, the notifications, the terminal, the lock screen, GTK apps, the Neovim editor, btop and the wallpaper.
+There are seven: **orange** (naranja), **lemon** (limón), **lime** (lima), **grapefruit** (pomelo), **blood orange** (sanguina), **orange blossom** (azahar) and **breeze** (brisa), each in dark and light. A theme changes at once the window borders, the bar, the launcher, the notifications, the terminal, the lock screen, GTK apps, the Neovim editor, btop, the wallpaper and the colour of the fruit in the logo on the bar and the lock screen (the boot logo stays orange: it is the NaranjOS brand).
 
 | Command | What it does |
 |---|---|
