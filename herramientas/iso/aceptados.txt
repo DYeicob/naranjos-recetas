@@ -4,3 +4,4 @@
 fcitx5-chewing
 libchewing
 xdg-utils
+desktop-file-utils
