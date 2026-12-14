@@ -633,6 +633,21 @@ def pagina_licencias():
     pagina("licencias.html", "Licencias y aviso legal", "Licences and legal notice", cuerpo)
 
 
+# ---------------------------------------------------------------- catálogo para la terminal de la portada (7z26)
+def catalogo_web():
+    import json, re
+    out = []
+    for pk in sorted(R.glob("*/PKGBUILD")):
+        s = pk.read_text(encoding="utf-8", errors="ignore")
+        n = re.search(r"^pkgname=['\"]?([^'\"\n]+)", s, re.M); v = re.search(r"^pkgver=([^\n]+)", s, re.M)
+        d = re.search(r"^pkgdesc=(['\"])(.*?)\1", s, re.M)
+        if n and v and d and "$" not in n.group(1):
+            out.append([n.group(1), v.group(1).strip("'\""), d.group(2)])
+    (D / "catalogo.json").write_text(json.dumps(out, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+catalogo_web()
+
 pagina_instalar()
 pagina_estado()
 pagina_manual()

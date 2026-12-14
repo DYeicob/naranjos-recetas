@@ -2,21 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NaranjOS — Linux hecho desde cero</title>
-<meta name="description" content="NaranjOS: una distribución Linux hecha desde cero, con Hyprland, temas cítricos, fotos del sistema y disco cifrado.">
+<meta name="description" content="NaranjOS: una distribución Linux hecha desde cero, con Hyprland, temas cítricos, fotos del sistema, disco cifrado y su propio gestor de paquetes, zumo.">
 <meta property="og:title" content="NaranjOS">
 <meta property="og:description" content="Linux hecho desde cero, pieza a pieza.">
 <meta property="og:image" content="https://dyeicob.github.io/naranjos-recetas/img/logo-512.png">
 <meta name="theme-color" content="#17130f">
 <link rel="icon" href="img/logo-64.png" type="image/png">
 <link rel="preload" href="fuentes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-512.webp" as="image">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="portada.css">
+<script>document.documentElement.classList.add("js")</script>
 <script src="idioma.js"></script>
 </head>
 <body class="portada">
 <a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a>
+<canvas id="pulpa" aria-hidden="true"></canvas>
+<div class="progreso" aria-hidden="true"><i></i></div>
+
 <nav>
   <a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a>
   <a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a>
@@ -30,16 +35,15 @@
   <button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button>
 </nav>
 
+<!-- ============================================================ portada -->
 <header class="heroe">
   <div class="heroe-texto">
-    <h1 class="palabra">NaranjOS</h1>
+    <h1 class="palabra" aria-label="NaranjOS"><span aria-hidden="true">Naranj</span><span aria-hidden="true" class="os">OS</span></h1>
     <p class="lema" data-es>Un Linux hecho desde cero, pieza a pieza. Rápido, cifrado, con fotos para volver atrás y con todo el zumo.</p>
     <p class="lema" data-en>A Linux built from scratch, piece by piece. Fast, encrypted, with snapshots to go back — and all the juice.</p>
     <div class="botones">
-      <a class="boton lleno" href="instalar.html"><span data-es>Instalar NaranjOS</span><span data-en>Install NaranjOS</span></a>
-      <a class="boton" href="naranjos-manual.pdf" data-es>Manual en PDF</a>
-      <a class="boton" href="naranjos-manual-en.pdf" data-en>Manual (PDF)</a>
-      <a class="boton" href="https://github.com/DYeicob/naranjos-recetas"><span data-es>Ver el código</span><span data-en>See the code</span></a>
+      <a class="boton lleno iman" href="#descarga"><span data-es>Descargar NaranjOS 0.1</span><span data-en>Download NaranjOS 0.1</span></a>
+      <a class="boton iman" href="#terminal"><span data-es>Probar zumo aquí</span><span data-en>Try zumo here</span></a>
     </div>
     <p class="nota" data-es>Versión 0.1 «Semilla», la primera versión pública. <a href="estado.html">Qué funciona y qué no</a>.</p>
     <p class="nota" data-en>Version 0.1 "Semilla", the first public release. <a href="estado.html">What works and what doesn't</a>.</p>
@@ -48,86 +52,296 @@
     <canvas id="zumo" data-logo="img/logo-512.webp" aria-hidden="true"></canvas>
     <img class="logo-plano" src="img/logo-512.webp" alt="Logo de NaranjOS" width="512" height="512">
   </div>
+  <a class="baja" href="#rodaja" aria-label="Seguir bajando / Scroll down"><i></i></a>
 </header>
 
 <main id="contenido">
-  <section class="escritorio" aria-labelledby="t-escritorio">
-    <h2 id="t-escritorio"><span data-es>Así se ve</span><span data-en>This is what it looks like</span></h2>
-    <p class="entradilla" data-es>Hyprland en mosaico: las ventanas se colocan solas y todo se hace con el teclado, también con el ratón. Elige un cítrico y mira cómo cambia.</p>
-    <p class="entradilla" data-en>Hyprland tiling: windows arrange themselves and everything works from the keyboard — the mouse too. Pick a citrus and watch it change.</p>
 
-    <div class="escena3d">
-      <div class="pantalla" id="pantalla">
-        <img class="fondo" id="fondo" src="img/fondo-naranja.webp" alt="" width="1440" height="900">
-        <div class="barra">
-          <span class="izq"><img src="img/logo-64.png" alt="" width="14" height="14"><i class="ws activo">1</i><i class="ws">2</i><i class="ws">3</i><i class="ws">4</i></span>
-          <span class="centro" id="reloj">16:20</span>
-          <span class="der"><span data-es>14° · olas 1,2 m</span><span data-en>14° · waves 1.2 m</span></span>
+<!-- ============================================================ rodaja: scrollytelling -->
+<section class="rodaja" id="rodaja" aria-labelledby="t-rodaja">
+  <h2 id="t-rodaja"><span data-es>Por dentro, como una naranja</span><span data-en>Inside, like an orange</span></h2>
+  <div class="rodaja-fija">
+    <div class="rodaja-texto">
+      <ol class="capas">
+        <li data-capa="0">
+          <h3><span data-es>La piel: peel</span><span data-en>The peel: peel</span></h3>
+          <p data-es>Cortafuegos, DNS cifrado, VPN, antivirus, protección USB y AppArmor, activados desde el primer arranque.</p>
+          <p data-en>Firewall, encrypted DNS, VPN, antivirus, USB protection and AppArmor, on from the first boot.</p>
+        </li>
+        <li data-capa="1">
+          <h3><span data-es>La parte blanca: cifrado</span><span data-en>The pith: encryption</span></h3>
+          <p data-es>Disco cifrado con LUKS2 y Secure Boot con una clave propia de tu equipo.</p>
+          <p data-en>LUKS2 disk encryption and Secure Boot with a key of your own.</p>
+        </li>
+        <li data-capa="2">
+          <h3><span data-es>Los gajos: 487 paquetes</span><span data-en>The segments: 487 packages</span></h3>
+          <p data-es>Cada uno compilado a partir de su código y firmado. Los instala zumo, que también busca en Flathub.</p>
+          <p data-en>Each one built from its source and signed. zumo installs them, and also searches Flathub.</p>
+        </li>
+        <li data-capa="3">
+          <h3><span data-es>Las semillas: fotos del sistema</span><span data-en>The seeds: system snapshots</span></h3>
+          <p data-es>Antes de cada actualización se guarda una foto en Btrfs. Si algo sale mal, vuelves atrás desde el menú de arranque.</p>
+          <p data-en>A Btrfs snapshot before every update. If something breaks, go back from the boot menu.</p>
+        </li>
+        <li data-capa="4">
+          <h3><span data-es>El centro: desde cero</span><span data-en>The core: from scratch</span></h3>
+          <p data-es>Linux From Scratch 13.1 con el kernel 7.3.5, glibc 2.44 y systemd 261. No hereda de ninguna otra distribución.</p>
+          <p data-en>Linux From Scratch 13.1 with kernel 7.3.5, glibc 2.44 and systemd 261. Not derived from any other distro.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="rodaja-dibujo" aria-hidden="true">
+      <svg viewBox="-200 -200 400 400" id="corte">
+        <defs>
+          <radialGradient id="g-pulpa" r="1">
+            <stop offset="0" stop-color="var(--acento-cla)"/><stop offset=".75" stop-color="var(--acento)"/><stop offset="1" stop-color="var(--acento-osc)"/>
+          </radialGradient>
+        </defs>
+        <circle class="c-piel" r="190"/>
+        <circle class="c-blanco" r="172"/>
+        <g class="c-gajos" id="gajos"></g>
+        <g class="c-semillas" id="semillas"></g>
+        <circle class="c-centro" r="22"/>
+      </svg>
+      <p class="rodaja-pie"><span data-es>Baja para pelarla</span><span data-en>Scroll to peel it</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ visor del escritorio -->
+<section class="visor" id="visor" aria-labelledby="t-visor">
+  <div class="cabeza">
+    <h2 id="t-visor"><span data-es>Así se ve</span><span data-en>This is what it looks like</span></h2>
+    <p data-es>Hyprland en mosaico: las ventanas se colocan solas y todo se hace con el teclado, también con el ratón. Mueve el cursor sobre la pantalla y cambia de vista.</p>
+    <p data-en>Hyprland tiling: windows arrange themselves and everything works from the keyboard — the mouse too. Move your cursor over the screen and switch views.</p>
+  </div>
+
+  <div class="vistas" role="tablist" aria-label="Vistas / Views">
+    <button role="tab" aria-selected="true" data-vista="escritorio"><span data-es>Escritorio</span><span data-en>Desktop</span><kbd>Super</kbd></button>
+    <button role="tab" aria-selected="false" data-vista="lanzador"><span data-es>Lanzador</span><span data-en>Launcher</span><kbd><span data-es>Super + Espacio</span><span data-en>Super + Space</span></kbd></button>
+    <button role="tab" aria-selected="false" data-vista="fondos"><span data-es>Fondos</span><span data-en>Wallpapers</span><kbd><span data-es>Super + Ctrl + Mayús + Espacio</span><span data-en>Super + Ctrl + Shift + Space</span></kbd></button>
+    <button role="tab" aria-selected="false" data-vista="salvapantallas"><span data-es>Salvapantallas</span><span data-en>Screensaver</span><kbd><span data-es>2,5 min</span><span data-en>2.5 min</span></kbd></button>
+  </div>
+
+  <div class="escena" id="escena">
+    <div class="monitor" id="monitor" data-vista="escritorio">
+      <img class="m-fondo" id="m-fondo" src="img/fondo-naranja.webp" alt="" width="1440" height="900" decoding="async">
+      <div class="m-barra">
+        <span class="izq"><img src="img/logo-64.png" alt="" width="14" height="14"><i class="ws activo">1</i><i class="ws">2</i><i class="ws">3</i><i class="ws">4</i></span>
+        <span class="centro" id="reloj">16:20</span>
+        <span class="der"><span data-es>14° · olas 1,2 m</span><span data-en>14° · waves 1.2 m</span><b>⏻</b></span>
+      </div>
+
+      <!-- vista: escritorio -->
+      <div class="capa-vista v-escritorio">
+        <div class="ventana w-term" aria-hidden="true">
+          <div class="lineas" id="mini-term"></div>
         </div>
-        <div class="ventana terminal" aria-hidden="true">
-          <div class="lineas" id="terminal"></div>
+        <div class="ventana w-btop" aria-hidden="true">
+          <b>btop</b>
+          <div class="barras"><i style="--v:.42"></i><i style="--v:.18"></i><i style="--v:.66"></i><i style="--v:.31"></i><i style="--v:.52"></i><i style="--v:.24"></i><i style="--v:.71"></i><i style="--v:.38"></i></div>
         </div>
-        <div class="ventana notas" aria-hidden="true">
+        <div class="ventana w-notas" aria-hidden="true">
           <b>~/notas.md</b>
           <span data-es># Hoy<br>- comprar naranjas<br>- probar el tema Lima<br>- <u>zumo actualiza</u></span>
           <span data-en># Today<br>- buy oranges<br>- try the Lime theme<br>- <u>zumo actualiza</u></span>
         </div>
       </div>
-      <div class="sombra"></div>
-    </div>
 
-    <div class="citricos" role="radiogroup" aria-label="Tema cítrico / Citrus theme">
-      <button type="button" role="radio" data-tema="naranja" data-c="#c9420c,#ff8700,#ffb02e" aria-checked="true"><i></i><span data-es>Naranja</span><span data-en>Orange</span></button>
-      <button type="button" role="radio" data-tema="sanguina" data-c="#7a1020,#e0393e,#ff8a6a" aria-checked="false"><i></i><span data-es>Sanguina</span><span data-en>Blood orange</span></button>
-      <button type="button" role="radio" data-tema="lima" data-c="#3f7a12,#9ccc2c,#d9f27a" aria-checked="false"><i></i><span data-es>Lima</span><span data-en>Lime</span></button>
-      <button type="button" role="radio" data-tema="pomelo" data-c="#b3325a,#ff6f91,#ffc0cc" aria-checked="false"><i></i><span data-es>Pomelo</span><span data-en>Grapefruit</span></button>
-      <button type="button" role="radio" data-tema="limon" data-c="#b08a00,#f2d200,#fff27a" aria-checked="false"><i></i><span data-es>Limón</span><span data-en>Lemon</span></button>
-      <button type="button" role="radio" data-tema="brisa" data-c="#1d4f9e,#3d9bff,#a8d4ff" aria-checked="false"><i></i><span data-es>Brisa</span><span data-en>Breeze</span></button>
-    </div>
-  </section>
+      <!-- vista: lanzador -->
+      <div class="capa-vista v-lanzador" aria-hidden="true">
+        <div class="lanzador">
+          <div class="l-busca">❯ <span class="l-texto">term</span><i class="cursor"></i></div>
+          <ul>
+            <li class="sel">foot <small data-es>Terminal</small><small data-en>Terminal</small></li>
+            <li>btop <small data-es>Monitor del sistema</small><small data-en>System monitor</small></li>
+            <li>Thunar <small data-es>Archivos</small><small data-en>Files</small></li>
+            <li>Neovim <small data-es>Editor</small><small data-en>Editor</small></li>
+            <li>lazygit <small>Git</small></li>
+          </ul>
+        </div>
+      </div>
 
-  <section class="trae" aria-labelledby="t-trae">
-    <h2 id="t-trae"><span data-es>Lo que trae</span><span data-en>What's inside</span></h2>
-    <dl>
-      <div><dt data-es>Fotos del sistema</dt><dt data-en>System snapshots</dt>
-        <dd data-es>Antes de cada actualización se hace una foto en Btrfs. Si algo sale mal, vuelves atrás desde el menú de arranque.</dd>
-        <dd data-en>A Btrfs snapshot before every update. If something breaks, go back from the boot menu.</dd></div>
-      <div><dt data-es>Disco cifrado y Secure Boot</dt><dt data-en>Encrypted disk and Secure Boot</dt>
-        <dd data-es>LUKS2 de serie, y arranque con Secure Boot usando una clave propia de tu equipo.</dd>
-        <dd data-en>LUKS2 out of the box, and Secure Boot with a key of your own for your computer.</dd></div>
-      <div><dt>peel</dt>
-        <dd data-es>Seguridad de serie: cortafuegos, DNS cifrado, VPN gratis, antivirus, protección USB y AppArmor.</dd>
-        <dd data-en>Security built in: firewall, encrypted DNS, free VPN, antivirus, USB protection and AppArmor.</dd></div>
-      <div><dt>zumo</dt>
-        <dd data-es>Su propio gestor de paquetes: <code>zumo instala</code> busca en el repositorio firmado y en Flathub, y también instala un <code>.deb</code> o un <code>.AppImage</code>. El código fuente de todo, publicado.</dd>
-        <dd data-en>Its own package manager: <code>zumo instala</code> searches the signed repository and Flathub, and also installs a <code>.deb</code> or an <code>.AppImage</code>. Every source published.</dd></div>
-      <div><dt data-es>Para el día a día</dt><dt data-en>Everyday tools</dt>
-        <dd data-es>Portapapeles, emojis, grabar la pantalla, copiar texto de la pantalla, dictado por voz sin internet, recordatorios, el tiempo, hibernar y escribir en chino, japonés y coreano.</dd>
-        <dd data-en>Clipboard history, emojis, screen recording, text from the screen, offline dictation, reminders, weather, hibernation and typing in Chinese, Japanese and Korean.</dd></div>
-      <div><dt data-es>Para quien navega</dt><dt data-en>For sailors</dt>
-        <dd data-es>Viento, rachas, olas y mareas de tus lugares en la terminal, la barra y una página con gráficas (<code>naranjos-mar</code>). Datos orientativos de Open-Meteo.</dd>
-        <dd data-en>Wind, gusts, waves and tides for your spots in the terminal, the bar and a page with charts (<code>naranjos-mar</code>). Indicative Open-Meteo data.</dd></div>
-      <div><dt data-es>Para programar</dt><dt data-en>For developers</dt>
-        <dd data-es>Neovim, lazygit, lazydocker con Podman, btop, mise y las mejores herramientas de terminal.</dd>
-        <dd data-en>Neovim, lazygit, lazydocker with Podman, btop, mise and the best terminal tools.</dd></div>
-      <div><dt data-es>Hecho desde cero</dt><dt data-en>Built from scratch</dt>
-        <dd data-es>Basado en Linux From Scratch: cada paquete compilado a mano, sin heredar de otra distribución.</dd>
-        <dd data-en>Based on Linux From Scratch: every package compiled by hand, not derived from another distro.</dd></div>
+      <!-- vista: galería de fondos -->
+      <div class="capa-vista v-fondos">
+        <div class="galeria" id="galeria" role="listbox" aria-label="Fondos / Wallpapers"></div>
+      </div>
+
+      <!-- vista: salvapantallas -->
+      <div class="capa-vista v-salvapantallas">
+        <video id="sp-video" muted loop playsinline preload="none" poster="img/salvapantallas/huerto.webp" aria-label="Salvapantallas">
+          <source src="img/salvapantallas/huerto.mp4" type="video/mp4">
+        </video>
+        <div class="sp-elige" role="radiogroup" aria-label="Salvapantallas / Screensaver">
+          <button role="radio" aria-checked="true" data-sp="huerto"><span data-es>Huerto con luciérnagas</span><span data-en>Orchard with fireflies</span></button>
+          <button role="radio" aria-checked="false" data-sp="mar"><span data-es>Mar y velero</span><span data-en>Sea and sailboat</span></button>
+          <button role="radio" aria-checked="false" data-sp="seda"><span data-es>Seda naranja</span><span data-en>Orange silk</span></button>
+        </div>
+      </div>
+      <div class="brillo" aria-hidden="true"></div>
+    </div>
+    <div class="peana" aria-hidden="true"></div>
+  </div>
+
+  <div class="citricos" role="radiogroup" aria-label="Tema cítrico / Citrus theme">
+    <button type="button" role="radio" data-tema="naranja" data-c="#c9420c,#ff8700,#ffb02e" aria-checked="true"><i></i><span data-es>Naranja</span><span data-en>Orange</span></button>
+    <button type="button" role="radio" data-tema="sanguina" data-c="#7a1020,#e0393e,#ff8a6a" aria-checked="false"><i></i><span data-es>Sanguina</span><span data-en>Blood orange</span></button>
+    <button type="button" role="radio" data-tema="lima" data-c="#3f7a12,#9ccc2c,#d9f27a" aria-checked="false"><i></i><span data-es>Lima</span><span data-en>Lime</span></button>
+    <button type="button" role="radio" data-tema="pomelo" data-c="#b3325a,#ff6f91,#ffc0cc" aria-checked="false"><i></i><span data-es>Pomelo</span><span data-en>Grapefruit</span></button>
+    <button type="button" role="radio" data-tema="limon" data-c="#b08a00,#f2d200,#fff27a" aria-checked="false"><i></i><span data-es>Limón</span><span data-en>Lemon</span></button>
+    <button type="button" role="radio" data-tema="brisa" data-c="#1d4f9e,#3d9bff,#a8d4ff" aria-checked="false"><i></i><span data-es>Brisa</span><span data-en>Breeze</span></button>
+  </div>
+  <p class="aclara" data-es>Recreación de la interfaz con los fondos y temas reales de NaranjOS.</p>
+  <p class="aclara" data-en>A recreation of the interface with NaranjOS's real wallpapers and themes.</p>
+</section>
+
+<!-- ============================================================ terminal -->
+<section class="terminal" id="terminal" aria-labelledby="t-terminal">
+  <div class="cabeza">
+    <h2 id="t-terminal"><span data-es>Prueba zumo sin instalar nada</span><span data-en>Try zumo without installing anything</span></h2>
+    <p data-es>Una terminal simulada en tu navegador, con el catálogo real del repositorio. Escribe <code>ayuda</code> o toca una orden.</p>
+    <p data-en>A simulated terminal in your browser, with the repository's real catalogue. Type <code>help</code> or tap a command.</p>
+  </div>
+  <div class="tty" id="tty">
+    <div class="tty-barra"><i></i><i></i><i></i><span>yeicob@naranjos: ~</span></div>
+    <div class="tty-salida" id="tty-salida" role="log" aria-live="polite"></div>
+    <form class="tty-linea" id="tty-form" autocomplete="off">
+      <label for="tty-entrada"><span class="pr">❯</span></label>
+      <input id="tty-entrada" spellcheck="false" autocapitalize="off" aria-label="Orden / Command">
+    </form>
+  </div>
+  <div class="sugerencias" id="sugerencias">
+    <button data-orden="zumo busca python">zumo busca python</button>
+    <button data-orden="zumo info hyprland">zumo info hyprland</button>
+    <button data-orden="zumo instala btop">zumo instala btop</button>
+    <button data-orden="fotos lista">fotos lista</button>
+    <button data-orden="naranjos-tema pon lima">naranjos-tema pon lima</button>
+    <button data-orden="fetch">fetch</button>
+  </div>
+</section>
+
+<!-- ============================================================ datos -->
+<section class="datos" id="datos" aria-labelledby="t-datos">
+  <div class="cabeza">
+    <h2 id="t-datos"><span data-es>En cifras</span><span data-en>By the numbers</span></h2>
+  </div>
+  <div class="pestanas" role="tablist" aria-label="Datos / Data">
+    <button role="tab" aria-selected="true" aria-controls="p-ligero" id="tb-ligero"><span data-es>Ligereza</span><span data-en>Lightness</span></button>
+    <button role="tab" aria-selected="false" aria-controls="p-dentro" id="tb-dentro"><span data-es>Lo que trae</span><span data-en>What's inside</span></button>
+    <button role="tab" aria-selected="false" aria-controls="p-seguro" id="tb-seguro"><span data-es>Seguridad</span><span data-en>Security</span></button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-ligero" aria-labelledby="tb-ligero">
+    <div class="cifras">
+      <div class="cifra grande"><b class="num" data-n="1.89" data-dec="2"><span class="valor">1,89</span><small>GB</small></b>
+        <span data-es>pesa la imagen de instalación, con el escritorio, 17 idiomas y el manual dentro</span><span data-en>is the size of the install image, with the desktop, 17 languages and the manual inside</span></div>
+      <div class="cifra"><b class="num" data-n="108"><span class="valor">108</span><small>s</small></b>
+        <span data-es>en instalarse en una máquina virtual (QEMU)</span><span data-en>to install in a virtual machine (QEMU)</span></div>
+      <div class="cifra" data-medida="ram">
+        <b class="num" data-n=""><span class="valor">—</span><small>MB</small></b>
+        <span data-es>de memoria en uso con el escritorio recién abierto</span><span data-en>of memory in use with a freshly opened desktop</span>
+        <em class="pendiente"><span data-es>Medida pendiente</span><span data-en>Not measured yet</span></em>
+      </div>
+      <div class="cifra" data-medida="arranque">
+        <b class="num" data-n=""><span class="valor">—</span><small>s</small></b>
+        <span data-es>desde el encendido hasta la pantalla de inicio de sesión</span><span data-en>from power on to the login screen</span>
+        <em class="pendiente"><span data-es>Medida pendiente</span><span data-en>Not measured yet</span></em>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-dentro" aria-labelledby="tb-dentro" hidden>
+    <ul class="versiones">
+      <li><b>Linux</b><span>7.3.5</span></li>
+      <li><b>Hyprland</b><span>0.57.2</span></li>
+      <li><b>systemd</b><span>261.2</span></li>
+      <li><b>glibc</b><span>2.44</span></li>
+      <li><b>Mesa</b><span>26.1.7</span></li>
+      <li><b>GCC</b><span>16.2.0</span></li>
+      <li><b>Python</b><span>3.14.7</span></li>
+      <li><b>PipeWire</b><span>1.6.8</span></li>
+      <li><b>Neovim</b><span>0.12.6</span></li>
+      <li><b>Podman</b><span>6.2.1</span></li>
+      <li><b>Flatpak</b><span>1.18.4</span></li>
+      <li><b>zumo</b><span>0.4.0</span></li>
+    </ul>
+    <div class="cifras pequenas">
+      <div class="cifra"><b class="num" data-n="487"><span class="valor">487</span></b><span data-es>paquetes en el repositorio firmado</span><span data-en>packages in the signed repository</span></div>
+      <div class="cifra"><b class="num" data-n="17"><span class="valor">17</span></b><span data-es>idiomas, del gallego al coreano</span><span data-en>languages, from Galician to Korean</span></div>
+      <div class="cifra"><b class="num" data-n="12"><span class="valor">12</span></b><span data-es>temas cítricos, claros y oscuros</span><span data-en>citrus themes, light and dark</span></div>
+      <div class="cifra"><b class="num" data-n="16"><span class="valor">16</span></b><span data-es>fondos de pantalla</span><span data-en>wallpapers</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-seguro" aria-labelledby="tb-seguro" hidden>
+    <dl class="seguro">
+      <div><dt data-es>Disco cifrado</dt><dt data-en>Encrypted disk</dt><dd data-es>LUKS2 de serie al instalar.</dd><dd data-en>LUKS2 by default when installing.</dd></div>
+      <div><dt>Secure Boot</dt><dd data-es>Arranca con Secure Boot activado usando una clave propia de tu equipo.</dd><dd data-en>Boots with Secure Boot on, using a key of your own.</dd></div>
+      <div><dt data-es>Paquetes firmados</dt><dt data-en>Signed packages</dt><dd data-es>Repositorio y paquetes firmados con GPG; el código fuente de todo, publicado.</dd><dd data-en>Repository and packages signed with GPG; every source published.</dd></div>
+      <div><dt>peel</dt><dd data-es>Cortafuegos, DNS cifrado, VPN, antivirus, protección USB y AppArmor.</dd><dd data-en>Firewall, encrypted DNS, VPN, antivirus, USB protection and AppArmor.</dd></div>
+      <div><dt data-es>Fotos del sistema</dt><dt data-en>System snapshots</dt><dd data-es>Una foto en Btrfs antes de cada actualización, para volver atrás.</dd><dd data-en>A Btrfs snapshot before every update, to go back.</dd></div>
+      <div><dt data-es>Sin rastreo</dt><dt data-en>No tracking</dt><dd data-es>Qué sale de tu equipo y cómo evitarlo, en la página de <a href="privacidad.html">privacidad</a>.</dd><dd data-en>What leaves your computer and how to avoid it, on the <a href="privacidad.html">privacy</a> page.</dd></div>
     </dl>
-  </section>
+  </div>
+</section>
 
-  <section class="empezar" aria-labelledby="t-empezar">
-    <h2 id="t-empezar"><span data-es>Pruébalo en tres pasos</span><span data-en>Try it in three steps</span></h2>
-    <ol>
-      <li><b data-es>Descarga la ISO</b><b data-en>Download the ISO</b>
-        <span data-es>Unos 1,8 GB, firmada. Comprueba la firma antes de usarla.</span><span data-en>About 1.8 GB, signed. Check the signature before using it.</span></li>
-      <li><b data-es>Grábala en un USB</b><b data-en>Write it to a USB stick</b>
-        <span data-es>Con <code>dd</code> en Linux o Rufus en modo DD en Windows.</span><span data-en>With <code>dd</code> on Linux or Rufus in DD mode on Windows.</span></li>
-      <li><b data-es>Arranca y pruébalo</b><b data-en>Boot and try it</b>
-        <span data-es>Sin tocar tu disco. Si te gusta, lo instalas desde ahí mismo.</span><span data-en>Without touching your disk. If you like it, install it from there.</span></li>
-    </ol>
-    <a class="boton lleno" href="instalar.html"><span data-es>Ver la guía de instalación</span><span data-en>Read the install guide</span></a>
-  </section>
+<!-- ============================================================ descarga -->
+<section class="descarga" id="descarga" aria-labelledby="t-descarga">
+  <div class="cabeza">
+    <h2 id="t-descarga"><span data-es>Descarga</span><span data-en>Download</span></h2>
+    <p data-es>Elige y te damos el enlace y la orden para comprobarlo.</p>
+    <p data-en>Pick your options and get the link and the command to verify it.</p>
+  </div>
+
+  <div class="config">
+    <fieldset>
+      <legend><span data-es>Arquitectura</span><span data-en>Architecture</span></legend>
+      <label class="opcion"><input type="radio" name="arq" value="x86_64" checked><span><b>x86_64</b><small data-es>PC y portátiles Intel o AMD de 64 bits</small><small data-en>64-bit Intel or AMD PCs and laptops</small></span></label>
+      <label class="opcion no"><input type="radio" name="arq" value="arm64" disabled><span><b>ARM64</b><small data-es>Aún no disponible</small><small data-en>Not available yet</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend><span data-es>Edición</span><span data-en>Edition</span></legend>
+      <label class="opcion"><input type="radio" name="ed" value="hyprland" checked><span><b>Hyprland</b><small data-es>La única edición: escritorio en mosaico de NaranjOS</small><small data-en>The only edition: NaranjOS's tiling desktop</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend><span data-es>Cómo</span><span data-en>How</span></legend>
+      <label class="opcion"><input type="radio" name="via" value="iso" checked><span><b data-es>ISO directa</b><b data-en>Direct ISO</b><small data-es>Desde GitHub, 1,89 GB</small><small data-en>From GitHub, 1.89 GB</small></span></label>
+      <label class="opcion"><input type="radio" name="via" value="sumas"><span><b data-es>Solo comprobar</b><b data-en>Verify only</b><small data-es>SHA256 y firma GPG</small><small data-en>SHA256 and GPG signature</small></span></label>
+      <label class="opcion no"><input type="radio" name="via" value="torrent" disabled><span><b>Torrent</b><small data-es>Aún no disponible</small><small data-en>Not available yet</small></span></label>
+    </fieldset>
+
+    <div class="resultado" id="resultado" aria-live="polite">
+      <div class="archivo">
+        <img src="img/logo-64.png" alt="" width="40" height="40">
+        <div><b>naranjos-0.1-x86_64.iso</b><small data-es>NaranjOS 0.1 «Semilla» · 1.890.924.544 bytes</small><small data-en>NaranjOS 0.1 "Semilla" · 1,890,924,544 bytes</small></div>
+        <a class="boton lleno iman r-iso" href="https://github.com/DYeicob/naranjos-recetas/releases/download/naranjos-0.1/naranjos-0.1-x86_64.iso"><span data-es>Descargar ISO</span><span data-en>Download ISO</span></a>
+      </div>
+      <div class="suma">
+        <span>SHA256</span>
+        <code id="sha">5343e8cfb891afdc9e3a74e274420dbdd3ea084e373f260d14d9570a2423ca4e</code>
+        <button type="button" class="copia" data-copia="sha"><span data-es>Copiar</span><span data-en>Copy</span></button>
+      </div>
+      <div class="suma">
+        <span data-es>Orden</span><span data-en>Command</span>
+        <code id="orden-comprueba">sha256sum -c naranjos-0.1-x86_64.iso.sha256</code>
+        <button type="button" class="copia" data-copia="orden-comprueba"><span data-es>Copiar</span><span data-en>Copy</span></button>
+      </div>
+      <p class="enlaces">
+        <a href="https://github.com/DYeicob/naranjos-recetas/releases/download/naranjos-0.1/naranjos-0.1-x86_64.iso.sha256">.sha256</a>
+        <a href="https://github.com/DYeicob/naranjos-recetas/releases/download/naranjos-0.1/naranjos-0.1-x86_64.iso.sha256.asc"><span data-es>firma .asc</span><span data-en>.asc signature</span></a>
+        <a href="https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-0.1"><span data-es>todas las descargas</span><span data-en>all downloads</span></a>
+        <a href="instalar.html"><span data-es>guía de instalación</span><span data-en>install guide</span></a>
+      </p>
+    </div>
+  </div>
+
+  <ol class="pasos-iso">
+    <li><b data-es>Descarga y comprueba</b><b data-en>Download and verify</b><span data-es>La suma SHA256 tiene que coincidir; la firma es de la clave «NaranjOS Packager».</span><span data-en>The SHA256 sum must match; the signature is from the "NaranjOS Packager" key.</span></li>
+    <li><b data-es>Grábala en un USB</b><b data-en>Write it to a USB stick</b><span data-es>Con <code>dd</code> en Linux o Rufus en modo DD en Windows.</span><span data-en>With <code>dd</code> on Linux or Rufus in DD mode on Windows.</span></li>
+    <li><b data-es>Arranca y pruébalo</b><b data-en>Boot and try it</b><span data-es>Sin tocar tu disco. Si te gusta, lo instalas desde ahí mismo.</span><span data-en>Without touching your disk. If you like it, install it from there.</span></li>
+  </ol>
+</section>
+
 </main>
 
 <footer>
