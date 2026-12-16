@@ -80,6 +80,7 @@ menu(){
     echo "  ${O}5${Z}  $(_ 'Ver los atajos de teclado')"
     echo "  ${O}6${Z}  $(_ 'Modo escritorio (ventanas flotantes y dock): activar / desactivar')"
     echo "  ${O}7${Z}  $(_ 'Abrir el manual')"
+    [ -r /run/naranjos-vivo.estado ] && echo "  ${O}8${Z}  $(_ 'Instalar NaranjOS en este equipo')"
     echo "  ${O}q${Z}  $(_ 'Cerrar')"
     echo
     echo "$(_ 'Consejo: Super + M minimiza la ventana; Super + Mayús + M la trae de vuelta.')"
@@ -94,6 +95,7 @@ menu(){
       5) setsid -f naranjos-atajos >/dev/null 2>&1 ;;
       6) clear; escritorio; espera ;;
       7) setsid -f foot -T "$(_ 'Manual de NaranjOS')" naranjos-ayuda >/dev/null 2>&1 ;;
+      8) [ -r /run/naranjos-vivo.estado ] && exec naranjos-instala ;;
       q|Q|"") exit 0 ;;
     esac
   done

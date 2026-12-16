@@ -6013,3 +6013,19 @@ msgstr "Welcome. Click here to get started: browser, nano, internet and shortcut
 #: 7z38
 msgid "navegador, nano, internet, programas y atajos para empezar"
 msgstr "browser, nano, internet, programs and shortcuts to get started"
+
+#: 7z39
+msgid "Estás en la sesión en vivo: puedes probarlo sin miedo, no se guarda nada hasta que lo instales."
+msgstr "You are in the live session: try it freely, nothing is saved until you install it."
+
+#: 7z39
+msgid "Instalar NaranjOS en este equipo"
+msgstr "Install NaranjOS on this computer"
+
+#: 7z39
+msgid "Probarlo primero (ver los primeros pasos)"
+msgstr "Try it first (see the first steps)"
+
+#: 7z39
+msgid "Para instalar más tarde: Super + Espacio → «Instalar NaranjOS»."
+msgstr "To install later: Super + Space → \"Instalar NaranjOS\"."

@@ -5915,3 +5915,19 @@ msgstr ""
 #: 7z38
 msgid "navegador, nano, internet, programas y atajos para empezar"
 msgstr ""
+
+#: 7z39
+msgid "Estás en la sesión en vivo: puedes probarlo sin miedo, no se guarda nada hasta que lo instales."
+msgstr ""
+
+#: 7z39
+msgid "Instalar NaranjOS en este equipo"
+msgstr ""
+
+#: 7z39
+msgid "Probarlo primero (ver los primeros pasos)"
+msgstr ""
+
+#: 7z39
+msgid "Para instalar más tarde: Super + Espacio → «Instalar NaranjOS»."
+msgstr ""

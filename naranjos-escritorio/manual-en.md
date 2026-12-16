@@ -102,6 +102,8 @@ sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 Boot the PC from the USB stick (usually F12, F9, F11 or Esc right at power-on) and choose **"Probar NaranjOS"** (Try NaranjOS). It is a live session: it runs from memory and **nothing is saved**. Use it to check that your keyboard, WiFi and screen work before installing.
 
+When it starts, a window offers two options: **install NaranjOS** on the computer or **try it first** (the "First steps"). If you close it, you can install later with Super + Space → "Instalar NaranjOS".
+
 ### 2.5 Install
 
 In the live session press **Super + Space** and choose **"Instalar NaranjOS"** (Install NaranjOS).

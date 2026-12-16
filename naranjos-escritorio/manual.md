@@ -102,6 +102,8 @@ sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 Arranca el PC desde el USB (suele ser F12, F9, F11 o Esc nada más encender) y elige **«Probar NaranjOS»**. Es una sesión en vivo: funciona en la memoria y **no se guarda nada**. Sirve para comprobar que tu teclado, tu WiFi y tu pantalla funcionan antes de instalar.
 
+Al entrar se abre una ventana con dos opciones: **instalar NaranjOS** en el equipo o **probarlo primero** (los «Primeros pasos»). Si la cierras, puedes instalar más tarde con Super + Espacio → «Instalar NaranjOS».
+
 ### 2.5 Instalar
 
 En la sesión en vivo pulsa **Super + Espacio** y elige **«Instalar NaranjOS»**.
