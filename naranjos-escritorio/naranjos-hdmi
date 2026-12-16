@@ -7,6 +7,7 @@
 set -uo pipefail
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; Z=; }
 DRM=${NARANJOS_DRM:-/sys/class/drm}
+MOD=${NARANJOS_MOD:-/sys/module}
 
 sec(){ printf '\n===== %s =====\n' "$1"; }
 conectores(){ local c; for c in "$DRM"/card*-*; do [ -e "$c/status" ] && printf '%s\n' "$c"; done; }
@@ -25,7 +26,7 @@ informe(){
   else
     echo "(no está lspci: instala pciutils)"
   fi
-  local d
+  local d f
   for d in "$DRM"/card?; do
     [ -e "$d/device" ] || continue
     printf '%s: %s:%s, controlador %s, energía %s, boot_vga=%s\n' "${d##*/}" "$(quien "$d/device/vendor")" "$(quien "$d/device/device")" \
@@ -33,7 +34,7 @@ informe(){
   done
   sec "Módulos de vídeo cargados"
   lsmod 2>/dev/null | grep -E '^(nvidia|nouveau|i915|xe|amdgpu|radeon|drm|simpledrm)' || echo "(ninguno)"
-  for d in /sys/module/nvidia_drm/parameters /sys/module/nvidia_modeset/parameters /sys/module/nvidia/parameters; do
+  for d in "$MOD"/nvidia_drm/parameters "$MOD"/nvidia_modeset/parameters "$MOD"/nvidia/parameters; do
     [ -d "$d" ] || continue
     printf '%s: ' "${d%/parameters}"; for f in "$d"/*; do printf '%s=%s ' "${f##*/}" "$(quien "$f")"; done; echo
   done
@@ -77,12 +78,12 @@ case "${1:-}" in
     [ "$n" -gt 0 ] || printf '%s✘%s No hay puertos HDMI ni DisplayPort que mirar.\n' "$R" "$Z"
     ;;
   ""|informe)
-    f="$HOME/naranjos-hdmi-$(date +%Y%m%d-%H%M%S).txt"
-    informe > "$f" 2>&1
-    cat "$f"
+    inf="$HOME/naranjos-hdmi-$(date +%Y%m%d-%H%M%S).txt"
+    informe > "$inf" 2>&1
+    cat "$inf"
     echo
-    printf '%s✔%s Guardado en %s\n' "$G" "$Z" "$f"
-    command -v wl-copy >/dev/null && [ -n "${WAYLAND_DISPLAY:-}" ] && wl-copy < "$f" && printf '  Ya está copiado: pégalo con Ctrl + Mayús + V donde lo necesites.\n'
+    printf '%s✔%s Guardado en %s\n' "$G" "$Z" "$inf"
+    command -v wl-copy >/dev/null && [ -n "${WAYLAND_DISPLAY:-}" ] && wl-copy < "$inf" && printf '  Ya está copiado: pégalo con Ctrl + Mayús + V donde lo necesites.\n'
     ;;
   -h|--help|ayuda) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) printf '%s✘%s opción desconocida «%s»  (informe · vigila · detecta)\n' "$R" "$Z" "$1" >&2; exit 1 ;;
