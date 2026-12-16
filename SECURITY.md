@@ -18,7 +18,7 @@ Es un proyecto sin equipo ni presupuesto: no podemos prometer plazos, pero leemo
 
 ### Dónde está lo que protege a los paquetes
 
-- Todos los paquetes del repositorio van **firmados** con la clave `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD` («NaranjOS Packager (Yeicob)»); la clave pública está en [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc).
+- Todos los paquetes del repositorio van **firmados** con la clave `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD` («NaranjOS Packager (Yeicob)»); la clave pública está en [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc) y también en los keyservers `keyserver.ubuntu.com` y `keys.openpgp.org` (bájala de ahí y compara la huella: así no dependes del mismo sitio que la ISO).
 - La imagen ISO se publica con su suma `.sha256` y la firma `.sha256.asc`. Cómo comprobarlas: apartado 2.2 del [manual](https://dyeicob.github.io/naranjos-recetas/manual.html).
 - El código fuente de cada paquete se publica junto a él (Release `naranjos-fuentes`).
 
@@ -42,7 +42,7 @@ This is a project with no team and no budget: we cannot promise deadlines, but w
 
 ### What protects the packages
 
-- Every package in the repository is **signed** with the key `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD` ("NaranjOS Packager (Yeicob)"); the public key is in [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc).
+- Every package in the repository is **signed** with the key `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD` ("NaranjOS Packager (Yeicob)"); the public key is in [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc) and also on the `keyserver.ubuntu.com` and `keys.openpgp.org` keyservers (download it from there and compare the fingerprint, so you do not depend on the same place as the ISO).
 - The ISO image is published with its `.sha256` sum and the `.sha256.asc` signature. How to check them: section 2.2 of the [manual](https://dyeicob.github.io/naranjos-recetas/manual-en.html).
 - The source code of each package is published next to it (the `naranjos-fuentes` Release).
 

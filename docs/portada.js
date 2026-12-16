@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded', function () {
       cur.sx += (cur.x - cur.sx) * .1; cur.sy += (cur.y - cur.sy) * .1; aplica();
       if (Math.abs(cur.x - cur.sx) + Math.abs(cur.y - cur.sy) > .001) requestAnimationFrame(sigue); else curVivo = false;
     }
-    // 0 → 489 cuando se separan los gajos
+    // 0 → 490 cuando se separan los gajos
     function cuenta489() {
       $$('.r-num', sec).forEach(function (el) {
         var t0 = performance.now();
-        (function f(a) { var q = Math.min(1, (a - t0) / 900); el.textContent = Math.round(489 * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(f); })(t0);
+        (function f(a) { var q = Math.min(1, (a - t0) / 900); el.textContent = Math.round(490 * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(f); })(t0);
       });
     }
     // gotas de zumo, semillas y chispas en un lienzo encima (solo vive mientras hay partículas)
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var CMD = {
       ayuda: function () {
         lineas([t('Órdenes que entiende esta terminal:', 'Commands this terminal understands:'),
-          '  <span class="ac">zumo busca</span> &lt;' + t('texto', 'text') + '&gt;     ' + t('buscar en los 489 paquetes del repositorio', 'search the 489 packages in the repository'),
+          '  <span class="ac">zumo busca</span> &lt;' + t('texto', 'text') + '&gt;     ' + t('buscar en los 490 paquetes del repositorio', 'search the 490 packages in the repository'),
           '  <span class="ac">zumo info</span> &lt;' + t('paquete', 'package') + '&gt;   ' + t('versión y descripción', 'version and description'),
           '  <span class="ac">zumo instala</span> &lt;' + t('paquete', 'package') + '&gt;', '  <span class="ac">zumo actualiza</span>          ' + t('foto del sistema y actualizar', 'snapshot and update'),
           '  <span class="ac">fotos lista</span>             ' + t('fotos para volver atrás', 'snapshots to go back'),
@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var tema = (citricos.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0] || citricos[0]).getAttribute('data-tema');
         var arte = ['      <span class="ok">▄▄</span>      ', '   <span class="ac">▄████▄</span>   ', '  <span class="ac">████████</span>  ', '  <span class="ac">████████</span>  ', '   <span class="ac">▀████▀</span>   ', '            '];
         var info = ['<span class="ac">yeicob</span>@<span class="ac">naranjos</span>', 'OS      NaranjOS 0.1 «Semilla» x86_64', 'Kernel  7.3.5-naranjos',
-          'WM      Hyprland 0.57.2', t('Paquetes 489 (zumo)', 'Packages 489 (zumo)'), 'Shell   zsh 5.9.2 · foot 1.28.0', t('Tema    ', 'Theme   ') + NOMBRES[tema][ingles() ? 1 : 0]];
+          'WM      Hyprland 0.57.2', t('Paquetes 490 (zumo)', 'Packages 490 (zumo)'), 'Shell   zsh 5.9.2 · foot 1.28.0', t('Tema    ', 'Theme   ') + NOMBRES[tema][ingles() ? 1 : 0]];
         for (var i = 0; i < info.length; i++) linea((arte[i] || '            ') + '  ' + info[i]);
       },
       fastfetch: function () { CMD.fetch(); }, neofetch: function () { CMD.fetch(); },

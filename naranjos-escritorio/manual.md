@@ -81,11 +81,11 @@ En la carpeta donde los guardaste, comprueba que la descarga no está dañada:
 
 Debe decir `OK`. Después, comprueba que la suma está firmada por NaranjOS:
 
-    curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-    gpg --import naranjos-packager.asc
+    curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD" | gpg --import
+    gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
     gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 
-La huella de la clave de NaranjOS es `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD`. Si es otra, o la comprobación falla, **no uses esa imagen**.
+La huella de la clave de NaranjOS es `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD`. Si es otra, o la comprobación falla, **no uses esa imagen**. La clave se baja de un keyserver (un sitio distinto de donde está la ISO) para que una Release manipulada no pueda traer también su propia clave; la misma clave está en `keys.openpgp.org` y en el repositorio (`claves/naranjos-packager.asc`), pero compara siempre la huella.
 
 ### 2.3 Grabar el USB
 

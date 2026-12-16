@@ -7,3 +7,4 @@ xdg-utils
 desktop-file-utils
 pciutils
 nano
+ntbtls

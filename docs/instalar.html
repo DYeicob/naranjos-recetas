@@ -75,14 +75,15 @@
 <pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
 </code></pre>
 <p>Debe decir <code>OK</code>. Después, comprueba que la suma está firmada por NaranjOS:</p>
-<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-gpg --import naranjos-packager.asc
+<pre><code>curl -fsSL &quot;https://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD&quot; | gpg --import
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <p>La huella de la clave de NaranjOS es:</p>
 <pre><code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD
 </code></pre>
 <p>Si la huella es otra o la comprobación falla, <strong>no uses esa imagen</strong>.</p>
+<p>La clave se baja de un keyserver, que es un sitio distinto de donde está la ISO: así, si alguien manipulara la Release, la comprobación fallaría. Está también en <code>keys.openpgp.org</code> y, si prefieres, en el repositorio (<code>claves/naranjos-packager.asc</code>), pero compara siempre la huella.</p>
 </div>
 <div data-en>
 <h2 id="check-that-the-download-is-good">Check that the download is good</h2>
@@ -90,14 +91,15 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
 </code></pre>
 <p>It must say <code>OK</code>. Then check that the checksum is signed by NaranjOS:</p>
-<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-gpg --import naranjos-packager.asc
+<pre><code>curl -fsSL &quot;https://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD&quot; | gpg --import
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <p>The NaranjOS key fingerprint is:</p>
 <pre><code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD
 </code></pre>
 <p>If the fingerprint differs or the check fails, <strong>do not use that image</strong>.</p>
+<p>The key comes from a keyserver, which is a different place from where the ISO is hosted: if someone tampered with the Release, the check would fail. It is also on <code>keys.openpgp.org</code> and, if you prefer, in the repository (<code>claves/naranjos-packager.asc</code>), but always compare the fingerprint.</p>
 </div></div>
 <div class="paso"><div data-es>
 <h2 id="grabar-el-usb">Grabar el USB</h2>

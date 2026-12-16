@@ -172,11 +172,11 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 <pre><code>sha256sum -c naranjos-0.1-x86_64.iso.sha256
 </code></pre>
 <p>It must say <code>OK</code>. Then check that the checksum is signed by NaranjOS:</p>
-<pre><code>curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-gpg --import naranjos-packager.asc
+<pre><code>curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD" | gpg --import
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
-<p>The NaranjOS key fingerprint is <code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD</code>. If it is different, or the check fails, <strong>do not use that image</strong>.</p>
+<p>The NaranjOS key fingerprint is <code>24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD</code>. If it is different, or the check fails, <strong>do not use that image</strong>. The key comes from a keyserver (a different place from where the ISO is hosted) so that a tampered Release cannot ship its own key as well; the same key is on <code>keys.openpgp.org</code> and in the repository (<code>claves/naranjos-packager.asc</code>), but always compare the fingerprint.</p>
 <h3 id="23-write-the-usb-stick">2.3 Write the USB stick</h3>
 <p>Pick the right device: it is erased completely.</p>
 <ul>

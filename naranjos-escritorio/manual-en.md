@@ -81,11 +81,11 @@ In the folder where you saved them, check that the download is not damaged:
 
 It must say `OK`. Then check that the checksum is signed by NaranjOS:
 
-    curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-    gpg --import naranjos-packager.asc
+    curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD" | gpg --import
+    gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
     gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 
-The NaranjOS key fingerprint is `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD`. If it is different, or the check fails, **do not use that image**.
+The NaranjOS key fingerprint is `24D2 0F18 D4A5 1E6B 5222 A5A2 FCCC 1B88 ED99 63AD`. If it is different, or the check fails, **do not use that image**. The key comes from a keyserver (a different place from where the ISO is hosted) so that a tampered Release cannot ship its own key as well; the same key is on `keys.openpgp.org` and in the repository (`claves/naranjos-packager.asc`), but always compare the fingerprint.
 
 ### 2.3 Write the USB stick
 

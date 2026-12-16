@@ -1,0 +1,25 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z43.sh
+pkgname=ntbtls
+pkgver=0.3.2
+pkgrel=1
+pkgdesc='NTBTLS: librería TLS pequeña de GnuPG (dirmngr la usa para hablar con los keyservers por hkps)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('LGPL-2.1-or-later')
+depends=('libgpg-error' 'libgcrypt' 'libksba')
+makedepends=()
+source=('https://gnupg.org/ftp/gcrypt/ntbtls/ntbtls-0.3.2.tar.bz2')
+sha256sums=('bdfcb99024acec9c6c4b998ad63bb3921df4cfee4a772ad6c0ca324dbbf2b07c')
+build() {
+  cd ntbtls-$pkgver
+  ./configure --prefix=/usr
+  make
+}
+package() {
+  cd ntbtls-$pkgver
+  make DESTDIR="$pkgdir" install
+  for f in COPYING.LESSER COPYING.LIB COPYING; do
+    [ -f "$f" ] && { install -Dm644 "$f" "$pkgdir/usr/share/licenses/ntbtls/$f"; break; }
+  done
+  true
+}

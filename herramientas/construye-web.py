@@ -129,8 +129,8 @@ sha256sum -c %s.sha256
 Debe decir `OK`. Después, comprueba que la suma está firmada por NaranjOS:
 
 ```
-curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-gpg --import naranjos-packager.asc
+curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD" | gpg --import
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 gpg --verify %s.sha256.asc
 ```
 
@@ -140,7 +140,9 @@ La huella de la clave de NaranjOS es:
 %s
 ```
 
-Si la huella es otra o la comprobación falla, **no uses esa imagen**.""" % (ISO, ISO, FPR),
+Si la huella es otra o la comprobación falla, **no uses esa imagen**.
+
+La clave se baja de un keyserver, que es un sitio distinto de donde está la ISO: así, si alguien manipulara la Release, la comprobación fallaría. Está también en `keys.openpgp.org` y, si prefieres, en el repositorio (`claves/naranjos-packager.asc`), pero compara siempre la huella.""" % (ISO, ISO, FPR),
                                       """## Check that the download is good
 
 In the folder where you saved the files:
@@ -152,8 +154,8 @@ sha256sum -c %s.sha256
 It must say `OK`. Then check that the checksum is signed by NaranjOS:
 
 ```
-curl -fsSLO https://raw.githubusercontent.com/DYeicob/naranjos-recetas/main/claves/naranjos-packager.asc
-gpg --import naranjos-packager.asc
+curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD" | gpg --import
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 gpg --verify %s.sha256.asc
 ```
 
@@ -163,7 +165,9 @@ The NaranjOS key fingerprint is:
 %s
 ```
 
-If the fingerprint differs or the check fails, **do not use that image**.""" % (ISO, ISO, FPR)) + "</div>")
+If the fingerprint differs or the check fails, **do not use that image**.
+
+The key comes from a keyserver, which is a different place from where the ISO is hosted: if someone tampered with the Release, the check would fail. It is also on `keys.openpgp.org` and, if you prefer, in the repository (`claves/naranjos-packager.asc`), but always compare the fingerprint.""" % (ISO, ISO, FPR)) + "</div>")
     partes.append('<div class="paso">' + es_en("""## Grabar el USB
 
 **Cuidado:** elige bien el dispositivo, porque se borra por completo.

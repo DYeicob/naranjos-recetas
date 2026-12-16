@@ -47,7 +47,7 @@ NaranjOS Packager (Yeicob)
 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
 ```
 
-La clave pública está en [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc). Para usar el repositorio desde cualquier NaranjOS, `/etc/pacman.conf` incluye:
+La clave pública está en [`claves/naranjos-packager.asc`](claves/naranjos-packager.asc) y en los keyservers `keyserver.ubuntu.com` y `keys.openpgp.org`. Para usar el repositorio desde cualquier NaranjOS, `/etc/pacman.conf` incluye:
 
 ```
 [naranjos-core]
