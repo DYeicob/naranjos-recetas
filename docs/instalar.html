@@ -8,10 +8,12 @@
 <meta name="theme-color" content="#17130f">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="paginas.css">
+<link rel="stylesheet" href="pulido.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="idioma.js"></script>
 <script src="comun.js" defer></script>
 <script src="paginas.js" defer></script>
+<script src="pulido.js" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a><nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a><a href="index.html"><span data-es>Inicio</span><span data-en>Home</span></a><a class="activa" href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a><a href="manual.html"><span data-es>Manual</span><span data-en>Manual</span></a><a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a><a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a><a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a><a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a><a href="licencias.html"><span data-es>Licencias</span><span data-en>Licences</span></a><a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener">GitHub</a><button type="button" onclick="cambiaIdioma()" aria-label="Idioma / Language">ES / EN</button></nav>
@@ -190,6 +192,28 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p>See "Common problems" (section 23) in the <a href="manual-en.html">manual</a> (also <a href="naranjos-manual-en.pdf">as a PDF</a>) and tell us what happened on <a href="https://github.com/DYeicob/naranjos-recetas/issues">GitHub</a>, with your computer's model. Also check the <a href="estado.html">status</a> page (and <a href="privacidad.html">privacy</a> for what leaves your computer): it lists what does not work yet or has not been tested.</p>
 </div>
 </main>
-<footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
+<footer class="pie">
+  <div class="pie-rejilla">
+    <div class="pie-marca">
+      <a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="32" height="32">NaranjOS</a>
+      <p><span data-es>Un Linux hecho desde cero, pieza a pieza. Software libre, sin telemetría.</span><span data-en>A Linux built from scratch, piece by piece. Free software, no telemetry.</span></p>
+    </div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Proyecto</span><span data-en>Project</span></p>
+      <a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a>
+      <a href="manual.html">Manual</a>
+      <a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a>
+      <a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a></div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Transparencia</span><span data-en>Transparency</span></p>
+      <a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a>
+      <a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a>
+      <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md" rel="noopener"><span data-es>Seguridad</span><span data-en>Security</span></a></div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Comunidad</span><span data-en>Community</span></p>
+      <a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener"><span data-es>Código en GitHub</span><span data-en>Code on GitHub</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md" rel="noopener"><span data-es>Cómo colaborar</span><span data-en>How to contribute</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/issues" rel="noopener"><span data-es>Avisar de un fallo</span><span data-en>Report a bug</span></a></div>
+  </div>
+  <div class="pie-base"><span><span data-es>Código libre. Arte CC BY-SA 4.0.</span><span data-en>Free code. Artwork CC BY-SA 4.0.</span></span><span>NaranjOS 0.1 «Semilla»</span></div>
+</footer>
 </body>
 </html>

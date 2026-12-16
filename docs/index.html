@@ -15,6 +15,7 @@
 <link rel="preload" href="img/rodaja.webp" as="image" fetchpriority="low">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="portada.css">
+<link rel="stylesheet" href="pulido.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="idioma.js"></script>
 </head>
@@ -38,7 +39,9 @@
 
 <!-- ============================================================ portada -->
 <header class="heroe">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="heroe-texto">
+    <a class="pildora" href="novedades.html"><i></i><span data-es>Ya disponible: NaranjOS 0.1 «Semilla»</span><span data-en>Out now: NaranjOS 0.1 "Semilla"</span><b>→</b></a>
     <h1 class="palabra" aria-label="NaranjOS"><span aria-hidden="true">Naranj</span><span aria-hidden="true" class="os">OS</span></h1>
     <p class="lema" data-es>Un Linux hecho desde cero, pieza a pieza. Rápido, cifrado, con fotos para volver atrás y con todo el zumo.</p>
     <p class="lema" data-en>A Linux built from scratch, piece by piece. Fast, encrypted, with snapshots to go back — and all the juice.</p>
@@ -48,6 +51,7 @@
     </div>
     <p class="nota" data-es>Versión 0.1 «Semilla», la primera versión pública. <a href="estado.html">Qué funciona y qué no</a>.</p>
     <p class="nota" data-en>Version 0.1 "Semilla", the first public release. <a href="estado.html">What works and what doesn't</a>.</p>
+  <ul class="chips" aria-label="Datos técnicos / Technical facts"><li>Linux From Scratch 13.1</li><li>kernel 7.3.5</li><li>glibc 2.44</li><li>systemd 261</li><li>Btrfs</li><li><span data-es>17 idiomas</span><span data-en>17 languages</span></li></ul>
   </div>
   <div class="heroe-escena">
     <canvas id="zumo" data-logo="img/logo-512.webp" aria-hidden="true"></canvas>
@@ -55,6 +59,8 @@
   </div>
   <a class="baja" href="#rodaja" aria-label="Seguir bajando / Scroll down"><i></i></a>
 </header>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-pista"><b>Linux From Scratch</b><b>Hyprland</b><b><span data-es>Fotos del sistema (Btrfs)</span><span data-en>System snapshots (Btrfs)</span></b><b><span data-es>Disco cifrado</span><span data-en>Encrypted disk</span></b><b>AppArmor</b><b>zumo</b><b><span data-es>17 idiomas</span><span data-en>17 languages</span></b><b><span data-es>487 paquetes firmados</span><span data-en>487 signed packages</span></b><b><span data-es>12 temas cítricos</span><span data-en>12 citrus themes</span></b><b><span data-es>Sin telemetría</span><span data-en>No telemetry</span></b><b>Linux From Scratch</b><b>Hyprland</b><b><span data-es>Fotos del sistema (Btrfs)</span><span data-en>System snapshots (Btrfs)</span></b><b><span data-es>Disco cifrado</span><span data-en>Encrypted disk</span></b><b>AppArmor</b><b>zumo</b><b><span data-es>17 idiomas</span><span data-en>17 languages</span></b><b><span data-es>487 paquetes firmados</span><span data-en>487 signed packages</span></b><b><span data-es>12 temas cítricos</span><span data-en>12 citrus themes</span></b><b><span data-es>Sin telemetría</span><span data-en>No telemetry</span></b></div></div>
 
 <main id="contenido">
 
@@ -341,13 +347,32 @@
 
 </main>
 
-<footer>
-  <img src="img/logo-64.png" alt="" width="32" height="32">
-  <p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span>
-  <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p>
+<footer class="pie">
+  <div class="pie-rejilla">
+    <div class="pie-marca">
+      <a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="32" height="32">NaranjOS</a>
+      <p><span data-es>Un Linux hecho desde cero, pieza a pieza. Software libre, sin telemetría.</span><span data-en>A Linux built from scratch, piece by piece. Free software, no telemetry.</span></p>
+    </div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Proyecto</span><span data-en>Project</span></p>
+      <a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a>
+      <a href="manual.html">Manual</a>
+      <a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a>
+      <a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a></div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Transparencia</span><span data-en>Transparency</span></p>
+      <a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a>
+      <a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a>
+      <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md" rel="noopener"><span data-es>Seguridad</span><span data-en>Security</span></a></div>
+    <div class="pie-col"><p class="pie-t"><span data-es>Comunidad</span><span data-en>Community</span></p>
+      <a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener"><span data-es>Código en GitHub</span><span data-en>Code on GitHub</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md" rel="noopener"><span data-es>Cómo colaborar</span><span data-en>How to contribute</span></a>
+      <a href="https://github.com/DYeicob/naranjos-recetas/issues" rel="noopener"><span data-es>Avisar de un fallo</span><span data-en>Report a bug</span></a></div>
+  </div>
+  <div class="pie-base"><span><span data-es>Código libre. Arte CC BY-SA 4.0.</span><span data-en>Free code. Artwork CC BY-SA 4.0.</span></span><span>NaranjOS 0.1 «Semilla»</span></div>
 </footer>
 <script src="comun.js"></script>
 <script src="zumo.js"></script>
 <script src="portada.js"></script>
+<script src="pulido.js"></script>
 </body>
 </html>

@@ -20,6 +20,9 @@ PAGINAS = [("index.html", "Inicio", "Home"), ("instalar.html", "Instalar", "Inst
            ("licencias.html", "Licencias", "Licences")]
 
 
+PIE = '<footer class="pie">\n  <div class="pie-rejilla">\n    <div class="pie-marca">\n      <a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="32" height="32">NaranjOS</a>\n      <p><span data-es>Un Linux hecho desde cero, pieza a pieza. Software libre, sin telemetría.</span><span data-en>A Linux built from scratch, piece by piece. Free software, no telemetry.</span></p>\n    </div>\n    <div class="pie-col"><p class="pie-t"><span data-es>Proyecto</span><span data-en>Project</span></p>\n      <a href="instalar.html"><span data-es>Instalar</span><span data-en>Install</span></a>\n      <a href="manual.html">Manual</a>\n      <a href="preguntas.html"><span data-es>Preguntas</span><span data-en>Questions</span></a>\n      <a href="novedades.html"><span data-es>Novedades</span><span data-en>News</span></a></div>\n    <div class="pie-col"><p class="pie-t"><span data-es>Transparencia</span><span data-en>Transparency</span></p>\n      <a href="estado.html"><span data-es>Estado</span><span data-en>Status</span></a>\n      <a href="privacidad.html"><span data-es>Privacidad</span><span data-en>Privacy</span></a>\n      <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a>\n      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/SECURITY.md" rel="noopener"><span data-es>Seguridad</span><span data-en>Security</span></a></div>\n    <div class="pie-col"><p class="pie-t"><span data-es>Comunidad</span><span data-en>Community</span></p>\n      <a href="https://github.com/DYeicob/naranjos-recetas" rel="noopener"><span data-es>Código en GitHub</span><span data-en>Code on GitHub</span></a>\n      <a href="https://github.com/DYeicob/naranjos-recetas/blob/main/CONTRIBUTING.md" rel="noopener"><span data-es>Cómo colaborar</span><span data-en>How to contribute</span></a>\n      <a href="https://github.com/DYeicob/naranjos-recetas/issues" rel="noopener"><span data-es>Avisar de un fallo</span><span data-en>Report a bug</span></a></div>\n  </div>\n  <div class="pie-base"><span><span data-es>Código libre. Arte CC BY-SA 4.0.</span><span data-en>Free code. Artwork CC BY-SA 4.0.</span></span><span>NaranjOS 0.1 «Semilla»</span></div>\n</footer>'
+
+
 def nav(activa):
     h = '<a class="saltar" href="#contenido"><span data-es>Ir al contenido</span><span data-en>Skip to content</span></a>'
     h += '<nav><a class="marca" href="index.html"><img src="img/logo-64.png" alt="" width="28" height="28">NaranjOS</a>'
@@ -44,20 +47,22 @@ def pagina(nombre, titulo_es, titulo_en, cuerpo, activa=None, clase="", lang="es
 <meta name="theme-color" content="#17130f">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="paginas.css">
+<link rel="stylesheet" href="pulido.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="idioma.js"></script>
 <script src="comun.js" defer></script>
 <script src="paginas.js" defer></script>
+<script src="pulido.js" defer></script>
 </head>
 <body%s>
 %s
 <main id="contenido" class="texto%s">
 %s
 </main>
-<footer><p><span data-es>NaranjOS es software libre. Código en <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, arte CC BY-SA 4.0.</span><span data-en>NaranjOS is free software. Code on <a href="https://github.com/DYeicob/naranjos-recetas">GitHub</a>, artwork CC BY-SA 4.0.</span> <a href="licencias.html"><span data-es>Licencias y aviso legal</span><span data-en>Licences and legal notice</span></a></p></footer>
+%s
 </body>
 </html>
-""" % (lang, titulo_es, cuerpo_attr, nav(activa or nombre), (" " + clase) if clase else "", cuerpo)
+""" % (lang, titulo_es, cuerpo_attr, nav(activa or nombre), (" " + clase) if clase else "", cuerpo, PIE)
     (D / nombre).write_text(html)
 
 

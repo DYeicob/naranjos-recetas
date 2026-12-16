@@ -1,0 +1,20 @@
+# Receta de NaranjOS — portaudio (preparada a mano; hay que llevarla al generador de Ubuntu)
+# Hash por huella TOFU (primera descarga por https): BLFS no tiene página de PortAudio.
+pkgname=portaudio
+pkgver=19.7.0
+pkgrel=1
+pkgdesc='PortAudio: biblioteca de audio multiplataforma (la usa sounddevice, del asistente de voz)'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MIT')
+depends=('alsa-lib')
+makedepends=()
+source=('https://files.portaudio.com/archives/pa_stable_v190700_20210406.tgz')
+sha256sums=('47efbf42c77c19a05d22e627d42873e991ec0c1357219c0d74ce6a2948cb2def')
+build()   { cd portaudio
+  ./configure --prefix=/usr --enable-shared --disable-static --with-alsa --without-jack --without-oss
+  make; }
+package() { cd portaudio
+  make DESTDIR="$pkgdir" install
+  rm -f "$pkgdir/usr/lib/libportaudio.la"
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/portaudio/LICENSE.txt"; }
