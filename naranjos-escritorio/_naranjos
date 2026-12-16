@@ -17,6 +17,7 @@ case ${words[2]} in
   qr)          _values 'opción' lee wifi ;;
   camara)      _values 'opción' graba encima ;;
   velocidad)   _values 'opción' red disco ;;
+  hdmi)        _values 'opción' informe vigila detecta ;;
   ssh)         _values 'opción' estado servidor agente ;;
   ia)          _values 'opción' instala modelo chat quita estado ;;
   plugin)      _values 'opción' instala quita actualiza ;;

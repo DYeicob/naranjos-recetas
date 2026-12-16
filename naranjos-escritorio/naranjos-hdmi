@@ -1,0 +1,89 @@
+#!/bin/bash
+# naranjos-hdmi — recoge en un fichero lo necesario para saber por qué una pantalla (HDMI, DisplayPort) no se detecta
+#   naranjos hdmi                informe de ahora (hazlo con la pantalla enchufada y encendida)
+#   naranjos hdmi vigila [seg]   escucha 30 s (o los que digas) lo que avisa el kernel al enchufar y desenchufar el cable
+#   naranjos hdmi detecta        pide al kernel que vuelva a mirar los puertos de vídeo (usa sudo)
+# El informe solo lleva datos del equipo y de los puertos de vídeo: ni ficheros, ni claves, ni nombres de usuario.
+set -uo pipefail
+O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; Z=; }
+DRM=${NARANJOS_DRM:-/sys/class/drm}
+
+sec(){ printf '\n===== %s =====\n' "$1"; }
+conectores(){ local c; for c in "$DRM"/card*-*; do [ -e "$c/status" ] && printf '%s\n' "$c"; done; }
+quien(){ cat "$1" 2>/dev/null | head -n1; }
+
+informe(){
+  echo "NaranjOS · informe de pantallas · $(date '+%Y-%m-%d %H:%M:%S')"
+  sec "Sistema"
+  printf 'NaranjOS: %s\n' "$(sed -n 's/^VERSION=//p' /etc/os-release 2>/dev/null | tr -d '"')"
+  printf 'kernel: %s\n' "$(uname -r)"
+  printf 'equipo: %s %s (BIOS %s)\n' "$(quien /sys/class/dmi/id/sys_vendor)" "$(quien /sys/class/dmi/id/product_name)" "$(quien /sys/class/dmi/id/bios_version)"
+  printf 'cmdline: %s\n' "$(cat /proc/cmdline 2>/dev/null)"
+  sec "Tarjetas gráficas"
+  if command -v lspci >/dev/null; then
+    lspci -nnk 2>/dev/null | awk 'BEGIN{RS="";FS="\n"} /VGA compatible|3D controller|Display controller/{print $0; print ""}'
+  else
+    echo "(no está lspci: instala pciutils)"
+  fi
+  local d
+  for d in "$DRM"/card?; do
+    [ -e "$d/device" ] || continue
+    printf '%s: %s:%s, controlador %s, energía %s, boot_vga=%s\n' "${d##*/}" "$(quien "$d/device/vendor")" "$(quien "$d/device/device")" \
+      "$([ -e "$d/device/driver" ] && basename "$(readlink -f "$d/device/driver")" || echo ?)" "$(quien "$d/device/power/runtime_status")" "$(quien "$d/device/boot_vga")"
+  done
+  sec "Módulos de vídeo cargados"
+  lsmod 2>/dev/null | grep -E '^(nvidia|nouveau|i915|xe|amdgpu|radeon|drm|simpledrm)' || echo "(ninguno)"
+  for d in /sys/module/nvidia_drm/parameters /sys/module/nvidia_modeset/parameters /sys/module/nvidia/parameters; do
+    [ -d "$d" ] || continue
+    printf '%s: ' "${d%/parameters}"; for f in "$d"/*; do printf '%s=%s ' "${f##*/}" "$(quien "$f")"; done; echo
+  done
+  command -v nvidia-smi >/dev/null && { sec "nvidia-smi"; nvidia-smi --query-gpu=name,driver_version,display_active,display_mode --format=csv 2>&1 | head -5; }
+  sec "Puertos de vídeo (lo que dice el kernel)"
+  local c n=0
+  for c in $(conectores); do
+    n=$((n + 1))
+    printf '%s: status=%s enabled=%s dpms=%s edid=%s bytes\n' "${c##*/}" "$(quien "$c/status")" "$(quien "$c/enabled")" "$(quien "$c/dpms")" "$(stat -c %s "$c/edid" 2>/dev/null || echo 0)"
+    [ -s "$c/modes" ] && printf '    modos: %s\n' "$(head -n4 "$c/modes" | tr '\n' ' ')"
+  done
+  [ "$n" -gt 0 ] || echo "(no hay puertos en $DRM)"
+  sec "Lo que ve Hyprland"
+  if command -v hyprctl >/dev/null && hyprctl monitors all >/dev/null 2>&1; then hyprctl monitors all 2>&1 | grep -E 'Monitor|^\s+[0-9]+x[0-9]+@|description|disabled|dpmsStatus|availableModes' | cut -c1-200
+  else echo "(Hyprland no responde desde aquí)"; fi
+  printf 'variables: %s\n' "$(env | grep -E '^(AQ_|WLR_|GBM_|__GLX|__NV|LIBVA_)' | tr '\n' ' ')"
+  sec "Mensajes del kernel sobre pantallas"
+  local m
+  m=$( { dmesg 2>/dev/null || journalctl -k -b --no-pager 2>/dev/null; } | grep -iE 'nvrm|nvidia|\[drm|edid|hdmi|displayport|hpd|i915|xe ' | tail -n 60)
+  [ -n "$m" ] && printf '%s\n' "$m" || echo "(sin permiso para leer los mensajes del kernel: repite con  sudo naranjos hdmi )"
+}
+
+case "${1:-}" in
+  vigila)
+    command -v udevadm >/dev/null || { printf '%s✘%s no encuentro udevadm\n' "$R" "$Z"; exit 1; }
+    s=${2:-30}; case "$s" in ''|*[!0-9]*) s=30 ;; esac
+    printf '%s▶%s Durante %s s: ENCHUFA y DESENCHUFA el cable de la pantalla (tarda un par de segundos en avisar).\n' "$O" "$Z" "$s"
+    out=$(timeout "$s" udevadm monitor --kernel --subsystem-match=drm 2>&1 | grep -E '^KERNEL' )
+    [ -n "$out" ] && printf '%s\n' "$out"
+    k=$(printf '%s' "$out" | grep -c . || true)
+    if [ "${k:-0}" -gt 0 ]; then printf '%s✔%s El kernel avisó %s vez/veces: el cable se detecta; si no hay imagen, mira  naranjos hdmi .\n' "$G" "$Z" "$k"
+    else printf '%s✘%s El kernel no avisó de nada: no detecta que enchufes o desenchufes. Prueba  naranjos hdmi detecta  y repite con la pantalla ya encendida.\n' "$R" "$Z"; fi
+    ;;
+  detecta)
+    n=0
+    for c in $(conectores); do
+      case "${c##*/}" in *-HDMI-*|*-DP-*) ;; *) continue ;; esac     # solo HDMI y DisplayPort externos (no las pantallas eDP internas)
+      n=$((n + 1)); echo detect | sudo tee "$c/status" >/dev/null 2>&1
+      printf '%s: %s\n' "${c##*/}" "$(quien "$c/status")"
+    done
+    [ "$n" -gt 0 ] || printf '%s✘%s No hay puertos HDMI ni DisplayPort que mirar.\n' "$R" "$Z"
+    ;;
+  ""|informe)
+    f="$HOME/naranjos-hdmi-$(date +%Y%m%d-%H%M%S).txt"
+    informe > "$f" 2>&1
+    cat "$f"
+    echo
+    printf '%s✔%s Guardado en %s\n' "$G" "$Z" "$f"
+    command -v wl-copy >/dev/null && [ -n "${WAYLAND_DISPLAY:-}" ] && wl-copy < "$f" && printf '  Ya está copiado: pégalo con Ctrl + Mayús + V donde lo necesites.\n'
+    ;;
+  -h|--help|ayuda) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) printf '%s✘%s opción desconocida «%s»  (informe · vigila · detecta)\n' "$R" "$Z" "$1" >&2; exit 1 ;;
+esac

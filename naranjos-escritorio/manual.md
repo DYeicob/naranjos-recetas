@@ -409,6 +409,8 @@ Los fondos están en `/usr/share/backgrounds/naranjos/`: dieciséis dibujos (los
 
 **Proyector o segundo monitor.** Enchúfalo por HDMI, DisplayPort o USB-C: Hyprland lo detecta solo. Para dar una charla, `naranjos-pantalla espejo` enseña lo mismo en las dos pantallas; para trabajar, Super + Ctrl + P deja ajustar la escala y la posición de cada una. Con varios monitores, cada uno puede tener sus propios escritorios (`naranjos-escritorios separados`, apartado 5). Si la imagen sale con un tamaño raro, cambia la escala de ese monitor en Super + Ctrl + P. *Sin probar en un PC real con un proyector.*
 
+**Si una pantalla por HDMI no se detecta.** En los portátiles con dos tarjetas gráficas (Intel y NVIDIA) el puerto HDMI suele colgar de la NVIDIA. En el portátil del autor, un monitor por HDMI no llegó a detectarse y sigue pendiente de probar con otra pantalla. Para buscar la causa: `naranjos hdmi` guarda un informe (tarjetas, puertos de vídeo, lo que dice el kernel y sus mensajes) y lo copia al portapapeles; `naranjos hdmi vigila` escucha 30 segundos mientras enchufas y desenchufas el cable; y `naranjos hdmi detecta` obliga al kernel a mirar los puertos otra vez. El informe solo lleva datos del equipo y de los puertos de vídeo: ni ficheros ni claves.
+
 ### 7.5 Accesibilidad
 
 NaranjOS aún no es un sistema pensado para todas las necesidades. Esto es lo que hay hoy, dicho con claridad:

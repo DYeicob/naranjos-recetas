@@ -269,7 +269,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
 - **El salvapantallas en un equipo real:** que salga solo a los 2,5 minutos, en varios monitores y con el brillo bien. Si el vídeo no se reproduce, sale el letrero de la terminal.
-- **Dos monitores** con los escritorios separados por monitor, y **proyectores**.
+- **Dos monitores** con los escritorios separados por monitor, y **proyectores**. **HDMI:** en el portátil del autor un monitor por HDMI no se detectó (el puerto cuelga de la NVIDIA); sigue pendiente de probar con otra pantalla (`naranjos hdmi` recoge los datos).
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
 - **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
@@ -322,7 +322,7 @@ What works, what has not been tested and what is missing, plainly.
 
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
 - **The screensaver on a real computer:** starting by itself after 2.5 minutes, on several monitors and with the brightness right. If the video cannot play, the terminal sign shows instead.
-- **Two monitors** with per-monitor workspaces, and **projectors**.
+- **Two monitors** with per-monitor workspaces, and **projectors**. **HDMI:** on the author's laptop a monitor on HDMI was not detected (the port is wired to the NVIDIA card); it is still waiting to be tried with another screen (`naranjos hdmi` collects the data).
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
 - **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.

@@ -15,6 +15,7 @@ ORDENES=(
   "fondo|$(_ 'elegir fondo con vista previa')|naranjos-apariencia fondo"
   "fuente|$(_ 'cambiar la fuente')|naranjos-pantalla fuente"
   "pantalla|$(_ 'pantallas, escala, texto, barra, duplicar')|naranjos-pantalla"
+  "hdmi|$(_ 'recoger datos para diagnosticar una pantalla que no se detecta (HDMI, DisplayPort)')|naranjos-hdmi"
   "disposicion|$(_ 'mosaico, desplazable o escritorio flotante')|naranjos-disposicion"
   "dock|$(_ 'el dock y las ventanas minimizadas')|naranjos-dock"
   "barras|$(_ 'barras de título en las ventanas flotantes')|naranjos-barras"

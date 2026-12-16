@@ -5763,3 +5763,7 @@ msgstr ""
 #: 7z25
 msgid "animación al cambiar de tema"
 msgstr ""
+
+#: 7z34
+msgid "recoger datos para diagnosticar una pantalla que no se detecta (HDMI, DisplayPort)"
+msgstr ""

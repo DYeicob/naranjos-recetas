@@ -410,6 +410,8 @@ The wallpapers are in `/usr/share/backgrounds/naranjos/`: sixteen designs (the f
 
 **Projector or second monitor.** Plug it in by HDMI, DisplayPort or USB-C: Hyprland detects it by itself. For a talk, `naranjos-pantalla espejo` shows the same on both screens; to work, Super + Ctrl + P lets you adjust the scale and position of each one. With several monitors, each can have its own desktops (`naranjos-escritorios separados`, section 5). If the picture looks the wrong size, change that monitor's scale in Super + Ctrl + P. *Not tested on a real PC with a projector.*
 
+**If a screen on HDMI is not detected.** On laptops with two graphics cards (Intel and NVIDIA) the HDMI port is usually wired to the NVIDIA one. On the author's laptop, a monitor on HDMI was never detected and it is still waiting to be tried with another screen. To look for the cause: `naranjos hdmi` saves a report (graphics cards, video ports, what the kernel says and its messages) and copies it to the clipboard; `naranjos hdmi vigila` listens for 30 seconds while you plug and unplug the cable; and `naranjos hdmi detecta` makes the kernel look at the ports again. The report only holds data about the computer and its video ports: no files, no keys.
+
 ### 7.5 Accessibility
 
 NaranjOS is not yet designed for every need. This is what exists today, stated plainly:

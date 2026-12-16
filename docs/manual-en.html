@@ -891,6 +891,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li>The brightness of external monitors is controlled over DDC/CI with the same keys.</li>
 </ul>
 <p><strong>Projector or second monitor.</strong> Plug it in by HDMI, DisplayPort or USB-C: Hyprland detects it by itself. For a talk, <code>naranjos-pantalla espejo</code> shows the same on both screens; to work, Super + Ctrl + P lets you adjust the scale and position of each one. With several monitors, each can have its own desktops (<code>naranjos-escritorios separados</code>, section 5). If the picture looks the wrong size, change that monitor's scale in Super + Ctrl + P. <em>Not tested on a real PC with a projector.</em></p>
+<p><strong>If a screen on HDMI is not detected.</strong> On laptops with two graphics cards (Intel and NVIDIA) the HDMI port is usually wired to the NVIDIA one. On the author's laptop, a monitor on HDMI was never detected and it is still waiting to be tried with another screen. To look for the cause: <code>naranjos hdmi</code> saves a report (graphics cards, video ports, what the kernel says and its messages) and copies it to the clipboard; <code>naranjos hdmi vigila</code> listens for 30 seconds while you plug and unplug the cable; and <code>naranjos hdmi detecta</code> makes the kernel look at the ports again. The report only holds data about the computer and its video ports: no files, no keys.</p>
 <h3 id="75-accessibility">7.5 Accessibility</h3>
 <p>NaranjOS is not yet designed for every need. This is what exists today, stated plainly:</p>
 <ul>

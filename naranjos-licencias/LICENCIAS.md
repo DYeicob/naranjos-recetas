@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-14 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-16 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -346,17 +346,17 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.18.2-1 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.18.3-1 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.5.1-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-ganchos` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-idiomas` | 0.1.27-6 | GPL-3.0-or-later |
+| `naranjos-idiomas` | 0.1.27-7 | GPL-3.0-or-later |
 | `naranjos-impresion` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.6-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-32 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-33 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -395,6 +395,7 @@ del repositorio `naranjos-core`.
 | `papirus-icon-theme` | 20260801-1 | GPL-3.0-only |
 | `passt` | 2026_10_02.cba3570-1 | GPL-2.0-or-later · BSD-3-Clause |
 | `patch` | 2.8-1 | GPL-3.0-or-later |
+| `pciutils` | 3.15.0-1 | GPL-2.0-or-later |
 | `pcre2` | 10.47-1 | BSD-3-Clause |
 | `pdfio` | 1.6.7-1 | Apache-2.0 |
 | `perl` | 5.44.0-1 | GPL-1.0-or-later · Artistic-1.0-Perl |
@@ -408,6 +409,7 @@ del repositorio `naranjos-core`.
 | `podman` | 6.2.1-1 | Apache-2.0 |
 | `polkit` | 127-1 | LGPL-2.0-or-later |
 | `popt` | 1.19-1 | MIT |
+| `portaudio` | 19.7.0-1 | MIT |
 | `procps-ng` | 4.0.7-2 | GPL-2.0-or-later · LGPL-2.1-or-later |
 | `psmisc` | 23.7-1 | GPL-2.0-or-later |
 | `pugixml` | 1.16-1 | MIT |

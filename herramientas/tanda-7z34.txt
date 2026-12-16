@@ -1,0 +1,4 @@
+pciutils
+naranjos-idiomas
+naranjos-escritorio
+naranjos-licencias

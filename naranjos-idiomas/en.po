@@ -5861,3 +5861,7 @@ msgstr "animated screensaver: choose, test and when it starts"
 #: 7z25
 msgid "animación al cambiar de tema"
 msgstr "animation when changing theme"
+
+#: 7z34
+msgid "recoger datos para diagnosticar una pantalla que no se detecta (HDMI, DisplayPort)"
+msgstr "collect data to diagnose a screen that is not detected (HDMI, DisplayPort)"
