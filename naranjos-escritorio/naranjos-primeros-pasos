@@ -1,0 +1,109 @@
+#!/bin/bash
+# naranjos-primeros-pasos — lo básico para empezar: navegador, editor de texto, internet, programas y atajos
+#   naranjos-primeros-pasos              el menú (también en el lanzador: «Primeros pasos»)
+#   naranjos-primeros-pasos navegador    instala Firefox (hace falta internet)
+#   naranjos-primeros-pasos nano         instala nano si falta y enseña a usarlo
+#   naranjos-primeros-pasos escritorio   activa o desactiva el «modo escritorio» (ventanas flotantes y dock)
+set -uo pipefail
+. /usr/lib/naranjos/naranjos-i18n.sh
+# sin terminal (atajo, lanzador, aviso): se abre en una ventana de menú de NaranjOS
+if [ ! -t 1 ] && [ -z "${NARANJOS_PP_SIN_VENTANA:-}" ]; then exec foot --app-id=naranjos-tui -T "$(_ 'Primeros pasos')" "$0" "$@"; fi
+O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Z=$'\e[0m'; [ -t 1 ] || { O=; G=; R=; Z=; }
+STATE="${XDG_CONFIG_HOME:-$HOME/.config}/naranjos/disposicion.lua"
+espera(){ echo; read -rsn1 -p "$(_ 'Pulsa una tecla para volver…')"; echo; }
+hay_red(){ curl -fsI -m 8 https://flathub.org >/dev/null 2>&1; }
+
+navegador(){
+  echo "${O}$(_ 'Navegador')${Z}"; echo
+  if flatpak info org.mozilla.firefox >/dev/null 2>&1; then
+    echo "${G}✔${Z} $(_ 'Firefox ya está instalado. Se abre con Super + B.')"; return 0
+  fi
+  if ! hay_red; then
+    echo "${R}✘${Z} $(_ 'No hay internet. Conéctate primero (opción «Conectarme a internet») y vuelve a probar.')"; return 1
+  fi
+  echo "$(_ 'Instalo Firefox desde Flathub (en tu usuario, sin contraseña). Puede tardar unos minutos…')"; echo
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || { echo "${R}✘${Z} $(_ 'No pude añadir Flathub.')"; return 1; }
+  if flatpak install --user -y flathub org.mozilla.firefox; then
+    echo; echo "${G}✔${Z} $(_ 'Listo. Abre el navegador con Super + B.')"
+    [ -n "${ABRIR:-}" ] && setsid -f flatpak run org.mozilla.firefox >/dev/null 2>&1
+  else
+    echo; echo "${R}✘${Z} $(_ 'No se pudo instalar Firefox. Comprueba la conexión y vuelve a probar.')"; return 1
+  fi
+}
+
+nano_guia(){
+  echo "${O}nano${Z}"; echo
+  if ! command -v nano >/dev/null; then
+    echo "$(_ 'nano no está instalado; lo instalo con zumo…')"; echo
+    zumo instala nano || { echo "${R}✘${Z} $(_ 'No pude instalar nano.')"; return 1; }
+    echo
+  fi
+  echo "${G}✔${Z} $(_ 'nano es un editor de texto sencillo para la terminal.')"
+  echo
+  echo "  nano $(_ 'fichero.txt')        $(_ 'abre (o crea) un fichero')"
+  echo "  Ctrl + O          $(_ 'guardar (Enter para confirmar el nombre)')"
+  echo "  Ctrl + X          $(_ 'salir')"
+  echo "  Ctrl + W          $(_ 'buscar')"
+  echo "  Ctrl + K / Ctrl + U   $(_ 'cortar la línea / pegarla')"
+  echo "  $(_ 'Abajo del todo, nano siempre te recuerda los atajos (^ significa Ctrl).')"
+}
+
+conectar(){
+  if command -v naranjos >/dev/null; then naranjos red; else nmtui; fi
+}
+
+instalar(){
+  echo "${O}$(_ 'Instalar un programa')${Z}"; echo
+  echo "$(_ 'Escribe el nombre del programa. Por ejemplo: nano, firefox, gimp, vlc, libreoffice.')"
+  echo "$(_ 'Para buscar uno sin saber el nombre exacto:') zumo busca $(_ 'palabra')"; echo
+  naranjos-instala-app
+}
+
+escritorio(){
+  if grep -q 'escritorio *= *true' "$STATE" 2>/dev/null; then
+    naranjos-disposicion escritorio apaga
+    echo "${G}✔${Z} $(_ 'Modo escritorio desactivado: vuelven las ventanas en mosaico.')"
+  else
+    naranjos-disposicion escritorio activa
+    echo "${G}✔${Z} $(_ 'Modo escritorio activado: ventanas flotantes (como en Windows) y dock abajo.')"
+  fi
+}
+
+menu(){
+  while :; do
+    clear
+    echo "${O}NaranjOS · $(_ 'Primeros pasos')${Z}"; echo
+    echo "  ${O}1${Z}  $(_ 'Instalar un navegador (Firefox)')"
+    echo "  ${O}2${Z}  $(_ 'Editor de texto: nano')"
+    echo "  ${O}3${Z}  $(_ 'Conectarme a internet')"
+    echo "  ${O}4${Z}  $(_ 'Instalar otro programa')"
+    echo "  ${O}5${Z}  $(_ 'Ver los atajos de teclado')"
+    echo "  ${O}6${Z}  $(_ 'Modo escritorio (ventanas flotantes y dock): activar / desactivar')"
+    echo "  ${O}7${Z}  $(_ 'Abrir el manual')"
+    echo "  ${O}q${Z}  $(_ 'Cerrar')"
+    echo
+    echo "$(_ 'Consejo: Super + M minimiza la ventana; Super + Mayús + M la trae de vuelta.')"
+    echo "$(_ 'Super + Espacio abre el menú de NaranjOS: escribe para buscar programas y ajustes.')"
+    echo
+    read -rsn1 -p "❯ " k; echo
+    case "$k" in
+      1) clear; navegador; espera ;;
+      2) clear; nano_guia; espera ;;
+      3) conectar ;;
+      4) clear; instalar ;;
+      5) setsid -f naranjos-atajos >/dev/null 2>&1 ;;
+      6) clear; escritorio; espera ;;
+      7) setsid -f foot -T "$(_ 'Manual de NaranjOS')" naranjos-ayuda >/dev/null 2>&1 ;;
+      q|Q|"") exit 0 ;;
+    esac
+  done
+}
+
+case "${1:-menu}" in
+  menu) menu ;;
+  navegador) navegador; rc=$?; espera; exit $rc ;;
+  navegador-abre) ABRIR=1; navegador; rc=$?; espera; exit $rc ;;
+  nano) nano_guia; rc=$?; espera; exit $rc ;;
+  escritorio) escritorio ;;
+  *) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

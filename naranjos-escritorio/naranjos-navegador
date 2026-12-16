@@ -4,4 +4,5 @@
 if flatpak info org.mozilla.firefox >/dev/null 2>&1; then
   exec flatpak run org.mozilla.firefox "$@"
 fi
-naranjos-notifica "$(_ 'Firefox no está instalado')" "$(_ 'En una terminal:') flatpak install flathub org.mozilla.firefox"
+# sin Firefox: se instala ahora mismo (hace falta internet) y se abre al terminar
+exec naranjos-primeros-pasos navegador-abre

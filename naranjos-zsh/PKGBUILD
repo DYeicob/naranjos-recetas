@@ -1,6 +1,6 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-6p2.sh (NO editar a mano)
 pkgname=naranjos-zsh
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='zsh por defecto en NaranjOS: configuración global y prompt naranja'
 arch=('any')
@@ -8,7 +8,7 @@ url='https://github.com/DYeicob/naranjos-recetas'
 license=('GPL-3.0-or-later')
 depends=('zsh' 'zsh-autosuggestions' 'zsh-syntax-highlighting')
 source=('herramientas.zsh' 'skel-zshrc' 'zprofile' 'zshrc')
-sha256sums=('5763a5c57da315b20cb86604ce3634e542458767b9ae38afce8aefe494cbfed4' 'dfeb45114326537473599a25af09c35c962a2075ce74e9fcff2a8c5a0c386477' '1ff180d68e67af5e29e7ce5c1dbc309292686d0508140639824870d4edc72d95' '39799e7a77a9cdbd456f538db1e0e4970a278571d8ecfa9cbddbd6a5448c32a1')
+sha256sums=('8be00d3a4c31c2efcab130af930619361c600ee1f64295c243a87a70e4d12c55' 'dfeb45114326537473599a25af09c35c962a2075ce74e9fcff2a8c5a0c386477' '1ff180d68e67af5e29e7ce5c1dbc309292686d0508140639824870d4edc72d95' '39799e7a77a9cdbd456f538db1e0e4970a278571d8ecfa9cbddbd6a5448c32a1')
 install=naranjos-zsh.install
 backup=('etc/zsh/zshrc' 'etc/zsh/zprofile')
 package() {

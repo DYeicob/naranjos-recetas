@@ -182,6 +182,18 @@ Some programs **are not in the image** and are installed when you need them: `zu
 **A prudent path.** Try the live session first (section 2.4) without installing anything. Then install it next to Windows, use NaranjOS for a week or two and go back to Windows only for what does not work for you. When you no longer need it, uninstalling is section 2.7.
 
 
+### 3.2 Your first ten minutes
+
+If this is your first time on Linux, do it in this order:
+
+1. **Super + Shift + H** opens "First steps" (you can also find it with Super + Space by typing "first"). It is a terminal assistant: install a browser, use nano, connect to the internet, install programs and see the shortcuts.
+2. **Connect to the internet:** network icon in the top bar (section 12).
+3. **Install a browser:** NaranjOS does not ship one inside the image; it is downloaded from Flathub, the Linux app store. Press **Super + B**: if Firefox is missing, NaranjOS installs it right then (internet needed) and opens it when done.
+4. **Minimise a window:** **Super + M**. To bring it back, **Super + Shift + M** (or the dock, section 7.3). **Super + W** closes it.
+5. **Install a program:** `zumo instala name`. If you mistype a command, the terminal suggests `zumo busca` and `zumo instala`. The **nano** editor comes installed (section 8.7).
+6. **Prefer a classic desktop?** "Desktop mode" makes windows floating, as in Windows, and puts the dock at the bottom. Turn it on and off in "First steps" or with `naranjos disposicion escritorio activa` / `apaga`.
+7. **A window looks cut off or too small?** NaranjOS menus open at 70 % of your screen width and 75 % of its height. To change the text size or the scale of a screen use Super + Ctrl + P (`naranjos pantalla`). Super + F makes a window fill the screen.
+
 ## 4. Keyboard shortcuts
 
 You can see them at any time with **Super + K**.
@@ -197,6 +209,7 @@ You can see them at any time with **Super + K**.
 | Super + E | Files (Thunar) |
 | Super + K | Shortcut list |
 | Super + H | This manual |
+| Super + Shift + H | First steps (browser, nano, internet, shortcuts) |
 | Super + Shift + A | Recommended apps (and install others) |
 | Super + V | Clipboard history |
 | Super + . | Emojis |
@@ -397,7 +410,7 @@ The wallpapers are in `/usr/share/backgrounds/naranjos/`: sixteen designs (the f
 ### 7.3 Layout, dock and desktop mode
 
 - **Layout** (Super + Ctrl + L): each workspace can be tiling, scrolling or floating.
-- **Desktop mode** (menu → Appearance): everything floating and with a dock, like a classic desktop.
+- **Desktop mode** (menu → Appearance, or "First steps"): everything floating and with a dock, like a classic desktop. Turn it off with `naranjos disposicion escritorio apaga`.
 - **Dock** (Super + Alt + D): pinned apps, open apps and the menu. Right click an icon to pin it. Super + M minimises; Super + Shift + M brings a minimised window back.
 - **Title bars** on floating windows: `naranjos-barras`.
 
@@ -519,6 +532,30 @@ NaranjOS ships the basics and leaves the rest to you: everything in this table i
 | Play | **Steam**, **Lutris**, **Heroic**, **RetroArch** (section 18) |
 
 Flathub programs install in your user account and update with `zumo actualiza`.
+
+### 8.7 Editing text: nano
+
+**nano** is a simple terminal text editor, and it comes installed. If you ever lack it: `zumo instala nano`.
+
+    nano notes.txt
+
+| Keys | What they do |
+|---|---|
+| Ctrl + O, Enter | Save |
+| Ctrl + X | Quit (it asks if there are unsaved changes) |
+| Ctrl + W | Search |
+| Ctrl + K | Cut the line |
+| Ctrl + U | Paste |
+| Ctrl + G | Full help |
+
+At the bottom, nano always shows its shortcuts; the `^` sign means Ctrl. Settings live in `/etc/nanorc` (everyone) and `~/.nanorc` (yours). To change system files put `sudo` in front: `sudo nano /etc/hosts`. If you prefer a more powerful editor, NaranjOS also ships Neovim (section 20).
+
+### 8.8 Step-by-step examples
+
+- **Install Firefox:** Super + B (or "First steps" → 1). Internet needed.
+- **Install nano, GIMP or VLC:** open a terminal (Super + Enter) and type `zumo instala gimp`. If there are several options, pick a number.
+- **Look for a program without knowing its name:** `zumo busca photo editor`.
+- **Remove it:** `zumo quita gimp`.
 
 ## 9. zumo: the package manager
 

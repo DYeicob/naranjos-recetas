@@ -1,0 +1,35 @@
+# Receta de NaranjOS — generada por naranjos-tanda-7z38.sh
+pkgname=nano
+pkgver=9.2
+pkgrel=1
+pkgdesc='GNU nano: editor de texto sencillo para la terminal'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('GPL-3.0-or-later')
+depends=('glibc' 'ncurses')
+makedepends=()
+source=('https://www.nano-editor.org/dist/v9/nano-9.2.tar.xz')
+sha256sums=('05ecb99247b782e8a5b3a25ed4101dd034b0236902f7449bc9795b717642f7e9')
+backup=('etc/nanorc')
+build() {
+  cd nano-$pkgver
+  ./configure --prefix=/usr --sysconfdir=/etc --enable-utf8 --disable-libmagic --docdir=/usr/share/doc/nano-$pkgver
+  make
+}
+package() {
+  cd nano-$pkgver
+  make DESTDIR="$pkgdir" install
+  # configuración para todos (cada persona puede cambiarla en ~/.nanorc)
+  install -d "$pkgdir/etc"
+  cat > "$pkgdir/etc/nanorc" <<'RC'
+# NaranjOS · configuración de nano (para todos; la tuya, en ~/.nanorc)
+set autoindent
+set constantshow
+set linenumbers
+set mouse
+set positionlog
+set tabsize 4
+include "/usr/share/nano/*.nanorc"
+RC
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/nano/COPYING"
+}

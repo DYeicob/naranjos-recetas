@@ -30,3 +30,12 @@ fi
 # funciones de NaranjOS (naranjos-utiles)
 for _f in comprime descomprime convierte video-ligero usb-iso formatea-usb discos; do alias $_f="naranjos-utiles $_f"; done; unset _f
 alias contenedores='lazydocker'
+# orden que no existe: sugiere buscarla o instalarla con zumo (solo en una terminal interactiva)
+command_not_found_handler() {
+  print -u2 "zsh: orden no encontrada / command not found: $1"
+  if [[ -o interactive && -t 2 && "$1" != */* && "$1" != [-.]* ]] && (( $+commands[zumo] )); then
+    print -u2 "  → zumo busca ${(q)1}      (buscar / search)"
+    print -u2 "  → zumo instala ${(q)1}    (instalar / install)"
+  fi
+  return 127
+}

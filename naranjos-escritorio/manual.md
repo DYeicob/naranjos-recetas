@@ -181,6 +181,18 @@ Algunos programas **no vienen en la imagen** y se instalan cuando los necesitas:
 
 **Un camino prudente.** Prueba primero la sesión en vivo (apartado 2.4) sin instalar nada. Luego instálalo junto a Windows, usa NaranjOS una o dos semanas y vuelve a Windows solo para lo que no te sirva. Cuando ya no lo necesites, desinstalar es el apartado 2.7.
 
+### 3.2 Tus primeros diez minutos
+
+Si es la primera vez que usas Linux, hazlo en este orden:
+
+1. **Super + Mayús + H** abre «Primeros pasos» (también lo encuentras con Super + Espacio, escribiendo «primeros»). Es un asistente en la terminal: instalar un navegador, usar nano, conectarte a internet, instalar programas y ver los atajos.
+2. **Conéctate a internet:** icono de red de la barra superior (apartado 12).
+3. **Instala un navegador:** NaranjOS no lleva uno dentro de la imagen; se descarga de Flathub, la tienda de aplicaciones de Linux. Pulsa **Super + B**: si Firefox no está, NaranjOS lo instala en ese momento (hace falta internet) y lo abre al terminar.
+4. **Minimizar una ventana:** **Super + M**. Para traerla de vuelta, **Super + Mayús + M** (o el dock, apartado 7.3). Con **Super + W** se cierra.
+5. **Instalar un programa:** `zumo instala nombre`. Si te equivocas al escribir una orden, la terminal te sugiere `zumo busca` y `zumo instala`. El editor **nano** ya viene instalado (apartado 8.7).
+6. **¿Prefieres un escritorio clásico?** El «modo escritorio» deja las ventanas flotantes, como en Windows, y pone el dock abajo. Se activa y se apaga en «Primeros pasos» o con `naranjos disposicion escritorio activa` / `apaga`.
+7. **¿Una ventana se ve cortada o muy pequeña?** Los menús de NaranjOS se abren al 70 % de ancho y 75 % de alto de tu pantalla. Para cambiar el tamaño del texto o la escala de una pantalla, usa Super + Ctrl + P (`naranjos pantalla`). Con Super + F una ventana ocupa toda la pantalla.
+
 ## 4. Atajos de teclado
 
 Se ven en cualquier momento con **Super + K**.
@@ -196,6 +208,7 @@ Se ven en cualquier momento con **Super + K**.
 | Super + E | Archivos (Thunar) |
 | Super + K | Lista de atajos |
 | Super + H | Este manual |
+| Super + Mayús + H | Primeros pasos (navegador, nano, internet, atajos) |
 | Super + Mayús + A | Apps recomendadas (e instalar otras) |
 | Super + V | Historial del portapapeles |
 | Super + . | Emojis |
@@ -396,7 +409,7 @@ Los fondos están en `/usr/share/backgrounds/naranjos/`: dieciséis dibujos (los
 ### 7.3 Disposición, dock y modo escritorio
 
 - **Disposición** (Super + Ctrl + L): cada escritorio puede ir en mosaico, desplazable o flotante.
-- **Modo escritorio** (menú → Aspecto): todo flotante y con dock, como un escritorio clásico.
+- **Modo escritorio** (menú → Aspecto, o «Primeros pasos»): todo flotante y con dock, como un escritorio clásico. Se apaga con `naranjos disposicion escritorio apaga`.
 - **Dock** (Super + Alt + D): apps fijadas, abiertas y el menú. Clic derecho en un icono para fijarlo. Super + M minimiza; Super + Mayús + M trae una ventana minimizada.
 - **Barras de título** en las ventanas flotantes: `naranjos-barras`.
 
@@ -518,6 +531,30 @@ NaranjOS trae lo básico y deja el resto a tu gusto: todo lo de esta tabla es gr
 | Jugar | **Steam**, **Lutris**, **Heroic**, **RetroArch** (apartado 18) |
 
 Los programas de Flathub se instalan en tu usuario y se actualizan con `zumo actualiza`.
+
+### 8.7 Editar texto: nano
+
+**nano** es un editor de texto sencillo para la terminal, y viene instalado. Si no lo tuvieras: `zumo instala nano`.
+
+    nano notas.txt
+
+| Teclas | Qué hacen |
+|---|---|
+| Ctrl + O, Enter | Guardar |
+| Ctrl + X | Salir (si hay cambios sin guardar, pregunta) |
+| Ctrl + W | Buscar |
+| Ctrl + K | Cortar la línea |
+| Ctrl + U | Pegar |
+| Ctrl + G | Ayuda completa |
+
+Abajo del todo, nano enseña siempre sus atajos; el signo `^` significa Ctrl. La configuración está en `/etc/nanorc` (para todos) y en `~/.nanorc` (la tuya). Para cambiar ficheros del sistema, antepón `sudo`: `sudo nano /etc/hosts`. Si prefieres un editor con más recursos, NaranjOS también trae Neovim (apartado 20).
+
+### 8.8 Ejemplos paso a paso
+
+- **Instalar Firefox:** Super + B (o «Primeros pasos» → 1). Hace falta internet.
+- **Instalar nano, GIMP o VLC:** abre una terminal (Super + Enter) y escribe `zumo instala gimp`. Si hay varias opciones, elige un número.
+- **Buscar un programa sin saber su nombre:** `zumo busca editor de fotos`.
+- **Quitarlo:** `zumo quita gimp`.
 
 ## 9. zumo: el gestor de paquetes
 

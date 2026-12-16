@@ -5767,3 +5767,151 @@ msgstr ""
 #: 7z34
 msgid "recoger datos para diagnosticar una pantalla que no se detecta (HDMI, DisplayPort)"
 msgstr ""
+
+#: 7z38
+msgid "Primeros pasos"
+msgstr ""
+
+#: 7z38
+msgid "Pulsa una tecla para volver…"
+msgstr ""
+
+#: 7z38
+msgid "Navegador"
+msgstr ""
+
+#: 7z38
+msgid "Firefox ya está instalado. Se abre con Super + B."
+msgstr ""
+
+#: 7z38
+msgid "No hay internet. Conéctate primero (opción «Conectarme a internet») y vuelve a probar."
+msgstr ""
+
+#: 7z38
+msgid "Instalo Firefox desde Flathub (en tu usuario, sin contraseña). Puede tardar unos minutos…"
+msgstr ""
+
+#: 7z38
+msgid "No pude añadir Flathub."
+msgstr ""
+
+#: 7z38
+msgid "Listo. Abre el navegador con Super + B."
+msgstr ""
+
+#: 7z38
+msgid "No se pudo instalar Firefox. Comprueba la conexión y vuelve a probar."
+msgstr ""
+
+#: 7z38
+msgid "nano no está instalado; lo instalo con zumo…"
+msgstr ""
+
+#: 7z38
+msgid "No pude instalar nano."
+msgstr ""
+
+#: 7z38
+msgid "nano es un editor de texto sencillo para la terminal."
+msgstr ""
+
+#: 7z38
+msgid "fichero.txt"
+msgstr ""
+
+#: 7z38
+msgid "abre (o crea) un fichero"
+msgstr ""
+
+#: 7z38
+msgid "guardar (Enter para confirmar el nombre)"
+msgstr ""
+
+#: 7z38
+msgid "salir"
+msgstr ""
+
+#: 7z38
+msgid "buscar"
+msgstr ""
+
+#: 7z38
+msgid "cortar la línea / pegarla"
+msgstr ""
+
+#: 7z38
+msgid "Abajo del todo, nano siempre te recuerda los atajos (^ significa Ctrl)."
+msgstr ""
+
+#: 7z38
+msgid "Instalar un programa"
+msgstr ""
+
+#: 7z38
+msgid "Escribe el nombre del programa. Por ejemplo: nano, firefox, gimp, vlc, libreoffice."
+msgstr ""
+
+#: 7z38
+msgid "Para buscar uno sin saber el nombre exacto:"
+msgstr ""
+
+#: 7z38
+msgid "palabra"
+msgstr ""
+
+#: 7z38
+msgid "Modo escritorio desactivado: vuelven las ventanas en mosaico."
+msgstr ""
+
+#: 7z38
+msgid "Modo escritorio activado: ventanas flotantes (como en Windows) y dock abajo."
+msgstr ""
+
+#: 7z38
+msgid "Instalar un navegador (Firefox)"
+msgstr ""
+
+#: 7z38
+msgid "Editor de texto: nano"
+msgstr ""
+
+#: 7z38
+msgid "Conectarme a internet"
+msgstr ""
+
+#: 7z38
+msgid "Instalar otro programa"
+msgstr ""
+
+#: 7z38
+msgid "Ver los atajos de teclado"
+msgstr ""
+
+#: 7z38
+msgid "Modo escritorio (ventanas flotantes y dock): activar / desactivar"
+msgstr ""
+
+#: 7z38
+msgid "Abrir el manual"
+msgstr ""
+
+#: 7z38
+msgid "Cerrar"
+msgstr ""
+
+#: 7z38
+msgid "Consejo: Super + M minimiza la ventana; Super + Mayús + M la trae de vuelta."
+msgstr ""
+
+#: 7z38
+msgid "Super + Espacio abre el menú de NaranjOS: escribe para buscar programas y ajustes."
+msgstr ""
+
+#: 7z38
+msgid "Bienvenido. Pulsa aquí para empezar: navegador, nano, internet y atajos. (Super + Mayús + H)"
+msgstr ""
+
+#: 7z38
+msgid "navegador, nano, internet, programas y atajos para empezar"
+msgstr ""

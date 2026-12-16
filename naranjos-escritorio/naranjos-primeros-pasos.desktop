@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Primeros pasos
+Name[en]=First steps
+Name[gl]=Primeiros pasos
+Comment=Navegador, editor de texto, internet, programas y atajos para empezar
+Comment[en]=Browser, text editor, internet, programs and shortcuts to get started
+Comment[gl]=Navegador, editor de texto, internet, programas e atallos para comezar
+Exec=naranjos-primeros-pasos
+Icon=help-about
+Terminal=false
+Categories=System;Utility;
+Keywords=empezar;ayuda;navegador;nano;instalar;start;help;

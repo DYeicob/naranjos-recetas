@@ -1,0 +1,5 @@
+nano
+naranjos-idiomas
+naranjos-zsh
+naranjos-escritorio
+naranjos-licencias

@@ -156,6 +156,7 @@ hl.bind(mainMod .. " + B",             hl.dsp.exec_cmd("naranjos-navegador"))
 hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd("thunar"))                          -- archivos
 hl.bind(mainMod .. " + K",             hl.dsp.exec_cmd("naranjos-atajos"))
 hl.bind(mainMod .. " + H",             hl.dsp.exec_cmd("naranjos-ayuda"))
+hl.bind(mainMod .. " + SHIFT + H",     hl.dsp.exec_cmd("naranjos-primeros-pasos"))   -- navegador, nano, internet, atajos
 hl.bind(mainMod .. " + SHIFT + B",     hl.dsp.exec_cmd("pkill -SIGUSR1 waybar || waybar"))
 hl.bind(mainMod .. " + CTRL + W",      hl.dsp.exec_cmd("naranjos-tui wifi"))
 hl.bind(mainMod .. " + CTRL + B",      hl.dsp.exec_cmd("naranjos-tui bluetooth"))
@@ -387,7 +388,7 @@ hl.window_rule({
     name  = "menus-naranjos",
     match = { class = "^naranjos-tui$" },
     float  = true,
-    size   = "960 620",
+    size   = "70% 75%",          -- relativo al monitor (antes 960 620 fijo: se cortaba en pantallas pequeñas)
     center = true,
 })
 hl.window_rule({

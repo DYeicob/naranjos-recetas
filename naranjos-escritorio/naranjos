@@ -10,6 +10,7 @@ O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; Z=$'\e[0m'; [ -t 1 ] || { O=;
 # orden | lo que hace | a qué llama
 ORDENES=(
   "menu|$(_ 'el menú de NaranjOS')|naranjos-menu"
+  "primeros-pasos|$(_ 'navegador, nano, internet, programas y atajos para empezar')|naranjos-primeros-pasos"
   "apariencia|$(_ 'tema, fondo, fuente, transparencia, esquinas, animaciones')|naranjos-apariencia"
   "tema|$(_ 'temas de color (pon, modo, crea…)')|naranjos-tema"
   "fondo|$(_ 'elegir fondo con vista previa')|naranjos-apariencia fondo"

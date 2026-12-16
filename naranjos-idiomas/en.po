@@ -5865,3 +5865,151 @@ msgstr "animation when changing theme"
 #: 7z34
 msgid "recoger datos para diagnosticar una pantalla que no se detecta (HDMI, DisplayPort)"
 msgstr "collect data to diagnose a screen that is not detected (HDMI, DisplayPort)"
+
+#: 7z38
+msgid "Primeros pasos"
+msgstr "First steps"
+
+#: 7z38
+msgid "Pulsa una tecla para volver…"
+msgstr "Press any key to go back…"
+
+#: 7z38
+msgid "Navegador"
+msgstr "Browser"
+
+#: 7z38
+msgid "Firefox ya está instalado. Se abre con Super + B."
+msgstr "Firefox is already installed. Open it with Super + B."
+
+#: 7z38
+msgid "No hay internet. Conéctate primero (opción «Conectarme a internet») y vuelve a probar."
+msgstr "No internet. Connect first (option \"Connect to the internet\") and try again."
+
+#: 7z38
+msgid "Instalo Firefox desde Flathub (en tu usuario, sin contraseña). Puede tardar unos minutos…"
+msgstr "Installing Firefox from Flathub (for your user, no password). It may take a few minutes…"
+
+#: 7z38
+msgid "No pude añadir Flathub."
+msgstr "I could not add Flathub."
+
+#: 7z38
+msgid "Listo. Abre el navegador con Super + B."
+msgstr "Done. Open the browser with Super + B."
+
+#: 7z38
+msgid "No se pudo instalar Firefox. Comprueba la conexión y vuelve a probar."
+msgstr "Firefox could not be installed. Check the connection and try again."
+
+#: 7z38
+msgid "nano no está instalado; lo instalo con zumo…"
+msgstr "nano is not installed; installing it with zumo…"
+
+#: 7z38
+msgid "No pude instalar nano."
+msgstr "I could not install nano."
+
+#: 7z38
+msgid "nano es un editor de texto sencillo para la terminal."
+msgstr "nano is a simple text editor for the terminal."
+
+#: 7z38
+msgid "fichero.txt"
+msgstr "file.txt"
+
+#: 7z38
+msgid "abre (o crea) un fichero"
+msgstr "opens (or creates) a file"
+
+#: 7z38
+msgid "guardar (Enter para confirmar el nombre)"
+msgstr "save (Enter to confirm the name)"
+
+#: 7z38
+msgid "salir"
+msgstr "quit"
+
+#: 7z38
+msgid "buscar"
+msgstr "search"
+
+#: 7z38
+msgid "cortar la línea / pegarla"
+msgstr "cut the line / paste it"
+
+#: 7z38
+msgid "Abajo del todo, nano siempre te recuerda los atajos (^ significa Ctrl)."
+msgstr "At the bottom, nano always reminds you of the shortcuts (^ means Ctrl)."
+
+#: 7z38
+msgid "Instalar un programa"
+msgstr "Install a program"
+
+#: 7z38
+msgid "Escribe el nombre del programa. Por ejemplo: nano, firefox, gimp, vlc, libreoffice."
+msgstr "Type the name of the program. For example: nano, firefox, gimp, vlc, libreoffice."
+
+#: 7z38
+msgid "Para buscar uno sin saber el nombre exacto:"
+msgstr "To look for one without knowing the exact name:"
+
+#: 7z38
+msgid "palabra"
+msgstr "word"
+
+#: 7z38
+msgid "Modo escritorio desactivado: vuelven las ventanas en mosaico."
+msgstr "Desktop mode off: tiled windows are back."
+
+#: 7z38
+msgid "Modo escritorio activado: ventanas flotantes (como en Windows) y dock abajo."
+msgstr "Desktop mode on: floating windows (as in Windows) and a dock at the bottom."
+
+#: 7z38
+msgid "Instalar un navegador (Firefox)"
+msgstr "Install a browser (Firefox)"
+
+#: 7z38
+msgid "Editor de texto: nano"
+msgstr "Text editor: nano"
+
+#: 7z38
+msgid "Conectarme a internet"
+msgstr "Connect to the internet"
+
+#: 7z38
+msgid "Instalar otro programa"
+msgstr "Install another program"
+
+#: 7z38
+msgid "Ver los atajos de teclado"
+msgstr "See the keyboard shortcuts"
+
+#: 7z38
+msgid "Modo escritorio (ventanas flotantes y dock): activar / desactivar"
+msgstr "Desktop mode (floating windows and dock): on / off"
+
+#: 7z38
+msgid "Abrir el manual"
+msgstr "Open the manual"
+
+#: 7z38
+msgid "Cerrar"
+msgstr "Close"
+
+#: 7z38
+msgid "Consejo: Super + M minimiza la ventana; Super + Mayús + M la trae de vuelta."
+msgstr "Tip: Super + M minimises the window; Super + Shift + M brings it back."
+
+#: 7z38
+msgid "Super + Espacio abre el menú de NaranjOS: escribe para buscar programas y ajustes."
+msgstr "Super + Space opens the NaranjOS menu: type to search programs and settings."
+
+#: 7z38
+msgid "Bienvenido. Pulsa aquí para empezar: navegador, nano, internet y atajos. (Super + Mayús + H)"
+msgstr "Welcome. Click here to get started: browser, nano, internet and shortcuts. (Super + Shift + H)"
+
+#: 7z38
+msgid "navegador, nano, internet, programas y atajos para empezar"
+msgstr "browser, nano, internet, programs and shortcuts to get started"

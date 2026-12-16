@@ -294,6 +294,17 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 - <strong>Cloud services</strong> (OneDrive, Google Drive, iCloud): use them from the browser. NaranjOS does not ship their desktop programs.</p>
 <p><strong>What I cannot promise.</strong> Adobe Creative Cloud and the desktop version of Microsoft Office do not exist for Linux (Microsoft 365 and Google Docs work in the browser). Games with system-level anti-cheat usually do not work (section 18). <strong>AutoFirma and the Spanish digital certificate, and the proprietary programs of banks or companies</strong>, have not been tested: if you depend on them, keep Windows in a dual boot (section 2.6) or in a virtual machine (section 18.5).</p>
 <p><strong>A prudent path.</strong> Try the live session first (section 2.4) without installing anything. Then install it next to Windows, use NaranjOS for a week or two and go back to Windows only for what does not work for you. When you no longer need it, uninstalling is section 2.7.</p>
+<h3 id="32-your-first-ten-minutes">3.2 Your first ten minutes</h3>
+<p>If this is your first time on Linux, do it in this order:</p>
+<ol>
+<li><strong>Super + Shift + H</strong> opens "First steps" (you can also find it with Super + Space by typing "first"). It is a terminal assistant: install a browser, use nano, connect to the internet, install programs and see the shortcuts.</li>
+<li><strong>Connect to the internet:</strong> network icon in the top bar (section 12).</li>
+<li><strong>Install a browser:</strong> NaranjOS does not ship one inside the image; it is downloaded from Flathub, the Linux app store. Press <strong>Super + B</strong>: if Firefox is missing, NaranjOS installs it right then (internet needed) and opens it when done.</li>
+<li><strong>Minimise a window:</strong> <strong>Super + M</strong>. To bring it back, <strong>Super + Shift + M</strong> (or the dock, section 7.3). <strong>Super + W</strong> closes it.</li>
+<li><strong>Install a program:</strong> <code>zumo instala name</code>. If you mistype a command, the terminal suggests <code>zumo busca</code> and <code>zumo instala</code>. The <strong>nano</strong> editor comes installed (section 8.7).</li>
+<li><strong>Prefer a classic desktop?</strong> "Desktop mode" makes windows floating, as in Windows, and puts the dock at the bottom. Turn it on and off in "First steps" or with <code>naranjos disposicion escritorio activa</code> / <code>apaga</code>.</li>
+<li><strong>A window looks cut off or too small?</strong> NaranjOS menus open at 70 % of your screen width and 75 % of its height. To change the text size or the scale of a screen use Super + Ctrl + P (<code>naranjos pantalla</code>). Super + F makes a window fill the screen.</li>
+</ol>
 <h2 id="4-keyboard-shortcuts">4. Keyboard shortcuts</h2>
 <p>You can see them at any time with <strong>Super + K</strong>.</p>
 <h3 id="41-applications-and-tools">4.1 Applications and tools</h3>
@@ -332,6 +343,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <tr>
 <td>Super + H</td>
 <td>This manual</td>
+</tr>
+<tr>
+<td>Super + Shift + H</td>
+<td>First steps (browser, nano, internet, shortcuts)</td>
 </tr>
 <tr>
 <td>Super + Shift + A</td>
@@ -879,7 +894,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <h3 id="73-layout-dock-and-desktop-mode">7.3 Layout, dock and desktop mode</h3>
 <ul>
 <li><strong>Layout</strong> (Super + Ctrl + L): each workspace can be tiling, scrolling or floating.</li>
-<li><strong>Desktop mode</strong> (menu → Appearance): everything floating and with a dock, like a classic desktop.</li>
+<li><strong>Desktop mode</strong> (menu → Appearance, or "First steps"): everything floating and with a dock, like a classic desktop. Turn it off with <code>naranjos disposicion escritorio apaga</code>.</li>
 <li><strong>Dock</strong> (Super + Alt + D): pinned apps, open apps and the menu. Right click an icon to pin it. Super + M minimises; Super + Shift + M brings a minimised window back.</li>
 <li><strong>Title bars</strong> on floating windows: <code>naranjos-barras</code>.</li>
 </ul>
@@ -1097,6 +1112,52 @@ Which one should I install? (1-3, Enter = none)
 </tbody>
 </table>
 <p>Flathub programs install in your user account and update with <code>zumo actualiza</code>.</p>
+<h3 id="87-editing-text-nano">8.7 Editing text: nano</h3>
+<p><strong>nano</strong> is a simple terminal text editor, and it comes installed. If you ever lack it: <code>zumo instala nano</code>.</p>
+<pre><code>nano notes.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl + O, Enter</td>
+<td>Save</td>
+</tr>
+<tr>
+<td>Ctrl + X</td>
+<td>Quit (it asks if there are unsaved changes)</td>
+</tr>
+<tr>
+<td>Ctrl + W</td>
+<td>Search</td>
+</tr>
+<tr>
+<td>Ctrl + K</td>
+<td>Cut the line</td>
+</tr>
+<tr>
+<td>Ctrl + U</td>
+<td>Paste</td>
+</tr>
+<tr>
+<td>Ctrl + G</td>
+<td>Full help</td>
+</tr>
+</tbody>
+</table>
+<p>At the bottom, nano always shows its shortcuts; the <code>^</code> sign means Ctrl. Settings live in <code>/etc/nanorc</code> (everyone) and <code>~/.nanorc</code> (yours). To change system files put <code>sudo</code> in front: <code>sudo nano /etc/hosts</code>. If you prefer a more powerful editor, NaranjOS also ships Neovim (section 20).</p>
+<h3 id="88-step-by-step-examples">8.8 Step-by-step examples</h3>
+<ul>
+<li><strong>Install Firefox:</strong> Super + B (or "First steps" → 1). Internet needed.</li>
+<li><strong>Install nano, GIMP or VLC:</strong> open a terminal (Super + Enter) and type <code>zumo instala gimp</code>. If there are several options, pick a number.</li>
+<li><strong>Look for a program without knowing its name:</strong> <code>zumo busca photo editor</code>.</li>
+<li><strong>Remove it:</strong> <code>zumo quita gimp</code>.</li>
+</ul>
 <h2 id="9-zumo-the-package-manager">9. zumo: the package manager</h2>
 <p><strong>zumo</strong> is the NaranjOS package manager. Inside it uses the pacman engine, so it is fast and checks the signatures of everything it installs. Every command also has an English name (<code>install</code>, <code>remove</code>, <code>update</code>…).</p>
 <h3 id="91-command-reference">9.1 Command reference</h3>

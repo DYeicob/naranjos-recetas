@@ -294,6 +294,17 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 - <strong>Servicios en la nube</strong> (OneDrive, Google Drive, iCloud): se usan desde el navegador. NaranjOS no trae sus programas de escritorio.</p>
 <p><strong>Lo que no puedo prometerte.</strong> Adobe Creative Cloud y la versión de escritorio de Microsoft Office no existen para Linux (Microsoft 365 y Google Docs funcionan en el navegador). Los juegos con anti-trampas a nivel de sistema no suelen funcionar (apartado 18). <strong>AutoFirma y el certificado digital español, y los programas propios de bancos o de empresas</strong>, no se han probado: si dependes de ellos, mantén Windows en doble arranque (apartado 2.6) o en una máquina virtual (apartado 18.5).</p>
 <p><strong>Un camino prudente.</strong> Prueba primero la sesión en vivo (apartado 2.4) sin instalar nada. Luego instálalo junto a Windows, usa NaranjOS una o dos semanas y vuelve a Windows solo para lo que no te sirva. Cuando ya no lo necesites, desinstalar es el apartado 2.7.</p>
+<h3 id="32-tus-primeros-diez-minutos">3.2 Tus primeros diez minutos</h3>
+<p>Si es la primera vez que usas Linux, hazlo en este orden:</p>
+<ol>
+<li><strong>Super + Mayús + H</strong> abre «Primeros pasos» (también lo encuentras con Super + Espacio, escribiendo «primeros»). Es un asistente en la terminal: instalar un navegador, usar nano, conectarte a internet, instalar programas y ver los atajos.</li>
+<li><strong>Conéctate a internet:</strong> icono de red de la barra superior (apartado 12).</li>
+<li><strong>Instala un navegador:</strong> NaranjOS no lleva uno dentro de la imagen; se descarga de Flathub, la tienda de aplicaciones de Linux. Pulsa <strong>Super + B</strong>: si Firefox no está, NaranjOS lo instala en ese momento (hace falta internet) y lo abre al terminar.</li>
+<li><strong>Minimizar una ventana:</strong> <strong>Super + M</strong>. Para traerla de vuelta, <strong>Super + Mayús + M</strong> (o el dock, apartado 7.3). Con <strong>Super + W</strong> se cierra.</li>
+<li><strong>Instalar un programa:</strong> <code>zumo instala nombre</code>. Si te equivocas al escribir una orden, la terminal te sugiere <code>zumo busca</code> y <code>zumo instala</code>. El editor <strong>nano</strong> ya viene instalado (apartado 8.7).</li>
+<li><strong>¿Prefieres un escritorio clásico?</strong> El «modo escritorio» deja las ventanas flotantes, como en Windows, y pone el dock abajo. Se activa y se apaga en «Primeros pasos» o con <code>naranjos disposicion escritorio activa</code> / <code>apaga</code>.</li>
+<li><strong>¿Una ventana se ve cortada o muy pequeña?</strong> Los menús de NaranjOS se abren al 70 % de ancho y 75 % de alto de tu pantalla. Para cambiar el tamaño del texto o la escala de una pantalla, usa Super + Ctrl + P (<code>naranjos pantalla</code>). Con Super + F una ventana ocupa toda la pantalla.</li>
+</ol>
 <h2 id="4-atajos-de-teclado">4. Atajos de teclado</h2>
 <p>Se ven en cualquier momento con <strong>Super + K</strong>.</p>
 <h3 id="41-aplicaciones-y-herramientas">4.1 Aplicaciones y herramientas</h3>
@@ -332,6 +343,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <tr>
 <td>Super + H</td>
 <td>Este manual</td>
+</tr>
+<tr>
+<td>Super + Mayús + H</td>
+<td>Primeros pasos (navegador, nano, internet, atajos)</td>
 </tr>
 <tr>
 <td>Super + Mayús + A</td>
@@ -879,7 +894,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <h3 id="73-disposicion-dock-y-modo-escritorio">7.3 Disposición, dock y modo escritorio</h3>
 <ul>
 <li><strong>Disposición</strong> (Super + Ctrl + L): cada escritorio puede ir en mosaico, desplazable o flotante.</li>
-<li><strong>Modo escritorio</strong> (menú → Aspecto): todo flotante y con dock, como un escritorio clásico.</li>
+<li><strong>Modo escritorio</strong> (menú → Aspecto, o «Primeros pasos»): todo flotante y con dock, como un escritorio clásico. Se apaga con <code>naranjos disposicion escritorio apaga</code>.</li>
 <li><strong>Dock</strong> (Super + Alt + D): apps fijadas, abiertas y el menú. Clic derecho en un icono para fijarlo. Super + M minimiza; Super + Mayús + M trae una ventana minimizada.</li>
 <li><strong>Barras de título</strong> en las ventanas flotantes: <code>naranjos-barras</code>.</li>
 </ul>
@@ -1097,6 +1112,52 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </tbody>
 </table>
 <p>Los programas de Flathub se instalan en tu usuario y se actualizan con <code>zumo actualiza</code>.</p>
+<h3 id="87-editar-texto-nano">8.7 Editar texto: nano</h3>
+<p><strong>nano</strong> es un editor de texto sencillo para la terminal, y viene instalado. Si no lo tuvieras: <code>zumo instala nano</code>.</p>
+<pre><code>nano notas.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Teclas</th>
+<th>Qué hacen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl + O, Enter</td>
+<td>Guardar</td>
+</tr>
+<tr>
+<td>Ctrl + X</td>
+<td>Salir (si hay cambios sin guardar, pregunta)</td>
+</tr>
+<tr>
+<td>Ctrl + W</td>
+<td>Buscar</td>
+</tr>
+<tr>
+<td>Ctrl + K</td>
+<td>Cortar la línea</td>
+</tr>
+<tr>
+<td>Ctrl + U</td>
+<td>Pegar</td>
+</tr>
+<tr>
+<td>Ctrl + G</td>
+<td>Ayuda completa</td>
+</tr>
+</tbody>
+</table>
+<p>Abajo del todo, nano enseña siempre sus atajos; el signo <code>^</code> significa Ctrl. La configuración está en <code>/etc/nanorc</code> (para todos) y en <code>~/.nanorc</code> (la tuya). Para cambiar ficheros del sistema, antepón <code>sudo</code>: <code>sudo nano /etc/hosts</code>. Si prefieres un editor con más recursos, NaranjOS también trae Neovim (apartado 20).</p>
+<h3 id="88-ejemplos-paso-a-paso">8.8 Ejemplos paso a paso</h3>
+<ul>
+<li><strong>Instalar Firefox:</strong> Super + B (o «Primeros pasos» → 1). Hace falta internet.</li>
+<li><strong>Instalar nano, GIMP o VLC:</strong> abre una terminal (Super + Enter) y escribe <code>zumo instala gimp</code>. Si hay varias opciones, elige un número.</li>
+<li><strong>Buscar un programa sin saber su nombre:</strong> <code>zumo busca editor de fotos</code>.</li>
+<li><strong>Quitarlo:</strong> <code>zumo quita gimp</code>.</li>
+</ul>
 <h2 id="9-zumo-el-gestor-de-paquetes">9. zumo: el gestor de paquetes</h2>
 <p><strong>zumo</strong> es el gestor de paquetes de NaranjOS. Por dentro usa el motor de pacman, así que es rápido y comprueba las firmas de todo lo que instala. Cada orden tiene también su nombre en inglés (<code>install</code>, <code>remove</code>, <code>update</code>…).</p>
 <h3 id="91-referencia-de-ordenes">9.1 Referencia de órdenes</h3>
