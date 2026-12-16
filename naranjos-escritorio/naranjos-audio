@@ -1,0 +1,14 @@
+#!/bin/bash
+# naranjos-audio — ajuste de sonido de la primera vez (lo lanza el escritorio al entrar; una sola vez por usuario)
+#   Placas con micrófono digital (Intel SOF): sin tocar, el micro llega al máximo (+20 dB) y satura la voz; se deja
+#   en el 74 % (medido en un MSI Sword 16 HX: voz normal ≈ 35 % del máximo). Y se enciende la captura analógica.
+#   Después puedes cambiarlo a tu gusto (wiremix o alsamixer): no se vuelve a tocar.
+#   naranjos-audio --ahora   repite el ajuste
+set -u
+M="${XDG_STATE_HOME:-$HOME/.local/state}/naranjos/audio-7z40"
+[ "${1:-}" = --ahora ] || { [ -e "$M" ] && exit 0; }
+command -v amixer >/dev/null || exit 0
+amixer -c sofhdadsp scontrols >/dev/null 2>&1 || exit 0     # solo en placas SOF con micro digital
+amixer -q -c sofhdadsp sset Dmic0 74% 2>/dev/null
+amixer -q -c sofhdadsp sset Capture cap 2>/dev/null
+mkdir -p "${M%/*}"; touch "$M"

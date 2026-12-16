@@ -347,7 +347,7 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.18.6-1 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.18.7-1 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.5.1-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
@@ -357,7 +357,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-37 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-38 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
