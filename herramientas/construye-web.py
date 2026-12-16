@@ -190,12 +190,20 @@ If the fingerprint differs or the check fails, **do not use that image**.""" % (
 
 Arranca el PC desde el USB (suele ser una tecla como F12, F9 o Esc al encender) y elige **«Probar NaranjOS»**.
 
-Es una sesión en vivo: funciona en la memoria y **no se guarda nada**. Sirve para ver si tu teclado, tu WiFi y tu pantalla van bien antes de instalar.""",
+Es una sesión en vivo: funciona en la memoria y **no se guarda nada**. Sirve para ver si tu teclado, tu WiFi y tu pantalla van bien antes de instalar.
+
+**Si en vez del escritorio te sale una pantalla de inicio de sesión** (la sesión en vivo no tiene usuario ni contraseña): el escritorio no ha podido arrancar, casi siempre por los gráficos. La imagen más reciente lo vuelve a intentar con gráficos por software y, si tampoco puede, te deja en una terminal; en ella escribe `naranjos-instala` para instalar sin escritorio. Con la primera imagen (15 de diciembre) no ocurre eso. Para llegar a una terminal: en el menú azul pulsa `e` sobre «Probar NaranjOS», añade `systemd.debug-shell=1` al final de la línea que empieza por `linux`, pulsa `Ctrl + X` y, cuando salga el login, `Ctrl + Alt + F9`; después `su - naranjos` y `naranjos-instala`.
+
+**En una máquina virtual:** la imagen se ha probado en QEMU. En VirtualBox usa arranque EFI, 4 GB de RAM, controlador gráfico VMSVGA con 128 MB y marca «Habilitar aceleración 3D»; sin ella Hyprland no arrancó en la primera prueba (queda pendiente de comprobar con la imagen nueva).""",
                                       """## Boot and try it
 
 Boot the PC from the USB stick (usually a key such as F12, F9 or Esc at power-on) and choose **"Probar NaranjOS"** (Try NaranjOS).
 
-It is a live session: it runs from memory and **nothing is saved**. Use it to check that your keyboard, WiFi and screen work before installing.""") + "</div>")
+It is a live session: it runs from memory and **nothing is saved**. Use it to check that your keyboard, WiFi and screen work before installing.
+
+**If you get a login screen instead of the desktop** (the live session has no user name or password): the desktop could not start, almost always because of the graphics. The latest image tries again with software graphics and, if that fails too, leaves you in a terminal; there type `naranjos-instala` to install without a desktop. The first image (15 December) does not do that. To reach a terminal: in the blue menu press `e` on "Probar NaranjOS", add `systemd.debug-shell=1` at the end of the line that starts with `linux`, press `Ctrl + X` and, when the login appears, `Ctrl + Alt + F9`; then `su - naranjos` and `naranjos-instala`.
+
+**In a virtual machine:** the image has been tested in QEMU. In VirtualBox use EFI boot, 4 GB of RAM, the VMSVGA graphics controller with 128 MB and tick "Enable 3D acceleration"; without it Hyprland did not start in the first test (still to be checked with the new image).""") + "</div>")
     partes.append('<div class="paso">' + es_en("""## Instalar
 
 En la sesión en vivo pulsa **Super + Espacio** (Super es la tecla de Windows) y elige **«Instalar NaranjOS»**.
@@ -268,6 +276,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 ## Lo que aún no se ha probado
 
 - **La ISO desde un USB en un PC real.** Es lo principal que falta: instálala con cuidado y cuéntanos qué tal.
+- **VirtualBox y VMware:** la ISO solo se ha probado en QEMU. En VirtualBox sin aceleración 3D el escritorio no arrancó con la primera imagen; la siguiente lo reintenta con gráficos por software y, si falla, deja una terminal con el instalador de texto. Pendiente de probar.
 - **El salvapantallas en un equipo real:** que salga solo a los 2,5 minutos, en varios monitores y con el brillo bien. Si el vídeo no se reproduce, sale el letrero de la terminal.
 - **Dos monitores** con los escritorios separados por monitor, y **proyectores**. **HDMI:** en el portátil del autor un monitor por HDMI no se detectó (el puerto cuelga de la NVIDIA); sigue pendiente de probar con otra pantalla (`naranjos hdmi` recoge los datos).
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
@@ -321,6 +330,7 @@ What works, what has not been tested and what is missing, plainly.
 ## What has not been tested yet
 
 - **The ISO from a USB stick on a real PC.** This is the main gap: install it with care and tell us how it went.
+- **VirtualBox and VMware:** the ISO has only been tested in QEMU. In VirtualBox without 3D acceleration the desktop did not start with the first image; the next one retries with software graphics and, if that fails, leaves a terminal with the text installer. Still to be tested.
 - **The screensaver on a real computer:** starting by itself after 2.5 minutes, on several monitors and with the brightness right. If the video cannot play, the terminal sign shows instead.
 - **Two monitors** with per-monitor workspaces, and **projectors**. **HDMI:** on the author's laptop a monitor on HDMI was not detected (the port is wired to the NVIDIA card); it is still waiting to be tried with another screen (`naranjos hdmi` collects the data).
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
@@ -389,7 +399,7 @@ Es un sistema operativo Linux hecho desde cero, con un escritorio moderno (Hyprl
 Es la primera versión (0.1 «Semilla») y se ofrece **sin garantía**. Se usa a diario en el portátil del autor, pero la imagen de instalación solo se ha probado en máquinas virtuales (QEMU), no en un PC real desde un USB. Haz una copia de lo importante antes de instalar y mira la página de [estado](estado.html): ahí está lo que falta (escáneres, accesibilidad, Wine…). Si algo de eso te importa mucho, instálalo junto a tu sistema actual en vez de borrarlo, y cámbiate del todo cuando compruebes que te sirve.
 
 ### ¿Funcionará en mi equipo?
-Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua.
+Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM, para Apple Silicon ni para BIOS antigua. En máquinas virtuales la imagen está probada en QEMU; si usas VirtualBox, mira la página de [instalar](instalar.html).
 
 ### ¿Puedo tenerlo junto a Windows?
 Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.
@@ -468,7 +478,7 @@ It is a Linux operating system built from scratch, with a modern desktop (Hyprla
 This is the first version (0.1 "Semilla") and is offered **without warranty**. It is used daily on the author's laptop, but the installation image has only been tested in virtual machines (QEMU), not on a real PC from a USB stick. Back up anything important before installing and check the [status](estado.html) page: it lists what is missing (scanners, accessibility, Wine…). If any of that matters a lot to you, install it next to your current system instead of wiping it, and switch over completely once you have checked it suits you.
 
 ### Will it work on my computer?
-There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version.
+There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Apple Silicon or old-BIOS version. In virtual machines the image is tested in QEMU; if you use VirtualBox, see the [install](instalar.html) page.
 
 ### Can I have it next to Windows?
 Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.

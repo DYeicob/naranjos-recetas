@@ -14,4 +14,35 @@ unset f
 command -v naranjos-carpetas >/dev/null 2>&1 && naranjos-carpetas >/dev/null 2>&1
 # inicio bonito (naranjos-inicio): la sesión arranca bloqueada
 if [ "${1:-}" = --bloqueada ]; then export NARANJOS_BLOQUEO_INICIAL=1; shift; fi
-exec start-hyprland "$@" >/dev/null 2>&1
+# --- arranque con red de seguridad ----------------------------------------------------------------
+# Si el escritorio se cierra enseguida con error (casi siempre, gráficos que Hyprland no puede usar:
+# una máquina virtual sin aceleración 3D, por ejemplo), se vuelve a intentar con gráficos por software y,
+# si tampoco, se deja una terminal con instrucciones. Antes se volvía en silencio a la pantalla de inicio
+# de sesión y, en la sesión en vivo (sin contraseña), no había forma de entrar.
+LOG="${XDG_CACHE_HOME:-$HOME/.cache}/naranjos-sesion.log"
+mkdir -p "${LOG%/*}" 2>/dev/null; : > "$LOG" 2>/dev/null
+HYPR=${NARANJOS_HYPRLAND:-start-hyprland}
+UMBRAL=${NARANJOS_UMBRAL:-20}
+intenta() {
+  echo "== $1 $(date '+%H:%M:%S') ==" >> "$LOG"; shift
+  t0=$(date +%s); "$@" >> "$LOG" 2>&1; rc=$?
+  DUR=$(( $(date +%s) - t0 )); return $rc
+}
+intenta "intento 1" "$HYPR" "$@"; rc=$?
+[ "$rc" -eq 0 ] && exit 0
+[ "$DUR" -ge "$UMBRAL" ] && exit "$rc"     # la sesión llegó a funcionar: no es un fallo de arranque
+intenta "intento 2 (graficos por software)" env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe WLR_RENDERER_ALLOW_SOFTWARE=1 WLR_NO_HARDWARE_CURSORS=1 "$HYPR" "$@"; rc=$?
+[ "$rc" -eq 0 ] && exit 0
+[ "$DUR" -ge "$UMBRAL" ] && exit "$rc"
+printf '\n\033[1;38;5;208m NaranjOS: el escritorio no ha podido arrancar / the desktop could not start\033[0m\n\n'
+printf ' Casi siempre son los gráficos (por ejemplo, una máquina virtual sin aceleración 3D).\n'
+printf ' Usually the graphics (for example, a virtual machine without 3D acceleration).\n'
+printf ' Registro / log: %s\n\n' "$LOG"
+tail -n 12 "$LOG" 2>/dev/null | cut -c1-110 | sed 's/^/   /'
+echo
+if [ -r /run/naranjos-vivo.estado ]; then
+  printf ' Para instalar NaranjOS sin escritorio escribe:  naranjos-instala\n To install NaranjOS without a desktop, type:  naranjos-instala\n'
+fi
+printf ' Escribe «exit» para volver a la pantalla de inicio de sesión. / Type "exit" to go back to the login screen.\n\n'
+[ -n "${NARANJOS_SESION_FIN:-}" ] && exit 1
+exec "${SHELL:-/bin/sh}" -l

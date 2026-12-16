@@ -125,11 +125,15 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <h2 id="arrancar-y-probar">Arrancar y probar</h2>
 <p>Arranca el PC desde el USB (suele ser una tecla como F12, F9 o Esc al encender) y elige <strong>«Probar NaranjOS»</strong>.</p>
 <p>Es una sesión en vivo: funciona en la memoria y <strong>no se guarda nada</strong>. Sirve para ver si tu teclado, tu WiFi y tu pantalla van bien antes de instalar.</p>
+<p><strong>Si en vez del escritorio te sale una pantalla de inicio de sesión</strong> (la sesión en vivo no tiene usuario ni contraseña): el escritorio no ha podido arrancar, casi siempre por los gráficos. La imagen más reciente lo vuelve a intentar con gráficos por software y, si tampoco puede, te deja en una terminal; en ella escribe <code>naranjos-instala</code> para instalar sin escritorio. Con la primera imagen (15 de diciembre) no ocurre eso. Para llegar a una terminal: en el menú azul pulsa <code>e</code> sobre «Probar NaranjOS», añade <code>systemd.debug-shell=1</code> al final de la línea que empieza por <code>linux</code>, pulsa <code>Ctrl + X</code> y, cuando salga el login, <code>Ctrl + Alt + F9</code>; después <code>su - naranjos</code> y <code>naranjos-instala</code>.</p>
+<p><strong>En una máquina virtual:</strong> la imagen se ha probado en QEMU. En VirtualBox usa arranque EFI, 4 GB de RAM, controlador gráfico VMSVGA con 128 MB y marca «Habilitar aceleración 3D»; sin ella Hyprland no arrancó en la primera prueba (queda pendiente de comprobar con la imagen nueva).</p>
 </div>
 <div data-en>
 <h2 id="boot-and-try-it">Boot and try it</h2>
 <p>Boot the PC from the USB stick (usually a key such as F12, F9 or Esc at power-on) and choose <strong>"Probar NaranjOS"</strong> (Try NaranjOS).</p>
 <p>It is a live session: it runs from memory and <strong>nothing is saved</strong>. Use it to check that your keyboard, WiFi and screen work before installing.</p>
+<p><strong>If you get a login screen instead of the desktop</strong> (the live session has no user name or password): the desktop could not start, almost always because of the graphics. The latest image tries again with software graphics and, if that fails too, leaves you in a terminal; there type <code>naranjos-instala</code> to install without a desktop. The first image (15 December) does not do that. To reach a terminal: in the blue menu press <code>e</code> on "Probar NaranjOS", add <code>systemd.debug-shell=1</code> at the end of the line that starts with <code>linux</code>, press <code>Ctrl + X</code> and, when the login appears, <code>Ctrl + Alt + F9</code>; then <code>su - naranjos</code> and <code>naranjos-instala</code>.</p>
+<p><strong>In a virtual machine:</strong> the image has been tested in QEMU. In VirtualBox use EFI boot, 4 GB of RAM, the VMSVGA graphics controller with 128 MB and tick "Enable 3D acceleration"; without it Hyprland did not start in the first test (still to be checked with the new image).</p>
 </div></div>
 <div class="paso"><div data-es>
 <h2 id="instalar">Instalar</h2>
