@@ -1,0 +1,4 @@
+# NaranjOS · el TPM (gestor de recursos /dev/tpmrm0) lo puede usar quien esté en la sesión.
+# Sin esto el dispositivo es de root y programas como la app de Claude no encuentran «un chip de seguridad utilizable».
+# tpmrm0 es el acceso seguro para programas normales; el acceso en bruto (/dev/tpm0) no se toca.
+SUBSYSTEM=="tpmrm", KERNEL=="tpmrm[0-9]*", GROUP="tss", MODE="0660", TAG+="uaccess"
