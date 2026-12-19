@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-16 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-19 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -143,7 +143,7 @@ del repositorio `naranjos-core`.
 | `glslang` | 16.5.0-1 | BSD-2-Clause AND BSD-3-Clause AND GPL-3.0-or-later AND Apache-2.0 AND MIT |
 | `gmp` | 6.3.0-1 | LGPL-3.0-or-later · GPL-2.0-or-later |
 | `gnu-efi` | 4.0.4-1 | GPL-2.0-or-later · BSD-2-Clause · BSD-3-Clause |
-| `gnupg` | 2.5.21-2 | GPL-3.0-or-later |
+| `gnupg` | 2.5.21-3 | GPL-3.0-or-later |
 | `go` | 1.27.4-1 | BSD-3-Clause |
 | `gobject-introspection` | 1.86.0-1 | LGPL-2.0-or-later · GPL-2.0-or-later |
 | `gobuster` | 3.8.2-1 | Apache-2.0 |
@@ -318,6 +318,7 @@ del repositorio `naranjos-core`.
 | `linux-firmware` | 20261019-1 | LicenseRef-linux-firmware · GPL-2.0-only |
 | `linux-naranjos` | 7.3.5-2 | GPL-2.0-only |
 | `linux-pam` | 1.7.2-2 | GPL-2.0-only · BSD-3-Clause |
+| `llama.cpp` | 1.2.0-1 | MIT |
 | `llvm` | 22.1.8-1 | Apache-2.0 WITH LLVM-exception |
 | `lua` | 5.4.8-1 | MIT |
 | `lvm2` | 2.03.42-1 | GPL-2.0-only · LGPL-2.1-only |
@@ -347,7 +348,7 @@ del repositorio `naranjos-core`.
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.18.8-1 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.18.9-1 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.5.1-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.1-1 | GPL-3.0-or-later |
@@ -357,7 +358,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-39 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-40 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |

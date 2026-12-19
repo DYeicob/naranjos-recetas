@@ -331,9 +331,9 @@ Tus carpetas personales (Descargas, Documentos, Imágenes, Música y Vídeos) se
 
 Con varios monitores, `naranjos-escritorios separados` da a cada uno sus propios escritorios y se los queda: Super + 1…0 va a los del monitor donde estás (el primero que NaranjOS conoce usa el 1-10, el segundo el 11-20…). Cada monitor se reconoce por su modelo y número de serie, así que si lo desenchufas o los cambias de orden, ninguno pierde sus escritorios; los del monitor desenchufado pasan a otro y vuelven solos al reconectarlo. `naranjos-escritorios estado` enseña el reparto, `olvida` lo borra y `compartidos` lo deja como siempre.
 
-### Ventanas que se acuerdan de dónde estaban
+### Ventanas que se acuerdan de dónde estaban (opcional)
 
-Cada aplicación se vuelve a abrir en el escritorio donde la dejaste (`naranjos-ventanas olvida` para empezar de cero).
+De serie, cada ventana nueva se abre en el escritorio donde estás. Si prefieres que cada aplicación vuelva siempre al escritorio donde la dejaste, enciéndelo con `naranjos-ventanas activa`. `naranjos-ventanas apaga` lo quita, `naranjos-ventanas lista` enseña lo que recuerda y `naranjos-ventanas olvida` empieza de cero. Los diálogos y las ventanas del propio sistema nunca se fijan a un escritorio.
 
 ## 6. La barra superior
 

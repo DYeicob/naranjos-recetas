@@ -733,8 +733,8 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p><strong>If you break something:</strong> <code>naranjos-config-usuario --forzar</code> puts the original NaranjOS configuration back (it keeps yours with the extension <code>.anterior</code>), and <code>naranjos-restablece barra</code> (or <code>todo</code>) resets only the bar or everything.</p>
 <h3 id="workspaces-per-monitor">Workspaces per monitor</h3>
 <p>With several monitors, <code>naranjos-escritorios separados</code> gives each one its own workspaces and lets it keep them: Super + 1…0 goes to the ones of the monitor you are on (the first monitor NaranjOS knows uses 1-10, the second 11-20…). Each monitor is recognised by its model and serial number, so if you unplug it or change their order none of them loses its workspaces; the workspaces of an unplugged monitor move to another one and come back by themselves when it is reconnected. <code>naranjos-escritorios estado</code> shows the split, <code>olvida</code> deletes it and <code>compartidos</code> puts it back as it was.</p>
-<h3 id="windows-that-remember-where-they-were">Windows that remember where they were</h3>
-<p>Each application reopens on the workspace where you left it (<code>naranjos-ventanas olvida</code> to start afresh).</p>
+<h3 id="windows-that-remember-where-they-were-optional">Windows that remember where they were (optional)</h3>
+<p>By default, each new window opens on the workspace you are on. If you would rather have each application go back to the workspace where you left it, turn it on with <code>naranjos-ventanas activa</code>. <code>naranjos-ventanas apaga</code> turns it off, <code>naranjos-ventanas lista</code> shows what it remembers and <code>naranjos-ventanas olvida</code> starts afresh. Dialogs and the system's own windows are never pinned to a workspace.</p>
 <h2 id="6-the-top-bar">6. The top bar</h2>
 <p>From left to right:</p>
 <ul>

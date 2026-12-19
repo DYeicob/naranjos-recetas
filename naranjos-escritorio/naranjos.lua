@@ -50,7 +50,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("thunar --daemon")                             -- archivos al instante y USB al enchufarlos
     hl.exec_cmd("naranjos-pantalla prepara; command -v waybar >/dev/null && waybar")   -- barra
     hl.exec_cmd("naranjos-portapapeles vigila")               -- historial del portapapeles (Super + V)
-    hl.exec_cmd("naranjos-ventanas vigila")                   -- cada aplicación vuelve a su escritorio
+    hl.exec_cmd("naranjos-ventanas vigila")                   -- solo hace algo si lo activas (naranjos-ventanas activa)
     hl.exec_cmd("naranjos-audio")                             -- micro digital a un nivel que no sature (solo la primera vez)
 end)
 

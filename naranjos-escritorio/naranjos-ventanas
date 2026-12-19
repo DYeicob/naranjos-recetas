@@ -1,30 +1,60 @@
 #!/usr/bin/env python3
-# naranjos-ventanas — NaranjOS recuerda en qué escritorio dejaste cada aplicación y la vuelve a abrir allí
-#   naranjos-ventanas vigila     (lo arranca Hyprland al entrar)
-#   naranjos-ventanas lista      lo que recuerda
+# naranjos-ventanas — opcional: NaranjOS recuerda en qué escritorio dejaste cada aplicación y la vuelve a abrir allí
+#   naranjos-ventanas activa     lo enciende (y arranca el vigilante ahora)
+#   naranjos-ventanas apaga      lo apaga: cada ventana se abre en el escritorio donde estés (lo normal)
+#   naranjos-ventanas lista      si está activo y lo que recuerda
 #   naranjos-ventanas olvida     borra lo recordado
+#   naranjos-ventanas vigila     (lo arranca Hyprland al entrar; si no está activo, no hace nada)
 # Las reglas salen en ~/.config/naranjos/ventanas.lua (lo carga la configuración de Hyprland).
 import json, os, re, socket, subprocess, sys, pathlib
 
 CONF = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config")) / "naranjos"
 REGLAS = CONF / "ventanas.lua"
+ACTIVO = CONF / "ventanas-activas"
 DATOS = pathlib.Path(os.environ.get("XDG_STATE_HOME", pathlib.Path.home() / ".local/state")) / "naranjos" / "ventanas.json"
-NUNCA = {"naranjos-tui", "foot", "fuzzel", "hyprland-share-picker", ""}   # las que van donde estés
+# Diálogos, avisos y ventanas del propio sistema: nunca se fijan a un escritorio (van donde estés)
+NUNCA = {"foot", "fuzzel", "zenity", "aquamarine", "thunar-volman-settings"}
+PREFIJOS = ("naranjos-", "xdg-desktop-portal", "hyprland-")
+
+def fijable(c):
+    c = c.lower()
+    return bool(c) and c not in NUNCA and not c.startswith(PREFIJOS)
+
+def recarga():
+    try: subprocess.run(["hyprctl", "reload"], capture_output=True)
+    except OSError: pass
 
 def carga():
     try: return json.loads(DATOS.read_text())
     except Exception: return {}
 
-def guarda(d):
-    DATOS.parent.mkdir(parents=True, exist_ok=True); DATOS.write_text(json.dumps(d, indent=1, ensure_ascii=False))
-    CONF.mkdir(parents=True, exist_ok=True)
-    l = ["-- NaranjOS · naranjos-ventanas: cada aplicación vuelve a su escritorio (no lo edites)"]
-    for i, (c, ws) in enumerate(sorted(d.items())):
+def reglas(d):
+    """Escribe ventanas.lua con lo recordado; devuelve True si el fichero ha cambiado."""
+    l = ["-- NaranjOS · naranjos-ventanas: cada aplicación vuelve a su escritorio (no lo edites; «naranjos-ventanas activa» lo enciende)"]
+    for i, (c, ws) in enumerate(sorted((c, ws) for c, ws in d.items() if fijable(c))):
         l.append('hl.window_rule({ name = "naranjos-ventana-%d", match = { class = "^%s$" }, workspace = "%s silent" })'
                  % (i, re.escape(c).replace(chr(92), chr(92) * 2).replace('"', ''), ws))
-    REGLAS.write_text("\n".join(l) + "\n")
+    t = "\n".join(l) + "\n"
+    CONF.mkdir(parents=True, exist_ok=True)
+    try:
+        if REGLAS.read_text() == t: return False
+    except OSError: pass
+    REGLAS.write_text(t); return True
+
+def guarda(d):
+    DATOS.parent.mkdir(parents=True, exist_ok=True); DATOS.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    return reglas(d)
+
+def vigilante_en_marcha():
+    return subprocess.run(["pgrep", "-f", "naranjos-ventanas vigila"], capture_output=True).returncode == 0
 
 def vigila():
+    if not ACTIVO.exists():
+        # apagado (lo normal): si quedan reglas de cuando esto era automático, se quitan para que cada ventana se abra donde estés
+        try: viejas = "window_rule" in REGLAS.read_text()
+        except OSError: viejas = False
+        if viejas and reglas({}): recarga()
+        return
     sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
     if not sig: sys.exit("Hyprland no está en marcha")
     s = socket.socket(socket.AF_UNIX); s.connect(f"{os.environ['XDG_RUNTIME_DIR']}/hypr/{sig}/.socket2.sock")
@@ -50,13 +80,27 @@ def vigila():
                 if a in vent: vent[a][1] = ws
             elif ev == "closewindow":
                 cl, ws = vent.pop(dat, ["", ""])
-                if cl in NUNCA or ws.startswith("special") or not ws: continue
+                if not fijable(cl) or ws.startswith("special") or not ws: continue
                 if d.get(cl) != ws:
-                    d[cl] = ws; guarda(d)
-                    subprocess.run(["hyprctl", "reload"], capture_output=True)
+                    d[cl] = ws; guarda(d); recarga()
 
 a = sys.argv[1] if len(sys.argv) > 1 else "lista"
 if a == "vigila": vigila()
-elif a == "olvida": guarda({}); print("✔")
+elif a == "activa":
+    CONF.mkdir(parents=True, exist_ok=True); ACTIVO.touch()
+    reglas(carga())
+    if not vigilante_en_marcha():
+        subprocess.Popen([sys.executable, os.path.abspath(sys.argv[0]), "vigila"], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    recarga()
+    print("✔ Activado: cada aplicación volverá al escritorio donde la dejes (naranjos-ventanas apaga lo quita).")
+elif a == "apaga":
+    ACTIVO.unlink(missing_ok=True)
+    subprocess.run(["pkill", "-f", "naranjos-ventanas vigila"], capture_output=True)
+    reglas({}); recarga()
+    print("✔ Apagado: cada ventana se abre en el escritorio donde estés.")
+elif a == "olvida":
+    guarda({}); recarga(); print("✔")
 else:
-    for c, ws in sorted(carga().items()): print(f"  {c:30} → {ws}")
+    print("Activo: " + ("sí" if ACTIVO.exists() else "no  (naranjos-ventanas activa)"))
+    for c, ws in sorted(carga().items()): print(f"  {c:30} → {ws}" + ("" if fijable(c) else "   (no se fija)"))

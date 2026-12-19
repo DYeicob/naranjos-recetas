@@ -1,0 +1,33 @@
+# Receta de NaranjOS — llama.cpp (preparada a mano; hay que llevarla al generador de Ubuntu)
+# Hash por huella TOFU (primera descarga por https del tag de GitHub). Solo CPU: Vulkan necesita
+# glslc (paquete shaderc), que NaranjOS aún no tiene.
+# Bibliotecas y cabeceras en rutas propias (/usr/lib/llama.cpp): el paquete whisper-cpp ya trae su
+# propio ggml en /usr/lib e /usr/include, y no deben pisarse.
+pkgname=llama.cpp
+pkgver=1.2.0
+pkgrel=1
+pkgdesc='llama.cpp: motor local de modelos de lenguaje (llama-server, llama-cli…), solo CPU'
+arch=('x86_64')
+url='https://github.com/DYeicob/naranjos-recetas'
+license=('MIT')
+depends=('openssl')
+makedepends=('cmake' 'ninja')
+source=("llama.cpp-$pkgver.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895')
+build() {
+  # Sin descargas durante la compilación (interfaz web precompilada, llama-connect, tests).
+  # CPU genérica x86-64-v3 (AVX2+FMA), no "native": el paquete debe valer en otras máquinas.
+  cmake -S llama.cpp-$pkgver -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib/llama.cpp -DCMAKE_INSTALL_INCLUDEDIR=include/llama.cpp \
+    -DCMAKE_INSTALL_RPATH=/usr/lib/llama.cpp \
+    -DBUILD_SHARED_LIBS=ON -DLLAMA_OPENSSL=ON \
+    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CONNECT=OFF \
+    -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 llama.cpp-$pkgver/LICENSE "$pkgdir/usr/share/licenses/llama.cpp/LICENSE"
+}

@@ -332,9 +332,9 @@ Your personal folders (Downloads, Documents, Pictures, Music and Videos) are cre
 
 With several monitors, `naranjos-escritorios separados` gives each one its own workspaces and lets it keep them: Super + 1…0 goes to the ones of the monitor you are on (the first monitor NaranjOS knows uses 1-10, the second 11-20…). Each monitor is recognised by its model and serial number, so if you unplug it or change their order none of them loses its workspaces; the workspaces of an unplugged monitor move to another one and come back by themselves when it is reconnected. `naranjos-escritorios estado` shows the split, `olvida` deletes it and `compartidos` puts it back as it was.
 
-### Windows that remember where they were
+### Windows that remember where they were (optional)
 
-Each application reopens on the workspace where you left it (`naranjos-ventanas olvida` to start afresh).
+By default, each new window opens on the workspace you are on. If you would rather have each application go back to the workspace where you left it, turn it on with `naranjos-ventanas activa`. `naranjos-ventanas apaga` turns it off, `naranjos-ventanas lista` shows what it remembers and `naranjos-ventanas olvida` starts afresh. Dialogs and the system's own windows are never pinned to a workspace.
 
 ## 6. The top bar
 
