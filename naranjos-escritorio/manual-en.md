@@ -211,6 +211,7 @@ You can see them at any time with **Super + K**.
 | Super + E | Files (Thunar) |
 | Super + K | Shortcut list |
 | Super + H | This manual |
+| Super + A | Local voice assistant: type or talk; nothing leaves your computer (`naranjos-asistente --help`) |
 | Super + Shift + H | First steps (browser, nano, internet, shortcuts) |
 | Super + Shift + A | Recommended apps (and install others) |
 | Super + V | Clipboard history |

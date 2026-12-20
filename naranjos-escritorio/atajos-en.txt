@@ -10,6 +10,7 @@ Super + B                 Web browser (Firefox)
 Super + E                 Files (Thunar)
 Super + K                 This list of shortcuts
 Super + H                 NaranjOS manual
+Super + A                 Assistant: type or talk (all on your computer)
 Super + Shift + H         First steps (browser, nano, internet, shortcuts)
 Super + Shift + B         Show / hide the bar
 Super + Ctrl + W          Wi-Fi menu

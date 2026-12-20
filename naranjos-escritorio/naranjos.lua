@@ -519,6 +519,7 @@ hl.window_rule({
 naranjos_carga("espejo")         -- naranjos-pantalla espejo
 
 pcall(dofile, "/usr/share/naranjos/hypr/adornos.lua")   -- barras de título, animación de tema, escritura CJK (naranjos-adornos)
+pcall(dofile, "/usr/share/naranjos/hypr/asistente.lua") -- Super + A: el asistente de voz (naranjos-asistente)
 
 ---- Lo tuyo hecho con las órdenes de NaranjOS -------------------------
 naranjos_carga("ventanas")       -- naranjos-ventanas

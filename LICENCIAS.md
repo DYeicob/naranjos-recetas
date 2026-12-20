@@ -343,6 +343,7 @@ del repositorio `naranjos-core`.
 | `nano` | 9.2-1 | GPL-3.0-or-later |
 | `naranjos-adornos` | 0.4.0-2 | GPL-3.0-or-later |
 | `naranjos-arranque` | 0.3.7-3 | GPL-3.0-or-later |
+| `naranjos-asistente` | 0.1.0-1 | GPL-3.0-or-later |
 | `naranjos-base` | 13.1-14 | GPL-3.0-or-later |
 | `naranjos-ciber` | 1.0.0-1 | GPL-3.0-or-later |
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |

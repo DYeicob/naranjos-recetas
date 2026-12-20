@@ -210,6 +210,7 @@ Se ven en cualquier momento con **Super + K**.
 | Super + E | Archivos (Thunar) |
 | Super + K | Lista de atajos |
 | Super + H | Este manual |
+| Super + A | Asistente de voz local: escribe o habla; nada sale de tu equipo (`naranjos-asistente --help`) |
 | Super + Mayús + H | Primeros pasos (navegador, nano, internet, atajos) |
 | Super + Mayús + A | Apps recomendadas (e instalar otras) |
 | Super + V | Historial del portapapeles |

@@ -43,5 +43,3 @@ libxslt
 ntfs-3g
 rsync
 restic
-portaudio
-llama.cpp

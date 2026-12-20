@@ -8,3 +8,6 @@ desktop-file-utils
 pciutils
 nano
 ntbtls
+llama.cpp
+portaudio
+naranjos-asistente

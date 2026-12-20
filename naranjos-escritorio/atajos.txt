@@ -10,6 +10,7 @@ Super + B                 Navegador (Firefox)
 Super + E                 Archivos (Thunar)
 Super + K                 Esta lista de atajos
 Super + H                 Manual de NaranjOS
+Super + A                 Asistente: escribe o habla (todo en tu equipo)
 Super + Mayús + H         Primeros pasos (navegador, nano, internet, atajos)
 Super + Shift + B         Mostrar / ocultar la barra
 Super + Ctrl + W          Menú de WiFi
