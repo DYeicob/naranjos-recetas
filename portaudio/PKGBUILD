@@ -1,4 +1,4 @@
-# Receta de NaranjOS — portaudio (preparada a mano; hay que llevarla al generador de Ubuntu)
+# Receta de NaranjOS — portaudio (la escribe naranjos-tanda-7z47.sh)
 # Hash por huella TOFU (primera descarga por https): BLFS no tiene página de PortAudio.
 pkgname=portaudio
 pkgver=19.7.0

@@ -1,4 +1,4 @@
-# Receta de NaranjOS — llama.cpp (preparada a mano; hay que llevarla al generador de Ubuntu)
+# Receta de NaranjOS — llama.cpp (la escribe naranjos-tanda-7z47.sh)
 # Hash por huella TOFU (primera descarga por https del tag de GitHub). Solo CPU: Vulkan necesita
 # glslc (paquete shaderc), que NaranjOS aún no tiene.
 # Bibliotecas y cabeceras en rutas propias (/usr/lib/llama.cpp): el paquete whisper-cpp ya trae su
