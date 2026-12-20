@@ -42,7 +42,7 @@ libre de otros proyectos, cada uno con su licencia; NaranjOS solo lo compila y l
 <li><strong>Sin garantía:</strong> NaranjOS se ofrece tal cual, sin garantía de ningún tipo.</li>
 </ul><hr>
 <h1 id="licencias-de-naranjos">Licencias de NaranjOS</h1>
-<p><em>Generado por <code>naranjos-tanda-7q.sh</code> el 2026-12-20 a partir de las recetas del repositorio. Se instala en <code>/usr/share/doc/naranjos/LICENCIAS.md</code>.</em></p>
+<p><em>Generado por <code>naranjos-tanda-7q.sh</code> el 2026-12-21 a partir de las recetas del repositorio. Se instala en <code>/usr/share/doc/naranjos/LICENCIAS.md</code>.</em></p>
 <p>NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:</p>
 <table>
@@ -118,6 +118,7 @@ del repositorio <code>naranjos-core</code>.</p>
 <p><strong>FFmpeg, x264, x265 y GnuTLS dentro de <code>av</code>.</strong> La rueda de <code>av</code> (PyAV) trae, en su carpeta <code>av.libs</code>, <strong>FFmpeg con x264 y x265 (GPL)</strong> y <strong>GnuTLS (LGPL)</strong>, compilados por el proyecto PyAV. Su código fuente está en:</p>
 <ul>
 <li>La Release <a href="https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes"><code>naranjos-fuentes</code></a>: <code>av-sdist-&lt;versión&gt;.src.tar.gz</code> es el código fuente de <code>av</code> (PyAV) tal como está en PyPI. FFmpeg, x264, x265 y GnuTLS no van ahí: PyAV los compila aparte para sus ruedas.</li>
+<li>La misma Release: <code>ffmpeg-9.0.2.src.tar.gz</code>, <code>x264-b35605ace.src.tar.gz</code>, <code>x265-4.3.src.tar.gz</code> y <code>gnutls-3.8.13.src.tar.gz</code>, las versiones que PyAV declara para sus ruedas. En la rueda instalada x265 se identifica como 4.3+1 y <code>libavutil</code> como 61.19; si ves alguna diferencia con lo publicado, pide el código exacto (último punto).</li>
 <li>Los proyectos originales: FFmpeg (<code>ffmpeg.org</code>), x264 (<code>videolan.org/developers/x264.html</code>), x265 (<code>x265.org</code>) y GnuTLS (<code>gnutls.org</code>), y el repositorio <code>PyAV-Org/pyav-ffmpeg</code>, donde PyAV compila esas bibliotecas para sus ruedas.</li>
 <li>Si necesitas el código fuente exacto y no lo encuentras, pídelo abriendo una <em>issue</em> en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).</li>
 </ul>
@@ -1738,7 +1739,7 @@ del repositorio <code>naranjos-core</code>.</p>
 </tr>
 <tr>
 <td><code>naranjos-licencias</code></td>
-<td>20261204-42</td>
+<td>20261204-43</td>
 <td>GPL-3.0-or-later</td>
 </tr>
 <tr>

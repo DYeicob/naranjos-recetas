@@ -72,6 +72,31 @@ if [ -f naranjos-asistente/PKGBUILD ] && command -v curl >/dev/null && command -
   fi
   for v in "$FU"/av-sdist-*.src.tar.gz; do [ -e "$v" ] && [ "$v" != "$avf" ] && rm -f "$v"; done
 fi
+# …y el de las bibliotecas que PyAV mete dentro de esa rueda (versiones que declara PyAV-Org/pyav-ffmpeg para sus ruedas).
+# Se guardan como .src.tar.gz (si el original es .xz o .bz2 se recomprime: el contenido es el mismo).
+fuente_gpl(){   # fuente_gpl <nombre-sin-extensión> <url>
+  local base="$1" url="$2" dest="$FU/$1.src.tar.gz" tmp f
+  [ -s "$dest" ] && return 0
+  echo "${O}[GPL]${Z} $base"
+  tmp=$(mktemp); f=$(basename "${url%%\?*}")
+  if curl -fsSL --max-time 900 -o "$tmp" "$url"; then
+    case "$f" in
+      *.tar.gz|*.tgz) mv -f "$tmp" "$dest"; chmod 644 "$dest" ;;
+      *.tar.xz)  xz -dc "$tmp" | gzip -9n > "$dest" ;;
+      *.tar.bz2) bzip2 -dc "$tmp" | gzip -9n > "$dest" ;;
+      *) rm -f "$tmp"; echo "${A}  ! Formato no previsto: $f${Z}"; return 1 ;;
+    esac
+    rm -f "$tmp"; echo "  sha256 $(sha256sum "$dest" | cut -d' ' -f1)"
+  else
+    rm -f "$tmp" "$dest"; echo "${A}  ! No pude bajar $url: repite fuentes.sh con Internet (hace falta antes de publicar la ISO).${Z}"
+  fi
+}
+if [ -f naranjos-asistente/PKGBUILD ] && command -v curl >/dev/null; then
+  fuente_gpl ffmpeg-9.0.2   "${GPL_FFMPEG:-https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz}"
+  fuente_gpl x264-b35605ace "${GPL_X264:-https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2}"
+  fuente_gpl x265-4.3       "${GPL_X265:-https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.3.tar.gz}"
+  fuente_gpl gnutls-3.8.13  "${GPL_GNUTLS:-https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.13.tar.xz}"
+fi
 mv -f "$LIC/.indice.nuevo" "$LIC/INDICE.tsv"
 # licencias de recetas que ya no están
 for d in "$LIC"/*/; do d=${d%/}; awk -F'\t' -v b="${d##*/}" '$1==b{f=1} END{exit !f}' "$LIC/INDICE.tsv" || rm -rf "$d"; done

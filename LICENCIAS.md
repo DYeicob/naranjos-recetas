@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-20 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-21 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -41,6 +41,7 @@ del repositorio `naranjos-core`.
 **FFmpeg, x264, x265 y GnuTLS dentro de `av`.** La rueda de `av` (PyAV) trae, en su carpeta `av.libs`, **FFmpeg con x264 y x265 (GPL)** y **GnuTLS (LGPL)**, compilados por el proyecto PyAV. Su código fuente está en:
 
 - La Release [`naranjos-fuentes`](https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes): `av-sdist-<versión>.src.tar.gz` es el código fuente de `av` (PyAV) tal como está en PyPI. FFmpeg, x264, x265 y GnuTLS no van ahí: PyAV los compila aparte para sus ruedas.
+- La misma Release: `ffmpeg-9.0.2.src.tar.gz`, `x264-b35605ace.src.tar.gz`, `x265-4.3.src.tar.gz` y `gnutls-3.8.13.src.tar.gz`, las versiones que PyAV declara para sus ruedas. En la rueda instalada x265 se identifica como 4.3+1 y `libavutil` como 61.19; si ves alguna diferencia con lo publicado, pide el código exacto (último punto).
 - Los proyectos originales: FFmpeg (`ffmpeg.org`), x264 (`videolan.org/developers/x264.html`), x265 (`x265.org`) y GnuTLS (`gnutls.org`), y el repositorio `PyAV-Org/pyav-ffmpeg`, donde PyAV compila esas bibliotecas para sus ruedas.
 - Si necesitas el código fuente exacto y no lo encuentras, pídelo abriendo una *issue* en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).
 
@@ -369,7 +370,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-42 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-43 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
