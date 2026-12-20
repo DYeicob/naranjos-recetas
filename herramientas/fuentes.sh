@@ -58,6 +58,20 @@ for r in "${todas[@]}"; do
   bash "$HERRAMIENTAS/licencias.sh" "$LIC" "$f" || true
   hechas=$((hechas + 1))
 done
+# código fuente de lo que lleva dentro la rueda de «av» (FFmpeg, x264 y x265 son GPL): el sdist de PyPI, a la Release de fuentes
+if [ -f naranjos-asistente/PKGBUILD ] && command -v curl >/dev/null && command -v python3 >/dev/null; then
+  avv=$(grep -o "av-[0-9][0-9.]*-cp" naranjos-asistente/PKGBUILD | head -n1 | sed 's/^av-//; s/-cp$//')
+  avf="$FU/av-sdist-$avv.src.tar.gz"
+  if [ -n "$avv" ] && [ ! -s "$avf" ]; then
+    echo "${O}[GPL]${Z} av $avv: código fuente de la rueda que lleva FFmpeg, x264 y x265"
+    avj=$(curl -fsSL --max-time 60 "https://pypi.org/pypi/av/$avv/json" 2>/dev/null) && \
+      avd=$(printf '%s' "$avj" | python3 -I -c 'import json,sys; d=json.load(sys.stdin); u=[x for x in d.get("urls",[]) if x.get("packagetype")=="sdist"]; print(u[0]["url"], u[0]["digests"]["sha256"]) if u else sys.exit(1)') && \
+      curl -fsSL --max-time 600 -o "$avf.parte" "${avd%% *}" && \
+      [ "$(sha256sum "$avf.parte" | cut -d' ' -f1)" = "${avd##* }" ] && mv -f "$avf.parte" "$avf" \
+      || { rm -f "$avf.parte"; echo "${A}  ! No pude bajar el sdist de av $avv: repite fuentes.sh con Internet (hace falta antes de publicar la ISO).${Z}"; }
+  fi
+  for v in "$FU"/av-sdist-*.src.tar.gz; do [ -e "$v" ] && [ "$v" != "$avf" ] && rm -f "$v"; done
+fi
 mv -f "$LIC/.indice.nuevo" "$LIC/INDICE.tsv"
 # licencias de recetas que ya no están
 for d in "$LIC"/*/; do d=${d%/}; awk -F'\t' -v b="${d##*/}" '$1==b{f=1} END{exit !f}' "$LIC/INDICE.tsv" || rm -rf "$d"; done

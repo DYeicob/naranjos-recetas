@@ -119,6 +119,10 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 <td><strong>Funciona</strong>: probado con unos cascos en el portátil del autor (apartado 12)</td>
 </tr>
 <tr>
+<td>Asistente de voz (Super + A)</td>
+<td><strong>Nuevo, sin probar a fondo.</strong> Funciona en tu equipo, sin nube; la primera vez descarga sus modelos (unos 5,6 GB en total, apartado 15.3)</td>
+</tr>
+<tr>
 <td>Otros equipos</td>
 <td>Solo PC de 64 bits (x86_64) con UEFI; no ARM, ni Apple Silicon, ni BIOS antigua</td>
 </tr>
@@ -235,6 +239,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </ol>
 <blockquote>
 <p><strong>Un paseo de cinco minutos:</strong> abre una terminal (Super + Enter) y escribe <code>naranjos</code>. Sale un menú con todo: apariencia, red, seguridad, fotos, aplicaciones… Es la mejor manera de curiosear.</p>
+<p><strong>¿Quieres hablar con tu equipo?</strong> Pulsa <strong>Super + A</strong>: es el asistente de voz de NaranjOS, local y sin nube (apartado 15.3). La primera vez te pregunta antes de descargar sus modelos.</p>
 </blockquote>
 <h3 id="31-si-vienes-de-windows-o-macos">3.1 Si vienes de Windows o macOS</h3>
 <p><strong>Cambios que notarás el primer día.</strong> La tecla <strong>Super</strong> es la de Windows (en un Mac, Cmd) y abre el menú con <strong>Super + Espacio</strong>. Las ventanas van en mosaico; <strong>Super + K</strong> enseña todos los atajos. Los programas no se bajan de páginas web: se instalan con <code>zumo instala</code> o con <strong>Super + Mayús + A</strong> (apartado 8). Y el sistema se actualiza con una sola orden, <code>zumo actualiza</code>.</p>
@@ -305,6 +310,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Instalar un programa:</strong> <code>zumo instala nombre</code>. Si te equivocas al escribir una orden, la terminal te sugiere <code>zumo busca</code> y <code>zumo instala</code>. El editor <strong>nano</strong> ya viene instalado (apartado 8.7).</li>
 <li><strong>¿Prefieres un escritorio clásico?</strong> El «modo escritorio» deja las ventanas flotantes, como en Windows, y pone el dock abajo. Se activa y se apaga en «Primeros pasos» o con <code>naranjos disposicion escritorio activa</code> / <code>apaga</code>.</li>
 <li><strong>¿Una ventana se ve cortada o muy pequeña?</strong> Los menús de NaranjOS se abren al 70 % de ancho y 75 % de alto de tu pantalla. Para cambiar el tamaño del texto o la escala de una pantalla, usa Super + Ctrl + P (<code>naranjos pantalla</code>). Con Super + F una ventana ocupa toda la pantalla.</li>
+<li><strong>¿Quieres probar el asistente?</strong> <strong>Super + A</strong> abre el asistente de voz: escribes y te contesta, todo en tu equipo. La primera vez te pregunta antes de descargar sus modelos (apartado 15.3).</li>
 </ol>
 <h2 id="4-atajos-de-teclado">4. Atajos de teclado</h2>
 <p>Se ven en cualquier momento con <strong>Super + K</strong>.</p>
@@ -344,6 +350,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <tr>
 <td>Super + H</td>
 <td>Este manual</td>
+</tr>
+<tr>
+<td>Super + A</td>
+<td>Asistente de voz local: escribe o habla; nada sale de tu equipo (<code>naranjos-asistente --help</code>)</td>
 </tr>
 <tr>
 <td>Super + Mayús + H</td>
@@ -1408,9 +1418,14 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <td>GitHub y el servidor de modelos de Ollama, solo al descargar</td>
 <td>Solo si la instalas; lo que escribes no sale de tu equipo</td>
 </tr>
+<tr>
+<td>El asistente de voz (<code>naranjos-asistente</code>)</td>
+<td><code>huggingface.co</code> solo al bajar los modelos (y solo si dices que sí); Open-Meteo si le pides el tiempo; la web que le pidas abrir</td>
+<td>Tu IP y lo que descargas; Open-Meteo recibe la ciudad. <strong>Ni el audio ni lo que le dices o escribes salen de tu equipo</strong></td>
+</tr>
 </tbody>
 </table>
-<p>El dictado funciona sin Internet. La VPN y Tailscale solo se conectan si tú los activas. <strong>Tus ficheros, contraseñas, claves e historiales no se envían a ningún sitio.</strong> Cualquier servicio al que te conectes ve tu dirección IP. La tabla completa, con cómo evitar cada conexión, está en la web (https://dyeicob.github.io/naranjos-recetas/privacidad.html) y en <code>PRIVACIDAD.md</code> del repositorio.</p>
+<p>El dictado y el asistente de voz funcionan sin Internet (salvo lo que pone en la tabla). La VPN y Tailscale solo se conectan si tú los activas. <strong>Tus ficheros, contraseñas, claves e historiales no se envían a ningún sitio.</strong> Cualquier servicio al que te conectes ve tu dirección IP. La tabla completa, con cómo evitar cada conexión, está en la web (https://dyeicob.github.io/naranjos-recetas/privacidad.html) y en <code>PRIVACIDAD.md</code> del repositorio.</p>
 <h2 id="12-red-wifi-y-bluetooth">12. Red, WiFi y Bluetooth</h2>
 <ul>
 <li><strong>WiFi:</strong> el icono de red de la barra (o Super + Ctrl + W) abre el menú de WiFi: elige la red con las flechas y pulsa Enter.</li>
@@ -1534,7 +1549,8 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Web apps:</strong> <code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code> (ventana propia, en el menú).</li>
 <li><strong>Complementos:</strong> <code>naranjos-complementos instala &lt;url-git&gt;</code> añade atajos u órdenes de otros (te enseña lo que trae antes de instalarlo).</li>
 <li><strong>Sincronizar carpetas entre equipos</strong> sin nube ni cuentas: <code>naranjos-sincroniza activa</code> (Syncthing).</li>
-<li><strong>IA local (opcional):</strong> <code>naranjos-ia instala</code> descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie. La consola de IA baja con <strong>Super + º</strong>.</li>
+<li><strong>Asistente de voz:</strong> <strong>Super + A</strong>. Funciona en tu equipo, sin nube; los modelos se descargan la primera vez que lo usas (apartado 15.3).</li>
+<li><strong>IA local (opcional):</strong> <code>naranjos-ia instala</code> descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie (el asistente de voz del apartado 15.3 es otra cosa y sí viene). La consola de IA baja con <strong>Super + º</strong>.</li>
 </ul>
 <h3 id="151-imprimir">15.1 Imprimir</h3>
 <p>NaranjOS no trae impresión de serie (casi nadie la usa todos los días); se instala cuando la necesitas:</p>
@@ -1600,6 +1616,93 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p><strong>Compartir pantalla.</strong> NaranjOS trae el portal de pantalla de Wayland (<code>xdg-desktop-portal-wlr</code>), que es lo que usan los navegadores y los programas de videollamada: al compartir te sale un selector para elegir qué pantalla o ventana enseñar. Para grabar tu pantalla, Alt + Impr (apartado 15). <strong>Probado el 8 de diciembre con Jitsi en Firefox</strong> (cámara, micrófono y compartir pantalla); <strong>no se ha probado con cada servicio</strong>: si alguno no deja compartir o no ve la cámara, cuéntalo en GitHub con el nombre del servicio (apartado 25).</p>
 <p><strong>Imprimir y escanear.</strong> Imprimir: apartado 15.1. Escanear aún no se puede con un escáner; una salida práctica es fotografiar el papel con el móvil y pasarlo con LocalSend.</p>
 <p><strong>Trabajar en equipo.</strong> Git y las herramientas de programación están en el apartado 20; el acceso a otros equipos, en el 21.</p>
+<h3 id="153-el-asistente-de-voz">15.3 El asistente de voz</h3>
+<p>NaranjOS trae un asistente que funciona <strong>en tu equipo, sin nube</strong>. Se abre con <strong>Super + A</strong> (también como «Asistente» en el menú, con Super + Espacio): sale una ventana flotante con una terminal, en modo texto. No escucha nada si no se lo pides.</p>
+<p><strong>Cómo está hecho.</strong> Un modelo de lenguaje que corre con llama.cpp (Gemma 4 E4B), Whisper para pasar tu voz a texto y Piper para que te conteste hablando. Sabe usar tres herramientas: decir la hora, ver el tiempo (Open-Meteo) y abrir webs. Las acciones con efectos piden que lo confirmes.</p>
+<p><strong>Los cuatro modos</strong> (<code>naranjos-asistente --help</code> los lista). Los tres últimos también están como acciones de «Asistente» en el menú:</p>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Cómo se abre</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto (el de siempre)</td>
+<td><strong>Super + A</strong> o <code>naranjos-asistente</code></td>
+<td>Escribes y te contesta en la ventana</td>
+</tr>
+<tr>
+<td>Voz</td>
+<td><code>naranjos-asistente --voz</code> («Hablar con Enter»)</td>
+<td>Pulsas Enter para hablar</td>
+</tr>
+<tr>
+<td>Manos libres</td>
+<td><code>naranjos-asistente --escucha</code> («Manos libres»)</td>
+<td>Lo activas diciendo «Oye naranjos»</td>
+</tr>
+<tr>
+<td>Con tu voz</td>
+<td><code>naranjos-asistente --alta-voz</code> («Dar de alta mi voz»)</td>
+<td>Registra tu voz. Después, por voz, las acciones con efectos exigen que sea tu voz y que digas «sí, confirmo»</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La primera vez.</strong> La imagen de NaranjOS no lleva ningún modelo (no cabrían). El asistente te pregunta antes de descargar cada uno, comprueba su suma de control y los guarda en <code>~/.local/share/asistente/</code>. Hace falta Internet y unos 6 GB libres:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Para qué</th>
+<th>Tamaño</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>Entender y contestar</td>
+<td>5,0 GB</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>Whisper small</td>
+<td>De voz a texto</td>
+<td>486 MB</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Voz de Piper</td>
+<td>De texto a voz</td>
+<td>63 MB</td>
+<td>Datos CC0</td>
+</tr>
+<tr>
+<td>WeSpeaker</td>
+<td>Reconocer tu voz</td>
+<td>26 MB</td>
+<td>CC BY 4.0</td>
+</tr>
+</tbody>
+</table>
+<p>La descarga de Gemma se reanuda si se corta. No hace falta crear ningún fichero de ajustes.</p>
+<p><strong>Qué sale de tu equipo.</strong> El audio y lo que dices o escribes se procesan en tu equipo; el audio no se guarda. Solo sale esto:
+- La descarga de los modelos, desde <code>huggingface.co</code>, y solo si dices que sí.
+- El tiempo: Open-Meteo recibe el nombre de la ciudad.
+- Abrir una web, cuando se lo pides.
+- OpenRouter es un servidor opcional que tendrías que activar tú: recibiría el texto que escribes, pasado antes por un filtro (<code>redact()</code>). Si no lo activas, no se usa.</p>
+<p>No abre puertos hacia fuera: solo <code>llama-server</code> escucha en <code>127.0.0.1</code> mientras el asistente está abierto. Lo que hace con efectos queda apuntado en un registro local (<code>actions.db</code>).</p>
+<p><strong>Dar de baja tu voz.</strong> Con <code>--alta-voz</code> se guarda solo la huella de tu voz, nunca el audio. Para olvidarla: <code>rm ~/.local/share/asistente/voz-dueno.npy</code>.</p>
+<p><strong>Ajustes (opcionales).</strong> Si quieres cambiar algo, crea <code>~/.local/share/asistente/config.toml</code>; todas las claves son opcionales:</p>
+<ul>
+<li>En <code>[voz]</code>: <code>palabra_activacion</code> (la palabra para el modo manos libres, de 2 a 40 letras), <code>umbral_dueno</code> (de 0 a 1: cuánto se parece una voz a la tuya para aceptarla), <code>stt_model</code> (<code>"tiny"</code>, <code>"base"</code> o <code>"small"</code>), <code>silence_seconds</code> (de 0,5 a 5), <code>voice</code>, <code>input_device</code> y <code>output_device</code>.</li>
+<li>Para <strong>cambiar el modelo de lenguaje</strong>: <code>model_path</code> en <code>[servidor]</code> (el fichero del modelo) y <code>model</code> (su nombre, al principio del fichero). En <code>[servidor]</code> también están <code>binary</code>, <code>threads</code>, <code>context</code> y <code>autostart</code>.</li>
+<li>En <code>[sites]</code>: las webs que se abren sin pedirte confirmación.</li>
+</ul>
+<p><strong>Si instalaste NaranjOS antes de que viniera en la imagen:</strong> <code>zumo instala naranjos-asistente</code>. <strong>Para quitarlo:</strong> <code>zumo quita naranjos-asistente</code>; sus modelos y datos siguen en <code>~/.local/share/asistente/</code> hasta que los borres tú (<code>rm -r ~/.local/share/asistente</code>).</p>
 <h2 id="16-discos-usb-y-archivos">16. Discos, USB y archivos</h2>
 <h3 id="161-ver-y-abrir-tus-discos">16.1 Ver y abrir tus discos</h3>
 <p>El gestor de archivos es Thunar (<strong>Super + E</strong>). Los discos y USB conectados salen en su columna izquierda: haz clic para abrirlos y pulsa el icono de expulsar antes de desenchufarlos. En la terminal, <code>discos</code> lista lo que hay conectado, con tamaño y nombre (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>

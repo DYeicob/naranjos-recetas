@@ -36,12 +36,13 @@ libre de otros proyectos, cada uno con su licencia; NaranjOS solo lo compila y l
 <li><strong>Marcas:</strong> Firefox, Chromium, Linux, Hyprland, Ubuntu, Windows, YubiKey y el resto de nombres son marcas de sus
   dueños. NaranjOS no incluye Firefox ni Chromium: se instalan desde Flathub cuando tú lo pides.</li>
 <li><strong>Datos de terceros:</strong> emojis de Unicode CLDR (licencia Unicode-3.0); modelo de voz de whisper.cpp (MIT); datos de
-  reconocimiento de texto de Tesseract (Apache-2.0); el tiempo, de Open-Meteo (CC BY 4.0) solo si eliges una ciudad.</li>
+  reconocimiento de texto de Tesseract (Apache-2.0); el tiempo, de Open-Meteo (CC BY 4.0) solo si eliges una ciudad. Los modelos del asistente de voz no vienen en la imagen: se descargan si aceptas, y son Gemma 4 E4B (Apache-2.0), Whisper small (MIT), una voz de Piper (datos CC0) y WeSpeaker (CC BY 4.0, con atribución a sus autores).</li>
 <li><strong>Arte de NaranjOS:</strong> los cursores y los temas, bajo CC BY-SA 4.0. El logotipo y los fondos están generados con inteligencia artificial; en la medida en que tengan derechos de autor, se ofrecen con la misma licencia.</li>
+<li><strong>El asistente de voz:</strong> <code>naranjos-asistente</code> (GPL-3.0-or-later) lleva dentro 39 paquetes de Python con sus propias licencias (MIT, BSD, Apache-2.0, MPL-2.0, PSF-2.0 y GPL-3.0 o posterior; lista en <code>/usr/share/licenses/naranjos-asistente/NOTICE</code>). La rueda de <code>av</code> trae FFmpeg con x264 y x265 (GPL) y GnuTLS (LGPL); dónde está su código fuente, en <a href="LICENCIAS.md">LICENCIAS.md</a>. De privacidad (qué sale de tu equipo y cuándo, y que nada se envía sin que lo pidas): <a href="PRIVACIDAD.md">PRIVACIDAD.md</a>.</li>
 <li><strong>Sin garantía:</strong> NaranjOS se ofrece tal cual, sin garantía de ningún tipo.</li>
 </ul><hr>
 <h1 id="licencias-de-naranjos">Licencias de NaranjOS</h1>
-<p><em>Generado por <code>naranjos-tanda-7q.sh</code> el 2026-12-19 a partir de las recetas del repositorio. Se instala en <code>/usr/share/doc/naranjos/LICENCIAS.md</code>.</em></p>
+<p><em>Generado por <code>naranjos-tanda-7q.sh</code> el 2026-12-20 a partir de las recetas del repositorio. Se instala en <code>/usr/share/doc/naranjos/LICENCIAS.md</code>.</em></p>
 <p>NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:</p>
 <table>
@@ -112,6 +113,14 @@ fuente original, tal y como se compiló) está en la Release
 </table>
 <p>Las aplicaciones de Flathub (por ejemplo Firefox) llegan con Flatpak y tienen su propia licencia; no forman parte
 del repositorio <code>naranjos-core</code>.</p>
+<h2 id="el-asistente-de-voz-lo-que-lleva-dentro">El asistente de voz: lo que lleva dentro</h2>
+<p><code>naranjos-asistente</code> (GPL-3.0-or-later) trae su propio entorno de Python en <code>/usr/lib/naranjos-asistente/site-packages</code>, con <strong>39 paquetes de Python</strong> (ruedas oficiales de PyPI, fijadas por su sha256). Sus licencias son MIT, BSD, Apache-2.0, MPL-2.0, PSF-2.0 y GPL-3.0 o posterior; la lista, paquete a paquete, está en <code>/usr/share/licenses/naranjos-asistente/NOTICE</code>. Las ruedas originales, sin cambios, van dentro del <code>naranjos-asistente-&lt;versión&gt;.src.tar.gz</code> de la Release <code>naranjos-fuentes</code>. Sus compañeros <code>llama.cpp</code> (MIT) y <code>portaudio</code> (MIT) son paquetes aparte, con su fuente en la misma Release. Ningún modelo va en la imagen (licencias de los modelos: <a href="AVISO-LEGAL.md">AVISO-LEGAL.md</a>).</p>
+<p><strong>FFmpeg, x264, x265 y GnuTLS dentro de <code>av</code>.</strong> La rueda de <code>av</code> (PyAV) trae, en su carpeta <code>av.libs</code>, <strong>FFmpeg con x264 y x265 (GPL)</strong> y <strong>GnuTLS (LGPL)</strong>, compilados por el proyecto PyAV. Su código fuente está en:</p>
+<ul>
+<li>La Release <a href="https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes"><code>naranjos-fuentes</code></a>: <code>av-sdist-&lt;versión&gt;.src.tar.gz</code> es el código fuente de <code>av</code> (PyAV) tal como está en PyPI. FFmpeg, x264, x265 y GnuTLS no van ahí: PyAV los compila aparte para sus ruedas.</li>
+<li>Los proyectos originales: FFmpeg (<code>ffmpeg.org</code>), x264 (<code>videolan.org/developers/x264.html</code>), x265 (<code>x265.org</code>) y GnuTLS (<code>gnutls.org</code>), y el repositorio <code>PyAV-Org/pyav-ffmpeg</code>, donde PyAV compila esas bibliotecas para sus ruedas.</li>
+<li>Si necesitas el código fuente exacto y no lo encuentras, pídelo abriendo una <em>issue</em> en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).</li>
+</ul>
 <h2 id="todos-los-paquetes">Todos los paquetes</h2>
 <table>
 <thead>
@@ -1648,6 +1657,11 @@ del repositorio <code>naranjos-core</code>.</p>
 <td>GPL-3.0-or-later</td>
 </tr>
 <tr>
+<td><code>naranjos-asistente</code></td>
+<td>0.1.0-1</td>
+<td>GPL-3.0-or-later</td>
+</tr>
+<tr>
 <td><code>naranjos-base</code></td>
 <td>13.1-14</td>
 <td>GPL-3.0-or-later</td>
@@ -1674,7 +1688,7 @@ del repositorio <code>naranjos-core</code>.</p>
 </tr>
 <tr>
 <td><code>naranjos-escritorio</code></td>
-<td>0.18.9-1</td>
+<td>0.18.9-3</td>
 <td>GPL-3.0-or-later · Unicode-3.0</td>
 </tr>
 <tr>
@@ -1724,7 +1738,7 @@ del repositorio <code>naranjos-core</code>.</p>
 </tr>
 <tr>
 <td><code>naranjos-licencias</code></td>
-<td>20261204-41</td>
+<td>20261204-42</td>
 <td>GPL-3.0-or-later</td>
 </tr>
 <tr>

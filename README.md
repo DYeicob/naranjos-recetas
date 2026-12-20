@@ -26,7 +26,7 @@ La web es https://dyeicob.github.io/naranjos-recetas/ (la portada).
 
 ## Qué lleva
 
-Escritorio Hyprland con siete temas cítricos, `zumo` (el gestor de paquetes), instantáneas del sistema (Btrfs), disco cifrado (LUKS2), seguridad con `peel` (cortafuegos, antivirus, protección USB, DNS cifrado, AppArmor), hibernación, 17 idiomas y un instalador propio. Los detalles, en el [manual](https://dyeicob.github.io/naranjos-recetas/manual.html).
+Escritorio Hyprland con siete temas cítricos, `zumo` (el gestor de paquetes), instantáneas del sistema (Btrfs), disco cifrado (LUKS2), seguridad con `peel` (cortafuegos, antivirus, protección USB, DNS cifrado, AppArmor), hibernación, 17 idiomas, un asistente de voz local (sin nube; los modelos se descargan al usarlo) y un instalador propio. Los detalles, en el [manual](https://dyeicob.github.io/naranjos-recetas/manual.html).
 
 ## Los paquetes: zumo y las recetas
 
@@ -72,7 +72,7 @@ Las recetas y las herramientas se publican bajo GPL-3.0-or-later (ver [`LICENSE`
 
 ## English
 
-NaranjOS is a Linux operating system **built from scratch** (from Linux From Scratch 13.1, with systemd), with a modern Hyprland desktop, dark with orange accents. It is free, with no accounts, no ads and no telemetry. This repository holds the **recipes** (`PKGBUILD`) of all its packages, the tools to build them, and the manual and website.
+NaranjOS is a Linux operating system **built from scratch** (from Linux From Scratch 13.1, with systemd), with a modern Hyprland desktop, dark with orange accents. It is free, with no accounts, no ads and no telemetry, and it ships a local voice assistant (no cloud; its models are downloaded when you use it). This repository holds the **recipes** (`PKGBUILD`) of all its packages, the tools to build them, and the manual and website.
 
 > **Status: first release (0.1 "Semilla"), no warranty.** It is used daily on its author's laptop, but the install image has **not yet been tested on a real PC from a USB stick**, only in virtual machines. What is tested and what is not is on the [Status](https://dyeicob.github.io/naranjos-recetas/estado.html) page.
 

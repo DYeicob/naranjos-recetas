@@ -119,6 +119,10 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 <td><strong>Works</strong>: tested with headphones on the author's laptop (section 12)</td>
 </tr>
 <tr>
+<td>Voice assistant (Super + A)</td>
+<td><strong>New, not tested in depth.</strong> It runs on your computer, with no cloud; the first time it downloads its models (about 5.6 GB in total, section 15.3)</td>
+</tr>
+<tr>
 <td>Other computers</td>
 <td>64-bit PCs (x86_64) with UEFI only; no ARM, no Apple Silicon, no old BIOS</td>
 </tr>
@@ -235,6 +239,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </ol>
 <blockquote>
 <p><strong>A five-minute tour:</strong> open a terminal (Super + Enter) and type <code>naranjos</code>. A menu with everything appears: appearance, network, security, snapshots, applications… It is the best way to look around.</p>
+<p><strong>Want to talk to your computer?</strong> Press <strong>Super + A</strong>: it is the NaranjOS voice assistant, local and with no cloud (section 15.3). The first time it asks before downloading its models.</p>
 </blockquote>
 <h3 id="31-if-you-come-from-windows-or-macos">3.1 If you come from Windows or macOS</h3>
 <p><strong>What you will notice on day one.</strong> The <strong>Super</strong> key is the Windows key (Cmd on a Mac) and <strong>Super + Space</strong> opens the menu. Windows are tiled; <strong>Super + K</strong> shows all the shortcuts. Programs are not downloaded from websites: you install them with <code>zumo instala</code> or with <strong>Super + Shift + A</strong> (section 8). And the system is updated with a single command, <code>zumo actualiza</code>.</p>
@@ -305,6 +310,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li><strong>Install a program:</strong> <code>zumo instala name</code>. If you mistype a command, the terminal suggests <code>zumo busca</code> and <code>zumo instala</code>. The <strong>nano</strong> editor comes installed (section 8.7).</li>
 <li><strong>Prefer a classic desktop?</strong> "Desktop mode" makes windows floating, as in Windows, and puts the dock at the bottom. Turn it on and off in "First steps" or with <code>naranjos disposicion escritorio activa</code> / <code>apaga</code>.</li>
 <li><strong>A window looks cut off or too small?</strong> NaranjOS menus open at 70 % of your screen width and 75 % of its height. To change the text size or the scale of a screen use Super + Ctrl + P (<code>naranjos pantalla</code>). Super + F makes a window fill the screen.</li>
+<li><strong>Want to try the assistant?</strong> <strong>Super + A</strong> opens the voice assistant: you type and it answers, all on your computer. The first time it asks before downloading its models (section 15.3).</li>
 </ol>
 <h2 id="4-keyboard-shortcuts">4. Keyboard shortcuts</h2>
 <p>You can see them at any time with <strong>Super + K</strong>.</p>
@@ -344,6 +350,10 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <tr>
 <td>Super + H</td>
 <td>This manual</td>
+</tr>
+<tr>
+<td>Super + A</td>
+<td>Local voice assistant: type or talk; nothing leaves your computer (<code>naranjos-asistente --help</code>)</td>
 </tr>
 <tr>
 <td>Super + Shift + H</td>
@@ -1408,9 +1418,14 @@ Which one should I install? (1-3, Enter = none)
 <td>GitHub and Ollama's model server, only when downloading</td>
 <td>Only if you install it; what you type does not leave your computer</td>
 </tr>
+<tr>
+<td>The voice assistant (<code>naranjos-asistente</code>)</td>
+<td><code>huggingface.co</code> only when downloading the models (and only if you say yes); Open-Meteo if you ask for the weather; the website you ask it to open</td>
+<td>Your IP and what you download; Open-Meteo receives the city. <strong>Neither the audio nor what you say or type leaves your computer</strong></td>
+</tr>
 </tbody>
 </table>
-<p>Dictation works offline. The VPN and Tailscale only connect if you turn them on. <strong>Your files, passwords, keys and histories are sent nowhere.</strong> Any service you connect to sees your IP address. The full table, with how to avoid each connection, is on the website (https://dyeicob.github.io/naranjos-recetas/privacidad.html) and in <code>PRIVACIDAD.md</code> in the repository.</p>
+<p>Dictation and the voice assistant work offline (except what the table says). The VPN and Tailscale only connect if you turn them on. <strong>Your files, passwords, keys and histories are sent nowhere.</strong> Any service you connect to sees your IP address. The full table, with how to avoid each connection, is on the website (https://dyeicob.github.io/naranjos-recetas/privacidad.html) and in <code>PRIVACIDAD.md</code> in the repository.</p>
 <h2 id="12-network-wifi-and-bluetooth">12. Network, WiFi and Bluetooth</h2>
 <ul>
 <li><strong>WiFi:</strong> the network icon in the bar (or Super + Ctrl + W) opens the WiFi menu: choose the network with the arrow keys and press Enter.</li>
@@ -1534,7 +1549,8 @@ Which one should I install? (1-3, Enter = none)
 <li><strong>Web apps:</strong> <code>naranjos-webapp crea "WhatsApp" https://web.whatsapp.com</code> (own window, in the menu).</li>
 <li><strong>Add-ons:</strong> <code>naranjos-complementos instala &lt;git-url&gt;</code> adds shortcuts or commands made by others (it shows you what they bring before installing).</li>
 <li><strong>Sync folders between computers</strong> with no cloud and no accounts: <code>naranjos-sincroniza activa</code> (Syncthing).</li>
-<li><strong>Local AI (optional):</strong> <code>naranjos-ia instala</code> downloads Ollama in your user account only; free, no accounts and nothing leaves your computer. NaranjOS does not ship it by default. The AI console drops down with <strong>Super + º</strong>.</li>
+<li><strong>Voice assistant:</strong> <strong>Super + A</strong>. It runs on your computer, with no cloud; the models are downloaded the first time you use it (section 15.3).</li>
+<li><strong>Local AI (optional):</strong> <code>naranjos-ia instala</code> downloads Ollama in your user account only; free, no accounts and nothing leaves your computer. NaranjOS does not ship it by default (the voice assistant in section 15.3 is a different thing and does ship). The AI console drops down with <strong>Super + º</strong>.</li>
 </ul>
 <h3 id="151-printing">15.1 Printing</h3>
 <p>NaranjOS does not ship printing by default (hardly anyone uses it every day); you install it when you need it:</p>
@@ -1600,6 +1616,93 @@ Which one should I install? (1-3, Enter = none)
 <p><strong>Screen sharing.</strong> NaranjOS ships the Wayland screen portal (<code>xdg-desktop-portal-wlr</code>), which is what browsers and video-call programs use: when you share, a picker lets you choose which screen or window to show. To record your screen, Alt + Print (section 15). <strong>Tested on 8 December with Jitsi in Firefox</strong> (camera, microphone and screen sharing); <strong>it has not been tested with every service</strong>: if one does not let you share or does not see the camera, report it on GitHub with the name of the service (section 25).</p>
 <p><strong>Printing and scanning.</strong> Printing: section 15.1. Scanning with a scanner is not possible yet; a practical way out is to photograph the paper with your phone and send it with LocalSend.</p>
 <p><strong>Working in a team.</strong> Git and the programming tools are in section 20; access to other computers, in section 21.</p>
+<h3 id="153-the-voice-assistant">15.3 The voice assistant</h3>
+<p>NaranjOS ships an assistant that runs <strong>on your computer, with no cloud</strong>. Open it with <strong>Super + A</strong> (also as "Asistente" in the menu, with Super + Space): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to.</p>
+<p><strong>How it is built.</strong> A language model that runs with llama.cpp (Gemma 4 E4B), Whisper to turn your voice into text and Piper so it can answer by speaking. It knows three tools: telling the time, checking the weather (Open-Meteo) and opening websites. Actions with side effects ask you to confirm.</p>
+<p><strong>The four modes</strong> (<code>naranjos-asistente --help</code> lists them). The last three are also actions of "Asistente" in the menu:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How to open it</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text (the default)</td>
+<td><strong>Super + A</strong> or <code>naranjos-asistente</code></td>
+<td>You type and it answers in the window</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><code>naranjos-asistente --voz</code></td>
+<td>You press Enter to talk</td>
+</tr>
+<tr>
+<td>Hands-free</td>
+<td><code>naranjos-asistente --escucha</code></td>
+<td>You activate it by saying "Oye naranjos"</td>
+</tr>
+<tr>
+<td>With your voice</td>
+<td><code>naranjos-asistente --alta-voz</code></td>
+<td>It registers your voice. After that, by voice, actions with side effects require your voice and you saying "sí, confirmo"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The first time.</strong> The NaranjOS image contains no models (they would not fit). The assistant asks before downloading each one, checks its checksum and stores them in <code>~/.local/share/asistente/</code>. You need Internet and about 6 GB free:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What for</th>
+<th>Size</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>Understanding and answering</td>
+<td>5.0 GB</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>Whisper small</td>
+<td>Speech to text</td>
+<td>486 MB</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Piper voice</td>
+<td>Text to speech</td>
+<td>63 MB</td>
+<td>CC0 data</td>
+</tr>
+<tr>
+<td>WeSpeaker</td>
+<td>Recognising your voice</td>
+<td>26 MB</td>
+<td>CC BY 4.0</td>
+</tr>
+</tbody>
+</table>
+<p>The Gemma download resumes if it is cut. You do not need to create any settings file.</p>
+<p><strong>What leaves your computer.</strong> Audio and what you say or type are processed on your computer; the audio is not saved. Only this leaves:
+- Downloading the models, from <code>huggingface.co</code>, and only if you say yes.
+- The weather: Open-Meteo receives the name of the city.
+- Opening a website, when you ask it to.
+- OpenRouter is an optional server that you would have to turn on yourself: it would receive the text you type, passed first through a filter (<code>redact()</code>). If you do not turn it on, it is not used.</p>
+<p>It opens no ports to the outside: only <code>llama-server</code> listens, on <code>127.0.0.1</code>, while the assistant is open. What it does with side effects is noted in a local log (<code>actions.db</code>).</p>
+<p><strong>Removing your voice.</strong> <code>--alta-voz</code> stores only a fingerprint of your voice, never the audio. To forget it: <code>rm ~/.local/share/asistente/voz-dueno.npy</code>.</p>
+<p><strong>Settings (optional).</strong> To change something, create <code>~/.local/share/asistente/config.toml</code>; every key is optional:</p>
+<ul>
+<li>In <code>[voz]</code>: <code>palabra_activacion</code> (the word for hands-free mode, 2 to 40 letters), <code>umbral_dueno</code> (0 to 1: how closely a voice must match yours to be accepted), <code>stt_model</code> (<code>"tiny"</code>, <code>"base"</code> or <code>"small"</code>), <code>silence_seconds</code> (0.5 to 5), <code>voice</code>, <code>input_device</code> and <code>output_device</code>.</li>
+<li>To <strong>change the language model</strong>: <code>model_path</code> in <code>[servidor]</code> (the model file) and <code>model</code> (its name, at the top level of the file). <code>[servidor]</code> also has <code>binary</code>, <code>threads</code>, <code>context</code> and <code>autostart</code>.</li>
+<li>In <code>[sites]</code>: the websites that open without asking you to confirm.</li>
+</ul>
+<p><strong>If you installed NaranjOS before it came in the image:</strong> <code>zumo instala naranjos-asistente</code>. <strong>To remove it:</strong> <code>zumo quita naranjos-asistente</code>; its models and data stay in <code>~/.local/share/asistente/</code> until you delete them (<code>rm -r ~/.local/share/asistente</code>).</p>
 <h2 id="16-disks-usb-sticks-and-files">16. Disks, USB sticks and files</h2>
 <h3 id="161-seeing-and-opening-your-disks">16.1 Seeing and opening your disks</h3>
 <p>The file manager is Thunar (<strong>Super + E</strong>). Connected disks and USB sticks appear in its left column: click to open them and press the eject icon before unplugging. In the terminal, <code>discos</code> lists what is connected, with size and name (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>

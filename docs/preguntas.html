@@ -31,7 +31,7 @@
 <h3 id="puedo-tenerlo-junto-a-windows">¿Puedo tenerlo junto a Windows?</h3>
 <p>Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.</p>
 <h3 id="envia-datos-mios-hay-telemetria">¿Envía datos míos? ¿Hay telemetría?</h3>
-<p>No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en <a href="privacidad.html">Privacidad</a>.</p>
+<p>No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. El asistente de voz, si lo usas, descarga sus modelos (solo si aceptas) y consulta el tiempo si se lo pides. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en <a href="privacidad.html">Privacidad</a>.</p>
 <h2 id="usarlo-cada-dia">Usarlo cada día</h2>
 <h3 id="como-instalo-programas">¿Cómo instalo programas?</h3>
 <p><code>zumo instala &lt;nombre&gt;</code> busca en el repositorio de NaranjOS y en Flathub. Con <strong>Super + Mayús + A</strong> sale una lista de apps recomendadas, y un <code>.deb</code>, un <code>.AppImage</code> o un <code>.flatpakref</code> se instala con doble clic. El apartado 8.6 del manual dice qué programa usar para cada tarea.</p>
@@ -45,6 +45,8 @@
 <p>Prueba la sesión en vivo, instálalo junto a tu sistema actual y mira el apartado 3.1 del manual: trae la tabla de equivalencias (Word → LibreOffice, Photoshop → GIMP…), cómo traer tus ficheros, marcadores y contraseñas, y lo que no puedo prometerte (Adobe, Microsoft Office de escritorio, juegos con anti-trampas, AutoFirma y programas de banco).</p>
 <h3 id="puedo-hacer-videollamadas-y-compartir-pantalla">¿Puedo hacer videollamadas y compartir pantalla?</h3>
 <p>Sí, desde el navegador (Meet, Jitsi, Teams, Zoom web…) y con programas como Discord, Signal o Telegram. NaranjOS trae el portal de pantalla de Wayland para compartir pantalla, pero <strong>no se ha probado con cada servicio</strong>; el apartado 15.2 del manual explica cómo comprobar la cámara y el sonido y qué hacer si algo no va.</p>
+<h3 id="trae-un-asistente-de-voz">¿Trae un asistente de voz?</h3>
+<p>Sí: <strong>Super + A</strong>. Funciona en tu equipo, sin nube ni cuentas: escribes o hablas y te contesta. Ningún modelo va en la imagen; la primera vez te pregunta antes de descargarlos (unos 5,6 GB en total). El audio y lo que le dices no salen de tu equipo. Los detalles están en el apartado 15.3 del <a href="manual.html">manual</a>.</p>
 <h3 id="puedo-abrir-y-editar-documentos-de-word-excel-y-powerpoint">¿Puedo abrir y editar documentos de Word, Excel y PowerPoint?</h3>
 <p>Con LibreOffice, sí (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>); en documentos muy trabajados el aspecto puede cambiar un poco, así que antes de entregar algo importante guárdalo también como PDF. Microsoft 365 y Google Docs funcionan en el navegador (apartado 15.2).</p>
 <h3 id="como-actualizo-tengo-que-reinstalar-para-una-version-nueva">¿Cómo actualizo? ¿Tengo que reinstalar para una versión nueva?</h3>
@@ -87,7 +89,7 @@
 <h3 id="can-i-have-it-next-to-windows">Can I have it next to Windows?</h3>
 <p>Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.</p>
 <h3 id="does-it-send-my-data-is-there-telemetry">Does it send my data? Is there telemetry?</h3>
-<p>There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the <a href="privacidad.html">Privacy</a> page.</p>
+<p>There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. The voice assistant, if you use it, downloads its models (only if you accept) and checks the weather if you ask it to. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the <a href="privacidad.html">Privacy</a> page.</p>
 <h2 id="using-it-every-day">Using it every day</h2>
 <h3 id="how-do-i-install-programs">How do I install programs?</h3>
 <p><code>zumo instala &lt;name&gt;</code> searches the NaranjOS repository and Flathub. <strong>Super + Shift + A</strong> shows a list of recommended apps, and a <code>.deb</code>, <code>.AppImage</code> or <code>.flatpakref</code> installs with a double-click. Section 8.6 of the manual says which program to use for each task.</p>
@@ -101,6 +103,8 @@
 <p>Try the live session, install it next to your current system and read section 3.1 of the manual: it has the equivalents table (Word → LibreOffice, Photoshop → GIMP…), how to bring over your files, bookmarks and passwords, and what I cannot promise (Adobe, desktop Microsoft Office, games with anti-cheat, AutoFirma and bank programs).</p>
 <h3 id="can-i-make-video-calls-and-share-my-screen">Can I make video calls and share my screen?</h3>
 <p>Yes, from the browser (Meet, Jitsi, Teams, Zoom web…) and with programs such as Discord, Signal or Telegram. NaranjOS ships the Wayland screen portal for screen sharing, but <strong>it has not been tested with every service</strong>; section 15.2 of the manual explains how to check the camera and sound and what to do if something does not work.</p>
+<h3 id="does-it-have-a-voice-assistant">Does it have a voice assistant?</h3>
+<p>Yes: <strong>Super + A</strong>. It runs on your computer, with no cloud and no accounts: you type or speak and it answers. No model is in the image; the first time it asks before downloading them (about 5.6 GB in total). The audio and what you say do not leave your computer. The details are in section 15.3 of the <a href="manual-en.html">manual</a>.</p>
 <h3 id="can-i-open-and-edit-word-excel-and-powerpoint-documents">Can I open and edit Word, Excel and PowerPoint documents?</h3>
 <p>With LibreOffice, yes (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>); in heavily worked documents the look may change a little, so before handing in something important save it as a PDF too. Microsoft 365 and Google Docs work in the browser (section 15.2).</p>
 <h3 id="how-do-i-update-do-i-have-to-reinstall-for-a-new-version">How do I update? Do I have to reinstall for a new version?</h3>

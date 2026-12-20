@@ -11,6 +11,7 @@ NaranjOS no tiene cuentas, no tiene publicidad y **no incluye ningún programa d
 | **Antivirus** (ClamAV) | `database.clamav.net` | Tu IP (descarga las firmas de virus) | Unos minutos tras arrancar y cada 6 horas | `sudo systemctl disable --now naranjos-firmas.timer` (las firmas dejan de actualizarse); el cortafuegos no se ve afectado |
 | **El tiempo y el mar** (barra) | Open-Meteo (`api.open-meteo.com`, `marine-api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Solo las **coordenadas de la ciudad que elijas** y tu IP | Cada 30 minutos; **sin ciudad elegida no se conecta a nada** | No elegir ciudad, o quitar el módulo de la barra |
 | **La IA local** (`naranjos-ia`) | GitHub (descarga Ollama y opencode) y, al bajar un modelo, el servidor de modelos de Ollama | Tu IP y lo que descargas; **nada de lo que escribes al chat sale de tu equipo** | Solo si la instalas y la usas. No viene de serie | No instalarla (`naranjos-ia quita`) |
+| **El asistente de voz** (`naranjos-asistente`) | `huggingface.co` (solo al bajar los modelos); Open-Meteo (el tiempo); la web que le pidas abrir; OpenRouter (solo si activas ese servidor opcional) | Tu IP y lo que descargas; Open-Meteo recibe la ciudad; con OpenRouter, el texto que escribes, pasado antes por un filtro (`redact()`). **Sin OpenRouter, ni el audio ni lo que le dices o escribes salen de tu equipo** | Los modelos, solo si aceptas la descarga; lo demás, solo cuando se lo pides. Nada se envía sin que lo pidas | No aceptar las descargas, no pedirle el tiempo ni webs, o quitarlo (`zumo quita naranjos-asistente`) |
 | **El dictado** | Ninguno | Nada: funciona sin Internet, en tu equipo (whisper.cpp) | — | — |
 | **La VPN** | El proveedor cuyo `.conf` importes (por ejemplo Proton VPN) | Todo tu tráfico, como con cualquier VPN | Solo si la conectas | No conectarla. NaranjOS no trae ninguna cuenta ni proveedor |
 | **Tailscale** | El servicio de Tailscale | Lo que ese servicio recibe al unir tus equipos | Solo si lo activas (`naranjos-tailscale activa`) | No activarlo |
@@ -18,7 +19,7 @@ NaranjOS no tiene cuentas, no tiene publicidad y **no incluye ningún programa d
 ## Lo que NO sale
 
 - **Tus ficheros, contraseñas, claves e historiales.** NaranjOS no los sube a ningún sitio. Las copias de seguridad (apartado 17 del manual) las guardas tú, donde tú quieras.
-- **Lo que escribes o dictas.** El dictado y la IA local funcionan en tu equipo.
+- **Lo que escribes o dictas.** El dictado, la IA local y el asistente de voz funcionan en tu equipo (la única excepción es OpenRouter, que solo se usa si lo activas). El audio del asistente no se guarda; de tu voz solo queda una huella si la das de alta.
 - **Quién eres.** No hay cuentas: el repositorio y las descargas no piden registro.
 
 ## Lo que sí puede verse desde fuera
@@ -44,6 +45,7 @@ NaranjOS has no accounts, no ads and **includes no telemetry program at all**: i
 | **Antivirus** (ClamAV) | `database.clamav.net` | Your IP (it downloads virus signatures) | A few minutes after boot and every 6 hours | `sudo systemctl disable --now naranjos-firmas.timer` (signatures stop updating); the firewall is not affected |
 | **Weather and sea** (bar) | Open-Meteo (`api.open-meteo.com`, `marine-api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Only the **coordinates of the city you pick** and your IP | Every 30 minutes; **with no city picked it connects to nothing** | Do not pick a city, or remove the module from the bar |
 | **Local AI** (`naranjos-ia`) | GitHub (downloads Ollama and opencode) and, when downloading a model, Ollama's model server | Your IP and what you download; **nothing you type into the chat leaves your computer** | Only if you install and use it. It does not come by default | Do not install it (`naranjos-ia quita`) |
+| **The voice assistant** (`naranjos-asistente`) | `huggingface.co` (only when downloading the models); Open-Meteo (the weather); the website you ask it to open; OpenRouter (only if you turn on that optional server) | Your IP and what you download; Open-Meteo receives the city; with OpenRouter, the text you type, passed first through a filter (`redact()`). **Without OpenRouter, neither the audio nor what you say or type leaves your computer** | The models, only if you accept the download; the rest, only when you ask. Nothing is sent unless you ask | Do not accept the downloads, do not ask it for the weather or websites, or remove it (`zumo quita naranjos-asistente`) |
 | **Dictation** | None | Nothing: it works offline, on your computer (whisper.cpp) | — | — |
 | **The VPN** | The provider whose `.conf` you import (for example Proton VPN) | All your traffic, as with any VPN | Only if you connect it | Do not connect it. NaranjOS ships no account or provider |
 | **Tailscale** | The Tailscale service | What that service receives when linking your computers | Only if you turn it on (`naranjos-tailscale activa`) | Do not turn it on |
@@ -51,7 +53,7 @@ NaranjOS has no accounts, no ads and **includes no telemetry program at all**: i
 ## What does NOT leave
 
 - **Your files, passwords, keys and histories.** NaranjOS uploads them nowhere. Backups (section 17 of the manual) are yours, kept wherever you choose.
-- **What you type or dictate.** Dictation and local AI run on your computer.
+- **What you type or dictate.** Dictation, local AI and the voice assistant run on your computer (the only exception is OpenRouter, which is used only if you turn it on). The assistant's audio is not saved; of your voice only a fingerprint remains if you register it.
 - **Who you are.** There are no accounts: the repository and downloads ask for no registration.
 
 ## What can be seen from outside

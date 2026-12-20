@@ -285,6 +285,7 @@ Lo que ya funciona, lo que no se ha probado y lo que falta, sin adornos.
 - **Dos monitores** con los escritorios separados por monitor, y **proyectores**. **HDMI:** en el portátil del autor un monitor por HDMI no se detectó (el puerto cuelga de la NVIDIA); sigue pendiente de probar con otra pantalla (`naranjos hdmi` recoge los datos).
 - **Instalar `.deb` y AppImage de cualquier programa:** se ha probado la instalación de VS Code; que cada programa arranque depende de las librerías que traiga o le falten.
 - **Steam y los juegos:** el controlador de NVIDIA se ha probado en el portátil del autor (Intel + NVIDIA), pero Steam y los juegos aún no se han probado a fondo.
+- **El asistente de voz (Super + A):** es nuevo y no se ha probado a fondo. Hace falta bajar sus modelos la primera vez (unos 5,6 GB en total).
 - **Copias de seguridad con restic y rsync, y NTFS con ntfs-3g:** recetas nuevas, aún sin usar a fondo.
 - **Cambiar la contraseña desde el modo de rescate o desde la sesión en vivo (`chroot`) y desinstalar NaranjOS junto a Windows:** el manual los explica, pero esos pasos salen de cómo instala NaranjOS y no se han ejecutado en un PC real (llegar a la consola de rescate sí se probó).
 - **Windows o Ubuntu en otro disco** distinto al de NaranjOS: salen en el menú de arranque, pero solo se ha probado con discos simulados, no con un PC real.
@@ -339,6 +340,7 @@ What works, what has not been tested and what is missing, plainly.
 - **Two monitors** with per-monitor workspaces, and **projectors**. **HDMI:** on the author's laptop a monitor on HDMI was not detected (the port is wired to the NVIDIA card); it is still waiting to be tried with another screen (`naranjos hdmi` collects the data).
 - **Installing `.deb` and AppImage files of any program:** installing VS Code has been tested; whether each program starts depends on the libraries it brings or lacks.
 - **Steam and games:** the NVIDIA driver has been tested on the author's laptop (Intel + NVIDIA), but Steam and games have not been tested in depth yet.
+- **The voice assistant (Super + A):** it is new and has not been tested in depth. It has to download its models the first time (about 5.6 GB in total).
 - **Backups with restic and rsync, and NTFS with ntfs-3g:** new recipes, not yet used in depth.
 - **Changing the password from rescue mode or from the live session (`chroot`) and uninstalling NaranjOS next to Windows:** the manual explains them, but those steps come from how NaranjOS installs and have not been run on a real PC (reaching the rescue console was tested).
 - **Windows or Ubuntu on another disk** than NaranjOS: they appear in the boot menu, but this has only been tested with simulated disks, not on a real PC.
@@ -409,7 +411,7 @@ Solo hay versión para PC de 64 bits (x86_64) con UEFI. No hay versión para ARM
 Sí: el instalador puede usar solo el espacio libre del disco y deja Windows como está. Si Windows tiene BitLocker, guarda antes su clave de recuperación (apartado 2.6 del manual). Para quitar NaranjOS más adelante, mira el apartado 2.7.
 
 ### ¿Envía datos míos? ¿Hay telemetría?
-No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en [Privacidad](privacidad.html).
+No hay telemetría ni cuentas. NaranjOS solo se conecta a Internet para la hora, el DNS cifrado, las actualizaciones, las firmas del antivirus y, si eliges una ciudad, el tiempo de la barra. El asistente de voz, si lo usas, descarga sus modelos (solo si aceptas) y consulta el tiempo si se lo pides. Tus ficheros, contraseñas y claves no se envían a ningún sitio. La lista completa, con cómo evitar cada conexión, está en [Privacidad](privacidad.html).
 
 ## Usarlo cada día
 
@@ -430,6 +432,9 @@ Prueba la sesión en vivo, instálalo junto a tu sistema actual y mira el aparta
 
 ### ¿Puedo hacer videollamadas y compartir pantalla?
 Sí, desde el navegador (Meet, Jitsi, Teams, Zoom web…) y con programas como Discord, Signal o Telegram. NaranjOS trae el portal de pantalla de Wayland para compartir pantalla, pero **no se ha probado con cada servicio**; el apartado 15.2 del manual explica cómo comprobar la cámara y el sonido y qué hacer si algo no va.
+
+### ¿Trae un asistente de voz?
+Sí: **Super + A**. Funciona en tu equipo, sin nube ni cuentas: escribes o hablas y te contesta. Ningún modelo va en la imagen; la primera vez te pregunta antes de descargarlos (unos 5,6 GB en total). El audio y lo que le dices no salen de tu equipo. Los detalles están en el apartado 15.3 del [manual](manual.html).
 
 ### ¿Puedo abrir y editar documentos de Word, Excel y PowerPoint?
 Con LibreOffice, sí (`.docx`, `.xlsx`, `.pptx`); en documentos muy trabajados el aspecto puede cambiar un poco, así que antes de entregar algo importante guárdalo también como PDF. Microsoft 365 y Google Docs funcionan en el navegador (apartado 15.2).
@@ -488,7 +493,7 @@ There is only a version for 64-bit PCs (x86_64) with UEFI. There is no ARM, Appl
 Yes: the installer can use only the free space on the disk and leaves Windows as it is. If Windows has BitLocker, save its recovery key first (section 2.6 of the manual). To remove NaranjOS later, see section 2.7.
 
 ### Does it send my data? Is there telemetry?
-There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the [Privacy](privacidad.html) page.
+There is no telemetry and there are no accounts. NaranjOS only connects to the Internet for the time, encrypted DNS, updates, antivirus signatures and, if you pick a city, the bar's weather. The voice assistant, if you use it, downloads its models (only if you accept) and checks the weather if you ask it to. Your files, passwords and keys are sent nowhere. The full list, with how to avoid each connection, is on the [Privacy](privacidad.html) page.
 
 ## Using it every day
 
@@ -509,6 +514,9 @@ Try the live session, install it next to your current system and read section 3.
 
 ### Can I make video calls and share my screen?
 Yes, from the browser (Meet, Jitsi, Teams, Zoom web…) and with programs such as Discord, Signal or Telegram. NaranjOS ships the Wayland screen portal for screen sharing, but **it has not been tested with every service**; section 15.2 of the manual explains how to check the camera and sound and what to do if something does not work.
+
+### Does it have a voice assistant?
+Yes: **Super + A**. It runs on your computer, with no cloud and no accounts: you type or speak and it answers. No model is in the image; the first time it asks before downloading them (about 5.6 GB in total). The audio and what you say do not leave your computer. The details are in section 15.3 of the [manual](manual-en.html).
 
 ### Can I open and edit Word, Excel and PowerPoint documents?
 With LibreOffice, yes (`.docx`, `.xlsx`, `.pptx`); in heavily worked documents the look may change a little, so before handing in something important save it as a PDF too. Microsoft 365 and Google Docs work in the browser (section 15.2).
@@ -557,6 +565,13 @@ def pagina_novedades():
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
 
+## 20 de diciembre de 2026
+
+- **Un asistente de voz que funciona en tu equipo (Super + A):** escribes o hablas y te contesta, sin nube ni cuentas. Usa llama.cpp (Gemma 4 E4B), Whisper y Piper; sabe la hora, el tiempo y abrir webs. Ningún modelo va en la imagen: la primera vez te pregunta antes de descargarlos (unos 5,6 GB en total). Si ya tienes NaranjOS: `zumo instala naranjos-asistente`. Está en el apartado 15.3 del manual.
+- **Las ventanas se abren donde estás:** `naranjos-ventanas`, que recordaba dónde estaba cada ventana, ahora es opcional (`naranjos-ventanas activa`) y nunca fija diálogos ni ventanas del sistema.
+- **El chip de seguridad (TPM) queda al alcance de tu sesión:** los programas que lo necesitan ya pueden usarlo sin ser administrador.
+- **Claves de servidores seguros:** `gpg --recv-keys` funciona por `hkps`, porque `dirmngr` usa los certificados del sistema.
+
 ## 14 de diciembre de 2026
 
 - **El logo toma el color de tu tema:** la fruta del logo de la barra y de la pantalla de bloqueo se vuelve lima, limón, pomelo, sanguina o brisa según el tema. El del arranque, la ISO y los iconos sigue naranja, porque es la marca de NaranjOS. Los temas que crees tú usan el naranja.
@@ -603,6 +618,13 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 20 December 2026
+
+- **A voice assistant that runs on your computer (Super + A):** you type or speak and it answers, with no cloud and no accounts. It uses llama.cpp (Gemma 4 E4B), Whisper and Piper; it knows the time, the weather and how to open websites. No model is in the image: the first time it asks before downloading them (about 5.6 GB in total). If you already have NaranjOS: `zumo instala naranjos-asistente`. It is in section 15.3 of the manual.
+- **Windows open where you are:** `naranjos-ventanas`, which remembered where each window was, is now optional (`naranjos-ventanas activa`) and never pins dialogs or system windows.
+- **The security chip (TPM) is within reach of your session:** programs that need it can use it without being administrator.
+- **Keys from secure servers:** `gpg --recv-keys` works over `hkps`, because `dirmngr` uses the system certificates.
 
 ## 14 December 2026
 

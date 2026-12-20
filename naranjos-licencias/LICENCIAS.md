@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-19 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-20 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -33,6 +33,16 @@ Los textos completos de las licencias están en `/usr/share/licenses/<paquete>/`
 
 Las aplicaciones de Flathub (por ejemplo Firefox) llegan con Flatpak y tienen su propia licencia; no forman parte
 del repositorio `naranjos-core`.
+
+## El asistente de voz: lo que lleva dentro
+
+`naranjos-asistente` (GPL-3.0-or-later) trae su propio entorno de Python en `/usr/lib/naranjos-asistente/site-packages`, con **39 paquetes de Python** (ruedas oficiales de PyPI, fijadas por su sha256). Sus licencias son MIT, BSD, Apache-2.0, MPL-2.0, PSF-2.0 y GPL-3.0 o posterior; la lista, paquete a paquete, está en `/usr/share/licenses/naranjos-asistente/NOTICE`. Las ruedas originales, sin cambios, van dentro del `naranjos-asistente-<versión>.src.tar.gz` de la Release `naranjos-fuentes`. Sus compañeros `llama.cpp` (MIT) y `portaudio` (MIT) son paquetes aparte, con su fuente en la misma Release. Ningún modelo va en la imagen (licencias de los modelos: [AVISO-LEGAL.md](AVISO-LEGAL.md)).
+
+**FFmpeg, x264, x265 y GnuTLS dentro de `av`.** La rueda de `av` (PyAV) trae, en su carpeta `av.libs`, **FFmpeg con x264 y x265 (GPL)** y **GnuTLS (LGPL)**, compilados por el proyecto PyAV. Su código fuente está en:
+
+- La Release [`naranjos-fuentes`](https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes): `av-sdist-<versión>.src.tar.gz` es el código fuente de `av` (PyAV) tal como está en PyPI. FFmpeg, x264, x265 y GnuTLS no van ahí: PyAV los compila aparte para sus ruedas.
+- Los proyectos originales: FFmpeg (`ffmpeg.org`), x264 (`videolan.org/developers/x264.html`), x265 (`x265.org`) y GnuTLS (`gnutls.org`), y el repositorio `PyAV-Org/pyav-ffmpeg`, donde PyAV compila esas bibliotecas para sus ruedas.
+- Si necesitas el código fuente exacto y no lo encuentras, pídelo abriendo una *issue* en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).
 
 ## Todos los paquetes
 
@@ -343,12 +353,13 @@ del repositorio `naranjos-core`.
 | `nano` | 9.2-1 | GPL-3.0-or-later |
 | `naranjos-adornos` | 0.4.0-2 | GPL-3.0-or-later |
 | `naranjos-arranque` | 0.3.7-3 | GPL-3.0-or-later |
+| `naranjos-asistente` | 0.1.0-1 | GPL-3.0-or-later |
 | `naranjos-base` | 13.1-14 | GPL-3.0-or-later |
 | `naranjos-ciber` | 1.0.0-1 | GPL-3.0-or-later |
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.18.9-1 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.18.9-3 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.5.1-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.2-1 | GPL-3.0-or-later |
@@ -358,7 +369,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-41 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-42 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
