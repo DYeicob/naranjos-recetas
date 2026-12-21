@@ -36,14 +36,9 @@ del repositorio `naranjos-core`.
 
 ## El asistente de voz: lo que lleva dentro
 
-`naranjos-asistente` (GPL-3.0-or-later) trae su propio entorno de Python en `/usr/lib/naranjos-asistente/site-packages`, con **39 paquetes de Python** (ruedas oficiales de PyPI, fijadas por su sha256). Sus licencias son MIT, BSD, Apache-2.0, MPL-2.0, PSF-2.0 y GPL-3.0 o posterior; la lista, paquete a paquete, está en `/usr/share/licenses/naranjos-asistente/NOTICE`. Las ruedas originales, sin cambios, van dentro del `naranjos-asistente-<versión>.src.tar.gz` de la Release `naranjos-fuentes`. Sus compañeros `llama.cpp` (MIT) y `portaudio` (MIT) son paquetes aparte, con su fuente en la misma Release. Ningún modelo va en la imagen (licencias de los modelos: [AVISO-LEGAL.md](AVISO-LEGAL.md)).
+`naranjos-asistente` (GPL-3.0-or-later) trae su propio entorno de Python en `/usr/lib/naranjos-asistente/site-packages`, con **38 paquetes de Python** (ruedas oficiales de PyPI, fijadas por su sha256). Sus licencias son MIT, BSD, Apache-2.0, MPL-2.0, PSF-2.0 y GPL-3.0 o posterior; la lista, paquete a paquete, está en `/usr/share/licenses/naranjos-asistente/NOTICE`. Las ruedas originales, sin cambios, van dentro del `naranjos-asistente-<versión>.src.tar.gz` de la Release `naranjos-fuentes`. Sus compañeros `llama.cpp` (MIT) y `portaudio` (MIT) son paquetes aparte, con su fuente en la misma Release. Ningún modelo va en la imagen (licencias de los modelos: [AVISO-LEGAL.md](AVISO-LEGAL.md)).
 
-**FFmpeg, x264, x265 y GnuTLS dentro de `av`.** La rueda de `av` (PyAV) trae, en su carpeta `av.libs`, **FFmpeg con x264 y x265 (GPL)** y **GnuTLS (LGPL)**, compilados por el proyecto PyAV. Su código fuente está en:
-
-- La Release [`naranjos-fuentes`](https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes): `av-sdist-<versión>.src.tar.gz` es el código fuente de `av` (PyAV) tal como está en PyPI. FFmpeg, x264, x265 y GnuTLS no van ahí: PyAV los compila aparte para sus ruedas.
-- La misma Release: `ffmpeg-9.0.2.src.tar.gz`, `x264-b35605ace.src.tar.gz`, `x265-4.3.src.tar.gz` y `gnutls-3.8.13.src.tar.gz`, las versiones que PyAV declara para sus ruedas. En la rueda instalada x265 se identifica como 4.3+1 y `libavutil` como 61.19; si ves alguna diferencia con lo publicado, pide el código exacto (último punto).
-- Los proyectos originales: FFmpeg (`ffmpeg.org`), x264 (`videolan.org/developers/x264.html`), x265 (`x265.org`) y GnuTLS (`gnutls.org`), y el repositorio `PyAV-Org/pyav-ffmpeg`, donde PyAV compila esas bibliotecas para sus ruedas.
-- Si necesitas el código fuente exacto y no lo encuentras, pídelo abriendo una *issue* en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).
+**Sin FFmpeg desde la 0.1.2.** La versión 0.1.0 de `naranjos-asistente` (publicada el 20 de diciembre de 2026) llevaba la rueda de `av` (PyAV), que trae FFmpeg con x264 y x265 (GPL) y GnuTLS (LGPL). Desde la 0.1.2 esa rueda ya no va en el paquete: un pequeño módulo propio (`naranjos/av`) ocupa su lugar y, si algo intentara leer un fichero de audio, avisa con un mensaje claro; el asistente trabaja con el audio en memoria y no lo necesita. Quien descargó la 0.1.0 tiene el código fuente de aquello en la Release [`naranjos-fuentes`](https://github.com/DYeicob/naranjos-recetas/releases/tag/naranjos-fuentes): `av-sdist-19.1.0.src.tar.gz` (PyAV), `ffmpeg-9.0.2.src.tar.gz`, `x264-b35605ace.src.tar.gz` y `gnutls-3.8.13.src.tar.gz`. El de x265 y cualquier otro código exacto que necesites y no encuentres, pídelo abriendo una *issue* en GitHub: se te dará sin coste durante al menos tres años (GPL-3.0, apartado 6b).
 
 ## Todos los paquetes
 
@@ -354,7 +349,7 @@ del repositorio `naranjos-core`.
 | `nano` | 9.2-1 | GPL-3.0-or-later |
 | `naranjos-adornos` | 0.4.0-2 | GPL-3.0-or-later |
 | `naranjos-arranque` | 0.3.7-3 | GPL-3.0-or-later |
-| `naranjos-asistente` | 0.1.0-1 | GPL-3.0-or-later |
+| `naranjos-asistente` | 0.1.2-1 | GPL-3.0-or-later |
 | `naranjos-base` | 13.1-14 | GPL-3.0-or-later |
 | `naranjos-ciber` | 1.0.0-1 | GPL-3.0-or-later |
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
@@ -370,7 +365,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-43 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-44 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
