@@ -119,7 +119,7 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 <td><strong>Works</strong>: tested with headphones on the author's laptop (section 12)</td>
 </tr>
 <tr>
-<td>Voice assistant (Super + A)</td>
+<td>Savia, the voice assistant (Super + A)</td>
 <td><strong>New, not tested in depth.</strong> It runs on your computer, with no cloud; the first time it downloads its models (about 5.6 GB in total, section 15.3)</td>
 </tr>
 <tr>
@@ -239,7 +239,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </ol>
 <blockquote>
 <p><strong>A five-minute tour:</strong> open a terminal (Super + Enter) and type <code>naranjos</code>. A menu with everything appears: appearance, network, security, snapshots, applications… It is the best way to look around.</p>
-<p><strong>Want to talk to your computer?</strong> Press <strong>Super + A</strong>: it is the NaranjOS voice assistant, local and with no cloud (section 15.3). The first time it asks before downloading its models.</p>
+<p><strong>Want to talk to your computer?</strong> Press <strong>Super + A</strong>: it is Savia, the NaranjOS voice assistant, local and with no cloud (section 15.3). The first time it asks before downloading its models.</p>
 </blockquote>
 <h3 id="31-if-you-come-from-windows-or-macos">3.1 If you come from Windows or macOS</h3>
 <p><strong>What you will notice on day one.</strong> The <strong>Super</strong> key is the Windows key (Cmd on a Mac) and <strong>Super + Space</strong> opens the menu. Windows are tiled; <strong>Super + K</strong> shows all the shortcuts. Programs are not downloaded from websites: you install them with <code>zumo instala</code> or with <strong>Super + Shift + A</strong> (section 8). And the system is updated with a single command, <code>zumo actualiza</code>.</p>
@@ -353,7 +353,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </tr>
 <tr>
 <td>Super + A</td>
-<td>Local voice assistant: type or talk; nothing leaves your computer (<code>naranjos-asistente --help</code>)</td>
+<td>Savia, the local voice assistant: type or talk; nothing leaves your computer (<code>naranjos-asistente --help</code>)</td>
 </tr>
 <tr>
 <td>Super + Shift + H</td>
@@ -1617,9 +1617,9 @@ Which one should I install? (1-3, Enter = none)
 <p><strong>Printing and scanning.</strong> Printing: section 15.1. Scanning with a scanner is not possible yet; a practical way out is to photograph the paper with your phone and send it with LocalSend.</p>
 <p><strong>Working in a team.</strong> Git and the programming tools are in section 20; access to other computers, in section 21.</p>
 <h3 id="153-the-voice-assistant">15.3 The voice assistant</h3>
-<p>NaranjOS ships an assistant that runs <strong>on your computer, with no cloud</strong>. Open it with <strong>Super + A</strong> (also as "Asistente" in the menu, with Super + Space): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to.</p>
+<p>NaranjOS ships <strong>Savia</strong>, an assistant that runs <strong>on your computer, with no cloud</strong>. Open it with <strong>Super + A</strong> (or search for "Savia" in the menu, with Super + Space, or type <code>savia</code> in a terminal): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to. The package and the command keep their old name, <code>naranjos-asistente</code>.</p>
 <p><strong>How it is built.</strong> A language model that runs with llama.cpp (Gemma 4 E4B), Whisper to turn your voice into text and Piper so it can answer by speaking. It knows three tools: telling the time, checking the weather (Open-Meteo) and opening websites. Actions with side effects ask you to confirm.</p>
-<p><strong>The four modes</strong> (<code>naranjos-asistente --help</code> lists them). The last three are also actions of "Asistente" in the menu:</p>
+<p><strong>The four modes</strong> (<code>naranjos-asistente --help</code> lists them). The last three are also actions of "Savia" in the menu:</p>
 <table>
 <thead>
 <tr>
@@ -1642,7 +1642,7 @@ Which one should I install? (1-3, Enter = none)
 <tr>
 <td>Hands-free</td>
 <td><code>naranjos-asistente --escucha</code></td>
-<td>You activate it by saying "Oye naranjos"</td>
+<td>You activate it by saying "Hey Savia" (or one of the other phrases below)</td>
 </tr>
 <tr>
 <td>With your voice</td>
@@ -1651,6 +1651,8 @@ Which one should I install? (1-3, Enter = none)
 </tr>
 </tbody>
 </table>
+<p><strong>How it wakes up.</strong> In hands-free mode, Savia sleeps until it hears a two-part phrase: "Oye", "Despierta", "Hey" or "Wake up", followed by "Savia" or "naranjos" (for example "Hey Savia", "Wake up, Savia" or "Oye naranjos"). It works in Spanish and in English. The name on its own does not wake it, so a sentence such as "una decisión sabia" does not trigger it.</p>
+<p><strong>Savia's leaf.</strong> A leaf of glowing veins is drawn at the top of the window and moves with what Savia is doing: it breathes slowly while it waits, the veins light up with your voice while it listens, a pulse jumps from vein to vein while it thinks, and pulses rise from the stem to the rhythm of its voice when it speaks. In text mode it stays still while you type and moves while it thinks. The conversation scrolls below it. It shows up in a window of 30 lines or more (the Super + A window has about 36 and is opaque); in a smaller one, or when the output is not a terminal, it is not drawn and everything stays as before. To remove it: <code>naranjos-asistente --sin-logo</code> (just that once) or <code>hoja = false</code> under <code>[ventana]</code> (always); with <code>animacion = false</code> it stays still. If your terminal shows boxes instead of dots, the font lacks the braille characters: use one of those two options.</p>
 <p><strong>The first time.</strong> The NaranjOS image contains no models (they would not fit). The assistant asks before downloading each one, checks its checksum and stores them in <code>~/.local/share/asistente/</code>. You need Internet and about 6 GB free:</p>
 <table>
 <thead>
@@ -1698,7 +1700,8 @@ Which one should I install? (1-3, Enter = none)
 <p><strong>Removing your voice.</strong> <code>--alta-voz</code> stores only a fingerprint of your voice, never the audio. To forget it: <code>rm ~/.local/share/asistente/voz-dueno.npy</code>.</p>
 <p><strong>Settings (optional).</strong> To change something, create <code>~/.local/share/asistente/config.toml</code>; every key is optional:</p>
 <ul>
-<li>In <code>[voz]</code>: <code>palabra_activacion</code> (the word for hands-free mode, 2 to 40 letters), <code>umbral_dueno</code> (0 to 1: how closely a voice must match yours to be accepted), <code>stt_model</code> (<code>"tiny"</code>, <code>"base"</code> or <code>"small"</code>), <code>silence_seconds</code> (0.5 to 5), <code>voice</code>, <code>input_device</code> and <code>output_device</code>.</li>
+<li>In <code>[voz]</code>: <code>palabra_activacion</code> (the phrase, or a list of phrases, that wakes hands-free mode, each 2 to 40 letters; if you set it, only yours work), <code>umbral_dueno</code> (0 to 1: how closely a voice must match yours to be accepted), <code>stt_model</code> (<code>"tiny"</code>, <code>"base"</code> or <code>"small"</code>), <code>silence_seconds</code> (0.5 to 5), <code>voice</code>, <code>input_device</code> and <code>output_device</code>.</li>
+<li>Under <code>[ventana]</code>: <code>hoja</code> (<code>false</code>: no leaf) and <code>animacion</code> (<code>false</code>: the leaf stays still). Both are <code>true</code> by default.</li>
 <li>To <strong>change the language model</strong>: <code>model_path</code> in <code>[servidor]</code> (the model file) and <code>model</code> (its name, at the top level of the file). <code>[servidor]</code> also has <code>binary</code>, <code>threads</code>, <code>context</code> and <code>autostart</code>.</li>
 <li>In <code>[sites]</code>: the websites that open without asking you to confirm.</li>
 </ul>

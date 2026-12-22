@@ -434,7 +434,7 @@ Prueba la sesión en vivo, instálalo junto a tu sistema actual y mira el aparta
 Sí, desde el navegador (Meet, Jitsi, Teams, Zoom web…) y con programas como Discord, Signal o Telegram. NaranjOS trae el portal de pantalla de Wayland para compartir pantalla, pero **no se ha probado con cada servicio**; el apartado 15.2 del manual explica cómo comprobar la cámara y el sonido y qué hacer si algo no va.
 
 ### ¿Trae un asistente de voz?
-Sí: **Super + A**. Funciona en tu equipo, sin nube ni cuentas: escribes o hablas y te contesta. Ningún modelo va en la imagen; la primera vez te pregunta antes de descargarlos (unos 5,6 GB en total). El audio y lo que le dices no salen de tu equipo. Los detalles están en el apartado 15.3 del [manual](manual.html).
+Sí: **Super + A** abre a Savia, el asistente de NaranjOS. Funciona en tu equipo, sin nube ni cuentas: escribes o hablas y te contesta. Ningún modelo va en la imagen; la primera vez te pregunta antes de descargarlos (unos 5,6 GB en total). El audio y lo que le dices no salen de tu equipo. Los detalles están en el apartado 15.3 del [manual](manual.html).
 
 ### ¿Puedo abrir y editar documentos de Word, Excel y PowerPoint?
 Con LibreOffice, sí (`.docx`, `.xlsx`, `.pptx`); en documentos muy trabajados el aspecto puede cambiar un poco, así que antes de entregar algo importante guárdalo también como PDF. Microsoft 365 y Google Docs funcionan en el navegador (apartado 15.2).
@@ -516,7 +516,7 @@ Try the live session, install it next to your current system and read section 3.
 Yes, from the browser (Meet, Jitsi, Teams, Zoom web…) and with programs such as Discord, Signal or Telegram. NaranjOS ships the Wayland screen portal for screen sharing, but **it has not been tested with every service**; section 15.2 of the manual explains how to check the camera and sound and what to do if something does not work.
 
 ### Does it have a voice assistant?
-Yes: **Super + A**. It runs on your computer, with no cloud and no accounts: you type or speak and it answers. No model is in the image; the first time it asks before downloading them (about 5.6 GB in total). The audio and what you say do not leave your computer. The details are in section 15.3 of the [manual](manual-en.html).
+Yes: **Super + A** opens Savia, the NaranjOS assistant. It runs on your computer, with no cloud and no accounts: you type or speak and it answers. No model is in the image; the first time it asks before downloading them (about 5.6 GB in total). The audio and what you say do not leave your computer. The details are in section 15.3 of the [manual](manual-en.html).
 
 ### Can I open and edit Word, Excel and PowerPoint documents?
 With LibreOffice, yes (`.docx`, `.xlsx`, `.pptx`); in heavily worked documents the look may change a little, so before handing in something important save it as a PDF too. Microsoft 365 and Google Docs work in the browser (section 15.2).
@@ -564,6 +564,10 @@ def pagina_novedades():
     es = """# Novedades
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
+
+## 22 de diciembre de 2026
+
+- **El asistente se llama Savia y ahora tiene hoja:** arriba de su ventana (Super + A) se dibuja una hoja de venas luminosas que respira cuando espera, se enciende con tu voz cuando te escucha, manda un pulso de vena en vena cuando piensa y late al ritmo de su voz cuando habla. Si no la quieres: `naranjos-asistente --sin-logo`. En manos libres se despierta con «Oye», «Despierta», «Hey» o «Wake up» seguidos de «Savia» o «naranjos», en español y en inglés. La ventana de Super + A es ahora opaca y algo más grande, y tiene icono nuevo. Si ya tienes NaranjOS: `zumo actualiza`. Está en el apartado 15.3 del manual.
 
 ## 20 de diciembre de 2026
 
@@ -618,6 +622,10 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 22 December 2026
+
+- **The assistant is called Savia and now has a leaf:** a leaf of glowing veins is drawn at the top of its window (Super + A). It breathes while it waits, lights up with your voice while it listens, sends a pulse from vein to vein while it thinks and beats with the rhythm of its voice when it speaks. If you do not want it: `naranjos-asistente --sin-logo`. In hands-free mode it wakes up with "Oye", "Despierta", "Hey" or "Wake up" followed by "Savia" or "naranjos", in Spanish and in English. The Super + A window is now opaque and a bit larger, and has a new icon. If you already have NaranjOS: `zumo actualiza`. It is in section 15.3 of the manual.
 
 ## 20 December 2026
 

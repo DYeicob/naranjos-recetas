@@ -26,7 +26,7 @@ La web es https://dyeicob.github.io/naranjos-recetas/ (la portada).
 
 ## Qué lleva
 
-Escritorio Hyprland con siete temas cítricos, `zumo` (el gestor de paquetes), instantáneas del sistema (Btrfs), disco cifrado (LUKS2), seguridad con `peel` (cortafuegos, antivirus, protección USB, DNS cifrado, AppArmor), hibernación, 17 idiomas, un asistente de voz local (sin nube; los modelos se descargan al usarlo) y un instalador propio. Los detalles, en el [manual](https://dyeicob.github.io/naranjos-recetas/manual.html).
+Escritorio Hyprland con siete temas cítricos, `zumo` (el gestor de paquetes), instantáneas del sistema (Btrfs), disco cifrado (LUKS2), seguridad con `peel` (cortafuegos, antivirus, protección USB, DNS cifrado, AppArmor), hibernación, 17 idiomas, Savia, un asistente de voz local (sin nube; los modelos se descargan al usarlo) y un instalador propio. Los detalles, en el [manual](https://dyeicob.github.io/naranjos-recetas/manual.html).
 
 ## Los paquetes: zumo y las recetas
 

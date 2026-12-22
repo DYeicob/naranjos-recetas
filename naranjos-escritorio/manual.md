@@ -42,7 +42,7 @@ Si vas a usar NaranjOS como tu sistema de todos los días, lee esta tabla antes 
 | Docker | NaranjOS usa Podman, que es compatible (apartado 20.3) |
 | Máquinas virtuales (VirtualBox) | **Funciona**: probado con una máquina virtual de Debian. Sin Extension Pack, Guest Additions ni grabación de pantalla (apartado 20.3) |
 | Bluetooth (cascos y auriculares) | **Funciona**: probado con unos cascos en el portátil del autor (apartado 12) |
-| Asistente de voz (Super + A) | **Nuevo, sin probar a fondo.** Funciona en tu equipo, sin nube; la primera vez descarga sus modelos (unos 5,6 GB en total, apartado 15.3) |
+| Savia, el asistente de voz (Super + A) | **Nuevo, sin probar a fondo.** Funciona en tu equipo, sin nube; la primera vez descarga sus modelos (unos 5,6 GB en total, apartado 15.3) |
 | Otros equipos | Solo PC de 64 bits (x86_64) con UEFI; no ARM, ni Apple Silicon, ni BIOS antigua |
 
 Si algo de «no funciona» o «sin probar» te importa mucho, **no borres tu sistema actual**: instala NaranjOS junto a él (apartado 2.6) y cámbiate del todo cuando hayas comprobado que te sirve.
@@ -156,7 +156,7 @@ Algunos programas **no vienen en la imagen** y se instalan cuando los necesitas:
 
 > **Un paseo de cinco minutos:** abre una terminal (Super + Enter) y escribe `naranjos`. Sale un menú con todo: apariencia, red, seguridad, fotos, aplicaciones… Es la mejor manera de curiosear.
 
-> **¿Quieres hablar con tu equipo?** Pulsa **Super + A**: es el asistente de voz de NaranjOS, local y sin nube (apartado 15.3). La primera vez te pregunta antes de descargar sus modelos.
+> **¿Quieres hablar con tu equipo?** Pulsa **Super + A**: es Savia, el asistente de voz de NaranjOS, local y sin nube (apartado 15.3). La primera vez te pregunta antes de descargar sus modelos.
 
 ### 3.1 Si vienes de Windows o macOS
 
@@ -214,7 +214,7 @@ Se ven en cualquier momento con **Super + K**.
 | Super + E | Archivos (Thunar) |
 | Super + K | Lista de atajos |
 | Super + H | Este manual |
-| Super + A | Asistente de voz local: escribe o habla; nada sale de tu equipo (`naranjos-asistente --help`) |
+| Super + A | Savia, el asistente de voz local: escribe o habla; nada sale de tu equipo (`naranjos-asistente --help`) |
 | Super + Mayús + H | Primeros pasos (navegador, nano, internet, atajos) |
 | Super + Mayús + A | Apps recomendadas (e instalar otras) |
 | Super + V | Historial del portapapeles |
@@ -808,7 +808,7 @@ El instalador pone el teclado de tu idioma. Los idiomas con alfabeto cirílico (
 - **Web apps:** `naranjos-webapp crea "WhatsApp" https://web.whatsapp.com` (ventana propia, en el menú).
 - **Complementos:** `naranjos-complementos instala <url-git>` añade atajos u órdenes de otros (te enseña lo que trae antes de instalarlo).
 - **Sincronizar carpetas entre equipos** sin nube ni cuentas: `naranjos-sincroniza activa` (Syncthing).
-- **Asistente de voz:** **Super + A**. Funciona en tu equipo, sin nube; los modelos se descargan la primera vez que lo usas (apartado 15.3).
+- **Savia, el asistente de voz:** **Super + A**. Funciona en tu equipo, sin nube; los modelos se descargan la primera vez que lo usas (apartado 15.3).
 - **IA local (opcional):** `naranjos-ia instala` descarga Ollama solo en tu usuario; gratis, sin cuentas y sin que nada salga de tu equipo. NaranjOS no la trae de serie (el asistente de voz del apartado 15.3 es otra cosa y sí viene). La consola de IA baja con **Super + º**.
 
 ### 15.1 Imprimir
@@ -858,18 +858,22 @@ Lo que debes saber:
 
 ### 15.3 El asistente de voz
 
-NaranjOS trae un asistente que funciona **en tu equipo, sin nube**. Se abre con **Super + A** (también como «Asistente» en el menú, con Super + Espacio): sale una ventana flotante con una terminal, en modo texto. No escucha nada si no se lo pides.
+NaranjOS trae a **Savia**, un asistente que funciona **en tu equipo, sin nube**. Se abre con **Super + A** (también buscando «Savia» en el menú, con Super + Espacio, o con la orden `savia` en una terminal): sale una ventana flotante con una terminal, en modo texto. No escucha nada si no se lo pides. El paquete y la orden de siempre se siguen llamando `naranjos-asistente`.
 
 **Cómo está hecho.** Un modelo de lenguaje que corre con llama.cpp (Gemma 4 E4B), Whisper para pasar tu voz a texto y Piper para que te conteste hablando. Sabe usar tres herramientas: decir la hora, ver el tiempo (Open-Meteo) y abrir webs. Las acciones con efectos piden que lo confirmes.
 
-**Los cuatro modos** (`naranjos-asistente --help` los lista). Los tres últimos también están como acciones de «Asistente» en el menú:
+**Los cuatro modos** (`naranjos-asistente --help` los lista). Los tres últimos también están como acciones de «Savia» en el menú:
 
 | Modo | Cómo se abre | Qué hace |
 |---|---|---|
 | Texto (el de siempre) | **Super + A** o `naranjos-asistente` | Escribes y te contesta en la ventana |
 | Voz | `naranjos-asistente --voz` («Hablar con Enter») | Pulsas Enter para hablar |
-| Manos libres | `naranjos-asistente --escucha` («Manos libres») | Lo activas diciendo «Oye naranjos» |
+| Manos libres | `naranjos-asistente --escucha` («Manos libres») | Lo activas diciendo «Oye Savia» (u otra de las frases de abajo) |
 | Con tu voz | `naranjos-asistente --alta-voz` («Dar de alta mi voz») | Registra tu voz. Después, por voz, las acciones con efectos exigen que sea tu voz y que digas «sí, confirmo» |
+
+**Cómo se despierta.** En manos libres, Savia duerme hasta oír una frase de dos partes: «Oye», «Despierta», «Hey» o «Wake up», seguida de «Savia» o «naranjos» (por ejemplo «Oye Savia», «Despierta, Savia» o «Hey naranjos»). Vale en español y en inglés. El nombre suelto no la despierta, para que una frase como «una decisión sabia» no la active.
+
+**La hoja de Savia.** Arriba de la ventana se dibuja una hoja de venas luminosas que se mueve según lo que hace Savia: respira despacio cuando espera, las venas se encienden con tu voz mientras te escucha, un pulso salta de vena en vena mientras piensa y los pulsos suben del tallo al ritmo de su voz cuando habla. En modo texto se queda quieta mientras escribes y se anima mientras piensa. La conversación hace scroll debajo. Sale con una ventana de 30 líneas o más (la de Super + A tiene unas 36 y es opaca); con una más pequeña, o si la salida no es un terminal, no se dibuja y todo queda como antes. Para quitarla: `naranjos-asistente --sin-logo` (solo esa vez) o `hoja = false` en `[ventana]` (siempre); con `animacion = false` se queda quieta. Si en tu terminal salen cuadros en lugar de puntos, a la fuente le faltan los caracteres braille: usa una de esas dos opciones.
 
 **La primera vez.** La imagen de NaranjOS no lleva ningún modelo (no cabrían). El asistente te pregunta antes de descargar cada uno, comprueba su suma de control y los guarda en `~/.local/share/asistente/`. Hace falta Internet y unos 6 GB libres:
 
@@ -894,7 +898,8 @@ No abre puertos hacia fuera: solo `llama-server` escucha en `127.0.0.1` mientras
 
 **Ajustes (opcionales).** Si quieres cambiar algo, crea `~/.local/share/asistente/config.toml`; todas las claves son opcionales:
 
-- En `[voz]`: `palabra_activacion` (la palabra para el modo manos libres, de 2 a 40 letras), `umbral_dueno` (de 0 a 1: cuánto se parece una voz a la tuya para aceptarla), `stt_model` (`"tiny"`, `"base"` o `"small"`), `silence_seconds` (de 0,5 a 5), `voice`, `input_device` y `output_device`.
+- En `[voz]`: `palabra_activacion` (la frase, o una lista de frases, que despierta el modo manos libres, cada una de 2 a 40 letras; si la pones, valen solo las tuyas), `umbral_dueno` (de 0 a 1: cuánto se parece una voz a la tuya para aceptarla), `stt_model` (`"tiny"`, `"base"` o `"small"`), `silence_seconds` (de 0,5 a 5), `voice`, `input_device` y `output_device`.
+- En `[ventana]`: `hoja` (`false`: sin la hoja) y `animacion` (`false`: la hoja se queda quieta). Las dos son `true` por defecto.
 - Para **cambiar el modelo de lenguaje**: `model_path` en `[servidor]` (el fichero del modelo) y `model` (su nombre, al principio del fichero). En `[servidor]` también están `binary`, `threads`, `context` y `autostart`.
 - En `[sites]`: las webs que se abren sin pedirte confirmación.
 

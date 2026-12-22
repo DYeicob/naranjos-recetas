@@ -42,7 +42,7 @@ If you plan to use NaranjOS as your everyday system, read this table before inst
 | Docker | NaranjOS uses Podman, which is compatible (section 20.3) |
 | Virtual machines (VirtualBox) | **Works**: tested with a Debian virtual machine. No Extension Pack, Guest Additions or screen recording (section 20.3) |
 | Bluetooth (headphones) | **Works**: tested with headphones on the author's laptop (section 12) |
-| Voice assistant (Super + A) | **New, not tested in depth.** It runs on your computer, with no cloud; the first time it downloads its models (about 5.6 GB in total, section 15.3) |
+| Savia, the voice assistant (Super + A) | **New, not tested in depth.** It runs on your computer, with no cloud; the first time it downloads its models (about 5.6 GB in total, section 15.3) |
 | Other computers | 64-bit PCs (x86_64) with UEFI only; no ARM, no Apple Silicon, no old BIOS |
 
 If something under "does not work" or "not tested" matters a lot to you, **do not wipe your current system**: install NaranjOS next to it (section 2.6) and switch over completely once you have checked that it suits you.
@@ -156,7 +156,7 @@ Some programs **are not in the image** and are installed when you need them: `zu
 
 > **A five-minute tour:** open a terminal (Super + Enter) and type `naranjos`. A menu with everything appears: appearance, network, security, snapshots, applications… It is the best way to look around.
 
-> **Want to talk to your computer?** Press **Super + A**: it is the NaranjOS voice assistant, local and with no cloud (section 15.3). The first time it asks before downloading its models.
+> **Want to talk to your computer?** Press **Super + A**: it is Savia, the NaranjOS voice assistant, local and with no cloud (section 15.3). The first time it asks before downloading its models.
 
 ### 3.1 If you come from Windows or macOS
 
@@ -215,7 +215,7 @@ You can see them at any time with **Super + K**.
 | Super + E | Files (Thunar) |
 | Super + K | Shortcut list |
 | Super + H | This manual |
-| Super + A | Local voice assistant: type or talk; nothing leaves your computer (`naranjos-asistente --help`) |
+| Super + A | Savia, the local voice assistant: type or talk; nothing leaves your computer (`naranjos-asistente --help`) |
 | Super + Shift + H | First steps (browser, nano, internet, shortcuts) |
 | Super + Shift + A | Recommended apps (and install others) |
 | Super + V | Clipboard history |
@@ -859,18 +859,22 @@ What you should know:
 
 ### 15.3 The voice assistant
 
-NaranjOS ships an assistant that runs **on your computer, with no cloud**. Open it with **Super + A** (also as "Asistente" in the menu, with Super + Space): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to.
+NaranjOS ships **Savia**, an assistant that runs **on your computer, with no cloud**. Open it with **Super + A** (or search for "Savia" in the menu, with Super + Space, or type `savia` in a terminal): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to. The package and the command keep their old name, `naranjos-asistente`.
 
 **How it is built.** A language model that runs with llama.cpp (Gemma 4 E4B), Whisper to turn your voice into text and Piper so it can answer by speaking. It knows three tools: telling the time, checking the weather (Open-Meteo) and opening websites. Actions with side effects ask you to confirm.
 
-**The four modes** (`naranjos-asistente --help` lists them). The last three are also actions of "Asistente" in the menu:
+**The four modes** (`naranjos-asistente --help` lists them). The last three are also actions of "Savia" in the menu:
 
 | Mode | How to open it | What it does |
 |---|---|---|
 | Text (the default) | **Super + A** or `naranjos-asistente` | You type and it answers in the window |
 | Voice | `naranjos-asistente --voz` | You press Enter to talk |
-| Hands-free | `naranjos-asistente --escucha` | You activate it by saying "Oye naranjos" |
+| Hands-free | `naranjos-asistente --escucha` | You activate it by saying "Hey Savia" (or one of the other phrases below) |
 | With your voice | `naranjos-asistente --alta-voz` | It registers your voice. After that, by voice, actions with side effects require your voice and you saying "sí, confirmo" |
+
+**How it wakes up.** In hands-free mode, Savia sleeps until it hears a two-part phrase: "Oye", "Despierta", "Hey" or "Wake up", followed by "Savia" or "naranjos" (for example "Hey Savia", "Wake up, Savia" or "Oye naranjos"). It works in Spanish and in English. The name on its own does not wake it, so a sentence such as "una decisión sabia" does not trigger it.
+
+**Savia's leaf.** A leaf of glowing veins is drawn at the top of the window and moves with what Savia is doing: it breathes slowly while it waits, the veins light up with your voice while it listens, a pulse jumps from vein to vein while it thinks, and pulses rise from the stem to the rhythm of its voice when it speaks. In text mode it stays still while you type and moves while it thinks. The conversation scrolls below it. It shows up in a window of 30 lines or more (the Super + A window has about 36 and is opaque); in a smaller one, or when the output is not a terminal, it is not drawn and everything stays as before. To remove it: `naranjos-asistente --sin-logo` (just that once) or `hoja = false` under `[ventana]` (always); with `animacion = false` it stays still. If your terminal shows boxes instead of dots, the font lacks the braille characters: use one of those two options.
 
 **The first time.** The NaranjOS image contains no models (they would not fit). The assistant asks before downloading each one, checks its checksum and stores them in `~/.local/share/asistente/`. You need Internet and about 6 GB free:
 
@@ -895,7 +899,8 @@ It opens no ports to the outside: only `llama-server` listens, on `127.0.0.1`, w
 
 **Settings (optional).** To change something, create `~/.local/share/asistente/config.toml`; every key is optional:
 
-- In `[voz]`: `palabra_activacion` (the word for hands-free mode, 2 to 40 letters), `umbral_dueno` (0 to 1: how closely a voice must match yours to be accepted), `stt_model` (`"tiny"`, `"base"` or `"small"`), `silence_seconds` (0.5 to 5), `voice`, `input_device` and `output_device`.
+- In `[voz]`: `palabra_activacion` (the phrase, or a list of phrases, that wakes hands-free mode, each 2 to 40 letters; if you set it, only yours work), `umbral_dueno` (0 to 1: how closely a voice must match yours to be accepted), `stt_model` (`"tiny"`, `"base"` or `"small"`), `silence_seconds` (0.5 to 5), `voice`, `input_device` and `output_device`.
+- Under `[ventana]`: `hoja` (`false`: no leaf) and `animacion` (`false`: the leaf stays still). Both are `true` by default.
 - To **change the language model**: `model_path` in `[servidor]` (the model file) and `model` (its name, at the top level of the file). `[servidor]` also has `binary`, `threads`, `context` and `autostart`.
 - In `[sites]`: the websites that open without asking you to confirm.
 
