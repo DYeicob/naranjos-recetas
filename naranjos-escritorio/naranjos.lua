@@ -389,7 +389,7 @@ hl.window_rule({
     name  = "menus-naranjos",
     match = { class = "^naranjos-tui$" },
     float  = true,
-    size   = "70% 75%",          -- relativo al monitor (antes 960 620 fijo: se cortaba en pantallas pequeñas)
+    size   = "monitor_w*0.7 monitor_h*0.75",          -- relativo al monitor (antes 960 620 fijo: se cortaba en pantallas pequeñas)
     center = true,
 })
 hl.window_rule({
@@ -514,7 +514,7 @@ naranjos_carga("apariencia")     -- naranjos-apariencia (transparencia, esquinas
 hl.window_rule({
     name  = "camara-encima",
     match = { class = "^org.gnome.Snapshot$" },
-    float = true, pin = true, size = "360 270", move = "100%-380 100%-300", no_initial_focus = true,
+    float = true, pin = true, size = "360 270", move = "monitor_w-380 monitor_h-300", no_initial_focus = true,
 })
 naranjos_carga("espejo")         -- naranjos-pantalla espejo
 

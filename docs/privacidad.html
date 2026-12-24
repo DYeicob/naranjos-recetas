@@ -84,7 +84,7 @@
 <tr>
 <td><strong>El asistente de voz</strong> (<code>naranjos-asistente</code>)</td>
 <td><code>huggingface.co</code> (solo al bajar los modelos); Open-Meteo (el tiempo); la web que le pidas abrir; OpenRouter (solo si activas ese servidor opcional)</td>
-<td>Tu IP y lo que descargas; Open-Meteo recibe la ciudad; con OpenRouter, el texto que escribes, pasado antes por un filtro (<code>redact()</code>). <strong>Sin OpenRouter, ni el audio ni lo que le dices o escribes salen de tu equipo</strong></td>
+<td>Tu IP y lo que descargas; Open-Meteo recibe la ciudad; con OpenRouter, el texto que escribes y lo que le hayas pedido que recuerde, pasado antes por un filtro (<code>redact()</code>). <strong>Sin OpenRouter, ni el audio ni lo que le dices o escribes salen de tu equipo</strong></td>
 <td>Los modelos, solo si aceptas la descarga; lo demás, solo cuando se lo pides. Nada se envía sin que lo pidas</td>
 <td>No aceptar las descargas, no pedirle el tiempo ni webs, o quitarlo (<code>zumo quita naranjos-asistente</code>)</td>
 </tr>
@@ -114,7 +114,7 @@
 <h2 id="lo-que-no-sale">Lo que NO sale</h2>
 <ul>
 <li><strong>Tus ficheros, contraseñas, claves e historiales.</strong> NaranjOS no los sube a ningún sitio. Las copias de seguridad (apartado 17 del manual) las guardas tú, donde tú quieras.</li>
-<li><strong>Lo que escribes o dictas.</strong> El dictado, la IA local y el asistente de voz funcionan en tu equipo (la única excepción es OpenRouter, que solo se usa si lo activas). El audio del asistente no se guarda; de tu voz solo queda una huella si la das de alta.</li>
+<li><strong>Lo que escribes o dictas.</strong> El dictado, la IA local y el asistente de voz funcionan en tu equipo (la única excepción es OpenRouter, que solo se usa si lo activas). El audio del asistente no se guarda; de tu voz solo queda una huella si la das de alta. Solo si se lo pides, Savia guarda en tu equipo tus recordatorios y hasta 40 datos que le pidas recordar (<code>~/.local/share/asistente/recordatorios.db</code> y <code>memoria.db</code>; nunca claves, códigos ni tarjetas): se borran con «cancela…» y «olvida…», o borrando esos ficheros.</li>
 <li><strong>Quién eres.</strong> No hay cuentas: el repositorio y las descargas no piden registro.</li>
 </ul>
 <h2 id="lo-que-si-puede-verse-desde-fuera">Lo que sí puede verse desde fuera</h2>
@@ -192,7 +192,7 @@
 <tr>
 <td><strong>The voice assistant</strong> (<code>naranjos-asistente</code>)</td>
 <td><code>huggingface.co</code> (only when downloading the models); Open-Meteo (the weather); the website you ask it to open; OpenRouter (only if you turn on that optional server)</td>
-<td>Your IP and what you download; Open-Meteo receives the city; with OpenRouter, the text you type, passed first through a filter (<code>redact()</code>). <strong>Without OpenRouter, neither the audio nor what you say or type leaves your computer</strong></td>
+<td>Your IP and what you download; Open-Meteo receives the city; with OpenRouter, the text you type and what you have asked it to remember, passed first through a filter (<code>redact()</code>). <strong>Without OpenRouter, neither the audio nor what you say or type leaves your computer</strong></td>
 <td>The models, only if you accept the download; the rest, only when you ask. Nothing is sent unless you ask</td>
 <td>Do not accept the downloads, do not ask it for the weather or websites, or remove it (<code>zumo quita naranjos-asistente</code>)</td>
 </tr>
@@ -222,7 +222,7 @@
 <h2 id="what-does-not-leave">What does NOT leave</h2>
 <ul>
 <li><strong>Your files, passwords, keys and histories.</strong> NaranjOS uploads them nowhere. Backups (section 17 of the manual) are yours, kept wherever you choose.</li>
-<li><strong>What you type or dictate.</strong> Dictation, local AI and the voice assistant run on your computer (the only exception is OpenRouter, which is used only if you turn it on). The assistant's audio is not saved; of your voice only a fingerprint remains if you register it.</li>
+<li><strong>What you type or dictate.</strong> Dictation, local AI and the voice assistant run on your computer (the only exception is OpenRouter, which is used only if you turn it on). The assistant's audio is not saved; of your voice only a fingerprint remains if you register it. Only if you ask it to, Savia stores on your computer your reminders and up to 40 items you ask it to remember (<code>~/.local/share/asistente/recordatorios.db</code> and <code>memoria.db</code>; never passwords, codes or cards): they are deleted with "cancela…" and "olvida…", or by deleting those files.</li>
 <li><strong>Who you are.</strong> There are no accounts: the repository and downloads ask for no registration.</li>
 </ul>
 <h2 id="what-can-be-seen-from-outside">What can be seen from outside</h2>

@@ -1618,7 +1618,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <p><strong>Trabajar en equipo.</strong> Git y las herramientas de programación están en el apartado 20; el acceso a otros equipos, en el 21.</p>
 <h3 id="153-el-asistente-de-voz">15.3 El asistente de voz</h3>
 <p>NaranjOS trae a <strong>Savia</strong>, un asistente que funciona <strong>en tu equipo, sin nube</strong>. Se abre con <strong>Super + A</strong> (también buscando «Savia» en el menú, con Super + Espacio, o con la orden <code>savia</code> en una terminal): sale una ventana flotante con una terminal, en modo texto. No escucha nada si no se lo pides. El paquete y la orden de siempre se siguen llamando <code>naranjos-asistente</code>.</p>
-<p><strong>Cómo está hecho.</strong> Un modelo de lenguaje que corre con llama.cpp (Gemma 4 E4B), Whisper para pasar tu voz a texto y Piper para que te conteste hablando. Sabe usar tres herramientas: decir la hora, ver el tiempo (Open-Meteo) y abrir webs. Las acciones con efectos piden que lo confirmes.</p>
+<p><strong>Cómo está hecho.</strong> Un modelo de lenguaje que corre con llama.cpp (Gemma 4 E4B), Whisper para pasar tu voz a texto y Piper para que te conteste hablando. Sabe usar nueve herramientas: decir la hora, ver el tiempo (Open-Meteo), abrir webs, programar y cancelar recordatorios y guardar, listar y olvidar lo que le pides que recuerde. Además cumple unas cuantas órdenes rápidas sin pasar por el modelo. Las acciones con efectos piden que lo confirmes.</p>
 <p><strong>Los cuatro modos</strong> (<code>naranjos-asistente --help</code> los lista). Los tres últimos también están como acciones de «Savia» en el menú:</p>
 <table>
 <thead>
@@ -1653,6 +1653,52 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </table>
 <p><strong>Cómo se despierta.</strong> En manos libres, Savia duerme hasta oír una frase de dos partes: «Oye», «Despierta», «Hey» o «Wake up», seguida de «Savia» o «naranjos» (por ejemplo «Oye Savia», «Despierta, Savia» o «Hey naranjos»). Vale en español y en inglés. El nombre suelto no la despierta, para que una frase como «una decisión sabia» no la active.</p>
 <p><strong>La hoja de Savia.</strong> Arriba de la ventana se dibuja una hoja de venas luminosas que se mueve según lo que hace Savia: respira despacio cuando espera, las venas se encienden con tu voz mientras te escucha, un pulso salta de vena en vena mientras piensa y los pulsos suben del tallo al ritmo de su voz cuando habla. En modo texto se queda quieta mientras escribes y se anima mientras piensa. La conversación hace scroll debajo. Sale con una ventana de 30 líneas o más (la de Super + A tiene unas 36 y es opaca); con una más pequeña, o si la salida no es un terminal, no se dibuja y todo queda como antes. Para quitarla: <code>naranjos-asistente --sin-logo</code> (solo esa vez) o <code>hoja = false</code> en <code>[ventana]</code> (siempre); con <code>animacion = false</code> se queda quieta. Si en tu terminal salen cuadros en lugar de puntos, a la fuente le faltan los caracteres braille: usa una de esas dos opciones.</p>
+<p><strong>Órdenes rápidas</strong> (solo en Linux). Estas frases se cumplen al momento, sin pasar por el modelo, y tienen que ser la frase entera: «dime cómo se sube el volumen» no sube nada.</p>
+<table>
+<thead>
+<tr>
+<th>Dices</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«sube el volumen», «baja el volumen», «volumen al 40»</td>
+<td>Cambia el volumen (nunca por encima del 100 %)</td>
+</tr>
+<tr>
+<td>«silencio», «quita el silencio»</td>
+<td>Silencia o quita el silencio</td>
+</tr>
+<tr>
+<td>«pausa», «sigue», «siguiente», «anterior»</td>
+<td>Controla la música o el vídeo que esté sonando</td>
+</tr>
+<tr>
+<td>«brillo al 60», «sube el brillo», «baja el brillo»</td>
+<td>Cambia el brillo (nunca por debajo del 5 %, para que la pantalla no se quede negra)</td>
+</tr>
+<tr>
+<td>«bloquea el equipo»</td>
+<td>Bloquea la pantalla</td>
+</tr>
+<tr>
+<td>«qué hora es», «qué día es hoy»</td>
+<td>Te lo dice</td>
+</tr>
+<tr>
+<td>«abre firefox»</td>
+<td>Abre solo las aplicaciones de tu lista <code>[apps]</code> (más abajo); si no está en la lista, se lo pregunta al modelo</td>
+</tr>
+<tr>
+<td>«apaga el equipo», «reinicia el equipo»</td>
+<td>Pide un «sí» antes de hacerlo (y, por voz, que sea tu voz)</td>
+</tr>
+</tbody>
+</table>
+<p>Si falta algún programa, Savia te dice qué paquete instalar.</p>
+<p><strong>Recordatorios.</strong> «Recuérdame llamar a mamá a las 18:00», «avísame dentro de 20 minutos», «¿qué recordatorios tengo?», «cancela el 2» (o todos, con confirmación). Si la hora ya ha pasado hoy, es mañana, y te lo dice. El aviso sale como una notificación <strong>aunque Savia esté cerrada</strong>, porque es un temporizador de tu usuario (<code>systemctl --user list-timers 'savia-recordatorio-*'</code> los muestra). Si reinicias el equipo, se vuelven a programar al abrir Savia. Se guardan en <code>~/.local/share/asistente/recordatorios.db</code>.</p>
+<p><strong>Memoria.</strong> «Recuerda que vivo en Sevilla» y, después, «¿qué tiempo hace?» ya sabe dónde. «¿Qué recuerdas de mí?» lo lista y «olvida lo de Sevilla» (o «olvida el 2») lo borra. Solo guarda u olvida cuando lo pides tú con esas palabras: si el texto de una web le pide recordar algo, no lo hace. No guarda claves, códigos ni tarjetas (para eso, tu gestor de contraseñas). Como mucho 40 datos, en <code>~/.local/share/asistente/memoria.db</code>, solo en tu equipo.</p>
 <p><strong>La primera vez.</strong> La imagen de NaranjOS no lleva ningún modelo (no cabrían). El asistente te pregunta antes de descargar cada uno, comprueba su suma de control y los guarda en <code>~/.local/share/asistente/</code>. Hace falta Internet y unos 6 GB libres:</p>
 <table>
 <thead>
@@ -1695,7 +1741,7 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 - La descarga de los modelos, desde <code>huggingface.co</code>, y solo si dices que sí.
 - El tiempo: Open-Meteo recibe el nombre de la ciudad.
 - Abrir una web, cuando se lo pides.
-- OpenRouter es un servidor opcional que tendrías que activar tú: recibiría el texto que escribes, pasado antes por un filtro (<code>redact()</code>). Si no lo activas, no se usa.</p>
+- OpenRouter es un servidor opcional que tendrías que activar tú: recibiría el texto que escribes y lo que le hayas pedido que recuerde, pasado antes por un filtro (<code>redact()</code>). Si no lo activas, no se usa.</p>
 <p>No abre puertos hacia fuera: solo <code>llama-server</code> escucha en <code>127.0.0.1</code> mientras el asistente está abierto. Lo que hace con efectos queda apuntado en un registro local (<code>actions.db</code>).</p>
 <p><strong>Dar de baja tu voz.</strong> Con <code>--alta-voz</code> se guarda solo la huella de tu voz, nunca el audio. Para olvidarla: <code>rm ~/.local/share/asistente/voz-dueno.npy</code>.</p>
 <p><strong>Ajustes (opcionales).</strong> Si quieres cambiar algo, crea <code>~/.local/share/asistente/config.toml</code>; todas las claves son opcionales:</p>
@@ -1704,8 +1750,9 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <li>En <code>[ventana]</code>: <code>hoja</code> (<code>false</code>: sin la hoja) y <code>animacion</code> (<code>false</code>: la hoja se queda quieta). Las dos son <code>true</code> por defecto.</li>
 <li>Para <strong>cambiar el modelo de lenguaje</strong>: <code>model_path</code> en <code>[servidor]</code> (el fichero del modelo) y <code>model</code> (su nombre, al principio del fichero). En <code>[servidor]</code> también están <code>binary</code>, <code>threads</code>, <code>context</code> y <code>autostart</code>.</li>
 <li>En <code>[sites]</code>: las webs que se abren sin pedirte confirmación.</li>
+<li>En <code>[apps]</code>: las aplicaciones que puede abrir con «abre …», como <code>firefox = "firefox.desktop"</code> o <code>terminal = "foot"</code> (un <code>.desktop</code> o un programa, sin argumentos). Sin esta lista no abre ninguna.</li>
 </ul>
-<p><strong>Si instalaste NaranjOS antes de que viniera en la imagen:</strong> <code>zumo instala naranjos-asistente</code>. <strong>Para quitarlo:</strong> <code>zumo quita naranjos-asistente</code>; sus modelos y datos siguen en <code>~/.local/share/asistente/</code> hasta que los borres tú (<code>rm -r ~/.local/share/asistente</code>).</p>
+<p><strong>Si instalaste NaranjOS antes de que viniera en la imagen:</strong> <code>zumo instala naranjos-asistente</code>. <strong>Para quitarlo:</strong> <code>zumo quita naranjos-asistente</code>; sus modelos, recordatorios y memoria siguen en <code>~/.local/share/asistente/</code> hasta que los borres tú (<code>rm -r ~/.local/share/asistente</code>).</p>
 <h2 id="16-discos-usb-y-archivos">16. Discos, USB y archivos</h2>
 <h3 id="161-ver-y-abrir-tus-discos">16.1 Ver y abrir tus discos</h3>
 <p>El gestor de archivos es Thunar (<strong>Super + E</strong>). Los discos y USB conectados salen en su columna izquierda: haz clic para abrirlos y pulsa el icono de expulsar antes de desenchufarlos. En la terminal, <code>discos</code> lista lo que hay conectado, con tamaño y nombre (<code>/dev/sdb</code>, <code>/dev/nvme0n1</code>…).</p>

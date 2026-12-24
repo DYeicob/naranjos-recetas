@@ -565,6 +565,11 @@ def pagina_novedades():
 
 Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tiene NaranjOS lo recibe todo con `zumo actualiza`; la imagen ISO se rehace solo para versiones nuevas.
 
+## 24 de diciembre de 2026
+
+- **Savia 0.1.6: recordatorios, órdenes rápidas y memoria.** «Avísame dentro de 20 minutos» y el aviso sale aunque Savia esté cerrada. Órdenes que se cumplen al momento, sin el modelo: volumen, silencio, música, brillo, bloquear, la hora y abrir las aplicaciones de tu lista (apagar o reiniciar piden un «sí»). Y «recuerda que vivo en Sevilla», «¿qué recuerdas de mí?», «olvida lo de Sevilla»: solo guarda lo que le pides tú, nunca claves, y todo se queda en tu equipo. También se cierra limpio con Ctrl+C. Si ya tienes NaranjOS: `zumo actualiza`. Está en el apartado 15.3 del manual.
+- **Las ventanas de los menús y la cámara** se colocan bien en cualquier pantalla (Hyprland 0.57 no admite porcentajes y las reglas usaban porcentajes).
+
 ## 22 de diciembre de 2026
 
 - **El asistente se llama Savia y ahora tiene hoja:** arriba de su ventana (Super + A) se dibuja una hoja de venas luminosas que respira cuando espera, se enciende con tu voz cuando te escucha, manda un pulso de vena en vena cuando piensa y late al ritmo de su voz cuando habla. Si no la quieres: `naranjos-asistente --sin-logo`. En manos libres se despierta con «Oye», «Despierta», «Hey» o «Wake up» seguidos de «Savia» o «naranjos», en español y en inglés. La ventana de Super + A es ahora opaca y algo más grande, y tiene icono nuevo. Si ya tienes NaranjOS: `zumo actualiza`. Está en el apartado 15.3 del manual.
@@ -622,6 +627,11 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
     en = """# News
 
 What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets everything with `zumo actualiza`; the ISO image is rebuilt only for new versions.
+
+## 24 December 2026
+
+- **Savia 0.1.6: reminders, quick commands and memory.** "Alert me in 20 minutes" and the alert appears even if Savia is closed. Commands carried out at once, without the model: volume, mute, music, brightness, lock, the time and opening the applications on your list (shutting down or restarting ask for a "sí"). And "remember that I live in Seville", "what do you remember about me?", "forget the Seville thing": it only saves what you ask it to, never passwords, and everything stays on your computer. It also closes cleanly with Ctrl+C. If you already have NaranjOS: `zumo actualiza`. It is in section 15.3 of the manual.
+- **The menu windows and the camera** are placed correctly on any screen (Hyprland 0.57 does not accept percentages and the rules used percentages).
 
 ## 22 December 2026
 

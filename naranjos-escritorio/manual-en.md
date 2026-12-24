@@ -861,7 +861,7 @@ What you should know:
 
 NaranjOS ships **Savia**, an assistant that runs **on your computer, with no cloud**. Open it with **Super + A** (or search for "Savia" in the menu, with Super + Space, or type `savia` in a terminal): a floating window with a terminal opens, in text mode. It listens to nothing unless you ask it to. The package and the command keep their old name, `naranjos-asistente`.
 
-**How it is built.** A language model that runs with llama.cpp (Gemma 4 E4B), Whisper to turn your voice into text and Piper so it can answer by speaking. It knows three tools: telling the time, checking the weather (Open-Meteo) and opening websites. Actions with side effects ask you to confirm.
+**How it is built.** A language model that runs with llama.cpp (Gemma 4 E4B), Whisper to turn your voice into text and Piper so it can answer by speaking. It knows nine tools: telling the time, checking the weather (Open-Meteo), opening websites, setting and cancelling reminders, and saving, listing and forgetting what you ask it to remember. It also carries out a few quick commands without going through the model. Actions with side effects ask you to confirm.
 
 **The four modes** (`naranjos-asistente --help` lists them). The last three are also actions of "Savia" in the menu:
 
@@ -875,6 +875,25 @@ NaranjOS ships **Savia**, an assistant that runs **on your computer, with no clo
 **How it wakes up.** In hands-free mode, Savia sleeps until it hears a two-part phrase: "Oye", "Despierta", "Hey" or "Wake up", followed by "Savia" or "naranjos" (for example "Hey Savia", "Wake up, Savia" or "Oye naranjos"). It works in Spanish and in English. The name on its own does not wake it, so a sentence such as "una decisión sabia" does not trigger it.
 
 **Savia's leaf.** A leaf of glowing veins is drawn at the top of the window and moves with what Savia is doing: it breathes slowly while it waits, the veins light up with your voice while it listens, a pulse jumps from vein to vein while it thinks, and pulses rise from the stem to the rhythm of its voice when it speaks. In text mode it stays still while you type and moves while it thinks. The conversation scrolls below it. It shows up in a window of 30 lines or more (the Super + A window has about 36 and is opaque); in a smaller one, or when the output is not a terminal, it is not drawn and everything stays as before. To remove it: `naranjos-asistente --sin-logo` (just that once) or `hoja = false` under `[ventana]` (always); with `animacion = false` it stays still. If your terminal shows boxes instead of dots, the font lacks the braille characters: use one of those two options.
+
+**Quick commands** (Linux only). These phrases are carried out at once, without going through the model, and must be the whole sentence: "tell me how to turn the volume up" turns nothing up.
+
+| You say | It does |
+|---|---|
+| "sube el volumen", "baja el volumen", "volumen al 40" (volume up, down, to 40) | Changes the volume (never above 100%) |
+| "silencio", "quita el silencio" (mute, unmute) | Mutes or unmutes |
+| "pausa", "sigue", "siguiente", "anterior" (pause, resume, next, previous) | Controls the music or video that is playing |
+| "brillo al 60", "sube el brillo", "baja el brillo" (brightness) | Changes the brightness (never below 5%, so the screen does not go black) |
+| "bloquea el equipo" (lock) | Locks the screen |
+| "qué hora es", "qué día es hoy" (time, date) | Tells you |
+| "abre firefox" (open) | Opens only the applications in your `[apps]` list (below); if it is not on the list, it asks the model |
+| "apaga el equipo", "reinicia el equipo" (shut down, restart) | Asks for a "sí" first (and, by voice, that it is your voice) |
+
+The phrases above are the Spanish ones. If a program is missing, Savia tells you which package to install.
+
+**Reminders.** "Recuérdame llamar a mamá a las 18:00" (remind me to call mum at 18:00), "avísame dentro de 20 minutos" (alert me in 20 minutes), "¿qué recordatorios tengo?" (which reminders do I have?), "cancela el 2" (cancel number 2, or all of them, with confirmation). If the time has already passed today, it is tomorrow, and it tells you so. The alert appears as a notification **even if Savia is closed**, because it is a timer of your user (`systemctl --user list-timers 'savia-recordatorio-*'` lists them). If you restart the computer, they are scheduled again when you open Savia. They are stored in `~/.local/share/asistente/recordatorios.db`.
+
+**Memory.** "Recuerda que vivo en Sevilla" (remember that I live in Seville) and, afterwards, "¿qué tiempo hace?" (what is the weather?) already knows where. "¿Qué recuerdas de mí?" lists what it knows and "olvida lo de Sevilla" (or "olvida el 2") deletes it. It only saves or forgets when you ask with those words: if the text of a website asks it to remember something, it does not. It does not save passwords, codes or cards (use your password manager for that). At most 40 items, in `~/.local/share/asistente/memoria.db`, only on your computer.
 
 **The first time.** The NaranjOS image contains no models (they would not fit). The assistant asks before downloading each one, checks its checksum and stores them in `~/.local/share/asistente/`. You need Internet and about 6 GB free:
 
@@ -891,7 +910,7 @@ The Gemma download resumes if it is cut. You do not need to create any settings 
 - Downloading the models, from `huggingface.co`, and only if you say yes.
 - The weather: Open-Meteo receives the name of the city.
 - Opening a website, when you ask it to.
-- OpenRouter is an optional server that you would have to turn on yourself: it would receive the text you type, passed first through a filter (`redact()`). If you do not turn it on, it is not used.
+- OpenRouter is an optional server that you would have to turn on yourself: it would receive the text you type and what you have asked it to remember, passed first through a filter (`redact()`). If you do not turn it on, it is not used.
 
 It opens no ports to the outside: only `llama-server` listens, on `127.0.0.1`, while the assistant is open. What it does with side effects is noted in a local log (`actions.db`).
 
@@ -903,8 +922,9 @@ It opens no ports to the outside: only `llama-server` listens, on `127.0.0.1`, w
 - Under `[ventana]`: `hoja` (`false`: no leaf) and `animacion` (`false`: the leaf stays still). Both are `true` by default.
 - To **change the language model**: `model_path` in `[servidor]` (the model file) and `model` (its name, at the top level of the file). `[servidor]` also has `binary`, `threads`, `context` and `autostart`.
 - In `[sites]`: the websites that open without asking you to confirm.
+- In `[apps]`: the applications it can open with "abre …", such as `firefox = "firefox.desktop"` or `terminal = "foot"` (a `.desktop` file or a program, without arguments). Without this list it opens none.
 
-**If you installed NaranjOS before it came in the image:** `zumo instala naranjos-asistente`. **To remove it:** `zumo quita naranjos-asistente`; its models and data stay in `~/.local/share/asistente/` until you delete them (`rm -r ~/.local/share/asistente`).
+**If you installed NaranjOS before it came in the image:** `zumo instala naranjos-asistente`. **To remove it:** `zumo quita naranjos-asistente`; its models, reminders and memory stay in `~/.local/share/asistente/` until you delete them (`rm -r ~/.local/share/asistente`).
 
 ## 16. Disks, USB sticks and files
 

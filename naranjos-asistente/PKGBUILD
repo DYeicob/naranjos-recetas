@@ -4,7 +4,7 @@
 # scripts/instala_wheels.py en /usr/lib/naranjos-asistente. PyAV (FFmpeg) no va: naranjos/av lo
 # sustituye (ver NOTICE). Ningún modelo va en el paquete: se descargan al usarlos, preguntando antes.
 pkgname=naranjos-asistente
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='Savia, el asistente de voz local de NaranjOS: llama.cpp, Whisper y Piper, todo en tu equipo'
 arch=('x86_64')
@@ -12,6 +12,12 @@ url='https://github.com/DYeicob/naranjos-asistente'
 license=('GPL-3.0-or-later')
 # El entorno solo vale para Python 3.14: al pasar a 3.15 hay que regenerar la receta.
 depends=('python>=3.14' 'python<3.15' 'llama.cpp' 'portaudio' 'foot')
+# Savia works without these; when one is missing it says which package to install.
+optdepends=('libnotify: avisos de los recordatorios con Savia cerrada'
+            'wireplumber: «sube el volumen», «silencio»'
+            'playerctl: «pausa», «siguiente»'
+            'brightnessctl: «brillo al 60»'
+            'gtk3: «abre <app>» con un .desktop')
 options=('!strip' '!debug')
 source=("naranjos-asistente-$pkgver.tar.gz::https://github.com/DYeicob/naranjos-asistente/archive/refs/tags/v$pkgver.tar.gz"
         'https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl'
@@ -53,7 +59,7 @@ source=("naranjos-asistente-$pkgver.tar.gz::https://github.com/DYeicob/naranjos-
         'https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl'
         'https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl')
 noextract=('anyio-4.16.0-py3-none-any.whl' 'certifi-2026.11.20-py3-none-any.whl' 'cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl' 'click-8.5.1-py3-none-any.whl' 'cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl' 'ctranslate2-4.9.3-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl' 'faster_whisper-1.2.1-py3-none-any.whl' 'filelock-4.6.1-py3-none-any.whl' 'flatbuffers-26.12.11-py3-none-any.whl' 'fsspec-2026.9.0-py3-none-any.whl' 'h11-0.16.0-py3-none-any.whl' 'hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl' 'httpcore-1.0.9-py3-none-any.whl' 'httpcore2-2.18.1-py3-none-any.whl' 'httpx-0.29.0-py3-none-any.whl' 'httpx2-2.18.1-py3-none-any.whl' 'huggingface_hub-2.7.0-py3-none-any.whl' 'idna-3.22-py3-none-any.whl' 'jaraco.classes-3.4.0-py3-none-any.whl' 'jaraco_context-6.1.2-py3-none-any.whl' 'jaraco_functools-4.6.0-py3-none-any.whl' 'jeepney-0.9.0-py3-none-any.whl' 'keyring-25.7.0-py3-none-any.whl' 'more_itertools-11.2.1-py3-none-any.whl' 'numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl' 'onnxruntime-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl' 'packaging-26.4-py3-none-any.whl' 'pathvalidate-3.3.1-py3-none-any.whl' 'piper_tts-1.9.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl' 'protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl' 'pycparser-3.12-py3-none-any.whl' 'pyyaml-6.0.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl' 'secretstorage-3.5.0-py3-none-any.whl' 'sounddevice-0.5.6-py3-none-any.whl' 'tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl' 'tqdm-4.70.1-py3-none-any.whl' 'truststore-0.10.5-py3-none-any.whl' 'typing_extensions-4.16.0-py3-none-any.whl')
-sha256sums=('8d63278c3b60af1a35d57ece2360ed56396bd1591beb032f1ca2c85cd0fb76df'
+sha256sums=('24764ea7b2003842d76f29998eb5bc2c37884663983b26f13ef95eee3997dc7a'
             'c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026'
             '7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f'
             'b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96'

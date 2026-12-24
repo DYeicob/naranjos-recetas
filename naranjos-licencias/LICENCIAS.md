@@ -1,6 +1,6 @@
 # Licencias de NaranjOS
 
-_Generado por `naranjos-tanda-7q.sh` el 2026-12-22 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
+_Generado por `naranjos-tanda-7q.sh` el 2026-12-24 a partir de las recetas del repositorio. Se instala en `/usr/share/doc/naranjos/LICENCIAS.md`._
 
 NaranjOS está hecho casi entero de software libre. Cada paquete conserva la licencia de su proyecto original;
 lo propio de NaranjOS se publica así:
@@ -349,13 +349,13 @@ del repositorio `naranjos-core`.
 | `nano` | 9.2-1 | GPL-3.0-or-later |
 | `naranjos-adornos` | 0.4.0-2 | GPL-3.0-or-later |
 | `naranjos-arranque` | 0.3.7-3 | GPL-3.0-or-later |
-| `naranjos-asistente` | 0.1.5-1 | GPL-3.0-or-later |
+| `naranjos-asistente` | 0.1.6-1 | GPL-3.0-or-later |
 | `naranjos-base` | 13.1-14 | GPL-3.0-or-later |
 | `naranjos-ciber` | 1.0.0-1 | GPL-3.0-or-later |
 | `naranjos-contenedores` | 1.1.0-1 | GPL-3.0-or-later |
 | `naranjos-cursor` | 0.2.0-1 | GPL-3.0-or-later |
 | `naranjos-entorno` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-escritorio` | 0.18.9-4 | GPL-3.0-or-later · Unicode-3.0 |
+| `naranjos-escritorio` | 0.18.9-5 | GPL-3.0-or-later · Unicode-3.0 |
 | `naranjos-fondos` | 0.5.1-1 | CC-BY-SA-4.0 |
 | `naranjos-fotos` | 0.1.3-1 | GPL-3.0-or-later |
 | `naranjos-gajos` | 0.2.2-1 | GPL-3.0-or-later |
@@ -365,7 +365,7 @@ del repositorio `naranjos-core`.
 | `naranjos-initramfs` | 0.7.1-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.7-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-45 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-46 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
