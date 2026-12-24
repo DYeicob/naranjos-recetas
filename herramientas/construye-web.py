@@ -102,7 +102,7 @@ def pagina_instalar():
 
 Ve a la página de [versiones (Releases)](%s/releases) y baja de la versión de NaranjOS estos ficheros:
 
-- `%s` — la imagen del sistema (unos 1,8 GB).
+- `%s` — la imagen del sistema (unos 2 GB).
 - `%s.sha256` — su suma de comprobación.
 - `%s.sha256.asc` — la firma de esa suma.
 - `%s.paquetes.tsv` — lista de paquetes con su licencia (opcional).
@@ -112,7 +112,7 @@ La versión actual aparece marcada como **Latest** en esa página.""" % (GH, ISO
 
 Go to the [Releases](%s/releases) page and download these files from the NaranjOS release:
 
-- `%s` — the system image (about 1.8 GB).
+- `%s` — the system image (about 2 GB).
 - `%s.sha256` — its checksum.
 - `%s.sha256.asc` — the signature of that checksum.
 - `%s.paquetes.tsv` — list of packages with their licences (optional).
@@ -567,6 +567,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 
 ## 24 de diciembre de 2026
 
+- **Imagen ISO nueva.** La ISO de NaranjOS 0.1 se ha rehecho con todo lo publicado hasta hoy, Savia 0.1.6 incluida. Su tamaño y su suma SHA256 están en la portada, junto a la descarga. Si ya tienes NaranjOS no hace falta que la instales otra vez: `zumo actualiza`.
 - **Savia 0.1.6: recordatorios, órdenes rápidas y memoria.** «Avísame dentro de 20 minutos» y el aviso sale aunque Savia esté cerrada. Órdenes que se cumplen al momento, sin el modelo: volumen, silencio, música, brillo, bloquear, la hora y abrir las aplicaciones de tu lista (apagar o reiniciar piden un «sí»). Y «recuerda que vivo en Sevilla», «¿qué recuerdas de mí?», «olvida lo de Sevilla»: solo guarda lo que le pides tú, nunca claves, y todo se queda en tu equipo. También se cierra limpio con Ctrl+C. Si ya tienes NaranjOS: `zumo actualiza`. Está en el apartado 15.3 del manual.
 - **Las ventanas de los menús y la cámara** se colocan bien en cualquier pantalla (Hyprland 0.57 no admite porcentajes y las reglas usaban porcentajes).
 
@@ -630,6 +631,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 
 ## 24 December 2026
 
+- **New ISO image.** The NaranjOS 0.1 ISO has been rebuilt with everything published up to today, Savia 0.1.6 included. Its size and SHA256 sum are on the home page, next to the download. If you already have NaranjOS there is no need to install it again: `zumo actualiza`.
 - **Savia 0.1.6: reminders, quick commands and memory.** "Alert me in 20 minutes" and the alert appears even if Savia is closed. Commands carried out at once, without the model: volume, mute, music, brightness, lock, the time and opening the applications on your list (shutting down or restarting ask for a "sí"). And "remember that I live in Seville", "what do you remember about me?", "forget the Seville thing": it only saves what you ask it to, never passwords, and everything stays on your computer. It also closes cleanly with Ctrl+C. If you already have NaranjOS: `zumo actualiza`. It is in section 15.3 of the manual.
 - **The menu windows and the camera** are placed correctly on any screen (Hyprland 0.57 does not accept percentages and the rules used percentages).
 

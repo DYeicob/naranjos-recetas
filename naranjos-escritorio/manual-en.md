@@ -71,7 +71,7 @@ On the Releases page of https://github.com/DYeicob/naranjos-recetas download the
 
 | File | What it is |
 |---|---|
-| `naranjos-0.1-x86_64.iso` | The system image (about 1.8 GB) |
+| `naranjos-0.1-x86_64.iso` | The system image (about 2 GB) |
 | `naranjos-0.1-x86_64.iso.sha256` | Its checksum |
 | `naranjos-0.1-x86_64.iso.sha256.asc` | The signature of that checksum |
 | `naranjos-0.1-x86_64.paquetes.tsv` | The list of packages with their licences (optional) |

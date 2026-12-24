@@ -71,7 +71,7 @@ En la página de versiones (*Releases*) de https://github.com/DYeicob/naranjos-r
 
 | Fichero | Para qué sirve |
 |---|---|
-| `naranjos-0.1-x86_64.iso` | La imagen del sistema (unos 1,8 GB) |
+| `naranjos-0.1-x86_64.iso` | La imagen del sistema (unos 2 GB) |
 | `naranjos-0.1-x86_64.iso.sha256` | Su suma de comprobación |
 | `naranjos-0.1-x86_64.iso.sha256.asc` | La firma de esa suma |
 | `naranjos-0.1-x86_64.paquetes.tsv` | La lista de paquetes con su licencia (opcional) |
