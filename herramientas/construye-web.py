@@ -618,6 +618,7 @@ Lo que ha cambiado en NaranjOS, de lo más nuevo a lo más antiguo. Quien ya tie
 ## 30 de diciembre de 2026
 
 - **Instalar, más claro.** A partir de la prueba de una persona nueva en VirtualBox: la página Instalar explica paso a paso el registro de la clave de Secure Boot (la pantalla azul de «Security Violation»), cómo comprobar la descarga desde Windows y qué ajustes poner en VirtualBox. Las cifras de la portada (493 paquetes, 7 temas) ya coinciden en todas partes.
+- **ISO nueva con estos arreglos.** La imagen se ha rehecho e incluye todo lo de esta entrada. Su tamaño y su suma SHA256 están en la portada. Si ya descargaste la anterior, vuelve a descargar y comprueba la suma.
 - **Arreglos tras la prueba de una persona nueva.** El manual (Super + H) vuelve a abrirse, también en equipos que excluyen la documentación. La ventana de bienvenida de la sesión en vivo sale otra vez. En pantallas pequeñas, como las de una máquina virtual, la escala se ajusta sola para que quepa todo. El instalador ya no apaga la pantalla mientras copia, enseña el porcentaje y el tiempo que falta, avisa del mínimo de la contraseña antes de escribirla y se cancela con Esc en el menú de idioma. Faltaban tres iconos en el menú de Super + Espacio. Quien ya tiene NaranjOS lo recibe con `zumo actualiza`.
 
 ## 24 de diciembre de 2026
@@ -687,6 +688,7 @@ What has changed in NaranjOS, newest first. Anyone who already has NaranjOS gets
 ## 30 December 2026
 
 - **Clearer install page.** Following a test by a first-time user in VirtualBox: the Install page now explains, step by step, how to enrol the Secure Boot key (the blue "Security Violation" screen), how to check the download on Windows and which settings to use in VirtualBox. The home page figures (493 packages, 7 themes) now agree everywhere.
+- **New ISO with these fixes.** The image has been rebuilt and includes everything in this entry. Its size and SHA256 sum are on the home page. If you downloaded the previous one, download again and check the sum.
 - **Fixes after a first-time user's test.** The manual (Super + H) opens again, also on computers that exclude documentation. The welcome window of the live session shows up again. On small screens, such as a virtual machine's, the scale adjusts itself so everything fits. The installer no longer turns the screen off while it copies, shows the percentage and the time left, tells you the password minimum before you type it, and Esc cancels in the language menu. Three icons were missing from the Super + Space menu. If you already have NaranjOS you get this with `zumo actualiza`.
 
 ## 24 December 2026
