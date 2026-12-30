@@ -63,7 +63,7 @@ Las órdenes de terminal van en este formato: `zumo busca firefox`. Los atajos d
 - Un **USB de 4 GB o más** (se borra entero).
 - **25 GB libres como mínimo** en el disco donde vayas a instalar.
 - Internet, para actualizar y para instalar aplicaciones.
-- Secure Boot puede quedarse activado: NaranjOS arranca con él.
+- Secure Boot puede quedarse activado, pero la primera vez hay que registrar la clave de NaranjOS (apartado 2.4).
 
 ### 2.2 Descargar y comprobar la imagen
 
@@ -102,6 +102,15 @@ sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ### 2.4 Arrancar y probar
 
 Arranca el PC desde el USB (suele ser F12, F9, F11 o Esc nada más encender) y elige **«Probar NaranjOS»**. Es una sesión en vivo: funciona en la memoria y **no se guarda nada**. Sirve para comprobar que tu teclado, tu WiFi y tu pantalla funcionan antes de instalar.
+
+**Si tu equipo tiene Secure Boot activado**, la primera vez sale una pantalla azul, en inglés, con «Verification failed: (0x1A) Security Violation». No es un error: el equipo te pide que confíes en la clave de NaranjOS. Haz esto, en orden:
+
+1. Pulsa **Enter** en esa pantalla.
+2. Cuando diga «Press any key to perform MOK management», pulsa una tecla enseguida (hay unos 10 segundos).
+3. Elige «Enroll key from disk», luego la unidad de NaranjOS (el USB) y el fichero `NARANJOS-MOK.der`.
+4. Elige «Continue», «Yes» y «Reboot».
+
+Solo hay que hacerlo una vez. Si no quieres registrar la clave, desactiva Secure Boot en la BIOS.
 
 Al entrar se abre una ventana con dos opciones: **instalar NaranjOS** en el equipo o **probarlo primero** (los «Primeros pasos»). Si la cierras, puedes instalar más tarde con Super + Espacio → «Instalar NaranjOS».
 

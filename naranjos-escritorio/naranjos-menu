@@ -154,9 +154,9 @@ SECCIONES=(aplicaciones utilidades aspecto ajustes seguridad sistema capturas ay
 titulo(){
   case "$1" in
     aplicaciones) echo "󰀻  $(_ 'Aplicaciones')" ;; utilidades) echo "󰠱  $(_ 'Utilidades')" ;; aspecto) echo "󰏘  $(_ 'Aspecto')" ;;
-    ajustes) echo "  $(_ 'Ajustes')" ;; seguridad) echo "󰒃  $(_ 'Seguridad')" ;;
-    sistema) echo "  $(_ 'Sistema')" ;; capturas) echo "󰄀  $(_ 'Capturas')" ;;
-    ayuda) echo "󰋖  $(_ 'Ayuda')" ;; energia) echo "  $(_ 'Energía')" ;;
+    ajustes) echo "󰒓  $(_ 'Ajustes')" ;; seguridad) echo "󰒃  $(_ 'Seguridad')" ;;
+    sistema) echo "󰌢  $(_ 'Sistema')" ;; capturas) echo "󰄀  $(_ 'Capturas')" ;;
+    ayuda) echo "󰋖  $(_ 'Ayuda')" ;; energia) echo "󰂄  $(_ 'Energía')" ;;
   esac
 }
 

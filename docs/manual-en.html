@@ -142,7 +142,7 @@ To move around it in the terminal: arrow keys or space to go forward, <code>/</c
 <li>A <strong>USB stick of 4 GB or more</strong> (it is erased completely).</li>
 <li><strong>At least 25 GB free</strong> on the disk where you will install.</li>
 <li>Internet, to update and to install applications.</li>
-<li>Secure Boot can stay on: NaranjOS boots with it.</li>
+<li>Secure Boot can stay on, but the first time you must enrol the NaranjOS key (section 2.4).</li>
 </ul>
 <h3 id="22-download-and-check-the-image">2.2 Download and check the image</h3>
 <p>On the Releases page of https://github.com/DYeicob/naranjos-recetas download these files from the release marked <strong>Latest</strong>:</p>
@@ -191,6 +191,14 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <h3 id="24-boot-and-try-it">2.4 Boot and try it</h3>
 <p>Boot the PC from the USB stick (usually F12, F9, F11 or Esc right at power-on) and choose <strong>"Probar NaranjOS"</strong> (Try NaranjOS). It is a live session: it runs from memory and <strong>nothing is saved</strong>. Use it to check that your keyboard, WiFi and screen work before installing.</p>
+<p><strong>If your computer has Secure Boot on</strong>, the first time a blue screen appears, in English, with "Verification failed: (0x1A) Security Violation". It is not an error: the computer is asking you to trust the NaranjOS key. Do this, in order:</p>
+<ol>
+<li>Press <strong>Enter</strong> on that screen.</li>
+<li>When it says "Press any key to perform MOK management", press a key right away (you have about 10 seconds).</li>
+<li>Choose "Enroll key from disk", then the NaranjOS drive (the USB stick) and the file <code>NARANJOS-MOK.der</code>.</li>
+<li>Choose "Continue", "Yes" and "Reboot".</li>
+</ol>
+<p>You only do this once. If you would rather not enrol the key, turn Secure Boot off in the BIOS.</p>
 <p>When it starts, a window offers two options: <strong>install NaranjOS</strong> on the computer or <strong>try it first</strong> (the "First steps"). If you close it, you can install later with Super + Space → "Instalar NaranjOS".</p>
 <h3 id="25-install">2.5 Install</h3>
 <p>In the live session press <strong>Super + Space</strong> and choose <strong>"Instalar NaranjOS"</strong> (Install NaranjOS).</p>

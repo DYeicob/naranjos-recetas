@@ -8,7 +8,7 @@
 #   naranjos-instala              (desde el menú: «Instalar NaranjOS»)
 #   naranjos-instala --bienvenida (aviso al entrar en la sesión en vivo)
 set -uo pipefail
-VERSION=0.3.7
+VERSION=0.3.8
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; D=$'\e[2m'; B=$'\e[1m'; Z=$'\e[0m'
 VIVO=/run/naranjos-vivo; ABAJO=$VIVO/abajo
 DEST=/mnt/naranjos-destino; MAPA=naranjos-instala
@@ -20,8 +20,8 @@ _f(){ local m; m=$(_ "$1"); shift; printf "$m" "$@"; }
 
 if [ "${1:-}" = --bienvenida ]; then
   [ -r /run/naranjos-vivo.estado ] || exit 0
-  if [ ! -t 0 ]; then
-    command -v foot >/dev/null && exec foot --app-id=naranjos-tui -T "$(_ 'NaranjOS en vivo')" "$0" --bienvenida
+  if [ -z "${NARANJOS_BIENVENIDA:-}" ]; then
+    command -v foot >/dev/null && NARANJOS_BIENVENIDA=1 exec foot --app-id=naranjos-tui -T "$(_ 'NaranjOS en vivo')" "$0" --bienvenida
     command -v notify-send >/dev/null && notify-send -a NaranjOS -t 20000 "$(_ 'NaranjOS en vivo')" \
       "$(_ 'Pruébalo sin miedo: nada se guarda. Para instalarlo: Super + Espacio → «Instalar NaranjOS».')"
     exit 0
@@ -69,7 +69,7 @@ elige(){
 pregunta_clave(){  # pregunta_clave <qué> → CLAVE (dos veces, mínimo 6 caracteres)
   local a b
   while :; do
-    read -rsp "  $1: " a; echo; read -rsp "  $(_ 'Otra vez:') " b; echo
+    read -rsp "  $1 (≥ 6): " a; echo; read -rsp "  $(_ 'Otra vez:') " b; echo
     [ "$a" = "$b" ] || { aviso "$(_ 'No coinciden. Otra vez.')"; continue; }
     [ ${#a} -ge 6 ] || { aviso "$(_ 'Mínimo 6 caracteres.')"; continue; }
     CLAVE=$a; return 0
@@ -80,6 +80,7 @@ gib(){ awk -v b="$1" 'BEGIN{printf "%.0f", b / 1073741824}'; }
 MONTADO=0; ABIERTO=0
 deshaz(){  # deja el equipo como estaba (desmonta y cierra el cifrado); no borra nada
   sync
+  if [ "${PARADO_IDLE:-0}" = 1 ]; then setsid -f hypridle >/dev/null 2>&1; PARADO_IDLE=0; fi
   if [ "$MONTADO" = 1 ]; then S umount -R "$DEST" 2>/dev/null || S umount -lR "$DEST" 2>/dev/null; MONTADO=0; fi
   if [ "$ABIERTO" = 1 ]; then S cryptsetup close "$MAPA" 2>/dev/null; ABIERTO=0; fi
   S rm -f /run/naranjos-instala.claves
@@ -93,7 +94,7 @@ trap 'echo; fin_mal "$(_ 'Cancelado.')"' INT
 clear
 # --- 0. idioma ----------------------------------------------------------------------------------------------
 if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v fuzzel >/dev/null; then
-  i=$(printf 'Español\nEnglish\nGalego\nPortuguês (Brasil)\nCatalà\nEuskara\nPortuguês (Portugal)\nFrançais\nDeutsch\nItaliano\nNederlands\nPolski\nРусский (Russian)\nУкраїнська (Ukrainian)\n日本語 (Japanese)\n中文 (Chinese)\n한국어 (Korean)\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 17 --width 40) || i=0
+  i=$(printf 'Español\nEnglish\nGalego\nPortuguês (Brasil)\nCatalà\nEuskara\nPortuguês (Portugal)\nFrançais\nDeutsch\nItaliano\nNederlands\nPolski\nРусский (Russian)\nУкраїнська (Ukrainian)\n日本語 (Japanese)\n中文 (Chinese)\n한국어 (Korean)\n' | fuzzel --dmenu --index --prompt "Idioma · Language ❯ " --lines 17 --width 40) || exit 0
 else
   printf 'Idioma · Language\n  1) Español\n  2) English\n  3) Galego\n  4) Português (Brasil)\n  5) Català\n  6) Euskara\n  7) Português (Portugal)\n  8) Français\n  9) Deutsch\n  10) Italiano\n  11) Nederlands\n  12) Polski\n  13) Русский (Russian)\n  14) Українська (Ukrainian)\n  15) 日本語 (Japanese)\n  16) 中文 (Chinese)\n  17) 한국어 (Korean)\n'; read -rp "[1]: " i; i=$(( ${i:-1} - 1 ))
 fi
@@ -280,6 +281,8 @@ read -rp "  $(_ 'Escribe SI (en mayúsculas) para instalar:') " r
 
 # --- 5. particiones -----------------------------------------------------------------------------------------
 INI=$SECONDS
+# la instalación dura más de 5 minutos: que no salte el salvapantallas ni se apague la pantalla (se vuelve a poner al acabar)
+if pgrep -x hypridle >/dev/null 2>&1; then pkill -x hypridle; PARADO_IDLE=1; fi
 titulo "$(_ 'Instalando')"
 GIB=$((1073741824 / SS))
 if [ "$MODO" = entero ]; then
@@ -334,13 +337,24 @@ bien "$(_ 'Cifrado y Btrfs listos')"
 
 # --- 6. copiar el sistema -----------------------------------------------------------------------------------
 di "$(_ 'Copiando NaranjOS al disco (unos minutos)…')"
+TOTAL=$(S du -sxB1 --apparent-size "$ABAJO" 2>/dev/null | cut -f1); TOTAL=${TOTAL:-0}
+S rm -f /tmp/naranjos-instala-cp
 ( S tar -C "$ABAJO" --xattrs --xattrs-include='*' --one-file-system -cf - . 2>/tmp/naranjos-instala-tar1.log \
-    | S tar -C "$DEST" --xattrs --xattrs-include='*' -xpf - 2>/tmp/naranjos-instala-tar2.log; echo $? > /tmp/naranjos-instala-tar.rc ) &
+    | S tar -C "$DEST" --xattrs --xattrs-include='*' --checkpoint=2000 --checkpoint-action='exec=echo $TAR_CHECKPOINT > /tmp/naranjos-instala-cp' -xpf - 2>/tmp/naranjos-instala-tar2.log; echo $? > /tmp/naranjos-instala-tar.rc ) &
 hilo=$!
 usado(){ df -B1 --output=used "$DEST" "$DEST/boot" 2>/dev/null | awk 'NR>1 {s+=$1} END {print s+0}'; }
 base=$(usado)
+T0=$SECONDS
 while kill -0 "$hilo" 2>/dev/null; do
-  printf "\r  $(_ '%s escritos en el disco (comprimidos)…')   " "$(numfmt --to=iec $(( $(usado) - base )))"; sleep 3
+  cp=$(cat /tmp/naranjos-instala-cp 2>/dev/null); cp=${cp:-0}; [[ "$cp" =~ ^[0-9]+$ ]] || cp=0
+  hecho=$(( cp * 10240 ))
+  if [ "${TOTAL:-0}" -gt 0 ] && [ "$hecho" -gt 0 ] && [ "$hecho" -lt "$TOTAL" ]; then
+    seg=$(( SECONDS - T0 )); falta=$(( seg * (TOTAL - hecho) / hecho ))
+    printf "\r  %s %%  ·  %s / %s  ·  ~%s min   " "$(( hecho * 100 / TOTAL ))" "$(numfmt --to=iec "$hecho")" "$(numfmt --to=iec "$TOTAL")" "$(( falta / 60 + 1 ))"
+  else
+    printf "\r  $(_ '%s escritos en el disco (comprimidos)…')   " "$(numfmt --to=iec $(( $(usado) - base )))"
+  fi
+  sleep 2
 done
 wait "$hilo"; echo
 [ "$(cat /tmp/naranjos-instala-tar.rc 2>/dev/null)" = 0 ] || { tail -5 /tmp/naranjos-instala-tar2.log; fin_mal "$(_ 'La copia falló')"; }

@@ -142,7 +142,7 @@ Para moverte por él en la terminal: flechas o espacio para avanzar, <code>/</co
 <li>Un <strong>USB de 4 GB o más</strong> (se borra entero).</li>
 <li><strong>25 GB libres como mínimo</strong> en el disco donde vayas a instalar.</li>
 <li>Internet, para actualizar y para instalar aplicaciones.</li>
-<li>Secure Boot puede quedarse activado: NaranjOS arranca con él.</li>
+<li>Secure Boot puede quedarse activado, pero la primera vez hay que registrar la clave de NaranjOS (apartado 2.4).</li>
 </ul>
 <h3 id="22-descargar-y-comprobar-la-imagen">2.2 Descargar y comprobar la imagen</h3>
 <p>En la página de versiones (<em>Releases</em>) de https://github.com/DYeicob/naranjos-recetas baja, de la versión marcada como <strong>Latest</strong>:</p>
@@ -191,6 +191,14 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <h3 id="24-arrancar-y-probar">2.4 Arrancar y probar</h3>
 <p>Arranca el PC desde el USB (suele ser F12, F9, F11 o Esc nada más encender) y elige <strong>«Probar NaranjOS»</strong>. Es una sesión en vivo: funciona en la memoria y <strong>no se guarda nada</strong>. Sirve para comprobar que tu teclado, tu WiFi y tu pantalla funcionan antes de instalar.</p>
+<p><strong>Si tu equipo tiene Secure Boot activado</strong>, la primera vez sale una pantalla azul, en inglés, con «Verification failed: (0x1A) Security Violation». No es un error: el equipo te pide que confíes en la clave de NaranjOS. Haz esto, en orden:</p>
+<ol>
+<li>Pulsa <strong>Enter</strong> en esa pantalla.</li>
+<li>Cuando diga «Press any key to perform MOK management», pulsa una tecla enseguida (hay unos 10 segundos).</li>
+<li>Elige «Enroll key from disk», luego la unidad de NaranjOS (el USB) y el fichero <code>NARANJOS-MOK.der</code>.</li>
+<li>Elige «Continue», «Yes» y «Reboot».</li>
+</ol>
+<p>Solo hay que hacerlo una vez. Si no quieres registrar la clave, desactiva Secure Boot en la BIOS.</p>
 <p>Al entrar se abre una ventana con dos opciones: <strong>instalar NaranjOS</strong> en el equipo o <strong>probarlo primero</strong> (los «Primeros pasos»). Si la cierras, puedes instalar más tarde con Super + Espacio → «Instalar NaranjOS».</p>
 <h3 id="25-instalar">2.5 Instalar</h3>
 <p>En la sesión en vivo pulsa <strong>Super + Espacio</strong> y elige <strong>«Instalar NaranjOS»</strong>.</p>

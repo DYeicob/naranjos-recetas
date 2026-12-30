@@ -94,6 +94,32 @@ PY
   aplica; printf '%s✔%s %s %s → %s\n' "$G" "$Z" "$(_ 'Escala de') " "$m" "$e"
 }
 
+# escala segura: si la escala automática deja menos de 1280×720 útiles (p. ej. escala 2 en 1280×800 de una máquina virtual),
+# se pone la mayor que sí los deje. Solo toca los monitores que no tengan ya una escala tuya; la línea se puede borrar.
+# Devuelve 0 si cambió algo.
+escala_segura(){
+  [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || return 1
+  local f="$C/monitores.lua" r n s
+  r=$(hyprctl monitors -j 2>/dev/null | python3 -I -c 'import json, re, sys, pathlib
+f = pathlib.Path(sys.argv[1]); k = f.read_text() if f.exists() else ""
+for m in json.load(sys.stdin):
+    if m.get("disabled"): continue
+    n, w, h, e = m["name"], m["width"], m["height"], (m.get("scale") or 1)
+    if re.search(r"output = \"%s\"" % re.escape(n), k): continue
+    if w / e >= 1280 and h / e >= 720: continue
+    s = 1
+    for c in (2, 1.5, 1.25):
+        if w / c >= 1280 and h / c >= 720: s = c; break
+    if s != e: print(n, s)' "$f" 2>/dev/null) || return 1
+  [ -n "$r" ] || return 1
+  while read -r n s; do
+    [ -n "$n" ] || continue
+    printf 'hl.monitor({ output = "%s", mode = "preferred", position = "auto", scale = %s })  -- escala segura (naranjos-pantalla): borra esta línea para volver a la automática\n' "$n" "$s" >> "$f"
+  done <<< "$r"
+  hyprctl reload >/dev/null 2>&1; sleep 0.4
+  return 0
+}
+
 barra(){
   case "${1:-}" in
     arriba|top) POSICION=top ;; abajo|bottom) POSICION=bottom ;; izquierda|left) POSICION=left ;; derecha|right) POSICION=right ;;
@@ -151,6 +177,6 @@ case "${1:-}" in
   menu) menu ;;
   fuente|font) shift; fuente "$@" ;;
   fuentes|fonts) fuentes ;;
-  prepara) escribe ;;   # siempre: la barra normal o compacta depende de la pantalla de ahora
+  prepara) escribe; escala_segura && escribe ;;   # siempre: la barra normal o compacta depende de la pantalla de ahora
   *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

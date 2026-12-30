@@ -1,5 +1,6 @@
 #!/bin/bash
 # naranjos-ayuda — abre el manual de NaranjOS en tu idioma (Super + H)
 . /usr/lib/naranjos/naranjos-i18n.sh
-M=$(naranjos_traducido /usr/share/doc/naranjos manual.md)
+D=/usr/share/doc/naranjos; [ -r "$D/manual.md" ] || D=/usr/share/naranjos/doc   # (con NoExtract de la documentación solo está la segunda)
+M=$(naranjos_traducido "$D" manual.md)
 if [ -t 1 ]; then exec less -R "$M"; else exec foot -T "$(_ 'Manual de NaranjOS')" less -R "$M"; fi

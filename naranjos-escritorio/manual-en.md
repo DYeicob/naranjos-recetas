@@ -63,7 +63,7 @@ Terminal commands look like this: `zumo busca firefox`. Keyboard shortcuts look 
 - A **USB stick of 4 GB or more** (it is erased completely).
 - **At least 25 GB free** on the disk where you will install.
 - Internet, to update and to install applications.
-- Secure Boot can stay on: NaranjOS boots with it.
+- Secure Boot can stay on, but the first time you must enrol the NaranjOS key (section 2.4).
 
 ### 2.2 Download and check the image
 
@@ -102,6 +102,15 @@ sudo dd if=naranjos-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ### 2.4 Boot and try it
 
 Boot the PC from the USB stick (usually F12, F9, F11 or Esc right at power-on) and choose **"Probar NaranjOS"** (Try NaranjOS). It is a live session: it runs from memory and **nothing is saved**. Use it to check that your keyboard, WiFi and screen work before installing.
+
+**If your computer has Secure Boot on**, the first time a blue screen appears, in English, with "Verification failed: (0x1A) Security Violation". It is not an error: the computer is asking you to trust the NaranjOS key. Do this, in order:
+
+1. Press **Enter** on that screen.
+2. When it says "Press any key to perform MOK management", press a key right away (you have about 10 seconds).
+3. Choose "Enroll key from disk", then the NaranjOS drive (the USB stick) and the file `NARANJOS-MOK.der`.
+4. Choose "Continue", "Yes" and "Reboot".
+
+You only do this once. If you would rather not enrol the key, turn Secure Boot off in the BIOS.
 
 When it starts, a window offers two options: **install NaranjOS** on the computer or **try it first** (the "First steps"). If you close it, you can install later with Super + Space → "Instalar NaranjOS".
 

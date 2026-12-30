@@ -106,7 +106,7 @@ done
 monta --bind /dev "$RZ/dev"; monta -t proc proc "$RZ/proc"; monta -t tmpfs -o mode=0755 run "$RZ/run"
 # pacman.conf del equipo, pero sin documentación ni páginas man (la ISO tiene que caber en 2 GB)
 sed -e '/^NoExtract/d' /etc/pacman.conf > "$T/pacman.conf"
-sed -i '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/man/* usr/share/info/* usr/share/gtk-doc/*' "$T/pacman.conf"
+sed -i '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/man/* usr/share/info/* usr/share/gtk-doc/* !usr/share/doc/naranjos/*' "$T/pacman.conf"
 # firmware que en un PC normal no hace falta (servidores, móviles ARM, y el de nouveau, que NaranjOS bloquea): ~700 MB
 FW_FUERA="usr/lib/firmware/qcom/* usr/lib/firmware/nvidia/* usr/lib/firmware/mellanox/* usr/lib/firmware/mrvl/* usr/lib/firmware/qed/* usr/lib/firmware/netronome/* usr/lib/firmware/dpaa2/* usr/lib/firmware/cxgb4/* usr/lib/firmware/liquidio/*"
 sed -i "/^\[options\]/a NoExtract = $FW_FUERA" "$T/pacman.conf"
@@ -194,7 +194,7 @@ sudo mkdir -p "$RZ/etc/systemd/system/multi-user.target.wants"
 sudo ln -sf ../naranjos-llavero.service "$RZ/etc/systemd/system/multi-user.target.wants/naranjos-llavero.service"
 sudo rm -rf "$RZ/etc/pacman.d/gnupg"             # cada equipo crea su propio llavero al arrancar
 # el sistema que salga de la ISO tampoco instala documentación (como la ISO): mismo NoExtract
-sudo sed -i -e '/^NoExtract/d' -e '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/man/* usr/share/info/* usr/share/gtk-doc/*' "$RZ/etc/pacman.conf"
+sudo sed -i -e '/^NoExtract/d' -e '/^\[options\]/a NoExtract = usr/share/doc/* usr/share/man/* usr/share/info/* usr/share/gtk-doc/* !usr/share/doc/naranjos/*' "$RZ/etc/pacman.conf"
 sudo sed -i "/^\[options\]/a # firmware fuera de la ISO (si tu PC lo necesita: borra esta línea y reinstala linux-firmware)\nNoExtract = $FW_FUERA" "$RZ/etc/pacman.conf"
 sudo rm -f "$RZ"/etc/ssh/ssh_host_* "$RZ/var/lib/systemd/random-seed"
 sudo rm -rf "$RZ/var/cache/pacman/pkg"/* "$RZ/var/lib/pacman/sync"/* "$RZ/var/log"/* "$RZ/root/.bash_history"

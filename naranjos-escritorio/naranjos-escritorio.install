@@ -1,10 +1,21 @@
 # textos traducibles (dominio «naranjos»); si aún no está naranjos-idiomas, en español
 . /usr/lib/naranjos/naranjos-i18n.sh 2>/dev/null || _(){ printf '%s' "$1"; }
+# que pacman no se salte los documentos de NaranjOS (el manual, peel.md…) aunque el equipo excluya usr/share/doc/*
+excepcion_doc() {
+  local c=/etc/pacman.conf
+  [ -w "$c" ] || return 0
+  grep -q '^NoExtract.*usr/share/doc/\*' "$c" || return 0
+  grep -q '!usr/share/doc/naranjos' "$c" && return 0
+  sed -i '/^NoExtract = .*usr\/share\/doc\/\*/ s|$| !usr/share/doc/naranjos/*|' "$c"
+  return 0
+}
 post_install() {
+  excepcion_doc
   echo "  $(_ 'NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión')"
   echo "            $(_ '(o ya mismo con: naranjos-config-usuario). Manual: naranjos-ayuda')"
 }
 post_upgrade() {
+  excepcion_doc
   # que las sesiones de Hyprland abiertas relean la configuración ya actualizada
   local d uid sig u
   for d in /run/user/*/hypr/*/; do
