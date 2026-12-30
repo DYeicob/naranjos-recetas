@@ -34,7 +34,7 @@
 <li>Un <strong>USB de 4 GB o más</strong>. Se borra entero.</li>
 <li><strong>25 GB libres como mínimo</strong> en el disco donde vayas a instalar.</li>
 <li>Internet, para actualizar y para instalar aplicaciones desde Flathub.</li>
-<li>Secure Boot puede estar activado: NaranjOS arranca con él.</li>
+<li>Secure Boot puede estar activado, pero la primera vez hay que registrar la clave de NaranjOS (4 pasos, en «Arrancar y probar»). Si prefieres no hacerlo, desactívalo en la BIOS.</li>
 </ul>
 </div>
 <div data-en>
@@ -44,7 +44,7 @@
 <li>A <strong>USB stick of 4 GB or more</strong>. It is erased completely.</li>
 <li><strong>At least 25 GB free</strong> on the disk where you will install.</li>
 <li>Internet, to update and to install apps from Flathub.</li>
-<li>Secure Boot can stay on: NaranjOS boots with it.</li>
+<li>Secure Boot can stay on, but the first time you must enrol the NaranjOS key (4 steps, under "Boot and try it"). If you would rather not, turn it off in the BIOS.</li>
 </ul>
 </div></div>
 <div class="paso"><div data-es>
@@ -56,7 +56,7 @@
 <li><code>naranjos-0.1-x86_64.iso.sha256.asc</code> — la firma de esa suma.</li>
 <li><code>naranjos-0.1-x86_64.paquetes.tsv</code> — lista de paquetes con su licencia (opcional).</li>
 </ul>
-<p>La versión actual aparece marcada como <strong>Latest</strong> en esa página.</p>
+<p>La versión actual aparece marcada como <strong>Latest</strong> en esa página. Si ves otra llamada «NaranjOS 0.1 (pruebas)», es un ensayo: no la uses.</p>
 </div>
 <div data-en>
 <h2 id="download">Download</h2>
@@ -67,7 +67,7 @@
 <li><code>naranjos-0.1-x86_64.iso.sha256.asc</code> — the signature of that checksum.</li>
 <li><code>naranjos-0.1-x86_64.paquetes.tsv</code> — list of packages with their licences (optional).</li>
 </ul>
-<p>The current version is marked <strong>Latest</strong> on that page.</p>
+<p>The current version is marked <strong>Latest</strong> on that page. If you see another one called "NaranjOS 0.1 (pruebas)", it is a rehearsal: do not use it.</p>
 </div></div>
 <div class="paso"><div data-es>
 <h2 id="comprobar-que-la-descarga-es-buena">Comprobar que la descarga es buena</h2>
@@ -84,6 +84,16 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <p>Si la huella es otra o la comprobación falla, <strong>no uses esa imagen</strong>.</p>
 <p>La clave se baja de un keyserver, que es un sitio distinto de donde está la ISO: así, si alguien manipulara la Release, la comprobación fallaría. Está también en <code>keys.openpgp.org</code> y, si prefieres, en el repositorio (<code>claves/naranjos-packager.asc</code>), pero compara siempre la huella.</p>
+<p><strong>En Windows</strong> (PowerShell, en la carpeta de los ficheros). La suma:</p>
+<pre><code>Get-FileHash naranjos-0.1-x86_64.iso -Algorithm SHA256
+Get-Content naranjos-0.1-x86_64.iso.sha256
+</code></pre>
+<p>Los dos números tienen que ser iguales (Windows escribe las letras en mayúsculas; da igual). Para la firma hace falta GnuPG para Windows (<a href="https://www.gpg4win.org">Gpg4win</a>). Con él instalado, en PowerShell escribe <code>curl.exe</code> (con el <code>.exe</code>; <code>curl</code> a secas es otra orden y falla):</p>
+<pre><code>curl.exe -fsSL &quot;https://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD&quot; -o naranjos.asc
+gpg --import naranjos.asc
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
+gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
+</code></pre>
 </div>
 <div data-en>
 <h2 id="check-that-the-download-is-good">Check that the download is good</h2>
@@ -100,6 +110,16 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 </code></pre>
 <p>If the fingerprint differs or the check fails, <strong>do not use that image</strong>.</p>
 <p>The key comes from a keyserver, which is a different place from where the ISO is hosted: if someone tampered with the Release, the check would fail. It is also on <code>keys.openpgp.org</code> and, if you prefer, in the repository (<code>claves/naranjos-packager.asc</code>), but always compare the fingerprint.</p>
+<p><strong>On Windows</strong> (PowerShell, in the folder with the files). The checksum:</p>
+<pre><code>Get-FileHash naranjos-0.1-x86_64.iso -Algorithm SHA256
+Get-Content naranjos-0.1-x86_64.iso.sha256
+</code></pre>
+<p>Both numbers must be the same (Windows writes the letters in capitals; that does not matter). The signature needs GnuPG for Windows (<a href="https://www.gpg4win.org">Gpg4win</a>). With it installed, in PowerShell type <code>curl.exe</code> (with the <code>.exe</code>; plain <code>curl</code> is a different command and fails):</p>
+<pre><code>curl.exe -fsSL &quot;https://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD&quot; -o naranjos.asc
+gpg --import naranjos.asc
+gpg --fingerprint 24D20F18D4A51E6B5222A5A2FCCC1B88ED9963AD
+gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
+</code></pre>
 </div></div>
 <div class="paso"><div data-es>
 <h2 id="grabar-el-usb">Grabar el USB</h2>
@@ -127,15 +147,31 @@ gpg --verify naranjos-0.1-x86_64.iso.sha256.asc
 <h2 id="arrancar-y-probar">Arrancar y probar</h2>
 <p>Arranca el PC desde el USB (suele ser una tecla como F12, F9 o Esc al encender) y elige <strong>«Probar NaranjOS»</strong>.</p>
 <p>Es una sesión en vivo: funciona en la memoria y <strong>no se guarda nada</strong>. Sirve para ver si tu teclado, tu WiFi y tu pantalla van bien antes de instalar.</p>
-<p><strong>Si en vez del escritorio te sale una pantalla de inicio de sesión</strong> (la sesión en vivo no tiene usuario ni contraseña): el escritorio no ha podido arrancar, casi siempre por los gráficos. La imagen más reciente lo vuelve a intentar con gráficos por software y, si tampoco puede, te deja en una terminal; en ella escribe <code>naranjos-instala</code> para instalar sin escritorio. Con la primera imagen (15 de diciembre) no ocurre eso. Para llegar a una terminal: en el menú azul pulsa <code>e</code> sobre «Probar NaranjOS», añade <code>systemd.debug-shell=1</code> al final de la línea que empieza por <code>linux</code>, pulsa <code>Ctrl + X</code> y, cuando salga el login, <code>Ctrl + Alt + F9</code>; después <code>su - naranjos</code> y <code>naranjos-instala</code>.</p>
-<p><strong>En una máquina virtual:</strong> la imagen se ha probado en QEMU. En VirtualBox usa arranque EFI, 4 GB de RAM, controlador gráfico VMSVGA con 128 MB y marca «Habilitar aceleración 3D»; sin ella Hyprland no arrancó en la primera prueba (queda pendiente de comprobar con la imagen nueva).</p>
+<p><strong>Si tu equipo tiene Secure Boot activado</strong>, la primera vez sale una pantalla azul, en inglés, con «Verification failed: (0x1A) Security Violation». No es un error: es el equipo pidiéndote que confíes en la clave de NaranjOS. Haz esto, en orden:</p>
+<ol>
+<li>Pulsa <strong>Enter</strong> en esa pantalla.</li>
+<li>Cuando diga «Press any key to perform MOK management», pulsa una tecla enseguida (hay unos 10 segundos).</li>
+<li>Elige «Enroll key from disk», luego la unidad de NaranjOS (el USB) y el fichero <code>NARANJOS-MOK.der</code>.</li>
+<li>Elige «Continue», «Yes» y «Reboot».</li>
+</ol>
+<p>Después arranca con normalidad. Solo hay que hacerlo una vez. Si no quieres registrar la clave, desactiva Secure Boot en la BIOS. Estos mismos pasos vienen en el fichero <code>LEEME.txt</code> de la ISO.</p>
+<p><strong>Si en vez del escritorio te sale una pantalla de inicio de sesión</strong> (la sesión en vivo no tiene usuario ni contraseña): el escritorio no ha podido arrancar, casi siempre por los gráficos. La imagen más reciente lo vuelve a intentar con gráficos por software y, si tampoco puede, te deja en una terminal; en ella escribe <code>naranjos-instala</code> para instalar sin escritorio. Con la primera imagen (15 de diciembre) no ocurre eso. Para llegar a una terminal: en el menú de arranque (el negro y naranja) pulsa <code>e</code> sobre «Probar NaranjOS», añade <code>systemd.debug-shell=1</code> al final de la línea que empieza por <code>linux</code>, pulsa <code>Ctrl + X</code> y, cuando salga el login, <code>Ctrl + Alt + F9</code>; después <code>su - naranjos</code> y <code>naranjos-instala</code>.</p>
+<p><strong>En una máquina virtual:</strong> la imagen se ha probado en QEMU y en VirtualBox 7.2. En VirtualBox crea la máquina de tipo <strong>Linux</strong>, versión «Other Linux (64-bit)», con <strong>2 CPU o más</strong>, <strong>4 GB de RAM</strong>, un <strong>disco de 30 GB o más</strong>, marca «Habilitar EFI», controlador gráfico <strong>VMSVGA con 128 MB</strong> y «Habilitar aceleración 3D»; sin ella Hyprland no arrancó en la primera prueba. En VirtualBox la pantalla puede salir demasiado grande (escala 2) y el fondo de pantalla puede no aparecer: lo estamos revisando. En el PC donde se desarrolla NaranjOS no ocurre.</p>
 </div>
 <div data-en>
 <h2 id="boot-and-try-it">Boot and try it</h2>
 <p>Boot the PC from the USB stick (usually a key such as F12, F9 or Esc at power-on) and choose <strong>"Probar NaranjOS"</strong> (Try NaranjOS).</p>
 <p>It is a live session: it runs from memory and <strong>nothing is saved</strong>. Use it to check that your keyboard, WiFi and screen work before installing.</p>
-<p><strong>If you get a login screen instead of the desktop</strong> (the live session has no user name or password): the desktop could not start, almost always because of the graphics. The latest image tries again with software graphics and, if that fails too, leaves you in a terminal; there type <code>naranjos-instala</code> to install without a desktop. The first image (15 December) does not do that. To reach a terminal: in the blue menu press <code>e</code> on "Probar NaranjOS", add <code>systemd.debug-shell=1</code> at the end of the line that starts with <code>linux</code>, press <code>Ctrl + X</code> and, when the login appears, <code>Ctrl + Alt + F9</code>; then <code>su - naranjos</code> and <code>naranjos-instala</code>.</p>
-<p><strong>In a virtual machine:</strong> the image has been tested in QEMU. In VirtualBox use EFI boot, 4 GB of RAM, the VMSVGA graphics controller with 128 MB and tick "Enable 3D acceleration"; without it Hyprland did not start in the first test (still to be checked with the new image).</p>
+<p><strong>If your computer has Secure Boot on</strong>, the first time a blue screen appears, in English, with "Verification failed: (0x1A) Security Violation". It is not an error: the computer is asking you to trust the NaranjOS key. Do this, in order:</p>
+<ol>
+<li>Press <strong>Enter</strong> on that screen.</li>
+<li>When it says "Press any key to perform MOK management", press a key right away (you have about 10 seconds).</li>
+<li>Choose "Enroll key from disk", then the NaranjOS drive (the USB stick) and the file <code>NARANJOS-MOK.der</code>.</li>
+<li>Choose "Continue", "Yes" and "Reboot".</li>
+</ol>
+<p>After that it boots normally. You only do this once. If you would rather not enrol the key, turn Secure Boot off in the BIOS. The same steps are in the <code>LEEME.txt</code> file on the ISO.</p>
+<p><strong>If you get a login screen instead of the desktop</strong> (the live session has no user name or password): the desktop could not start, almost always because of the graphics. The latest image tries again with software graphics and, if that fails too, leaves you in a terminal; there type <code>naranjos-instala</code> to install without a desktop. The first image (15 December) does not do that. To reach a terminal: in the boot menu (the black and orange one) press <code>e</code> on "Probar NaranjOS", add <code>systemd.debug-shell=1</code> at the end of the line that starts with <code>linux</code>, press <code>Ctrl + X</code> and, when the login appears, <code>Ctrl + Alt + F9</code>; then <code>su - naranjos</code> and <code>naranjos-instala</code>.</p>
+<p><strong>In a virtual machine:</strong> the image has been tested in QEMU and in VirtualBox 7.2. In VirtualBox create the machine as type <strong>Linux</strong>, version "Other Linux (64-bit)", with <strong>2 CPUs or more</strong>, <strong>4 GB of RAM</strong>, a <strong>disk of 30 GB or more</strong>, tick "Enable EFI", the <strong>VMSVGA graphics controller with 128 MB</strong> and "Enable 3D acceleration"; without it Hyprland did not start in the first test. In VirtualBox the screen may look too big (scale 2) and the wallpaper may not appear: we are looking into it. On the PC where NaranjOS is developed it does not happen.</p>
 </div></div>
 <div class="paso"><div data-es>
 <h2 id="instalar">Instalar</h2>
