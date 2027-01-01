@@ -15,6 +15,7 @@ exec 9> "$L/fondo.lock"; flock -n 9 || exit 0          # solo uno a la vez
 [ -f "$LOG" ] && [ "$(stat -c %s "$LOG" 2>/dev/null || echo 0)" -gt 200000 ] && : > "$LOG"
 log(){ printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
 T=$(mktemp); hijo=""
+rm -f "$L/fondo-sin"     # marca «esta máquina no puede pintar fondo»: la pone más abajo y la lee naranjos-cuelgues
 trap 'rm -f "$T" "$L/fondo-mpv.pid"' EXIT
 trap 'RECARGA=1; [ -n "$hijo" ] && kill "$hijo" 2>/dev/null' USR1
 trap '[ -n "$hijo" ] && kill "$hijo" 2>/dev/null; exit 0' TERM INT HUP
@@ -40,13 +41,18 @@ n=0; t0=$(date +%s)
 while :; do
   if [ "$modo" = mpv ]; then
     img=$(imagen); log "lanzando mpvpaper con $img"
-    RECARGA=0
+    RECARGA=0; m0=$SECONDS
     mpvpaper -o "no-audio loop image-display-duration=inf panscan=1.0 really-quiet" '*' "$img" >> "$LOG" 2>&1 &
     hijo=$!; echo $$ > "$L/fondo-mpv.pid"
     wait "$hijo"; rc=$?
     while kill -0 "$hijo" 2>/dev/null; do wait "$hijo"; rc=$?; done   # si nos interrumpió una señal, esperar de verdad
     rm -f "$L/fondo-mpv.pid"; hijo=""
     if [ "$RECARGA" = 1 ]; then log "recargando el fondo"; continue; fi
+    # mpvpaper sale con 0 aunque no pueda pintar (VirtualBox): si dura menos de 3 s no es un cierre a propósito
+    if [ "$rc" = 0 ] && [ $((SECONDS - m0)) -lt 3 ]; then
+      log "mpvpaper tampoco puede pintar el fondo aquí: dejo el color liso del tema (Hyprland lo pinta solo)"
+      : > "$L/fondo-sin"; exit 0
+    fi
     prog=mpvpaper
   else
     log "lanzando hyprpaper"
