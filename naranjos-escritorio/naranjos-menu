@@ -143,7 +143,7 @@ seccion_ayuda(){
   mete "󰋖  $(_ 'Manual de NaranjOS')"             "naranjos-ayuda"
 }
 seccion_energia(){
-  mete "  $(_ 'Bloquear')"                        "pidof hyprlock || hyprlock"
+  mete "  $(_ 'Bloquear')"                        "naranjos-sistema bloquear"
   mete "󰍃  $(_ 'Cerrar sesión')"                  "hyprctl dispatch 'hl.dsp.exit()'"
   mete "󰤄  $(_ 'Suspender')"                      "energia suspend"
   mete "󰜉  $(_ 'Reiniciar')"                      "energia reboot"
