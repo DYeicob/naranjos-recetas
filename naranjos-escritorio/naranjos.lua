@@ -93,6 +93,7 @@ hl.config({
         force_default_wallpaper  = 0,       -- sin fondos de Hyprland
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
+        allow_session_lock_restore = true,  -- si hyprlock cae estando bloqueado, otro hyprlock puede tomar el relevo
         background_color         = tonumber("0xff" .. tema.fondo),
     },
 

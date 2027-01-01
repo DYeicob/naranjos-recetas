@@ -23,6 +23,10 @@ bloquear(){
   return 1
 }
 if [ "${1:-}" = bloquear ]; then bloquear; exit $?; fi
+# gráfica de máquina virtual (VirtualBox/VMware)
+es_vm(){ local d; for d in /sys/class/drm/card[0-9]/device/driver; do case "$(basename "$(readlink -f "$d" 2>/dev/null)")" in vmwgfx|vboxvideo) return 0 ;; esac; done; return 1; }
+# naranjos-sistema pantalla-apaga: lo llama hypridle. En una máquina virtual no apaga la pantalla (tras unos minutos apagada, hyprlock dejaba de dibujar)
+if [ "${1:-}" = pantalla-apaga ]; then es_vm && exit 0; hyprctl dispatch 'hl.dsp.dpms({action = "off"})'; exit $?; fi
 claves=(bloquear salir suspender); etq=("  $(_ 'Bloquear')" "  $(_ 'Cerrar sesión')" "  $(_ 'Suspender')")
 if command -v naranjos-hibernacion >/dev/null 2>&1 && naranjos-hibernacion lista 2>/dev/null; then
   claves+=(hibernar); etq+=("󰤄  $(_ 'Hibernar')")

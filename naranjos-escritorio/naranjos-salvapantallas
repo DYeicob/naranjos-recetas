@@ -60,9 +60,13 @@ lanza(){ # lanza <vídeo>: una ventana por pantalla; si mpv no puede con el víd
   if [ $fallo = 1 ] && [ $(( $(date +%s) - t0 )) -lt 6 ]; then terminal; fi
 }
 
+es_vm(){ local d; for d in /sys/class/drm/card[0-9]/device/driver; do case "$(basename "$(readlink -f "$d" 2>/dev/null)")" in vmwgfx|vboxvideo) return 0 ;; esac; done; return 1; }
+
 poner(){ # poner [nombre]: el elegido, o uno al azar
   local n="${1:-$(elegido)}" r
   pgrep -f 'app-id=naranjos-salvapantallas' >/dev/null && exit 0
+  # máquina virtual: el vídeo (mpv) congelaba la VM varios minutos; allí, el de la terminal
+  case "$n" in no|ninguno|off) ;; *) es_vm && terminal ;; esac
   case "$n" in
     no|ninguno|off) exit 0 ;;
     terminal) terminal ;;
