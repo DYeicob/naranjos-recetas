@@ -1,0 +1,28 @@
+NaranjOS: el reloj de la pantalla de bloqueo se quedaba parado (y los textos sin salir).
+enqueue() daba el trabajo al hilo que dibuja los textos ANTES de escuchar su aviso de «terminado»: si el hilo acababa antes
+(menos de 0,5 ms), el aviso se perdia y el texto quedaba pendiente para siempre. Ahora se escucha primero.
+
+diff --git a/src/renderer/AsyncResourceManager.cpp b/src/renderer/AsyncResourceManager.cpp
+index 9e9e789..f98c17d 100644
+--- a/src/renderer/AsyncResourceManager.cpp
++++ b/src/renderer/AsyncResourceManager.cpp
+@@ -254,8 +254,6 @@ bool CAsyncResourceManager::request(ResourceID id, const AWP<IWidget>& widget) {
+ }
+ 
+ void CAsyncResourceManager::enqueue(ResourceID resourceID, const ASP<IAsyncResource>& resource, const AWP<IWidget>& widget) {
+-    m_gatherer.enqueue(resource);
+-
+     m_resourcesMutex.lock();
+     if (m_resources.contains(resourceID))
+         Log::logger->log(Log::ERR, "Resource already enqueued! This is a bug.");
+@@ -275,6 +273,10 @@ void CAsyncResourceManager::enqueue(ResourceID resourceID, const ASP<IAsyncResou
+             },
+             (void*)resourceID);
+     });
++
++    // Only hand it to the gatherer thread once we are listening: if it finishes first, the event is lost
++    // and the widget waits for that resource forever.
++    m_gatherer.enqueue(resource);
+ }
+ 
+ void CAsyncResourceManager::onResourceFinished(ResourceID id) {

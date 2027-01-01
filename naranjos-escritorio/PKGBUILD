@@ -1,7 +1,7 @@
 # Paquete propio de NaranjOS — generado por naranjos-tanda-7j.sh (NO editar a mano)
 pkgname=naranjos-escritorio
 pkgver=0.18.9
-pkgrel=15
+pkgrel=16
 pkgdesc='Escritorio NaranjOS: la capa NaranjOS sobre Hyprland (configuración, barra, menús, atajos, scripts y manual)'
 arch=('any')
 url='https://github.com/DYeicob/naranjos-recetas'

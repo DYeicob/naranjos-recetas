@@ -9,6 +9,23 @@ excepcion_doc() {
   sed -i '/^NoExtract = .*usr\/share\/doc\/\*/ s|$| !usr/share/doc/naranjos/*|' "$c"
   return 0
 }
+# hypridle solo lee su configuración al empezar: si hypridle.conf es más nueva que el proceso, se relanza.
+# Si no está abierto («Mantener despierto»), no se toca.
+relanza_hypridle() { # relanza_hypridle <usuario> <uid> <firma de Hyprland>
+  local u="$1" uid="$2" sig="$3" p hace conf casa
+  p=$(pgrep -u "$uid" -xo hypridle) || return 0
+  casa=$(getent passwd "$u" | cut -d: -f6); conf="$casa/.config/hypr/hypridle.conf"
+  hace=$(ps -o etimes= -p "$p" 2>/dev/null | tr -d ' ')
+  case "$hace" in ""|*[!0-9]*) return 0 ;; esac
+  [ -f "$conf" ] && [ "$(stat -c %Y "$conf")" -gt $(( $(date +%s) - hace )) ] || return 0
+  pkill -u "$uid" -x hypridle; sleep 0.5
+  sudo -u "$u" env XDG_RUNTIME_DIR="/run/user/$uid" HYPRLAND_INSTANCE_SIGNATURE="$sig" \
+    hyprctl dispatch 'hl.dsp.exec_cmd("hypridle")' >/dev/null 2>&1
+  sleep 1
+  pgrep -u "$uid" -x hypridle >/dev/null || \
+    echo "  $(_ 'NaranjOS: cierra la sesión y vuelve a entrar para recuperar el bloqueo automático')"
+  return 0
+}
 post_install() {
   excepcion_doc
   echo "  $(_ 'NaranjOS: escritorio instalado. Cada usuario recibe su configuración al iniciar sesión')"
@@ -27,6 +44,7 @@ post_upgrade() {
     sudo -u "$u" -H sh -c '. /etc/locale.conf; [ -r "$HOME/.config/locale.conf" ] && . "$HOME/.config/locale.conf"; export LANG LANGUAGE; naranjos-carpetas' >/dev/null 2>&1 || true
     if sudo -u "$u" env XDG_RUNTIME_DIR="/run/user/$uid" HYPRLAND_INSTANCE_SIGNATURE="$sig" \
          hyprctl reload >/dev/null 2>&1; then
+      relanza_hypridle "$u" "$uid" "$sig"
       printf '  %s\n' "$(printf "$(_ 'NaranjOS: escritorio de %s recargado')" "$u")"
     else
       printf '  %s\n' "$(printf "$(_ 'NaranjOS: no pude recargar el escritorio de %s; hazlo tú con Super + Shift + R')" "$u")"

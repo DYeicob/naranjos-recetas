@@ -1,0 +1,3 @@
+hyprlock
+naranjos-escritorio
+naranjos-licencias
