@@ -10,7 +10,7 @@ def color(nombre, defecto):
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 AC, AC2, FO = rgb(color("COLOR_ACENTO", "ff8700")), rgb(color("COLOR_ACENTO2", "ffaf5f")), rgb(color("COLOR_FONDO", "121212"))
 def esc(c, fondo=False): return "\033[%d;2;%d;%d;%dm" % (48 if fondo else 38, *c)
-LOGO = ["█▄ █ ▄▀█ █▀█ ▄▀█   █ █▀█ █▀", "█ ▀█ █▀█ █▀▄ █▀█ █▄█ █▄█ ▄█"]
+LOGO = ["█▄ █ ▄▀█ █▀█ ▄▀█ █▄ █   █ █▀█ █▀", "█ ▀█ █▀█ █▀▄ █▀█ █ ▀█ █▄█ █▄█ ▄█"]
 SIGNOS = "◐◑◒◓○●◌◍"
 def main():
     fd = sys.stdin.fileno(); viejo = termios.tcgetattr(fd); tty.setcbreak(fd)

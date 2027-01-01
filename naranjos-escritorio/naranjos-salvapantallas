@@ -62,9 +62,38 @@ lanza(){ # lanza <vídeo>: una ventana por pantalla; si mpv no puede con el víd
 
 es_vm(){ local d; for d in /sys/class/drm/card[0-9]/device/driver; do case "$(basename "$(readlink -f "$d" 2>/dev/null)")" in vmwgfx|vboxvideo) return 0 ;; esac; done; return 1; }
 
+# Hyprland cuenta como actividad la ventana que abre el propio salvapantallas: hypridle «volvía» al instante, lo cerraba y reiniciaba la cuenta,
+# y la sesión no llegaba nunca a bloquearse sola. Por eso: «quita» ignora lo que llega en los 5 s siguientes a ponerlo, y «vigila» bloquea por su cuenta.
+MARCA="${XDG_RUNTIME_DIR:-/tmp}/naranjos-salvapantallas-inicio"; VIGILA=0
+seg_de(){ # seg_de <texto>: el timeout (s) del listener de hypridle.conf que contiene ese texto (regex)
+  awk -v pat="$1" '/^listener[[:space:]]*\{/{b=1;buf=""} b{buf=buf $0 "\n"; if($0 ~ /^\}/){ if(buf ~ pat && match(buf,/timeout[[:space:]]*=[[:space:]]*[0-9]+/)){ s=substr(buf,RSTART,RLENGTH); gsub(/[^0-9]/,"",s); print s; exit } b=0 } }' "$HI" 2>/dev/null
+}
+quita(){ # lo llama hypridle al volver la actividad
+  local t=""
+  { read -r t _ < "$MARCA"; } 2>/dev/null || t=""
+  case "$t" in ""|*[!0-9]*) ;; *) [ $(( $(date +%s) - t )) -lt 5 ] && exit 0 ;; esac
+  pkill -f 'app-id=naranjos-salvapantallas'; rm -f "$MARCA"; exit 0
+}
+vigila(){ # vigila "<marca>" <segundos>: si pasado ese tiempo el MISMO salvapantallas sigue puesto, bloquea la sesión
+  sleep "${2:-0}"
+  [ "$(cat "$MARCA" 2>/dev/null)" = "$1" ] && pgrep -f 'app-id=naranjos-salvapantallas' >/dev/null && loginctl lock-session
+  exit 0
+}
+arranca_vigilante(){ # solo cuando lo pone hypridle («inactivo»): deja la marca y el vigilante
+  local m l s r
+  m="$(date +%s) $$"; printf '%s\n' "$m" > "$MARCA" 2>/dev/null || return 0
+  [ "$VIGILA" = 1 ] || return 0
+  l=$(seg_de 'lock-session|naranjos-sistema bloquear'); s=$(seg_de 'naranjos-salvapantallas'); s=${s:-150}
+  case "$l" in ""|*[!0-9]*) return 0 ;; esac
+  r=$(( l - s )); [ "$r" -gt 0 ] || return 0
+  setsid -f bash "$0" vigila "$m" "$r" >/dev/null 2>&1
+}
+
 poner(){ # poner [nombre]: el elegido, o uno al azar
   local n="${1:-$(elegido)}" r
   pgrep -f 'app-id=naranjos-salvapantallas' >/dev/null && exit 0
+  case "$n" in no|ninguno|off) exit 0 ;; esac
+  arranca_vigilante
   # máquina virtual: el vídeo (mpv) congelaba la VM varios minutos; allí, el de la terminal
   case "$n" in no|ninguno|off) ;; *) es_vm && terminal ;; esac
   case "$n" in
@@ -147,6 +176,9 @@ tiempo(){ # tiempo [minutos]: lee o cambia cuándo sale (en hypridle.conf)
 
 case "${1:-ya}" in
   ya|"")          poner ;;
+  inactivo)       VIGILA=1; poner ;;     # lo llama hypridle
+  quita)          quita ;;               # lo llama hypridle al volver la actividad
+  vigila)         vigila "${2:-}" "${3:-0}" ;;
   lista|list|ls)  lista ;;
   elige|menu)     elige ;;
   pon|set)        pon "${2:-}" ;;
