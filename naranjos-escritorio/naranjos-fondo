@@ -60,8 +60,8 @@ while :; do
   esac
   log "$prog se cayó (código $rc)"
   # el fallo de las máquinas sin 3D: hyprpaper no consigue su búfer gráfico y se cae siempre igual
-  if [ "$modo" = hyprpaper ] && [ "$rc" = 139 ] && grep -qE 'Failed acquiring a buffer|CREATE_DUMB failed' "$T"; then
-    log "esta máquina no deja a hyprpaper reservar su búfer gráfico (¿máquina virtual sin 3D?): uso mpvpaper con la misma imagen"
+  if [ "$modo" = hyprpaper ] && [ "$rc" = 139 ] && grep -qE 'Failed acquiring a buffer|CREATE_DUMB failed|invalid arguments for wl_surface' "$T"; then
+    log "esta máquina no deja a hyprpaper pintar su fondo (¿máquina virtual?): uso mpvpaper con la misma imagen"
     modo=mpv; n=0; t0=$(date +%s); continue
   fi
   now=$(date +%s); [ $((now - t0)) -gt 60 ] && { n=0; t0=$now; }
