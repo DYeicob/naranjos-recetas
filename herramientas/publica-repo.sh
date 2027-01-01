@@ -5,6 +5,7 @@
 # Sincroniza dos Releases de DYeicob/naranjos-recetas con tu equipo:
 #   · naranjos-core     ← /srv/zumo/naranjos-core   (paquetes .pkg.tar.zst, sus .sig, y la base .db/.files)
 #   · naranjos-fuentes  ← /srv/zumo/naranjos-fuentes (<receta>-<versión>.src.tar.gz; hazlos antes con herramientas/fuentes.sh)
+# Si la Release se acerca a los 1000 ficheros que admite GitHub, se quita antes lo viejo para que quepa lo nuevo.
 # Los paquetes se suben primero y la base .db al final, para que ningún equipo vea una base que apunte a algo que aún no está.
 set -uo pipefail
 O=$'\e[1;38;5;208m'; G=$'\e[1;32m'; R=$'\e[1;31m'; A=$'\e[1;33m'; Z=$'\e[0m'
@@ -41,6 +42,16 @@ sincroniza(){
   [ $SUBE = 1 ] || return 0
   # freno de seguridad: no se borra la mitad de una Release por un error
   if [ ${#rem[@]} -gt 20 ] && [ ${#quitar[@]} -gt $(( ${#rem[@]} / 2 )) ]; then die "Iba a quitar ${#quitar[@]} de ${#rem[@]} ficheros de «$tag»: no lo hago. Revisa $dir"; fi
+  # GitHub admite 1000 ficheros por Release: si con lo nuevo se pasaría, se quita antes lo viejo (y si ni así cabe, no se toca nada)
+  local nuevos=0
+  for k in "${subir[@]}"; do [ -z "${rem[$k]:-}" ] && nuevos=$((nuevos+1)); done
+  if [ $(( ${#rem[@]} + nuevos )) -gt 1000 ]; then
+    [ $(( ${#rem[@]} + nuevos - ${#quitar[@]} )) -le 1000 ] \
+      || die "«$tag» no cabe: GitHub admite 1000 ficheros por Release y harían falta $(( ${#rem[@]} + nuevos - ${#quitar[@]} )). Hay que repartir el repositorio en dos Releases."
+    echo "  «$tag» pasaría de 1000 ficheros: quito antes lo viejo."
+    for k in "${quitar[@]}"; do gh release delete-asset "$tag" "$k" --repo "$GH" -y >/dev/null 2>&1 && echo "  ✗ $k"; done
+    quitar=()
+  fi
   # primero los paquetes y firmas, luego la base
   local orden=() base=()
   while IFS= read -r k; do case "$k" in *.db|*.db.*|*.files|*.files.*) base+=("$k") ;; *) orden+=("$k") ;; esac; done < <(printf "%s\n" "${subir[@]}" | sort)
