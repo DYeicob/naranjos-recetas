@@ -94,7 +94,7 @@ menu(){
       4) clear; instalar ;;
       5) setsid -f naranjos-atajos >/dev/null 2>&1 ;;
       6) clear; escritorio; espera ;;
-      7) setsid -f foot -T "$(_ 'Manual de NaranjOS')" naranjos-ayuda >/dev/null 2>&1 ;;
+      7) setsid -f foot --app-id=naranjos-tui -T "$(_ 'Manual de NaranjOS')" naranjos-ayuda >/dev/null 2>&1 ;;
       8) [ -r /run/naranjos-vivo.estado ] && exec naranjos-instala ;;
       q|Q|"") exit 0 ;;
     esac

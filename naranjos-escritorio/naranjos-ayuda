@@ -3,4 +3,4 @@
 . /usr/lib/naranjos/naranjos-i18n.sh
 D=/usr/share/doc/naranjos; [ -r "$D/manual.md" ] || D=/usr/share/naranjos/doc   # (con NoExtract de la documentación solo está la segunda)
 M=$(naranjos_traducido "$D" manual.md)
-if [ -t 1 ]; then exec less -R "$M"; else exec foot -T "$(_ 'Manual de NaranjOS')" less -R "$M"; fi
+if [ -t 1 ]; then exec less -R "$M"; else exec foot --app-id=naranjos-tui -T "$(_ 'Manual de NaranjOS')" less -R "$M"; fi

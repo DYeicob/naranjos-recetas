@@ -1,0 +1,4 @@
+tuigreet
+naranjos-initramfs
+naranjos-escritorio
+naranjos-licencias
