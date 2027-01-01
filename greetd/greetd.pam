@@ -4,3 +4,5 @@ auth       include   login
 account    include   login
 password   include   login
 session    include   login
+# el idioma del sistema (/etc/locale.conf) para la pantalla de inicio de sesión: greetd arranca tuigreet solo con las variables de PAM
+session    optional  pam_env.so envfile=/etc/locale.conf
