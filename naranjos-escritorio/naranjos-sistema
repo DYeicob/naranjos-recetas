@@ -5,9 +5,21 @@
 # naranjos-sistema bloquear: bloquea la pantalla (sin menú). Si la pantalla de bloqueo no puede arrancar, AVISA: la sesión sigue abierta.
 bloquear(){
   pidof hyprlock >/dev/null && return 0
-  hyprlock && return 0
+  # gráfica de máquina virtual (VirtualBox/VMware): EGL no sirve y hyprlock cae al dibujar → dibujo por software desde el primer intento
+  local d sw=0 t0
+  for d in /sys/class/drm/card[0-9]/device/driver; do
+    case "$(basename "$(readlink -f "$d" 2>/dev/null)")" in vmwgfx|vboxvideo) sw=1 ;; esac
+  done
+  if [ "$sw" = 1 ]; then
+    LIBGL_ALWAYS_SOFTWARE=1 hyprlock && return 0
+  else
+    t0=$SECONDS
+    hyprlock && return 0
+    # si cayó al instante, otro intento por software (en un PC real lo normal es que no haga falta)
+    [ $((SECONDS - t0)) -lt 3 ] && LIBGL_ALWAYS_SOFTWARE=1 hyprlock && return 0
+  fi
   notify-send -u critical -a NaranjOS "No se pudo bloquear la pantalla · Could not lock the screen" \
-    "Tu sesión sigue abierta: ciérrala si te alejas. · Your session is still open: log out if you leave." 2>/dev/null
+    "Si ves el escritorio, sigue abierto: ciérralo si te alejas. Si ves una pantalla de error, sigue sus pasos. · If you see the desktop it is still open: log out if you leave. If you see an error screen, follow its steps." 2>/dev/null
   return 1
 }
 if [ "${1:-}" = bloquear ]; then bloquear; exit $?; fi
