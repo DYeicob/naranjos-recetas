@@ -1,7 +1,7 @@
 # Receta de NaranjOS — generada por naranjos-tanda-5c3.sh
 pkgname=tuigreet
 pkgver=0.11.1
-pkgrel=2
+pkgrel=3
 install=tuigreet.install
 pkgdesc='Pantalla de inicio de sesión en modo texto para greetd'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('greetd')
 makedepends=('rust' )
 source=('https://github.com/tuigreet/tuigreet/archive/0.11.1/tuigreet-0.11.1.tar.gz' 'tuigreet-lanza')
-sha256sums=('7d643ba224c40c6a63f9462a826630543071aea08e732ccd2e880bcd80d939e8' 'e8e060274374a277f9bb270ceffd866379aceb06bac41078ed8c5c7a6a853a8b')
+sha256sums=('7d643ba224c40c6a63f9462a826630543071aea08e732ccd2e880bcd80d939e8' '99c3b0b37ef92cf1c468c993faea83c0a468b57f712d5f3480ed7f64713e06d7')
 options=('!lto')
 prepare() { cd tuigreet-$pkgver; cargo fetch --locked; }
 build()   { cd tuigreet-$pkgver; cargo build --frozen --release; }

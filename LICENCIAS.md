@@ -362,10 +362,10 @@ del repositorio `naranjos-core`.
 | `naranjos-ganchos` | 0.2.1-1 | GPL-3.0-or-later |
 | `naranjos-idiomas` | 0.1.27-9 | GPL-3.0-or-later |
 | `naranjos-impresion` | 0.2.0-1 | GPL-3.0-or-later |
-| `naranjos-initramfs` | 0.7.2-1 | GPL-3.0-or-later |
+| `naranjos-initramfs` | 0.7.3-1 | GPL-3.0-or-later |
 | `naranjos-instalador` | 0.3.9-1 | GPL-3.0-or-later |
 | `naranjos-keyring` | 20261125-1 | GPL-3.0-or-later |
-| `naranjos-licencias` | 20261204-54 | GPL-3.0-or-later |
+| `naranjos-licencias` | 20261204-55 | GPL-3.0-or-later |
 | `naranjos-ocr-datos` | 4.1.0-1 | Apache-2.0 |
 | `naranjos-peel` | 0.5.8-1 | GPL-3.0-or-later |
 | `naranjos-plymouth` | 1.0.0-1 | CC-BY-SA-4.0 |
@@ -481,7 +481,7 @@ del repositorio `naranjos-core`.
 | `ttf-dejavu` | 2.37-1 | Bitstream-Vera |
 | `ttf-jetbrains-mono-nerd` | 3.5.1-1 | OFL-1.1 · MIT |
 | `ttf-noto-sans-cjk` | 2.004-1 | OFL-1.1 |
-| `tuigreet` | 0.11.1-2 | GPL-3.0-only |
+| `tuigreet` | 0.11.1-3 | GPL-3.0-only |
 | `tumbler` | 4.20.2-1 | GPL-2.0-or-later |
 | `tzdata` | 2026c-1 | LicenseRef-Public-Domain |
 | `udisks2` | 2.11.2-1 | GPL-2.0-or-later · LGPL-2.0-or-later |

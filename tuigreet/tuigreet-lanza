@@ -1,7 +1,7 @@
 #!/bin/sh
 # NaranjOS · lanza tuigreet (la pantalla de inicio de sesión) en el idioma del sistema.
-# greetd arranca el greeter solo con las variables de PAM, sin LANG: se lee /etc/locale.conf aquí.
-if [ -z "${LANG:-}" ] && [ -r /etc/locale.conf ]; then
+# greetd lo arranca tras cargar /etc/profile, que deja LANG=C.UTF-8: el idioma de verdad se lee siempre de /etc/locale.conf.
+if [ -r /etc/locale.conf ]; then
   while IFS='=' read -r k v; do
     case "$k" in
       LANG|LANGUAGE|LC_MESSAGES|LC_ALL) v=${v#\"}; v=${v%\"}; export "$k=$v" ;;

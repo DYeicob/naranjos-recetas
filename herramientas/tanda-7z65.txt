@@ -1,0 +1,3 @@
+tuigreet
+naranjos-initramfs
+naranjos-licencias

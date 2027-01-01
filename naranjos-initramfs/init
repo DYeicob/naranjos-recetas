@@ -134,7 +134,12 @@ while [ -z "$vivo" ]; do
   if [ "$(blkid -o value -s TYPE "$dev")" = crypto_LUKS ]; then
     if ! command -v cryptsetup >/dev/null; then emergencia "Disco cifrado pero falta cryptsetup / missing cryptsetup"; continue; fi
     modprobe -q dm_crypt
-    di "disco cifrado: escribe la clave del disco (no se ve al teclear) / encrypted disk: type its passphrase (nothing is shown)"
+    if hay_splash; then
+      di "disco cifrado: escribe la clave del disco (no se ve al teclear) / encrypted disk: type its passphrase (nothing is shown)"
+    else
+      di "disco cifrado: escribe la clave del disco (no se ve al teclear)"
+      di "encrypted disk: type its passphrase (nothing is shown)"
+    fi
     until [ -b /dev/mapper/naranjos-raiz ]; do
       if hay_splash; then
         plymouth ask-for-password --prompt="Contraseña del disco · Disk password" --number-of-tries=3 \
