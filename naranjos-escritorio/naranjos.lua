@@ -94,6 +94,8 @@ hl.config({
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
         allow_session_lock_restore = true,  -- si hyprlock cae estando bloqueado, otro hyprlock puede tomar el relevo
+        key_press_enables_dpms   = true,    -- si la pantalla se apagó (a mano o por otro programa), cualquier tecla la enciende
+        mouse_move_enables_dpms  = true,    -- ... o mover el ratón
         background_color         = tonumber("0xff" .. tema.fondo),
     },
 

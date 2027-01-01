@@ -27,6 +27,27 @@ if [ "${1:-}" = bloquear ]; then bloquear; exit $?; fi
 es_vm(){ local d; for d in /sys/class/drm/card[0-9]/device/driver; do case "$(basename "$(readlink -f "$d" 2>/dev/null)")" in vmwgfx|vboxvideo) return 0 ;; esac; done; return 1; }
 # naranjos-sistema pantalla-apaga: lo llama hypridle. En una máquina virtual no apaga la pantalla (tras unos minutos apagada, hyprlock dejaba de dibujar)
 if [ "${1:-}" = pantalla-apaga ]; then es_vm && exit 0; hyprctl dispatch 'hl.dsp.dpms({action = "off"})'; exit $?; fi
+# naranjos-sistema pantalla-atenua / pantalla-restaura: los llama hypridle. En vez de apagar la pantalla (en un portátil el apagado dejaba el
+# escritorio sin imagen hasta cerrar la sesión) baja el brillo al 5 % y lo devuelve al tocar el teclado o el ratón. Sin panel regulable no hacen nada.
+BRILLO_ANTES="${XDG_RUNTIME_DIR:-/tmp}/naranjos-brillo-antes"
+if [ "${1:-}" = pantalla-atenua ]; then
+  command -v brightnessctl >/dev/null 2>&1 || exit 0
+  [ -e "$BRILLO_ANTES" ] && exit 0
+  max=$(brightnessctl -c backlight max 2>/dev/null) || exit 0
+  act=$(brightnessctl -c backlight get 2>/dev/null) || exit 0
+  case "$max$act" in ""|*[!0-9]*) exit 0 ;; esac
+  [ "$max" -gt 0 ] && [ $(( act * 100 / max )) -gt 5 ] || exit 0
+  printf '%s\n' "$act" > "$BRILLO_ANTES" && brightnessctl -q -c backlight set 5% >/dev/null 2>&1
+  exit 0
+fi
+if [ "${1:-}" = pantalla-restaura ]; then
+  if [ -r "$BRILLO_ANTES" ]; then
+    act=$(cat "$BRILLO_ANTES"); rm -f "$BRILLO_ANTES"
+    case "$act" in ""|*[!0-9]*) ;; *) brightnessctl -q -c backlight set "$act" >/dev/null 2>&1 ;; esac
+  fi
+  hyprctl dispatch 'hl.dsp.dpms({action = "on"})' >/dev/null 2>&1
+  exit 0
+fi
 claves=(bloquear salir suspender); etq=("  $(_ 'Bloquear')" "  $(_ 'Cerrar sesión')" "  $(_ 'Suspender')")
 if command -v naranjos-hibernacion >/dev/null 2>&1 && naranjos-hibernacion lista 2>/dev/null; then
   claves+=(hibernar); etq+=("󰤄  $(_ 'Hibernar')")

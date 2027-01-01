@@ -736,7 +736,7 @@ Lo gestiona **PipeWire**. Las teclas de volumen funcionan siempre, también con 
 
 - A los 2,5 minutos arranca el **salvapantallas animado** de NaranjOS, a pantalla completa en todas las pantallas (mover el ratón o pulsar una tecla lo quita).
 - A los 5 minutos se bloquea la sesión.
-- A los 5,5 minutos se apaga la pantalla.
+- A los 5,5 minutos baja el brillo al mínimo; al pulsar una tecla o mover el ratón vuelve al de antes. NaranjOS no apaga la pantalla del todo por inactividad: en algunos portátiles el apagado dejaba el escritorio sin imagen hasta cerrar la sesión.
 
 Hay tres salvapantallas en vídeo (huerto con luciérnagas, mar con velero y seda naranja) y el letrero de NaranjOS en la terminal. `naranjos-salvapantallas elige` los enseña con vista previa, `naranjos-salvapantallas pon aleatorio` pone uno distinto cada vez, y `naranjos-salvapantallas tiempo 3` cambia a los cuántos minutos sale. Tus propios vídeos (mp4, mkv, webm o gif) van en `~/.local/share/naranjos/salvapantallas/` y salen en la lista. Si la máquina no puede reproducir el vídeo, sale el de la terminal.
 
